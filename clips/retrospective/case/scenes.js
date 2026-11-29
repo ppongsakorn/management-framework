@@ -1,9 +1,8 @@
-/* Retrospective, episode 23 of the restaurant series (docs/videos/series.md). One scene module per id, drawn from
-   scene-local time only, same look and helpers (cf.js) as episodes 4–22. Opens on the card in its new place (seen sooner,
-   eaten sooner still unknown), everyone writes quietly (better / still stuck / don't know), two angles are shared, ONE
-   change is chosen (whoever takes the food to serve flips the card), and nothing claims the trial worked. The last scene is a
-   message from an office customer (twenty sets next Friday) that cuts before the owner answers: not table six, no order
-   taken, no stove bought. Cues are spoken words. */
+/* Retrospective, episode 23 of the restaurant series (docs/videos/series.md). Scenes per ContentWriter's production script v1.
+   Opens on the chef lifting the first card off the new rail, everyone writes quietly (better / stuck / wondering), two servers each
+   thought the other had taken it, ONE change is chosen (whoever takes the food to serve flips the card), the head of front of house
+   tracks the time from ready to table after the next lunch. No claim of success. The last scene is one office customer's message
+   (twenty sets next Friday), cut before the owner answers: not table six, no order taken, no sales figure. Cues are spoken words. */
 (() => {
   const CF = window.CF, K = CF.K, { seg } = K;
   const HEARD = (api, id) => {
@@ -36,89 +35,91 @@
   };
   const siteEls = (host) => ({ see: q(host, '.cl-see'), name: q(host, '.cl-name'), url: q(host, '.cl-url'), org: q(host, '.cl-org'), ai: q(host, '.cl-ai') });
   const card = (cls, w, bg, inner) => '<div class="card ' + cls + '" style="width:' + w + 'px;padding:12px 22px 16px;background:' + bg + '">' + inner + '</div>';
-  // =========================================================================================== hook: seeing the card sooner is not the same as eating sooner
+  const quote = (cls, who, txt, bg, V, w) => card(cls, w || (V ? 880 : 560), bg, '<p style="font-weight:700;font-size:24px;color:var(--ink2)">' + who + '</p><p style="font-weight:700;font-size:' + (V ? 30 : 34) + 'px;line-height:1.3">' + txt + '</p>');
+  // =========================================================================================== hook: the chef lifts the first card off the new rail
   CF.scenes.hook = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'hook');
-      this.C = { see: T('เห็นบัตรเร็วขึ้น', 'เห็นบัตร'), pos: T('ตำแหน่งใหม่'), easy: T('เห็นง่ายขึ้นจริง'), eat: T('ลูกค้าได้กินเร็ว'), two: T('สองเรื่อง') };
+      this.C = { q: T('ถึงโต๊ะเร็วขึ้นไหม', 'อาหารถึงโต๊ะ'), card: T('หยิบบัตรใบแรก', 'หลังเก็บร้าน'), see: T('ทุกคนหันมาเห็น'), look: T('มองหน้ากัน'), yes: T('เห็นทั้งคู่', 'เห็นค่ะพี่') };
       host.insertAdjacentHTML('beforeend', CF.tape(L, 'hk-tape') +
-        '<p class="sticker hk-q" style="font-size:' + (V ? 38 : 52) + 'px;white-space:normal;width:' + (V ? 900 : 1600) + 'px;text-align:center">วันนี้ทุกคนเห็นบัตรเร็วขึ้น แล้วลูกค้าได้กินเร็วขึ้นไหม?</p>' +
-        card('hk-p', V ? 560 : 560, '#FFF4E3', '<p style="font-weight:600;font-size:24px;color:var(--ink2)">บัตรอาหารพร้อมเสิร์ฟ</p><p style="font-weight:700;font-size:' + (V ? 34 : 40) + 'px">📍 ตำแหน่งใหม่ ตั้งแต่เที่ยง</p>') +
-        '<p class="note green hk-a" style="font-size:' + (V ? 36 : 44) + 'px">👀 เห็นง่ายขึ้นจริง ✓</p><p class="note pink hk-b" style="font-size:' + (V ? 36 : 44) + 'px">🍽️ ลูกค้าได้กินเร็วขึ้น ?</p>' +
-        '<p class="stamp hk-s" style="font-size:' + (V ? 36 : 48) + 'px;white-space:normal;width:' + (V ? 900 : 1100) + 'px;text-align:center">“เห็นง่าย” กับ “กินเร็ว” ยังเป็นสองเรื่อง</p>');
-      Object.assign(this, { tape: q(host, '.hk-tape'), qq: q(host, '.hk-q'), p: q(host, '.hk-p'), a: q(host, '.hk-a'), b: q(host, '.hk-b'), s: q(host, '.hk-s') });
+        '<p class="sticker hk-q" style="font-size:' + (V ? 40 : 54) + 'px;white-space:normal;width:' + (V ? 900 : 1600) + 'px;text-align:center">บัตรผมไปเร็วขึ้น แล้วอาหารถึงโต๊ะเร็วขึ้นไหม?</p>' +
+        card('hk-c', V ? 480 : 520, '#E3F3EA', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">หัวหน้าครัว · หลังเก็บร้าน</p><p style="font-weight:700;font-size:' + (V ? 34 : 40) + 'px">🟢 หยิบบัตรใบแรก ออกจากรางใหม่</p>') +
+        '<p class="note blue hk-s" style="font-size:' + (V ? 32 : 38) + 'px">“ตอนผมวาง ทุกคนหันมาเห็นเลยนะ”</p>' +
+        '<p class="note pink hk-y" style="font-size:' + (V ? 32 : 38) + 'px">🙂🙂 คนเสิร์ฟสองคนมองหน้ากัน: “เห็นค่ะพี่ เห็นทั้งคู่เลย”</p>');
+      Object.assign(this, { tape: q(host, '.hk-tape'), qq: q(host, '.hk-q'), c: q(host, '.hk-c'), s: q(host, '.hk-s'), y: q(host, '.hk-y') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
       CF.pop(this.tape, t, 0.02, undefined, at(L.tx - 120, L.tapeY), -3);
       CF.slam(this.qq, t, 0.2, V ? mid(540, 480) : mid(960, 330), -2, 1.6);
-      CF.pop(this.p, t, C.pos - 0.5, undefined, V ? mid(540, 700) : mid(560, 590), -1);
-      CF.pop(this.a, t, C.easy - 0.5, undefined, V ? mid(300, 900) : mid(1250, 560), -2);
-      CF.pop(this.b, t, C.eat - 0.4, undefined, V ? mid(780, 1030) : mid(1400, 720), 2);
-      CF.slam(this.s, t, C.two - 0.5, V ? mid(540, 1250) : mid(960, 920), -2, 1.5);
+      CF.pop(this.c, t, C.card - 0.5, undefined, V ? mid(540, 720) : mid(520, 600), -1);
+      CF.pop(this.s, t, C.see - 0.5, undefined, V ? mid(540, 940) : mid(1380, 560), 2);
+      CF.pop(this.y, t, C.look - 0.4, undefined, V ? mid(540, 1120) : mid(1250, 760), -1);
     },
   };
 
-  // =========================================================================================== silent: three headings, everyone writes quietly
-  CF.scenes.silent = {
+  // =========================================================================================== write: three headings, the owner writes too
+  CF.scenes.write = {
     init(host, api) {
-      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'silent');
-      this.C = { ppl: T('คนครัวกับคนเสิร์ฟ', 'เรียกคนครัว'), three: T('สามหัวข้อ'), h: [T('อะไรดีขึ้น'), T('อะไรยังติด'), T('ยังไม่รู้')], quiet: T('เงียบ ๆ'), read: T('ผลัดกันอ่าน') };
-      const H3 = [['😊 ดีขึ้น', '#E3F3EA'], ['🧱 ยังติด', '#FBE6E1'], ['❓ ยังไม่รู้', '#FFF4E3']];
-      host.insertAdjacentHTML('beforeend', '<p class="pill sl-n" style="font-size:36px">หลังมื้อเที่ยง</p>' +
-        '<p class="note sl-p" style="font-size:' + (V ? 34 : 42) + 'px">👩‍🍳 คนครัว + 🧑‍🍳 คนเสิร์ฟ มานั่งด้วยกัน</p>' +
-        H3.map((h, i) => card('sl-h' + i, V ? 880 : 520, h[1], '<p style="font-weight:700;font-size:' + (V ? 34 : 40) + 'px">' + h[0] + '</p><p style="font-weight:600;font-size:26px;color:var(--ink2);margin-top:6px">…</p>')).join('') +
-        '<p class="sticker sl-q" style="font-size:' + (V ? 34 : 42) + 'px">🤫 เขียนเงียบ ๆ ก่อน</p><p class="sticker sl-r" style="font-size:' + (V ? 34 : 42) + 'px">แล้วค่อยผลัดกันอ่าน</p>');
-      Object.assign(this, { n: q(host, '.sl-n'), p: q(host, '.sl-p'), hs: [0, 1, 2].map((i) => q(host, '.sl-h' + i)), q: q(host, '.sl-q'), r: q(host, '.sl-r') });
+      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'write');
+      this.C = { sit: T('เลื่อนเก้าอี้'), ppl: T('คนรับออเดอร์'), h: [T('อะไรดีขึ้น'), T('อะไรยังติด'), T('ยังสงสัย', 'ที่ยังสงสัย')], me: T('ขอให้ผมเขียนด้วย'), own: T('เสียงตัวเอง') };
+      const H3 = [['😊 ดีขึ้น', '#E3F3EA'], ['🧱 ยังติด', '#FBE6E1'], ['❓ ยังสงสัย', '#FFF4E3']];
+      host.insertAdjacentHTML('beforeend', '<p class="pill wr-n" style="font-size:36px">ทบทวนมื้อเที่ยง · เขียนก่อน</p><p class="note wr-p" style="font-size:' + (V ? 32 : 40) + 'px">🧑‍💼 คนรับออเดอร์ · 🧑‍🍳 คนครัว · 🙋 คนเสิร์ฟ</p>' +
+        H3.map((h, i) => card('wr-h' + i, V ? 880 : 520, h[1], '<p style="font-weight:700;font-size:' + (V ? 34 : 40) + 'px">' + h[0] + '</p><p style="font-weight:600;font-size:26px;color:var(--ink2)">…</p>')).join('') +
+        '<p class="sticker wr-m" style="font-size:' + (V ? 32 : 40) + 'px;white-space:normal;width:' + (V ? 880 : 1300) + 'px;text-align:center">เจ้าของร้านขอเขียนด้วย — ไม่งั้นพูดคนแรกแล้วได้ยินแต่เสียงตัวเอง</p>');
+      Object.assign(this, { n: q(host, '.wr-n'), p: q(host, '.wr-p'), hs: [0, 1, 2].map((i) => q(host, '.wr-h' + i)), m: q(host, '.wr-m') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
-      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
-      CF.pop(this.p, t, C.ppl - 0.5, undefined, V ? mid(540, 560) : mid(960, 430), -1);
+      CF.pop(this.n, t, C.sit - 0.4, undefined, at(L.tx, L.ty - 10), -2);
+      CF.pop(this.p, t, C.ppl - 0.4, undefined, V ? mid(540, 560) : mid(960, 430), -1);
       this.hs.forEach((e, i) => CF.pop(e, t, C.h[i] - 0.5, undefined, V ? mid(540, 740 + i * 150) : mid(330 + i * 630, 640), [-1, 1, -1][i]));
-      CF.slam(this.q, t, C.quiet - 0.5, V ? mid(540, 1250) : mid(560, 900), -2, 1.5);
-      CF.pop(this.r, t, C.read - 0.4, undefined, V ? mid(540, 1380) : mid(1360, 900), 2);
+      CF.slam(this.m, t, C.me - 0.5, V ? mid(540, 1260) : mid(960, 900), -2, 1.5);
     },
   };
 
-  // =========================================================================================== share: two angles and a column nobody can fill yet
-  CF.scenes.share = {
+  // =========================================================================================== read: the card is still face up
+  CF.scenes.read = {
     init(host, api) {
-      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'share');
-      this.C = { k: T('คนครัวเขียน'), easy: T('ไม่ต้องตะโกน', 'ตะโกน'), s: T('คนเสิร์ฟเขียน'), both: T('พร้อมกันสองคน', 'สองคน'), other: T('คิดว่าอีกคนรับ', 'อีกคนรับ'), wait: T('ครู่หนึ่ง'), unk: T('ยังไม่รู้'), eat: T('กินเร็วขึ้นจริงไหม', 'เร็วขึ้นจริง'), board: T('กระดานเดียวกัน'), arg: T('ไม่เถียง') };
-      host.insertAdjacentHTML('beforeend', '<p class="pill sh-n" style="font-size:36px">สิ่งที่แต่ละคนเห็น</p>' +
-        card('sh-a', V ? 880 : 520, '#E3F3EA', '<p style="font-weight:700;font-size:26px;color:var(--ink2)">😊 ดีขึ้น · คนครัว</p><p style="font-weight:700;font-size:' + (V ? 32 : 36) + 'px;line-height:1.25">บัตรเห็นง่ายขึ้น ไม่ต้องตะโกนบอกกันแล้ว</p>') +
-        card('sh-b', V ? 880 : 520, '#FBE6E1', '<p style="font-weight:700;font-size:26px;color:var(--ink2)">🧱 ยังติด · คนเสิร์ฟ</p><p style="font-weight:700;font-size:' + (V ? 32 : 36) + 'px;line-height:1.25">เห็นบัตรพร้อมกันสองคน ต่างคนต่างคิดว่าอีกคนรับแล้ว อาหารเลยวางอยู่ครู่หนึ่ง</p>') +
-        card('sh-c', V ? 880 : 520, '#FFF4E3', '<p style="font-weight:700;font-size:26px;color:var(--ink2)">❓ ยังไม่รู้ · ทุกคนเขียนตรงกัน</p><p style="font-weight:700;font-size:' + (V ? 32 : 36) + 'px;line-height:1.25">ลูกค้าได้กินเร็วขึ้นจริงไหม?</p>') +
-        '<p class="stamp green sh-s" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">จดทั้งสามช่องบนกระดานเดียวกัน · ไม่เถียงว่าใครถูก</p>');
-      Object.assign(this, { n: q(host, '.sh-n'), a: q(host, '.sh-a'), b: q(host, '.sh-b'), c: q(host, '.sh-c'), s: q(host, '.sh-s') });
+      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'read');
+      this.C = { k: T('ดีขึ้นตรง'), s: T('เห็นบัตรแล้วค่ะ'), o: T('ผมกำลังเอาของไปให้', 'ยกมือ'), look: T('หันไปมองบัตร'), face: T('วางหงาย', 'ท่าเดิม') };
+      host.insertAdjacentHTML('beforeend', '<p class="pill rd-n" style="font-size:36px">ผลัดกันอ่านทีละใบ</p>' +
+        quote('rd-a', '😊 หัวหน้าครัว', '“ดีขึ้นตรงไม่ต้องเดินออกมาโบกบัตร”', '#E3F3EA', V, V ? 880 : 760) +
+        quote('rd-b', '🧱 คนเสิร์ฟ คนที่ 1', '“เห็นบัตรแล้วค่ะ แต่เห็นพี่อีกคนเดินผ่านราง เลยนึกว่าพี่รับแล้ว”', '#FBE6E1', V, V ? 880 : 760) +
+        quote('rd-c', '🧱 คนเสิร์ฟ คนที่ 2', '“ผมกำลังเอาของไปให้ลูกค้าที่จองครับ ก็เห็นเรายืนอยู่ เลยนึกว่าเรารับ”', '#FBE6E1', V, V ? 880 : 760) +
+        card('rd-f', V ? 560 : 560, '#fff', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">บัตรบนราง</p><p style="font-weight:700;font-size:' + (V ? 34 : 40) + 'px">🟢 พร้อมเสิร์ฟ (หงายท่าเดิม)</p>'));
+      Object.assign(this, { n: q(host, '.rd-n'), a: q(host, '.rd-a'), b: q(host, '.rd-b'), c: q(host, '.rd-c'), f: q(host, '.rd-f') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
       CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
-      CF.pop(this.a, t, C.k - 0.5, undefined, V ? mid(540, 580) : mid(330, 600), -1);
-      CF.pop(this.b, t, C.s - 0.5, undefined, V ? mid(540, 790) : mid(960, 600), 1);
-      CF.pop(this.c, t, C.unk - 0.6, undefined, V ? mid(540, 1010) : mid(1590, 600), -1);
-      CF.slam(this.s, t, C.board - 0.6, V ? mid(540, 1250) : mid(960, 900), -2, 1.5);
+      CF.pop(this.a, t, C.k - 0.5, undefined, V ? mid(540, 570) : mid(520, 470), -1);
+      CF.pop(this.b, t, C.s - 0.5, undefined, V ? mid(540, 770) : mid(1400, 470), 1);
+      CF.pop(this.c, t, C.o - 0.6, undefined, V ? mid(540, 990) : mid(520, 740), -1);
+      CF.pop(this.f, t, C.look - 0.5, undefined, V ? mid(540, 1210) : mid(1400, 760), 2);
     },
   };
 
-  // =========================================================================================== name: after a round, one change only
-  CF.scenes.name = {
+  // =========================================================================================== vote: the group with the most votes
+  CF.scenes.vote = {
     init(host, api) {
-      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'name');
-      this.C = { name: T('เรโทร', 'สเปกทีฟ'), tell: T('เล่าสิ่งที่เห็น'), one: T('เรื่องเดียว'), notall: T('ทุกอย่างพร้อมกัน', 'ไม่ใช่แก้'), many: T('หลายเรื่อง'), cant: T('ไม่รู้ว่าอะไรช่วย', 'อะไรช่วย') };
-      host.insertAdjacentHTML('beforeend', '<p class="t red nm-h" style="font-size:' + (V ? 92 : 124) + 'px;line-height:1.05">Retrospective</p>' +
-        '<div class="nm-f" style="width:' + (V ? 880 : 1300) + 'px;display:flex;gap:10px;align-items:center">' + ['ทำงานไปหนึ่งรอบ', 'คนทำงานเล่าสิ่งที่เห็น', 'เลือกเปลี่ยน 1 เรื่อง'].map((s, i) => '<p class="card" style="flex:1;text-align:center;font-weight:700;font-size:' + (V ? 26 : 34) + 'px;padding:10px 8px 14px;border-radius:16px;background:' + ['#fff', '#E3EEFB', '#BFE5CC'][i] + '">' + s + '</p>').join('<span style="font-weight:700;font-size:40px">→</span>') + '</div>' +
-        '<p class="note pink nm-m" style="font-size:' + (V ? 34 : 42) + 'px">เปลี่ยนหลายเรื่องพร้อมกัน</p><p class="stamp nm-s" style="font-size:' + (V ? 34 : 44) + 'px">→ ไม่รู้ว่าอะไรช่วย</p>');
-      Object.assign(this, { h: q(host, '.nm-h'), f: q(host, '.nm-f'), m: q(host, '.nm-m'), s: q(host, '.nm-s') });
+      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'vote');
+      this.C = { log: T('บันทึกเวลา'), stick: T('แปะโน้ต'), vote: T('โหวต'), most: T('ได้เสียงมาก', 'กลุ่มที่ได้'), q: T('ตั้งคำถามได้แคบ', 'แคบพอ'), one: T('มื้อเดียว') };
+      host.insertAdjacentHTML('beforeend', '<p class="pill vt-n" style="font-size:36px">จัดกลุ่ม แล้วโหวต</p>' +
+        card('vt-l', V ? 880 : 760, '#fff', '<p style="font-weight:700;font-size:' + (V ? 28 : 34) + 'px">📒 บันทึกเวลา: บางใบคนเห็นทันที แต่อาหารยังรออยู่ที่จุดส่ง</p>') +
+        card('vt-a', V ? 880 : 760, '#FBE6E1', '<p style="font-weight:700;font-size:' + (V ? 34 : 42) + 'px">“เห็นแล้ว แต่ไม่รู้ว่าใครรับ” <span class="vt-d" style="opacity:0">🔴🔴🔴🔴</span></p>') +
+        card('vt-b', V ? 880 : 760, '#E3F3EA', '<p style="font-weight:700;font-size:' + (V ? 30 : 36) + 'px">“ไม่ต้องเดินมาโบกบัตรแล้ว” <span class="vt-e" style="opacity:0">🔴</span></p>') +
+        '<p class="stamp green vt-s" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">คำถามแคบพอ ที่จะลองตอบในมื้อเดียว</p>');
+      Object.assign(this, { n: q(host, '.vt-n'), l: q(host, '.vt-l'), a: q(host, '.vt-a'), b: q(host, '.vt-b'), d: q(host, '.vt-d'), e: q(host, '.vt-e'), s: q(host, '.vt-s') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
-      CF.slam(this.h, t, C.name - 0.2, V ? at(L.tx, L.ty - 10) : at(L.tx, L.ty - 40), -2, 1.5);
-      CF.pop(this.f, t, C.tell - 0.5, undefined, V ? mid(540, 680) : mid(960, 560), 0);
-      CF.pop(this.m, t, C.many - 0.5, undefined, V ? mid(540, 900) : mid(640, 780), -2);
-      CF.slam(this.s, t, C.cant - 0.5, V ? mid(540, 1050) : mid(1300, 790), 2, 1.5);
+      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
+      CF.pop(this.l, t, C.log - 0.5, undefined, V ? mid(540, 580) : mid(520, 470), -1);
+      CF.pop(this.a, t, C.stick - 0.5, undefined, V ? mid(540, 790) : mid(1400, 470), 1);
+      CF.pop(this.b, t, C.stick + 0.1, undefined, V ? mid(540, 960) : mid(520, 700), -1);
+      this.e.style.opacity = seg(t, C.vote, C.vote + 0.2).toFixed(2); this.d.style.opacity = seg(t, C.most - 0.2, C.most + 0.3).toFixed(2);
+      CF.slam(this.s, t, C.q - 0.5, V ? mid(540, 1200) : mid(1400, 880), -2, 1.5);
     },
   };
 
@@ -126,42 +127,40 @@
   CF.scenes.pick = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'pick');
-      this.C = { one: T('เรื่องเดียว'), flip: T('พลิกบัตรเอง'), any: T('ใครก็ได้'), own: T('รับหน้าที่'), next: T('มื้อเที่ยงถัดไป', 'ถัดไป'), talk: T('นัดคุย'), nores: T('ยังไม่มีผล'), cant: T('พูดไม่ได้'), nobody: T('ยังไม่มีใครพลิกบัตร', 'ไม่มีใครพลิก'), where: T('ติดตรงไหน') };
+      this.C = { flip: T('พลิกบัตรให้ดู', 'พรุ่งนี้ใครรับ'), one: T('เปลี่ยนอย่างเดียว'), rail: T('คงรางเดิมไว้'), log: T('จดเวลา'), after: T('หลังมื้อเที่ยงพรุ่งนี้', 'พรุ่งนี้จะกลับมา'), shorter: T('สั้นลงจริงไหม', 'สั้นลง') };
+      const row = (a, b, c, bg) => card('pk-' + c, V ? 880 : 760, bg, '<p style="font-weight:700;font-size:24px;color:var(--ink2)">' + a + '</p><p style="font-weight:700;font-size:' + (V ? 28 : 34) + 'px;line-height:1.3">' + b + '</p>');
       host.insertAdjacentHTML('beforeend', '<p class="pill pk-n" style="font-size:36px">เปลี่ยนเรื่องเดียว</p>' +
-        ['👀 สิ่งที่เห็น|เห็นบัตรพร้อมกันสองคน ต่างคนคิดว่าอีกคนรับแล้ว', '🧪 สิ่งที่จะลอง|คนที่รับไปเสิร์ฟเป็นคนพลิกบัตรเอง', '👩‍💼 คนดูแล|หัวหน้าร้านเทียบเวลาอาหารพร้อม → ถึงโต๊ะ', '📅 วันทบทวน|หลังมื้อเที่ยงถัดไป'].map((s, i) => { const [a, b] = s.split('|'); return card('pk-c' + i, V ? 880 : 760, ['#FBE6E1', '#E3F3EA', '#E3EEFB', '#FFF4E3'][i], '<p style="font-weight:700;font-size:24px;color:var(--ink2)">' + a + '</p><p style="font-weight:700;font-size:' + (V ? 30 : 34) + 'px;line-height:1.25">' + b + '</p>'); }).join('') +
-        '<p class="stamp pk-s" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">ยังไม่มีผล → ยังพูดไม่ได้ว่าได้ผล</p>');
-      Object.assign(this, { n: q(host, '.pk-n'), cs: [0, 1, 2, 3].map((i) => q(host, '.pk-c' + i)), s: q(host, '.pk-s') });
+        row('👀 สิ่งที่เห็น', 'เห็นบัตร แต่ต่างคนต่างคิดว่าอีกคนรับ', 'a', '#FBE6E1') + row('🧪 เปลี่ยนหนึ่งอย่าง', 'ใครรับงานยกไปเสิร์ฟ คนนั้นพลิกบัตร (พร้อมเสิร์ฟ → มีคนรับแล้ว) · คงรางเดิม', 'b', '#E3F3EA') + row('👩‍💼 คนติดตาม', 'หัวหน้าร้านจดเวลาอาหารพร้อม → ถึงมือลูกค้า เหมือนเดิม', 'c', '#E3EEFB') + row('📅 วันทบทวน', 'หลังมื้อเที่ยงพรุ่งนี้ ดูว่าอาหารรอที่จุดส่งสั้นลงจริงไหม', 'd', '#FFF4E3') +
+        '<p class="stamp pk-s" style="font-size:' + (V ? 32 : 42) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">ยังไม่มีผล · ยังไม่พูดว่าได้ผล</p>');
+      Object.assign(this, { n: q(host, '.pk-n'), a: q(host, '.pk-a'), b: q(host, '.pk-b'), c: q(host, '.pk-c'), d: q(host, '.pk-d'), s: q(host, '.pk-s') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
-      CF.pop(this.n, t, C.one - 0.5, undefined, at(L.tx, L.ty - 10), -2);
-      const T0 = [C.one, C.flip - 0.3, C.own - 0.2, C.talk - 0.4], P = V ? [[540, 560], [540, 720], [540, 880], [540, 1030]] : [[520, 450], [1400, 450], [520, 640], [1400, 640]];
-      this.cs.forEach((e, i) => CF.pop(e, t, T0[i] - 0.3, undefined, mid(P[i][0], P[i][1]), [-1, 1, -1, 1][i]));
-      CF.slam(this.s, t, C.cant - 0.6, V ? mid(540, 1250) : mid(960, 900), -2, 1.5);
+      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
+      const P = V ? [[540, 540], [540, 720], [540, 900], [540, 1070]] : [[520, 450], [1400, 450], [520, 680], [1400, 680]], T0 = [0.3, C.flip - 0.3, C.log - 0.4, C.after - 0.4];
+      [this.a, this.b, this.c, this.d].forEach((e, i) => CF.pop(e, t, T0[i], undefined, mid(P[i][0], P[i][1]), [-1, 1, -1, 1][i]));
+      CF.slam(this.s, t, C.shorter - 0.5, V ? mid(540, 1250) : mid(960, 900), -2, 1.5);
     },
   };
 
-  // =========================================================================================== close: a message from an office customer, cut before the owner answers
+  // =========================================================================================== close: a message from an office, cut before the answer
   CF.scenes.close = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'close');
-      this.C = { phone: T('ยกโทรศัพท์'), msg: T('ข้อความจากลูกค้า', 'ข้อความ'), fri: T('ศุกร์หน้า'), twenty: T('ยี่สิบชุด'), can: T('ร้านรับไหว'), office: T('ลูกค้าออฟฟิศ'), notsix: T('ไม่ใช่โต๊ะหก'), noorder: T('ยังไม่ได้รับออเดอร์'), nostove: T('ยังไม่ได้ซื้อเตา'), look: T('เจ้าของร้านมองข้อความ', 'มองข้อความ'), see: T('ดูวิธี'), name: T('เข็มทิศ') };
-      host.insertAdjacentHTML('beforeend', '<p class="pill cl-t" style="font-size:' + (V ? 34 : 36) + 'px">ก่อนทุกคนแยกย้าย</p>' +
-        card('cl-m', V ? 700 : 860, '#fff', '<p style="font-weight:600;font-size:24px;color:var(--ink2)">📱 ข้อความจากลูกค้าที่ติดต่อเข้ามา</p><p style="font-weight:700;font-size:' + (V ? 36 : 44) + 'px;line-height:1.3">“ศุกร์หน้าที่ออฟฟิศมีประชุม ถ้าสั่งยี่สิบชุด ร้านรับไหวไหมครับ?”</p>') +
-        '<p class="sticker cl-o" style="font-size:' + (V ? 32 : 40) + 'px">🏢 ลูกค้าออฟฟิศ · ไม่ใช่โต๊ะ 6</p>' +
-        '<p class="note cl-n1" style="font-size:' + (V ? 32 : 38) + 'px">ยังไม่ได้รับออเดอร์</p><p class="note pink cl-n2" style="font-size:' + (V ? 32 : 38) + 'px">ยังไม่ได้ซื้อเตา</p>' +
+      this.C = { name: T('เรโทรสเปกทีฟ', 'นี่คือ'), tell: T('เล่าว่าเกิดอะไรขึ้น'), one: T('สิ่งเดียวที่จะเปลี่ยน', 'สิ่งเดียว'), back: T('นัดกลับมาดูผล'), phone: T('โทรศัพท์ก็สว่าง', 'สว่างขึ้น'), msg: T('ข้อความจากลูกค้า'), twenty: T('ยี่สิบชุด'), site: T('ดูวิธี'), nm: T('เข็มทิศ') };
+      host.insertAdjacentHTML('beforeend', '<p class="t red cl-h" style="font-size:' + (V ? 84 : 112) + 'px;line-height:1.05">Retrospective</p>' +
+        '<p class="note cl-s" style="font-size:' + (V ? 32 : 38) + 'px">เล่าว่าเกิดอะไรขึ้น → เลือกสิ่งเดียวที่จะเปลี่ยน → นัดกลับมาดูผล</p>' +
+        card('cl-m', V ? 760 : 900, '#fff', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">📱 ข้อความจากลูกค้าที่ออฟฟิศ (ลูกค้ารายหนึ่ง)</p><p style="font-weight:700;font-size:' + (V ? 34 : 42) + 'px;line-height:1.3">“ศุกร์หน้าที่ออฟฟิศมีประชุม ถ้าสั่งยี่สิบชุด ร้านรับไหวไหมครับ?”</p>') +
         '<p class="t cl-d" style="font-size:' + (V ? 70 : 90) + 'px">…</p>' + siteBlock(V, 'Agile'));
-      Object.assign(this, { t: q(host, '.cl-t'), m: q(host, '.cl-m'), o: q(host, '.cl-o'), n1: q(host, '.cl-n1'), n2: q(host, '.cl-n2'), d: q(host, '.cl-d') }, siteEls(host));
+      Object.assign(this, { h: q(host, '.cl-h'), s: q(host, '.cl-s'), m: q(host, '.cl-m'), d: q(host, '.cl-d') }, siteEls(host));
     },
     render(t) {
-      const L = this.L, C = this.C, V = L.V, out = C.see - 0.3;
-      CF.pop(this.t, t, 0.1, out, at(L.tx, L.ty - 10), -2);
-      CF.pop(this.m, t, C.msg - 0.5, out, V ? mid(540, 640) : mid(620, 500), -1);
-      CF.pop(this.o, t, C.office - 0.4, out, V ? mid(540, 900) : mid(1400, 470), 2);
-      CF.pop(this.n1, t, C.noorder - 0.4, out, V ? mid(300, 1040) : mid(1250, 640), -2);
-      CF.pop(this.n2, t, C.nostove - 0.4, out, V ? mid(780, 1140) : mid(1560, 760), 2);
-      CF.pop(this.d, t, C.look - 0.3, out, V ? mid(540, 1300) : mid(620, 820), 0);
-      siteRender(this, t, V, C.see, C.name);
+      const L = this.L, C = this.C, V = L.V, out = C.site - 0.3;
+      CF.slam(this.h, t, C.name - 0.2, out, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
+      CF.pop(this.s, t, C.tell - 0.5, out, V ? mid(540, 660) : mid(960, 470), -1);
+      CF.pop(this.m, t, C.msg - 0.5, out, V ? mid(540, 920) : mid(620, 700), 1);
+      CF.pop(this.d, t, C.twenty + 1.2, out, V ? mid(540, 1170) : mid(1500, 860), 0);
+      siteRender(this, t, V, C.site, C.nm);
     },
   };
 

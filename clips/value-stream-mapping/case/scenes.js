@@ -1,9 +1,7 @@
-/* Value Stream Mapping, episode 21 of the restaurant series (docs/videos/series.md). One scene module per id, drawn from
-   scene-local time only, same look and helpers (cf.js) as episodes 4–20. The old table-six card only opens the question
-   (7 min before accepted + 8 after, nothing about the kitchen). From the next lunch each NEW order gets five time points
-   and two boxes per stretch (working / waiting); six new orders average 4 + 1 + 6 + 4 = 15 min, 6 of them real work. The
-   finding (food ready, hand-off blocked) is stated as seen on new orders only and still to be compared with other cards.
-   No specific menu. Cues are spoken words. */
+/* Value Stream Mapping, episode 21 of the restaurant series (docs/videos/series.md). Scenes per ContentWriter's production
+   script v1: the old table-six card only opens the question (front 12:07 / 12:15, back blank); the next lunch ONE new order is
+   followed (4 wait, 1 take, 2 kitchen wait, 4 cook, 3 wait at the hand-off, 1 deliver = 15; working 6, waiting 9). The new order
+   card is labelled as a different card from table six; both end at 15 min by coincidence. No specific menu. Cues are spoken words. */
 (() => {
   const CF = window.CF, K = CF.K, { seg } = K;
   const HEARD = (api, id) => {
@@ -35,144 +33,150 @@
     CF.pop(self.ai, t, tName + 0.8, undefined, at(Pp.ai[0], Pp.ai[1]));
   };
   const siteEls = (host) => ({ see: q(host, '.cl-see'), name: q(host, '.cl-name'), url: q(host, '.cl-url'), org: q(host, '.cl-org'), ai: q(host, '.cl-ai') });
-  const STAGES = ['เข้าคิว', 'รับออเดอร์', 'เริ่มทำ', 'อาหารพร้อม', 'ส่งถึงลูกค้า'];
-  // the four stretches between the five points: [label, minutes, kind] (average of six new orders; hypothetical)
-  const SEG = [['รอรับ', 4, 'wait'], ['รอเริ่มทำ', 1, 'wait'], ['ทำจริง', 6, 'work'], ['รอส่ง', 4, 'wait']];
-  const kcol = (k) => (k === 'work' ? 'var(--d)' : 'var(--main)');
+  const card = (cls, w, bg, inner) => '<div class="card ' + cls + '" style="width:' + w + 'px;padding:12px 22px 16px;background:' + bg + '">' + inner + '</div>';
+  // the followed order (minutes): [label, minutes, kind]; clock after each stretch from 12:00
+  const SEGS = [['รอคิว', 4, 'wait'], ['รับออเดอร์', 1, 'work'], ['รอครัว', 2, 'wait'], ['ทำอาหาร', 4, 'work'], ['รอส่ง', 3, 'wait'], ['ส่งถึงมือ', 1, 'work']];
+  const barHtml = (cls, V, W) => '<div class="card ' + cls + '-b" style="width:' + W + 'px;padding:12px 12px 14px;background:#fff"><div style="display:flex;gap:4px">' + SEGS.map((s, i) => '<div class="' + cls + '-g' + i + '" style="width:' + (s[1] / 15 * 100) + '%;opacity:0;text-align:center;border-radius:10px;padding:6px 0 8px;background:' + (s[2] === 'work' ? '#BFE5CC' : '#F7C6BD') + '"><p style="font-weight:600;font-size:' + (V ? 14 : 20) + 'px;color:var(--ink2);white-space:nowrap">' + s[0] + '</p><p style="font-weight:700;font-size:' + (V ? 28 : 40) + 'px">' + s[1] + '</p></div>').join('') + '</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-weight:700;font-size:' + (V ? 22 : 28) + 'px;color:var(--ink2)"><span>12:00</span><span class="' + cls + '-k1" style="opacity:0">12:11</span><span class="' + cls + '-k2" style="opacity:0">12:15</span></div></div>';
+  const barEls = (host, cls) => ({ b: q(host, '.' + cls + '-b'), gs: SEGS.map((_, i) => q(host, '.' + cls + '-g' + i)), k1: q(host, '.' + cls + '-k1'), k2: q(host, '.' + cls + '-k2') });
+  const barShow = (E, t, times) => E.gs.forEach((e, i) => { e.style.opacity = seg(t, times[i] - 0.25, times[i] + 0.1).toFixed(2); });
 
-  // =========================================================================================== hook: the old card knows 7 + 8 and nothing about the kitchen
+  // =========================================================================================== hook: the old card has a blank back
   CF.scenes.hook = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'hook');
-      this.C = { flip: T('พลิกบัตร'), after: T('หลังรับออเดอร์'), seven: T('เจ็ดนาที'), eight: T('แปดนาที', 'อีกแปด'), who: T('ใครทำอะไร', 'ตรงไหน'), none: T('ไม่มีใครรู้', 'ยังไม่มีใคร') };
-      const blk = (cls, a, b, c) => '<div class="' + cls + '" style="flex:1;text-align:center;border-radius:14px;padding:8px 8px 12px;background:' + c + '"><p style="font-weight:600;font-size:' + (V ? 24 : 28) + 'px;color:var(--ink2)">' + a + '</p><p style="font-weight:700;font-size:' + (V ? 48 : 60) + 'px">' + b + '</p></div>';
+      this.C = { q: T('กี่นาที'), flip: T('พลิกบัตรโต๊ะหก', 'พลิกบัตร'), t7: T('เที่ยงเจ็ด'), t15: T('เที่ยงสิบห้า'), back: T('ด้านหลัง', 'พลิกไป'), blank: T('ว่าง'), keep: T('เก็บบัตร'), empty: T('บัตรเปล่า'), tmr: T('เดินตามสักออเดอร์', 'พรุ่งนี้') };
       host.insertAdjacentHTML('beforeend', CF.tape(L, 'hk-tape') +
-        '<p class="sticker hk-q" style="font-size:' + (V ? 38 : 54) + 'px;white-space:normal;width:' + (V ? 900 : 1500) + 'px;text-align:center">แปดนาทีหลังรับออเดอร์… อยู่ในครัวกี่นาที?</p>' +
-        '<div class="card hk-c" style="width:' + (V ? 880 : 1000) + 'px;padding:12px 18px 16px;background:#fff"><p style="font-weight:700;font-size:' + (V ? 28 : 32) + 'px;color:var(--ink2)">บัตรใบเดิม · โต๊ะ 6</p><div style="display:flex;gap:10px;margin-top:8px">' + blk('hk-b1', 'ก่อนกดรับ', '7 นาที', '#FBE6E1') + blk('hk-b2', 'หลังรับ', '8 นาที', '#E3EEFB') + '</div></div>' +
-        '<p class="stamp hk-s" style="font-size:' + (V ? 40 : 56) + 'px">ในครัวกี่นาที?</p>' +
-        '<p class="note hk-n" style="font-size:' + (V ? 32 : 38) + 'px">ใครทำอะไรอยู่ตรงไหน… ยังไม่มีใครรู้</p>');
-      Object.assign(this, { tape: q(host, '.hk-tape'), qq: q(host, '.hk-q'), c: q(host, '.hk-c'), b1: q(host, '.hk-b1'), b2: q(host, '.hk-b2'), s: q(host, '.hk-s'), n: q(host, '.hk-n') });
+        '<p class="sticker hk-q" style="font-size:' + (V ? 40 : 56) + 'px;white-space:normal;width:' + (V ? 900 : 1500) + 'px;text-align:center">แปดนาทีนี้ อาหารอยู่ในครัวกี่นาที?</p>' +
+        card('hk-f', V ? 420 : 480, '#fff', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">บัตรโต๊ะ 6 · ด้านหน้า</p><p style="font-weight:700;font-size:' + (V ? 32 : 38) + 'px;margin-top:6px">กดรับ <span class="hk-a">12:07</span></p><p style="font-weight:700;font-size:' + (V ? 32 : 38) + 'px">ถึงมือ <span class="hk-b">12:15</span></p>') +
+        card('hk-k', V ? 420 : 480, '#fff', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">ด้านหลัง</p><p style="font-weight:700;font-size:' + (V ? 54 : 64) + 'px;color:#B9AFA2;text-align:center">ว่าง</p>') +
+        '<div class="card hk-e" style="width:' + (V ? 420 : 480) + 'px;padding:12px 22px 16px;background:#FFF4E3;border-style:dashed"><p style="font-weight:700;font-size:24px;color:var(--ink2)">บัตรเปล่า · มื้อถัดไป</p><p style="font-weight:700;font-size:' + (V ? 32 : 38) + 'px">เดินตามสักออเดอร์</p></div>' +
+        '<p class="stamp hk-s" style="font-size:' + (V ? 36 : 46) + 'px">พรุ่งนี้ ลองเดินตามไหม?</p>');
+      Object.assign(this, { tape: q(host, '.hk-tape'), qq: q(host, '.hk-q'), f: q(host, '.hk-f'), k: q(host, '.hk-k'), e: q(host, '.hk-e'), s: q(host, '.hk-s'), a: q(host, '.hk-a'), b: q(host, '.hk-b') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
       CF.pop(this.tape, t, 0.02, undefined, at(L.tx - 120, L.tapeY), -3);
       CF.slam(this.qq, t, 0.2, V ? mid(540, 480) : mid(960, 330), -2, 1.6);
-      CF.pop(this.c, t, C.flip - 0.3, undefined, V ? mid(540, 760) : mid(960, 610), -1);
-      this.b1.style.opacity = seg(t, C.seven - 0.3, C.seven + 0.1).toFixed(2); this.b2.style.opacity = seg(t, C.eight - 0.3, C.eight + 0.1).toFixed(2);
-      CF.slam(this.s, t, C.who - 0.5, V ? mid(700, 960) : mid(1450, 850), 4, 1.6);
-      CF.pop(this.n, t, C.none - 0.4, undefined, V ? mid(540, 1170) : mid(620, 880), -2);
+      CF.pop(this.f, t, C.flip - 0.4, undefined, V ? mid(290, 760) : mid(420, 620), -2);
+      this.a.style.opacity = seg(t, C.t7 - 0.3, C.t7 + 0.1).toFixed(2); this.b.style.opacity = seg(t, C.t15 - 0.3, C.t15 + 0.1).toFixed(2);
+      CF.pop(this.k, t, C.back - 0.4, undefined, V ? mid(790, 760) : mid(960, 620), 2);
+      CF.pop(this.e, t, C.empty - 0.5, undefined, V ? mid(540, 980) : mid(1500, 620), -1);
+      CF.slam(this.s, t, C.tmr - 0.5, V ? mid(540, 1200) : mid(960, 880), -2, 1.5);
     },
   };
 
-  // =========================================================================================== map: five time points, two boxes per stretch
-  CF.scenes.map = {
+  // =========================================================================================== follow: a new order, walked from the queue to "ready"
+  CF.scenes.follow = {
     init(host, api) {
-      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'map');
-      this.C = { five: T('ห้าจุด'), s: [T('เข้าคิว'), T('รับออเดอร์'), T('เริ่มทำ'), T('อาหารพร้อม'), T('ส่งถึงลูกค้า')], two: T('สองช่อง'), work: T('เดินอยู่จริง'), wait: T('นั่งรอ'), sum: T('รวมกัน') };
-      host.insertAdjacentHTML('beforeend', '<p class="pill mp-n" style="font-size:36px">ออเดอร์ใหม่ · มื้อเที่ยงถัดไป</p>' +
-        STAGES.map((s, i) => '<div class="card mp-s' + i + '" style="width:' + (V ? 360 : 300) + 'px;padding:8px 12px 12px;text-align:center"><p style="font-weight:600;font-size:22px;color:var(--ink2)">จุดที่ ' + (i + 1) + '</p><p style="font-weight:700;font-size:' + (V ? 32 : 36) + 'px">' + s + '</p></div>').join('') +
-        '<div class="mp-lg" style="display:flex;gap:18px"><p class="sticker" style="font-size:' + (V ? 28 : 34) + 'px;background:#BFE5CC">ช่อง 1 · เวลาทำจริง</p><p class="sticker" style="font-size:' + (V ? 28 : 34) + 'px;background:#F7C6BD">ช่อง 2 · เวลารอ</p></div>' +
-        '<p class="stamp green mp-t" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">ทำจริง + รอ = เวลาทั้งหมดที่ลูกค้าเจอ</p>');
-      Object.assign(this, { n: q(host, '.mp-n'), ss: [0, 1, 2, 3, 4].map((i) => q(host, '.mp-s' + i)), lg: q(host, '.mp-lg'), t: q(host, '.mp-t') });
+      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'follow');
+      this.C = { start: T('เข้าคิว'), t: [T('ยืนรอ'), T('รับออเดอร์'), T('ทำของคิวก่อน'), T('ทำจริง'), 99, 99], clock: T('เที่ยงสิบเอ็ด') };
+      host.insertAdjacentHTML('beforeend', '<p class="pill fo-n" style="font-size:' + (V ? 30 : 34) + 'px">มื้อถัดมา · ออเดอร์ใหม่ (หัวหน้าร้านจด)</p>' + barHtml('fo', V, V ? 920 : 1700) +
+        '<p class="note blue fo-a" style="font-size:' + (V ? 30 : 38) + 'px">🚶 เที่ยงตรง ลูกค้าคนใหม่เข้าคิว</p><p class="note pink fo-c" style="font-size:' + (V ? 30 : 38) + 'px">📋 บัตรถึงครัว… แต่กำลังทำของคิวก่อน</p>' +
+        '<p class="stamp green fo-s" style="font-size:' + (V ? 38 : 50) + 'px">12:11 · อาหารพร้อมแล้ว</p>');
+      Object.assign(this, { n: q(host, '.fo-n'), E: barEls(host, 'fo'), a: q(host, '.fo-a'), c: q(host, '.fo-c'), s: q(host, '.fo-s') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
-      CF.pop(this.n, t, C.five - 0.5, undefined, at(L.tx, L.ty - 10), -2);
-      // five boxes in a row on desktop, a vertical chain on the phone
-      this.ss.forEach((e, i) => CF.pop(e, t, C.s[i] - 0.4, undefined, V ? mid(540, 560 + i * 135) : mid(260 + i * 350, 500), [-1, 1, -1, 1, -1][i]));
-      CF.pop(this.lg, t, C.two - 0.4, undefined, V ? at(80, 1260) : at(L.tx + 200, 700));
-      if (V) this.lg.style.flexDirection = 'column';
-      CF.slam(this.t, t, C.sum - 0.5, V ? mid(540, 1440) : mid(960, 900), -2, 1.5);
+      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
+      CF.pop(this.E.b, t, C.start - 0.4, undefined, V ? mid(540, 760) : mid(960, 560), 0);
+      barShow(this.E, t, [C.t[0], C.t[1], C.t[2] + 0.3, C.t[3], 1e9, 1e9]);
+      this.E.k1.style.opacity = seg(t, C.clock - 0.3, C.clock + 0.1).toFixed(2);
+      CF.pop(this.a, t, C.start - 0.3, undefined, V ? mid(300, 560) : mid(520, 420), -2);
+      CF.pop(this.c, t, C.t[2] - 0.5, undefined, V ? mid(760, 960) : mid(1380, 800), 2);
+      CF.slam(this.s, t, C.clock - 0.5, V ? mid(540, 1180) : mid(960, 900), -2, 1.5);
     },
   };
 
-  // =========================================================================================== name: one line, two numbers under every step
+  // =========================================================================================== ready: food ready, the server is at the pickup counter
+  CF.scenes.ready = {
+    init(host, api) {
+      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'ready');
+      this.C = { card: T('บัตรพร้อมเสิร์ฟ'), call: T('มารับของที่จองไว้', 'จองไว้'), turn: T('หันไปรับลูกค้า', 'รับลูกค้า'), wait: T('จุดส่งอีกสามนาที', 'สามนาที'), back: T('กลับมา'), one: T('อีกหนึ่งนาที', 'ถึงมือลูกค้า'), end: T('เที่ยงสิบห้า') };
+      host.insertAdjacentHTML('beforeend', '<p class="pill rd-n" style="font-size:36px">12:11 → 12:15</p>' + barHtml('rd', V, V ? 920 : 1700) +
+        card('rd-c', V ? 560 : 560, '#E3F3EA', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">หัวหน้าครัว</p><p style="font-weight:700;font-size:' + (V ? 34 : 40) + 'px">🟢 วางบัตร “พร้อมเสิร์ฟ”</p>') +
+        '<p class="note blue rd-q" style="font-size:' + (V ? 32 : 38) + 'px">📣 “มารับของที่จองไว้ค่ะ”</p><p class="note pink rd-w" style="font-size:' + (V ? 34 : 42) + 'px">🍽️ อาหารพร้อมแล้ว รออยู่ที่จุดส่ง 3 นาที</p>');
+      Object.assign(this, { n: q(host, '.rd-n'), E: barEls(host, 'rd'), c: q(host, '.rd-c'), q: q(host, '.rd-q'), w: q(host, '.rd-w') });
+    },
+    render(t) {
+      const L = this.L, C = this.C, V = L.V;
+      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
+      CF.pop(this.E.b, t, 0.3, undefined, V ? mid(540, 760) : mid(960, 560), 0);
+      barShow(this.E, t, [0.3, 0.3, 0.3, 0.3, C.wait, C.one]);
+      this.E.k1.style.opacity = 1; this.E.k2.style.opacity = seg(t, C.end - 0.3, C.end + 0.1).toFixed(2);
+      CF.pop(this.c, t, C.card - 0.5, undefined, V ? mid(540, 560) : mid(520, 420), -1);
+      CF.pop(this.q, t, C.call - 0.5, undefined, V ? mid(540, 960) : mid(1380, 420), 2);
+      CF.slam(this.w, t, C.wait - 0.5, V ? mid(540, 1130) : mid(960, 840), -2, 1.5);
+    },
+  };
+
+  // =========================================================================================== rows: working 6, waiting 9
+  CF.scenes.rows = {
+    init(host, api) {
+      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'rows');
+      this.C = { cards: T('เรียงตรงหน้า', 'เอาบัตรมาเรียง'), work: T('หกนาที', 'ลงมือ'), wait: T('เก้านาที', 'ยืนรอ'), first: T('ทำไมใช้เวลา', 'นึกว่า'), who: T('ชวนใครมาคุย', 'เดินตามจริง') };
+      host.insertAdjacentHTML('beforeend', '<p class="pill rw-n" style="font-size:36px">มื้อถัดมา · ออเดอร์ใหม่ (ไม่ใช่บัตรโต๊ะ 6)</p>' + barHtml('rw', V, V ? 920 : 1700) +
+        card('rw-a', V ? 880 : 760, '#BFE5CC', '<p style="font-weight:700;font-size:' + (V ? 32 : 40) + 'px">🧑‍🍳 มีคนลงมือ: 1 + 4 + 1 = 6 นาที</p>') +
+        card('rw-b', V ? 880 : 760, '#F7C6BD', '<p style="font-weight:700;font-size:' + (V ? 32 : 40) + 'px">⏳ รอ: ลูกค้ายืนรอ 4 + บัตรรอครัว 2 + อาหารรอคนเสิร์ฟ 3 = 9 นาที</p>') +
+        '<p class="stamp rw-t" style="font-size:' + (V ? 36 : 46) + 'px">เวลาทำงาน 6 · เวลารอ 9 = 15 นาที</p>' +
+        '<p class="note rw-q" style="font-size:' + (V ? 30 : 36) + 'px;white-space:normal;width:' + (V ? 860 : 1200) + 'px;text-align:center">ไม่ใช่แค่ถามครัวว่าทำไมใช้ 15 นาที… แต่ควรชวนใครมาคุย?</p>');
+      Object.assign(this, { n: q(host, '.rw-n'), E: barEls(host, 'rw'), a: q(host, '.rw-a'), b: q(host, '.rw-b'), t: q(host, '.rw-t'), q: q(host, '.rw-q') });
+    },
+    render(t) {
+      const L = this.L, C = this.C, V = L.V;
+      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
+      CF.pop(this.E.b, t, 0.3, undefined, V ? mid(540, 640) : mid(960, 470), 0);
+      barShow(this.E, t, [0.3, C.cards, 0.3, C.cards + 0.3, 0.3, C.cards + 0.6]); this.E.k1.style.opacity = 1; this.E.k2.style.opacity = 1;
+      CF.pop(this.a, t, C.work - 0.5, undefined, V ? mid(540, 850) : mid(520, 700), -1);
+      CF.pop(this.b, t, C.wait - 0.5, undefined, V ? mid(540, 1010) : mid(1400, 700), 1);
+      CF.slam(this.t, t, C.wait + 0.8, V ? mid(540, 1190) : mid(960, 850), -2, 1.5);
+      CF.pop(this.q, t, C.first - 0.5, undefined, V ? mid(540, 1360) : mid(960, 980), -1);
+    },
+  };
+
+  // =========================================================================================== name: one line, working next to waiting
   CF.scenes.name = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'name');
-      this.C = { name: T('แวลู', 'สตรีม'), line: T('เส้นเดียว', 'แผนผัง'), under: T('ใต้ทุกขั้น', 'แยกเวลา'), guess: T('ไม่ต้องเดา', 'เดาจาก'), kitchen: T('ครัวช้า'), front: T('หน้าร้านช้า') };
-      host.insertAdjacentHTML('beforeend', '<p class="t red nm-h" style="font-size:' + (V ? 80 : 108) + 'px;line-height:1.05">Value Stream<br>Mapping</p>' +
-        '<div class="card nm-d" style="width:' + (V ? 880 : 1300) + 'px;padding:12px 16px 14px;background:#fff"><div style="display:flex;gap:6px;justify-content:space-between">' + STAGES.map((s) => '<div style="flex:1;text-align:center;border:3px solid var(--ink);border-radius:10px;padding:4px 2px 6px;font-weight:700;font-size:' + (V ? 22 : 28) + 'px">' + s + '</div>').join('<div style="align-self:center;font-weight:700">→</div>') + '</div><div style="display:flex;gap:6px;justify-content:space-between;margin-top:8px">' + STAGES.map(() => '<div style="flex:1;text-align:center;font-weight:600;font-size:' + (V ? 20 : 24) + 'px;color:var(--ink2)">ทำ ▢<br>รอ ▢</div>').join('<div style="width:14px"></div>') + '</div></div>' +
-        '<p class="note pink nm-a" style="font-size:' + (V ? 34 : 40) + 'px;text-decoration:line-through">ครัวช้า?</p><p class="note blue nm-b" style="font-size:' + (V ? 34 : 40) + 'px;text-decoration:line-through">หน้าร้านช้า?</p>' +
-        '<p class="stamp green nm-s" style="font-size:' + (V ? 36 : 46) + 'px">ดูว่าเวลาไปกองอยู่ตรงไหน</p>');
-      Object.assign(this, { h: q(host, '.nm-h'), d: q(host, '.nm-d'), a: q(host, '.nm-a'), b: q(host, '.nm-b'), s: q(host, '.nm-s') });
+      this.C = { name: T('สายธารคุณค่า', 'แผนที่'), one: T('งานหนึ่งชนิด', 'เลือกงาน'), line: T('เส้นเดียวกัน'), three: T('สามนาที'), next: T('ทำจานต่อไป'), none: T('ไม่รู้เลย') };
+      host.insertAdjacentHTML('beforeend', '<p class="t red nm-h" style="font-size:' + (V ? 84 : 112) + 'px;line-height:1.05">Value Stream<br>Mapping</p><p class="t mute nm-t" style="font-size:' + (V ? 34 : 42) + 'px">แผนที่สายธารคุณค่า</p>' +
+        '<p class="note nm-a" style="font-size:' + (V ? 32 : 38) + 'px">1 เลือกงานหนึ่งชนิด · 2 เดินตามตั้งแต่ต้นจนจบ</p>' +
+        '<p class="sticker nm-l" style="font-size:' + (V ? 32 : 40) + 'px;white-space:normal;width:' + (V ? 880 : 1300) + 'px;text-align:center">ช่วงที่คนทำงาน + ช่วงที่งานนอนรอ → บนเส้นเดียวกัน</p>' +
+        card('nm-q', V ? 880 : 900, '#E3F3EA', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">หัวหน้าครัว · ชี้ 3 นาทีหน้าจุดส่ง</p><p style="font-weight:700;font-size:' + (V ? 32 : 38) + 'px;line-height:1.3">“ตอนนั้นผมทำจานต่อไปแล้ว ผมถึงไม่รู้เลยว่าจานก่อนยังไม่มีใครยก”</p>'));
+      Object.assign(this, { h: q(host, '.nm-h'), t: q(host, '.nm-t'), a: q(host, '.nm-a'), l: q(host, '.nm-l'), q: q(host, '.nm-q') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
       CF.slam(this.h, t, C.name - 0.2, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
-      CF.pop(this.d, t, C.line - 0.4, undefined, V ? mid(540, 700) : mid(960, 560), 0);
-      CF.pop(this.a, t, C.kitchen - 0.4, undefined, V ? mid(300, 920) : mid(520, 800), -2);
-      CF.pop(this.b, t, C.front - 0.4, undefined, V ? mid(780, 1020) : mid(1380, 800), 2);
-      CF.slam(this.s, t, C.guess - 0.5, V ? mid(540, 1250) : mid(960, 960), -2, 1.5);
+      CF.pop(this.t, t, C.name + 0.6, undefined, V ? at(L.tx, 620) : at(L.tx, 520));
+      CF.pop(this.a, t, C.one - 0.4, undefined, V ? mid(540, 800) : mid(560, 700), -1);
+      CF.slam(this.l, t, C.line - 0.5, V ? mid(540, 960) : mid(1300, 700), -2, 1.5);
+      CF.pop(this.q, t, C.three - 0.6, undefined, V ? mid(540, 1170) : mid(960, 900), 1);
     },
   };
 
-  // =========================================================================================== data: six new orders, 15 minutes, 6 of them real work
-  CF.scenes.data = {
-    init(host, api) {
-      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'data');
-      this.C = { six: T('หกออเดอร์', 'มื้อเที่ยง'), a: T('รอก่อนรับ'), b: T('หนึ่งนาที'), w: T('ทำจริงหกนาที', 'ทำจริง'), r: T('อีกสี่นาที', 'พร้อมแล้ว'), tot: T('สิบห้านาที', 'รวม'), only: T('หกนาทีเอง', 'มีแค่') };
-      const W2 = V ? 880 : 1500, tot = 15;
-      host.insertAdjacentHTML('beforeend', '<p class="pill dt-n" style="font-size:36px">เฉลี่ย 6 ออเดอร์ใหม่ (ตัวอย่างสมมติ)</p>' +
-        '<div class="card dt-b" style="width:' + W2 + 'px;padding:14px 14px 16px;background:#fff"><div style="display:flex;gap:6px">' + SEG.map((s, i) => '<div class="dt-g' + i + '" style="width:' + (s[1] / tot * 100) + '%;opacity:0;text-align:center;border-radius:12px;padding:8px 2px 10px;background:' + (s[2] === 'work' ? '#BFE5CC' : '#F7C6BD') + '"><p style="font-weight:600;font-size:' + (V ? 22 : 28) + 'px;color:var(--ink2)">' + s[0] + '</p><p style="font-weight:700;font-size:' + (V ? 36 : 52) + 'px">' + s[1] + '</p></div>').join('') + '</div></div>' +
-        '<p class="sticker dt-t" style="font-size:' + (V ? 38 : 48) + 'px">รวม 15 นาที</p>' +
-        '<p class="stamp dt-s" style="font-size:' + (V ? 40 : 52) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">ทำจริง 6 · รอ 9</p>' +
-        '<p class="t mute dt-c" style="font-size:' + (V ? 26 : 30) + 'px;white-space:normal;width:' + (V ? 880 : 1300) + 'px">นาที เฉลี่ยจากหกออเดอร์ใหม่ในมื้อเดียว · ไม่ใช่โต๊ะ 6 และไม่ใช่ค่าเฉลี่ยของทั้งร้าน</p>');
-      Object.assign(this, { n: q(host, '.dt-n'), b: q(host, '.dt-b'), gs: [0, 1, 2, 3].map((i) => q(host, '.dt-g' + i)), t: q(host, '.dt-t'), s: q(host, '.dt-s'), c: q(host, '.dt-c') });
-    },
-    render(t) {
-      const L = this.L, C = this.C, V = L.V;
-      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
-      CF.pop(this.b, t, C.six - 0.4, undefined, V ? mid(540, 640) : mid(960, 520), 0);
-      const T0 = [C.a, C.b, C.w, C.r]; this.gs.forEach((e, i) => { e.style.opacity = seg(t, T0[i] - 0.3, T0[i] + 0.1).toFixed(2); });
-      CF.pop(this.t, t, C.tot - 0.4, undefined, V ? mid(540, 860) : mid(960, 700), -2);
-      CF.slam(this.s, t, C.only - 0.6, V ? mid(540, 1040) : mid(960, 850), -2, 1.5);
-      CF.pop(this.c, t, C.only, undefined, V ? at(L.tx, 1200) : at(L.tx, 960));
-    },
-  };
-
-  // =========================================================================================== find: ready food waits at the hand-off, on new orders only
-  CF.scenes.find = {
-    init(host, api) {
-      const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'find');
-      this.C = { point: T('ชี้ช่วงสุดท้าย', 'ชี้'), quote: T('รับลูกค้าที่จองไว้', 'จองไว้'), notstove: T('ไม่ได้ช้าที่เตา', 'ช้าที่เตา'), hand: T('จุดส่ง'), wait: T('ยังไม่รีบสรุป', 'ไม่รีบ'), six: T('หกออเดอร์'), cmp: T('เทียบกับบัตร', 'บัตรใบอื่น') };
-      host.insertAdjacentHTML('beforeend', '<p class="pill fd-n" style="font-size:36px">ช่วงสุดท้าย · อาหารพร้อม → ถึงมือลูกค้า</p>' +
-        '<div class="card fd-b" style="width:' + (V ? 880 : 1200) + 'px;padding:12px 16px 14px;background:#fff"><div style="display:flex;gap:6px"><div style="width:35%;text-align:center;border-radius:12px;padding:8px;background:#BFE5CC;font-weight:700;font-size:' + (V ? 26 : 32) + 'px">ทำจริง 6</div><div style="width:25%;text-align:center;border-radius:12px;padding:8px;background:#F7C6BD;font-weight:700;font-size:' + (V ? 26 : 32) + 'px;opacity:.55">รอ 5</div><div class="fd-hot" style="width:40%;text-align:center;border-radius:12px;padding:8px;background:#F7C6BD;font-weight:700;font-size:' + (V ? 26 : 32) + 'px;box-shadow:0 0 0 6px var(--main)">รอส่ง 4 ⚠️</div></div></div>' +
-        '<p class="note blue fd-q" style="font-size:' + (V ? 32 : 40) + 'px;white-space:normal;width:' + (V ? 860 : 1000) + 'px">หัวหน้าร้าน: “อาหารพร้อมแล้ว แต่หนูกำลังรับลูกค้าที่จองไว้ค่ะ”</p>' +
-        '<p class="sticker fd-s" style="font-size:' + (V ? 34 : 42) + 'px;white-space:normal;width:' + (V ? 880 : 1000) + 'px;text-align:center">ไม่ได้ช้าที่เตา · ไปรออยู่ที่จุดส่ง</p>' +
-        '<p class="stamp fd-c" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">แค่ 6 ออเดอร์ใหม่ มื้อเดียว → ต้องเทียบกับบัตรใบอื่นก่อนสรุป</p>');
-      Object.assign(this, { n: q(host, '.fd-n'), b: q(host, '.fd-b'), hot: q(host, '.fd-hot'), q: q(host, '.fd-q'), s: q(host, '.fd-s'), c: q(host, '.fd-c') });
-    },
-    render(t) {
-      const L = this.L, C = this.C, V = L.V;
-      CF.pop(this.n, t, 0.1, undefined, at(L.tx, L.ty - 10), -2);
-      CF.pop(this.b, t, C.point - 0.4, undefined, V ? mid(540, 580) : mid(780, 470), 0);
-      CF.pop(this.q, t, C.quote - 0.6, undefined, V ? mid(540, 800) : mid(700, 640), -1);
-      CF.slam(this.s, t, C.notstove - 0.5, V ? mid(540, 1010) : mid(1100, 810), -2, 1.5);
-      CF.slam(this.c, t, C.wait - 0.5, V ? mid(540, 1250) : mid(960, 960), -2, 1.5);
-    },
-  };
-
-  // =========================================================================================== close: two options on the table, and the price of waiting
+  // =========================================================================================== close: more cards, a picture we want, and the question about waiting
   CF.scenes.close = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'close');
-      this.C = { two: T('สองทาง'), a: T('ปรับจุดส่งอาหาร', 'จุดส่ง'), b: T('ปรับช่วงนัดรับ', 'ช่วงนัดรับ'), pick: T('ยังไม่หยิบ'), ask: T('อีกหลายมื้อ', 'รอเพิ่มเท่าไหร่'), see: T('ดูวิธี'), name: T('เข็มทิศ') };
-      host.insertAdjacentHTML('beforeend', '<p class="pill cl-t" style="font-size:' + (V ? 34 : 36) + 'px">บนโต๊ะ · สองทาง</p>' +
-        '<div class="card cl-a" style="width:' + (V ? 880 : 620) + 'px;padding:14px 24px 18px;background:#E3EEFB"><p style="font-weight:600;font-size:26px;color:var(--ink2)">ทางที่ 1</p><p style="font-weight:700;font-size:' + (V ? 36 : 40) + 'px;line-height:1.25">📍 ปรับจุดส่งอาหาร<br><span style="font-size:' + (V ? 26 : 30) + 'px;font-weight:600">ให้คนหน้าร้านเห็นเร็วขึ้นว่าอาหารพร้อม</span></p></div>' +
-        '<div class="card cl-b" style="width:' + (V ? 880 : 620) + 'px;padding:14px 24px 18px;background:#E3F3EA"><p style="font-weight:600;font-size:26px;color:var(--ink2)">ทางที่ 2</p><p style="font-weight:700;font-size:' + (V ? 36 : 40) + 'px;line-height:1.25">🕐 ปรับช่วงนัดรับ<br><span style="font-size:' + (V ? 26 : 30) + 'px;font-weight:600">ไม่ให้ชนกับตอนอาหารออก</span></p></div>' +
-        '<p class="sticker cl-q" style="font-size:' + (V ? 34 : 42) + 'px;white-space:normal;width:' + (V ? 880 : 1300) + 'px;text-align:center">ถ้าปล่อยไว้อีกหลายมื้อ ลูกค้าจะรอเพิ่มเท่าไหร่?</p>' +
-        nextCard(V, 'cl-next', 'Cost of Delay', 'รอแก้ต่ออีกห้ามื้อ ลูกค้าเสียเวลาเท่าไหร่?') + siteBlock(V, 'Lean · Toyota Production System · Rother &amp; Shook'));
-      Object.assign(this, { t: q(host, '.cl-t'), a: q(host, '.cl-a'), b: q(host, '.cl-b'), qq: q(host, '.cl-q'), next: q(host, '.cl-next') }, siteEls(host));
+      this.C = { more: T('อีกสองมื้อ'), hand: T('ค้างที่จุดส่ง'), clash: T('จองมารับพร้อมกัน', 'พร้อมกัน'), pic: T('ภาพที่อยากเห็น', 'ร่างภาพ'), see: T('คนเสิร์ฟเห็นทันที'), move: T('รอบรับก็ขยับ', 'ขยับได้'), only: T('ลองได้อย่างเดียว'), ask: T('ห้ามื้อ'), site: T('ดูวิธี'), name: T('เข็มทิศ') };
+      host.insertAdjacentHTML('beforeend', '<p class="pill cl-t" style="font-size:' + (V ? 34 : 36) + 'px">จดบัตรแบบเดียวกันอีก 2 มื้อ</p>' +
+        '<p class="note pink cl-a" style="font-size:' + (V ? 32 : 40) + 'px">📦 บางใบค้างที่จุดส่ง</p><p class="note blue cl-b" style="font-size:' + (V ? 32 : 40) + 'px">🕑 บางใบติดตอนคนจองมารับพร้อมกัน</p>' +
+        card('cl-p', V ? 880 : 760, '#E3F3EA', '<p style="font-weight:700;font-size:24px;color:var(--ink2)">ภาพที่อยากเห็น</p><p style="font-weight:700;font-size:' + (V ? 30 : 34) + 'px;line-height:1.3">บัตรพร้อมเมื่อไร → คนเสิร์ฟเห็นทันที<br>รอบรับขยับได้ ถ้ามาชนกันอีก</p>') +
+        '<p class="stamp cl-o" style="font-size:' + (V ? 34 : 44) + 'px">พรุ่งนี้ ลองได้อย่างเดียว</p>' +
+        '<p class="sticker cl-q" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 880 : 1200) + 'px;text-align:center">ถ้าอีกอย่างต้องรอไปห้ามื้อ ลูกค้าเสียเวลาเท่าไหร่?</p>' +
+        nextCard(V, 'cl-next', 'Cost of Delay', 'ถ้ารอไปอีกห้ามื้อ ใครเสียเวลา?') + siteBlock(V, 'Lean · Toyota Production System · Rother &amp; Shook'));
+      Object.assign(this, { t: q(host, '.cl-t'), a: q(host, '.cl-a'), b: q(host, '.cl-b'), p: q(host, '.cl-p'), o: q(host, '.cl-o'), q: q(host, '.cl-q'), next: q(host, '.cl-next') }, siteEls(host));
     },
     render(t) {
-      const L = this.L, C = this.C, V = L.V, out = C.see - 0.3;
-      CF.pop(this.t, t, C.two - 0.4, out, at(L.tx, L.ty - 10), -2);
-      CF.pop(this.a, t, C.a - 0.5, out, V ? mid(540, 600) : mid(520, 480), -1);
-      CF.pop(this.b, t, C.b - 0.5, out, V ? mid(540, 850) : mid(1400, 480), 1);
-      slamO(this.qq, t, C.ask - 0.6, out, V ? mid(540, 1120) : mid(960, 780), -2, 1.5);
-      CF.pop(this.next, t, C.see - 0.1, undefined, V ? mid(540, 560) : mid(1380, 330), -2);
-      siteRender(this, t, V, C.see, C.name);
+      const L = this.L, C = this.C, V = L.V, out = C.site - 0.3;
+      CF.pop(this.t, t, C.more - 0.5, out, at(L.tx, L.ty - 10), -2);
+      CF.pop(this.a, t, C.hand - 0.5, out, V ? mid(300, 560) : mid(520, 440), -2);
+      CF.pop(this.b, t, C.clash - 0.5, out, V ? mid(760, 700) : mid(1380, 440), 2);
+      CF.pop(this.p, t, C.pic - 0.5, out, V ? mid(540, 900) : mid(520, 650), -1);
+      CF.slam(this.o, t, C.only - 0.5, V ? mid(540, 1080) : mid(1400, 650), 2, 1.5); fade(this.o, seg(t, out, out + 0.25)); if (V) { this.o.style.whiteSpace = 'normal'; this.o.style.width = '900px'; this.o.style.textAlign = 'center'; }
+      slamO(this.q, t, C.ask - 0.9, out, V ? mid(540, 1250) : mid(960, 900), -2, 1.5);
+      CF.pop(this.next, t, C.site - 0.1, undefined, V ? mid(540, 560) : mid(1380, 330), -2);
+      siteRender(this, t, V, C.site, C.name);
     },
   };
 
