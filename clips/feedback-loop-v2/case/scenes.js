@@ -142,10 +142,10 @@
       const body = R.shopBG(0) + R.personSVG('ow', { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' }) + R.personSVG('hs', { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' }) +
         R.phone('ph', '#fff') +
         '<g class="fr"><rect x="-290" y="-170" width="580" height="340" rx="34" fill="#E3F3EA" stroke="' + INK + '" stroke-width="7"/></g>' +
-        row('r1', 'รอบแรก · 10 ชุด · 11:50', 'คนรับ: ____________', '#fff') + row('r2', 'รอบสอง · 10 ชุด · 12:15', 'คนรับ: ____________', '#fff') + R.pin('pn') + R.bubble('bq', 'ถ้าปักหมุดไว้… คนรับแทนจะเปิดเจอไหม?', 30, '#FFE680', 1);
+        row('r1', 'รอบแรก · 10 ชุด · 11:50', 'คนรับ: ____________', '#fff') + row('r2', 'รอบสอง · 10 ชุด · 12:15', 'คนรับ: ____________', '#fff') + R.pin('pn');
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body)); finish(host, this);
       this.ow = new R.Person(host, 'ow'); this.hs = new R.Person(host, 'hs');
-      Object.assign(this, { ph: q(host, '.ph'), fr: q(host, '.fr'), r1: q(host, '.r1'), r2: q(host, '.r2'), pn: q(host, '.pn'), bq: q(host, '.bq'), host });
+      Object.assign(this, { ph: q(host, '.ph'), fr: q(host, '.fr'), r1: q(host, '.r1'), r2: q(host, '.r2'), pn: q(host, '.pn'), host });
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, hs = this.hs;
@@ -167,7 +167,6 @@
       put(this.r1, cx - 360 * (1 - one), cy - 70 + (-40) * (1 - one), 1, -2 * (1 - one), t, C.qty - 0.3); put(this.r2, cx + 360 * (1 - one), cy + 70 + 40 * (1 - one), 1, 2 * (1 - one), t, C.when - 0.1);
       put(this.fr, cx, cy, 1, 0, t, C.one - 0.2);
       put(this.pn, cx + 250, cy - 170, 1.2, 12, t, C.pin - 0.2);
-      put(this.bq, V ? 870 : 880, 20, V ? 0.85 : 1, 0, t, C.find - 0.7);
     },
   };
 
@@ -223,7 +222,7 @@
       const loop = '<g class="lp"><rect x="-400" y="-340" width="800" height="680" rx="44" fill="#fff" stroke="' + INK + '" stroke-width="8"/><text y="-262" text-anchor="middle" font-size="76" font-weight="700" fill="#E5402F">Feedback Loop</text>' +
         '<g class="lpa" fill="none" stroke="' + INK + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".55">' + [0, 1, 2].map((i) => { const a0 = (-90 + i * 120 + 28) * Math.PI / 180, a1 = (-90 + i * 120 + 92) * Math.PI / 180, r = 150, cx = 0, cy = 20; const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1); const tx = -Math.sin(a1), ty = Math.cos(a1); return '<path d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '"/><path d="M' + (x1 - tx * 20 + ty * 14).toFixed(1) + ' ' + (y1 - ty * 20 - tx * 14).toFixed(1) + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L' + (x1 - tx * 20 - ty * 14).toFixed(1) + ' ' + (y1 - ty * 20 + tx * 14).toFixed(1) + '"/>'; }).join('') + '</g>' +
         node('n1', 0, '👂', 'ฟังคนที่เจอ', '#245FA6') + node('n2', 0, '✏️', 'ปรับวิธี', '#C7791A') + node('n3', 0, '✅', 'ตรวจผล', '#2B7A4B') +
-        '<g class="lpt"><rect x="-330" y="250" width="660" height="60" rx="30" fill="#FFE680" stroke="' + INK + '" stroke-width="5"/><text y="292" text-anchor="middle" font-size="32" font-weight="700" fill="' + INK + '">ข้อความใหม่ · กำลังทดลอง ยังรอดูผล</text></g></g>';
+        '<g class="lpt"><rect x="-370" y="236" width="740" height="84" rx="42" fill="#FFE680" stroke="' + INK + '" stroke-width="6"/><text y="292" text-anchor="middle" font-size="44" font-weight="700" fill="' + INK + '">ข้อความใหม่ · กำลังทดลอง ยังรอดูผล</text></g></g>';
       const body = R.shopBG(0) + '<g transform="translate(910 520)">' + board('bd') + '</g>' +
         R.personSVG('ow', { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' }) + R.personSVG('pc', { shirt: '#F4EBDD', apron: '#8CBF9B', hair: 'short', hairColor: '#5A3A22', skin: '#D9A073' }) +
         R.phone('ph', '#BFE5CC') + pen('pn') +
@@ -261,7 +260,7 @@
       const W2 = this.W, H2 = this.H, pcx = V ? W2 / 2 : W2 * 0.70, pcy = V ? H2 * 0.42 : H2 * 0.5, sc = V ? 1.05 : 1.0;
       const pop = CF.K.eob(seg(t, C.listen - 0.2, C.listen + 0.4), 1.6); this.lpw.setAttribute('transform', at(pcx, pcy) + ' scale(' + (sc * (0.4 + 0.6 * pop)).toFixed(3) + ')'); setOp(this.lpw, seg(t, C.listen - 0.2, C.listen + 0.15)); this.dim.setAttribute('opacity', (0.72 * seg(t, C.listen - 0.2, C.listen + 0.3)).toFixed(2));
       const NP = [[0, -130], [130, 95], [-130, 95]]; [this.n1, this.n2, this.n3].forEach((n, i) => { const lit = [C.listen, C.adjust, C.verify][i]; const k = seg(t, lit - 0.1, lit + 0.3); n.setAttribute('transform', at(NP[i][0], NP[i][1]) + ' scale(' + (0.9 + 0.2 * k).toFixed(2) + ')'); n.style.opacity = (0.45 + 0.55 * k).toFixed(2); });
-      this.lpa.setAttribute('transform', 'rotate(' + ((t - C.listen) * 25).toFixed(1) + ' 0 20)'); setOp(this.lpt, seg(t, C.loop, C.loop + 0.4));
+      this.lpa.setAttribute('transform', 'rotate(' + ((t - C.listen) * 25).toFixed(1) + ' 0 20)'); setOp(this.lpt, seg(t, C.adjust - 0.2, C.adjust + 0.3));
     },
   };
 

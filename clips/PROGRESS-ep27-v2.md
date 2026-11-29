@@ -6,4 +6,5 @@ Request: ContentWriter relaying the owner (2026-11-30): remake EP27 Feedback Loo
 - [x] rig + six scenes, stills checked both sizes, fixes (backdrop seam, HTML offsets, mobile cameras, loop diagram)
 - [x] sfx cues (37, all cue words found), render both sizes (render_par), finish
 - [x] checks from the final files (see notes.md and Shared/EP27-v2/EP27-v2-review-checklist.md)
+- [x] round 2 (ContentWriter): scene-3 bubble removed, both covers made, trial tag larger and longer; checks re-run on the new final files
 - [ ] ContentWriter review; owner listens to the voice (site name, "ศุกร์หน้า", tags) before anything goes live

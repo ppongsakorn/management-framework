@@ -8,3 +8,6 @@ Made from ContentWriter's EP27-production-brief.md (six scenes, narration word f
 - Story facts kept: praise chat and the blank "next Friday" slot, two chats on one phone, the organiser coming down to take the boxes, one pinned message, questions on the back of the card with the result box left empty, one new booking, no claim that the message worked ("ทดลอง ยังรอดูผล"), and the seam to EP.28: broker 12:00 against second pickup 12:15 (the chips collide, then the site-name end card).
 - No menu, company name, money figure or new branch. Numbers on screen: 20, 11:50, 12:15, 12:00 (the story's own).
 - Files: scenes.js (choreography per scene, cues are spoken words, digit forms first because Whisper writes digits), rig.js (people, props, backdrops, camera), sfx.py (37 effects from the shared library), clip.json per size, voice/ (chosen takes + words.json).
+
+## Round 2 (2026-11-30)
+- Scene 3 no longer has the bubble that repeated the spoken question. Covers for both sizes come from cover.html + cover.mjs (headline "คนกินชม แล้วคนรับล่ะ?", receiver at the lift with boxes and phone, two chats, praise bubble). The trial tag in scene 5 is larger and stays about 5 s ("ข้อความใหม่ · กำลังทดลอง ยังรอดูผล").
