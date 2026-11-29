@@ -49,3 +49,10 @@ Owner approval relayed by ContentWriter. release/ep21-27 pinned at dev head c510
 
 ## 2026-11-29 review round on old episodes (ContentWriter, owner approved fixes; dev only)
 All on dev, none on prd: EP5 Theory of Constraints PR #110 (37e73fb, my fix: scene 8 narration + on-screen 96 vs 80, 2:09, source branch fix/ep5-cc1); EP19/23/24 web text PR #111 (af7fda5); EP2 PDCA PR #112 (00236b1, made by CodeClip.2, new title, 75 s); EP13 SWOT PR #113 (2fbfc0e, made by CodeClip.3, 226 s). Dependency patch update already on prd (PR #109). EP17 untouched. Waiting for ContentWriter's review; prd only on the owner's word.
+
+## EP.62 (finale, review only, 2026-11-29)
+- Source: `clips/restaurant-finale/case` on branch `feature/ep62-finale-cc1` (8 scenes, 233.3 s = 3:53, both sizes). Script is ContentWriter's EP62-voiceover-th.txt, verbatim; checked equal to the พากย์ lines of EP62-finale-review.md.
+- Tools: `Shared/clip-tools/pick_fast.py` (mlx Whisper) and `render_par.mjs` (8 workers per size); tts.py, finish.sh, sfx.py as before. Extra for this clip: `build_dips.py` (music cut/lowered between spoken words, `music.dips` in clip.json), `sound/*.mp3` (ambience made with ElevenLabs sound-generation), `cover.html` (cover for both ratios).
+- Not on the site: EP.62 is not a framework, so no `data/videos.json`, series or changelog entry yet; site integration waits for the owner/ContentWriter to decide where it lives.
+- Timings: tts 2 m 23 s; pick_fast 4 m 58 s (scenes 4, 5, 6 needed the loose retry, none fell back to CPU); render 77 s for both sizes (then 176 s with the Mac at 11% battery); finish 10 m 55 s with the Mac throttled (about 2.5 min when idle).
+- Open: nobody has listened to the audio yet; the site name line and ambience sounds need an ear. Small cosmetic: in the last scene on 16:9 the plates touch the bottom edge of the question note before it fades.
