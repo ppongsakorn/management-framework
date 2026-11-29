@@ -388,6 +388,16 @@
       },
       "poster": "videos/backcasting.webp"
     },
+    "mobile": {
+      "title": "Backcasting: ชุดสุดท้ายต้องออกจากร้านกี่โมง?",
+      "durationSec": 140,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/backcasting-mobile.webm"
+      },
+      "poster": "videos/backcasting-mobile.webp"
+    },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
       "date": "2026-11-29",
