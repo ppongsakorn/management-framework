@@ -144,6 +144,35 @@
     },
     "briefHash": "5927244a730c"
   },
+  "value-stream-mapping": {
+    "lang": "th",
+    "desktop": {
+      "title": "Value Stream Mapping: แปดนาทีนั้น อาหารอยู่ไหน?",
+      "durationSec": 135,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/value-stream-mapping.webm"
+      },
+      "poster": "videos/value-stream-mapping.webp"
+    },
+    "mobile": {
+      "title": "Value Stream Mapping: แปดนาทีนั้น อาหารอยู่ไหน?",
+      "durationSec": 135,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/value-stream-mapping-mobile.webm"
+      },
+      "poster": "videos/value-stream-mapping-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "cf780407b6c7"
+  },
   "eisenhower-matrix": {
     "lang": "th",
     "desktop": {
@@ -231,6 +260,35 @@
     },
     "briefHash": "561a203a66e6"
   },
+  "second-order-thinking": {
+    "lang": "th",
+    "desktop": {
+      "title": "Second-Order Thinking: ยี่สิบชุด รับไหวไหม?",
+      "durationSec": 132,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/second-order-thinking.webm"
+      },
+      "poster": "videos/second-order-thinking.webp"
+    },
+    "mobile": {
+      "title": "Second-Order Thinking: ยี่สิบชุด รับไหวไหม?",
+      "durationSec": 132,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/second-order-thinking-mobile.webm"
+      },
+      "poster": "videos/second-order-thinking-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "c12c67a11a05"
+  },
   "reversible-vs-irreversible": {
     "lang": "th",
     "desktop": {
@@ -259,6 +317,35 @@
       "ai": true
     },
     "briefHash": "e5a221a582ae"
+  },
+  "cost-of-delay": {
+    "lang": "th",
+    "desktop": {
+      "title": "Cost of Delay: ถ้ารออีกห้ามื้อ ใครเสียเวลา?",
+      "durationSec": 130,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/cost-of-delay.webm"
+      },
+      "poster": "videos/cost-of-delay.webp"
+    },
+    "mobile": {
+      "title": "Cost of Delay: ถ้ารออีกห้ามื้อ ใครเสียเวลา?",
+      "durationSec": 130,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/cost-of-delay-mobile.webm"
+      },
+      "poster": "videos/cost-of-delay-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "b54c239a46ab"
   },
   "okr": {
     "lang": "th",
@@ -289,6 +376,35 @@
     },
     "briefHash": "11af24ccf446"
   },
+  "backcasting": {
+    "lang": "th",
+    "desktop": {
+      "title": "Backcasting: ชุดสุดท้ายต้องออกจากร้านกี่โมง?",
+      "durationSec": 140,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/backcasting.webm"
+      },
+      "poster": "videos/backcasting.webp"
+    },
+    "mobile": {
+      "title": "Backcasting: ชุดสุดท้ายต้องออกจากร้านกี่โมง?",
+      "durationSec": 140,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/backcasting-mobile.webm"
+      },
+      "poster": "videos/backcasting-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "8f0cbf7dcf78"
+  },
   "pre-mortem": {
     "lang": "th",
     "desktop": {
@@ -317,6 +433,35 @@
       "ai": true
     },
     "briefHash": "0a17f74ecb94"
+  },
+  "scenario-planning": {
+    "lang": "th",
+    "desktop": {
+      "title": "Scenario Planning: ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?",
+      "durationSec": 173,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/scenario-planning.webm"
+      },
+      "poster": "videos/scenario-planning.webp"
+    },
+    "mobile": {
+      "title": "Scenario Planning: ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?",
+      "durationSec": 173,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/scenario-planning-mobile.webm"
+      },
+      "poster": "videos/scenario-planning-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "fbf27911b690"
   },
   "ansoff-matrix": {
     "lang": "th",
@@ -462,6 +607,64 @@
       "ai": true
     },
     "briefHash": "7bb466f8ae9c"
+  },
+  "retrospective": {
+    "lang": "th",
+    "desktop": {
+      "title": "Retrospective: บัตรไปเร็วขึ้น แล้วอาหารล่ะ?",
+      "durationSec": 134,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/retrospective.webm"
+      },
+      "poster": "videos/retrospective.webp"
+    },
+    "mobile": {
+      "title": "Retrospective: บัตรไปเร็วขึ้น แล้วอาหารล่ะ?",
+      "durationSec": 134,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/retrospective-mobile.webm"
+      },
+      "poster": "videos/retrospective-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "10aca8b26d5e"
+  },
+  "feedback-loop": {
+    "lang": "th",
+    "desktop": {
+      "title": "Feedback Loop: เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?",
+      "durationSec": 167,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/feedback-loop.webm"
+      },
+      "poster": "videos/feedback-loop.webp"
+    },
+    "mobile": {
+      "title": "Feedback Loop: เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?",
+      "durationSec": 167,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/feedback-loop-mobile.webm"
+      },
+      "poster": "videos/feedback-loop-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "419a126e1af8"
   },
   "situational-leadership": {
     "lang": "th",

@@ -263,6 +263,13 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 18 | Gap Analysis | 2:16 | 2026-11-29 | PR ของ `feature/clip-ep18` (dev) |
 | 19 | Reversible vs Irreversible | 2:14 | 2026-11-29 | PR ของ `feature/clip-ep19` (dev) |
 | 20 | Goodhart's Law | 2:14 | 2026-11-29 | PR ของ `feature/clip-ep20` (dev) |
+| 21 | Value Stream Mapping | 2:15 | 2026-11-29 | PR ของ `feature/clip-ep21` (dev) |
+| 22 | Cost of Delay | 2:10 | 2026-11-29 | PR ของ `feature/clip-ep22` (dev) |
+| 23 | Retrospective | 2:14 | 2026-11-29 | PR ของ `feature/clip-ep23` (dev) |
+| 24 | Second-Order Thinking | 2:12 | 2026-11-29 | PR ของ `feature/clip-ep24` (dev) |
+| 25 | Backcasting | 2:20 | 2026-11-29 | PR ของ `feature/clip-ep25` (dev) |
+| 26 | Scenario Planning | 2:53 | 2026-11-29 | PR ของ `feature/clip-ep26` (dev) |
+| 27 | Feedback Loop | 2:47 | 2026-11-29 | PR ของ `feature/clip-ep27` (dev) |
 
 PR ที่ส่งต่อ dev → stg → main (ก่อนตัด stg): ตอน 7–9 #63, #64 · ตอน 10 และ `/clips` #67, #68 (หน้า `/clips` #66) · ตอน 11 และบันทึกนี้ #71, #72 · ตอน 12 ภาพปก best shot (#73) และปุ่มตอนถัดไป (#74) #76, #77 · ตอน 13–14 #85, #86
 

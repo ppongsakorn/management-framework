@@ -21,7 +21,14 @@
     "pre-mortem",
     "gap-analysis",
     "reversible-vs-irreversible",
-    "goodharts-law"
+    "goodharts-law",
+    "value-stream-mapping",
+    "cost-of-delay",
+    "retrospective",
+    "second-order-thinking",
+    "backcasting",
+    "scenario-planning",
+    "feedback-loop"
   ],
   "next": []
 }
