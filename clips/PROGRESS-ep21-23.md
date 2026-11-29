@@ -11,3 +11,5 @@ Estimated length (chars ÷ 12.2 × 1.07): EP21 ~2:05, EP22 ~2:09, EP23 ~2:03 aft
 
 ## Status
 - [x] scripts and scaffolds
+- [x] narration takes (ElevenLabs eleven_v4, voice Mind, 2 per scene), scenes.js for all three, sfx cues, web.json (example cards + diagrams)
+- [ ] Whisper pick (running), layout stills, render, finish, covers, previews, dev PRs one per episode, live check, reports one episode at a time
