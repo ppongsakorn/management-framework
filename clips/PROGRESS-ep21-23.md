@@ -25,3 +25,6 @@ Files from CodeClip.2 (Shared/EP22-23-cc2/EP22, scenes.js fix cherry-picked from
 
 ## EP23 integrated by CodeClip.1 2026-11-29
 Files from CodeClip.2 (Shared/EP22-23-cc2/EP23, scenes.js fixes cherry-picked from 1403b4f): 133.9 s, -14.6 LUFS, release files stored here.
+
+## EP24 (owner CodeClip.1) 2026-11-29
+Whisper finished (CER 0-5%), layout fixed (closing heading arg order, hand position), rendered: 131.8 s, WebM 5.4/5.1 MB, -14.3 LUFS, cover at 12.5 s, previews in Shared/EP21-26/EP24. Site PR to dev next.
