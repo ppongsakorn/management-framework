@@ -209,15 +209,17 @@
   });
 
   CF.scenes.elevate = stepScene('elevate', '5', 'Elevate', 'ยกระดับคอขวด', {
-    cues: (T) => ({ notyet: T('ยังไม่พอ'), num: T('ดูตัวเลข', 'ตัวเลข'), fourth: T('หัวที่สี่', 'สี่'), up: T('เก้าสิบหก'), easy: T('สบาย') }),
+    cues: (T) => ({ notyet: T('ยังไม่พอ'), num: T('ดูตัวเลข', 'ตัวเลข'), fourth: T('หัวที่สี่', 'สี่'), up: T('เก้าสิบหก'), easy: T('มากกว่ายอดสั่ง', 'ยอดสั่ง'), why: T('จานสะอาด', 'เริ่มขาด') }),
     extra: (L) => '<p class="sticker el-4" style="font-size:' + (L.V ? 40 : 56) + 'px">+ เตาหัวที่ 4</p>' +
-      '<p class="t el-ok" style="font-size:' + (L.V ? 48 : 52) + 'px"><span style="color:var(--d)">✓</span> รับลูกค้า 80 จาน/ชม. ได้สบาย</p>',
-    init(host) { Object.assign(this, { e4: q(host, '.el-4'), ok: q(host, '.el-ok') }); },
+      '<p class="t el-ok" style="font-size:' + (L.V ? 40 : 52) + 'px;white-space:nowrap"><span style="color:var(--d)">เตา 96</span> / ยอดสั่ง 80 จาน/ชม.</p>' +
+      '<p class="stamp el-why" style="font-size:' + (L.V ? 44 : 50) + 'px;white-space:nowrap">แต่ทำไมจานสะอาดเริ่มขาด?</p>',
+    init(host) { Object.assign(this, { e4: q(host, '.el-4'), ok: q(host, '.el-ok'), why: q(host, '.el-why') }); },
     spec: (C) => ({ in: ALL, hl: -1, v: { [STOVE]: [72, 96, C.up - 0.3, C.up + 0.6] } }),
     after(t, L) {
       const C = this.C, V = L.V;
       CF.slam(this.e4, t, C.fourth - 0.1, V ? mid(820, 1014) : mid(960, 360), -4, 1.8);
-      CF.pop(this.ok, t, C.easy - 0.3, undefined, V ? at(L.tx, 1430) : at(L.tx, 900));
+      CF.pop(this.ok, t, C.easy - 0.5, undefined, V ? at(L.tx, 574) : at(L.tx, 880));
+      CF.slam(this.why, t, C.why - 0.4, V ? mid(540, 1450) : mid(1330, 960), -2, 1.5);
     },
   });
 

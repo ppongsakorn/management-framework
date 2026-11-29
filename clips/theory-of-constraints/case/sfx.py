@@ -42,7 +42,7 @@ add('ding_2', T('exploit', 'เจ็ดสิบสอง', 'เพิ่มเ
 # 4 pace
 add('drop_1', st('pace') + .15, .3); add('pop_1', T('pace', 'ส่งออร์เดอร์', 'ออร์เดอร์'), .35); add('bonk_2', T('pace', 'เร่ง'), .4)
 # 5 elevate
-add('drop_1', st('elevate') + .15, .3); add('drop_2', T('elevate', 'หัวที่สี่', 'สี่'), .5); add('ding_2', T('elevate', 'เก้าสิบหก'), .4); add('tada_1', T('elevate', 'สบาย'), .35)
+add('drop_1', st('elevate') + .15, .3); add('drop_2', T('elevate', 'หัวที่สี่', 'สี่'), .5); add('ding_2', T('elevate', 'เก้าสิบหก'), .4); add('ding_1', T('elevate', 'มากกว่ายอดสั่ง', 'ยอดสั่ง'), .35); add('bonk_2', T('elevate', 'จานสะอาด', 'เริ่มขาด'), .4)
 # moved
 add('reveal_2', T('moved', 'จานสะอาด'), .35); add('bonk_1', T('moved', 'ย้ายไป', 'ย้าย'), .55); add('pop_1', T('moved', 'กลับไป', 'ทุกครั้ง'), .3)
 # close
