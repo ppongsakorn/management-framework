@@ -10,4 +10,6 @@
 - Not done here: site registration (video:add), data/series, changelog, docs/videos, frameworks.json. CodeClip.1 merges these into dev.
 
 ## Result (render + finish)
-- desktop 1920x1080 and mobile 1080x1920, 166.7 s, -14.6 LUFS, VP9 + Opus. WebM 6,074,605 / 5,983,790 bytes. Cover: frame at 15 s of the opening scene for both sizes (chat praise beside the empty booking slot, side by side on desktop, stacked on mobile); the cover text in the script ("ชมว่าอร่อย = สั่งซ้ำ?") is not drawn on the frame, the frame carries the scene's own question "เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?".
+- desktop 1920x1080 and mobile 1080x1920, 166.7 s, -14.6 LUFS, VP9 + Opus. WebM 6,074,605 / 5,983,790 bytes. Cover (revised after ContentWriter's review): the opening scene at 15 s with its own note and question hidden, plus the cover text "ชมว่าอร่อย = สั่งซ้ำ?" on both sizes (praise chat beside the empty booking slot; side by side on desktop, stacked on mobile). Made with `cover-text.mjs`; the webm files were not re-rendered, so the cover frame is not part of the video.
+
+- Web card 3 corrected: the friend who came for the first round tells the two-chat story; the meeting organiser went down for the second round (scene 3).
