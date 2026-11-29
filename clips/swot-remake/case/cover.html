@@ -1,0 +1,63 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-500-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+
+  :root { --ground:#F3EEE4; --paper:#FFFFFF; --ink:#1D2430; --ink2:#5A6270; --line:#D9D2C4; --main:#E5402F; --accent:#FFC21A; --card:#FFF4E3;
+          --p:#245FA6; --d:#2B7A4B; --c:#C7791A; --a:#6B3FA0; --font: "IBM Plex Sans Thai", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a0e; }
+  body { font-family: var(--font); color: var(--ink); overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--font); }
+  #stage p { margin: 0; }
+  .scene, .lyr { position: absolute; inset: 0; }
+  .art { position: absolute; left: 0; top: 0; overflow: visible; }
+  .t { position: absolute; left: 0; top: 0; font-weight: 700; white-space: nowrap; line-height: 1.15; transform-origin: 0 50%; color: var(--ink); }
+  .t.red { color: var(--main); }
+  .t.mute { color: var(--ink2); font-weight: 600; }
+  .tape { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; padding: 6px 60px 10px; box-shadow: 0 8px 0 rgba(0,0,0,.18); white-space: nowrap; transform-origin: 0 50%; }
+  .sticker { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; padding: 6px 30px 14px; border: 6px solid var(--ink); border-radius: 18px; box-shadow: 8px 10px 0 var(--ink); white-space: nowrap; transform-origin: 50% 50%; }
+  .stamp { position: absolute; left: 0; top: 0; color: var(--main); border: 12px solid var(--main); border-radius: 24px; padding: 0 34px 14px; font-weight: 700; line-height: 1.1; white-space: nowrap; transform-origin: 50% 50%; background: rgba(255,255,255,.7); }
+  .stamp.green { color: var(--d); border-color: var(--d); }
+  .note { position: absolute; left: 0; top: 0; padding: 22px 26px 26px; font-weight: 700; line-height: 1.25; color: var(--ink); background: #FFE680; box-shadow: 10px 12px 0 rgba(0,0,0,.14); transform-origin: 50% 50%; }
+  .note.green { background: #BFE5CC; } .note.blue { background: #BFD6F2; } .note.pink { background: #F7C6BD; }
+  .card { position: absolute; left: 0; top: 0; background: var(--paper); border: 6px solid var(--ink); border-radius: 22px; box-shadow: 10px 12px 0 rgba(0,0,0,.16); transform-origin: 50% 50%; }
+  .pill { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; font-weight: 700; padding: 4px 22px 9px; border-radius: 999px; white-space: nowrap; transform-origin: 50% 50%; }
+  .cap { position: absolute; left: 0; top: 0; font-weight: 700; white-space: nowrap; transform-origin: 50% 50%; color: var(--ink); }
+
+  /* runtime pieces: captions (this clip has none, like the 5 Whys case file) */
+  #cmc-captions { position: absolute; left: 0; right: 0; bottom: 22%; display: flex; justify-content: center; pointer-events: none; }
+  .cmc-caption { position: absolute; bottom: 0; max-width: 84%; padding: 12px 30px; border-radius: 18px; background: rgb(255 255 255 / 0.9); color: var(--ink); font: 600 44px/1.45 var(--font); text-align: center; }
+
+ body{margin:0} #cv{position:relative;overflow:hidden;background:var(--ground)} #cv div,#cv p{margin:0}
+</style></head><body><div id="cv"></div>
+<script src="cf.js"></script><script src="kit.js"></script><script>
+const V = innerHeight > innerWidth, W = innerWidth, H = innerHeight, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const { at, mid } = KIT, P = KIT.people, TOP = { owner: 255, chef: 335 };
+const ph = (r, w) => w * (TOP[r] + 10) / 150;
+const add = (cls, html, st) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('data-c', '1'); d.style.cssText = 'position:absolute;left:0;top:0;' + (st || ''); d.innerHTML = html; cv.appendChild(d); return d; };
+const FL = V ? 1340 : 990, wh = V ? 700 : 640, ww = V ? 210 : 280;
+add('wall', '', 'width:' + W + 'px;height:' + wh + 'px;top:' + (FL - wh) + 'px;background:#EFE5D4;border-top:6px solid #D9D2C4');
+add('ground', '', 'width:' + W + 'px;height:' + (H - FL) + 'px;top:' + (FL + 8) + 'px;background:#E7DCC9');
+add('floor', '', 'width:' + W + 'px;height:8px;top:' + FL + 'px;background:#1D2430');
+for (let x = V ? 90 : 150; x < W - ww; x += V ? 440 : 640) add('win', '<div style="position:absolute;left:50%;top:0;bottom:0;border-left:6px solid #1D2430"></div><div style="position:absolute;top:50%;left:0;right:0;border-top:6px solid #1D2430"></div>', 'left:' + x + 'px;top:' + (FL - (V ? 520 : 500)) + 'px;width:' + ww + 'px;height:' + (V ? 260 : 300) + 'px;background:#D6E8F7;border:7px solid #1D2430;border-radius:10px');
+const ow = V ? 260 : 250, cw = V ? 260 : 250, Ox = V ? 240 : 560, Cx = V ? 790 : 1380, Tx = V ? 520 : 970, tw = V ? 400 : 470;
+const person = (role, w, x) => { const d = add('man ' + role, P[role](w), 'left:' + (x - w / 2) + 'px;top:' + (FL - ph(role, w)) + 'px'); return d; };
+person('owner', ow, Ox); person('chef', cw, Cx);
+const tTop = FL - 22 - 0.22 * tw - 5;
+add('table', '<div style="width:' + tw + 'px;height:22px;background:#C7791A;border:5px solid #1D2430;border-radius:8px"></div><div style="position:absolute;left:30px;top:22px;width:16px;height:' + 0.22 * tw + 'px;background:#1D2430"></div><div style="position:absolute;right:30px;top:22px;width:16px;height:' + 0.22 * tw + 'px;background:#1D2430"></div>', 'left:' + (Tx - tw / 2) + 'px;top:' + tTop + 'px;width:' + tw + 'px');
+const lbl = (cls, emoji, text, size, bg, x, y, rot) => add('card ' + cls, '<p style="font-size:' + size * 1.5 + 'px;line-height:1.1">' + emoji + '</p><p style="font-weight:700;font-size:' + size + 'px">' + text + '</p>', 'padding:8px 22px 12px;background:' + bg + ';text-align:center;white-space:nowrap;transform:translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) rotate(' + rot + 'deg)');
+lbl('plan', '📄', 'แผนสาขาสอง', V ? 34 : 40, '#fff', V ? Ox + 230 : Ox + 280, FL - (V ? 330 : 330), -3);
+lbl('lease', '📜', 'ใบเช่า', V ? 34 : 40, '#FFF4E3', Tx + (V ? 60 : 90), tTop - (V ? 90 : 105), 2);
+const icon = (cls, e, size, x, y, rot) => add(cls, e, 'font-size:' + size + 'px;line-height:1;transform:translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) rotate(' + rot + 'deg)');
+icon('pen', '🖊️', V ? 110 : 140, Tx + (V ? 110 : 150), tTop - (V ? 270 : 320), 28);
+icon('q', '❓', V ? 150 : 190, Cx + 10, FL - ph('chef', cw) - (V ? 90 : 58), 5);
+icon('sp', '✨', V ? 110 : 130, Ox + 10, FL - ph('owner', ow) - (V ? 70 : 85), 6);
+add('title sticker', V ? 'ร้านพร้อมขยาย<br>หรือยัง?' : 'ร้านพร้อมขยายหรือยัง?', 'font-size:' + (V ? 100 : 112) + 'px;line-height:1.12;text-align:center;white-space:nowrap;background:var(--accent);padding:12px 54px 28px;border:8px solid #1D2430;border-radius:26px;box-shadow:12px 14px 0 #1D2430;transform:translate(' + W / 2 + 'px,' + (V ? 410 : 150) + 'px) translate(-50%,-50%) rotate(-2deg)');
+window.__done = true;
+</script></body></html>

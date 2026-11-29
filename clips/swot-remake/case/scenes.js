@@ -3,7 +3,7 @@
    chef asks who will run the new kitchen; a plate is followed through the kitchen to a regular guest (the camera pans with it);
    office workers walk past the owner and only some go into other shops; the SWOT table is used once, to gather what the viewer
    has just seen; then a trial lunch set, a trainee, the lease folded away unsigned; and the next morning a street full of rivals.
-   Facts only from the original episode: repeat guests 43 %, the chef is one person, the purchasing system never ran for two
+   Facts only from the original episode: the chef is one person, the purchasing system never ran for two
    branches, the lease is not signed. Words on screen are objects in the story or short framework names. Cues are spoken words. */
 (() => {
   const CF = window.CF, KIT = window.KIT, K = CF.K, { seg, lerp, eio, eob } = K;
@@ -78,12 +78,12 @@
         KIT.icon('s-stove', '🔥', V ? 130 : 150, 'เตา', V ? 30 : 32) + man('s-chef', 'chef', V ? 200 : 220) +
         box('s-rail', '<div style="width:' + (V ? 360 : 400) + 'px;height:14px;background:var(--ink);border-radius:7px"></div><div style="display:flex;gap:16px;margin:0 16px">' + tk(0) + tk(1) + tk(2) + '</div>') +
         table('s-pass', V ? 340 : 440) + KIT.icon('s-plate', '🍽️', V ? 110 : 120) + man('s-wt', 'waiter', V ? 190 : 210) + table('s-tb', V ? 360 : 440) +
-        man('s-gu', 'guest', V ? 190 : 210, G.purple) + KIT.icon('s-heart', '❤️', V ? 80 : 90) + KIT.counter.html('s-n', 'ลูกค้ากลับมาซ้ำ', V ? 60 : 66, V) +
+        man('s-gu', 'guest', V ? 190 : 210, G.purple) + KIT.icon('s-heart', '❤️', V ? 80 : 90) +
         shop('s-gh', V ? 250 : 300, '#8A8F99', { dashed: true, cap: 'สาขาสอง', size: V ? 32 : 36 }) +
         box('s-cl', P.chef(V ? 200 : 220), 'opacity:.5;filter:grayscale(1)') + KIT.icon('s-emp', '❓', V ? 120 : 140) + '</div>' +
         '<p class="sticker s-ts" style="font-size:' + (V ? 40 : 50) + 'px;background:#BFE5CC">✔ จุดแข็ง</p><p class="sticker s-tw" style="font-size:' + (V ? 40 : 50) + 'px;background:#F7C6BD">! จุดอ่อน</p>' + KIT.icon('s-bal', '⚖️', V ? 120 : 150));
       const g = (c) => q(host, '.' + c);
-      Object.assign(this, { d2: g('s-d2'), wd: g('s-wd'), fl: g('s-fl'), fl2: g('s-fl2'), stove: g('s-stove'), chef: g('s-chef'), rail: g('s-rail'), pass: g('s-pass'), plate: g('s-plate'), wt: g('s-wt'), tb: g('s-tb'), gu: g('s-gu'), heart: g('s-heart'), n: g('s-n'), gh: g('s-gh'), cl: g('s-cl'), emp: g('s-emp'), ts: g('s-ts'), tw: g('s-tw'), bal: g('s-bal'), tks: [0, 1, 2].map((i) => g('s-tk' + i)) });
+      Object.assign(this, { d2: g('s-d2'), wd: g('s-wd'), fl: g('s-fl'), fl2: g('s-fl2'), stove: g('s-stove'), chef: g('s-chef'), rail: g('s-rail'), pass: g('s-pass'), plate: g('s-plate'), wt: g('s-wt'), tb: g('s-tb'), gu: g('s-gu'), heart: g('s-heart'), gh: g('s-gh'), cl: g('s-cl'), emp: g('s-emp'), ts: g('s-ts'), tw: g('s-tw'), bal: g('s-bal'), tks: [0, 1, 2].map((i) => g('s-tk' + i)) });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V, cw = V ? 200 : 220, ww = V ? 190 : 210;
@@ -109,8 +109,6 @@
       tbl(this.tb, V ? 700 : 1900 + 620, V ? FL2 : FL, V ? 360 : 440);
       place(this.gu, t, C.fast + 0.6, feet(V ? 400 : 1900 + 900, V ? FL2 : FL, 'guest', V ? 190 : 210));
       place(this.heart, t, C.back - 0.2, mid(V ? 400 : 1900 + 900, (V ? FL2 : FL) - 300 + bob(t, 6)));
-      place(this.n, t, C.back - 0.3, mid(V ? 540 : 1900 + 700, V ? FL2 - 650 : 330), 2);
-      KIT.counter.render(this.host, 's-n', t, C.back, C.back + 1.4, 0, 43, (v) => Math.round(v) + '%');
       // one chef: a grey copy of him walks to the second kitchen and the old stove is left with a question mark
       place(this.gh, t, C.one - 0.2, mid(V ? 790 : 1650, V ? 760 : 720), 2);
       const mv = eio(seg(t, C.move - 0.2, C.who + 0.2));
@@ -123,7 +121,7 @@
       place(this.ts, t, C.s - 0.5, V ? mid(lerp(270, 330, j), 420) : mid(lerp(560, 760, j), 270), -3);
       place(this.tw, t, C.w - 0.5, V ? mid(lerp(740, 700, j), 420) : mid(lerp(1360, 1180, j), 270), 3);
       place(this.bal, t, C.both - 0.2, V ? mid(540, 330) : mid(960, 270 + bob(t, 4, 4)));
-      [this.plate, this.wt, this.tb, this.gu, this.heart, this.n, this.fl2].forEach((e) => { e.style.opacity = (+e.style.opacity * (1 - come)).toFixed(2); });
+      [this.plate, this.wt, this.tb, this.gu, this.heart, this.fl2].forEach((e) => { e.style.opacity = (+e.style.opacity * (1 - come)).toFixed(2); });
     },
   };
 
