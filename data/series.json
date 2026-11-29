@@ -21,7 +21,13 @@
     "pre-mortem",
     "gap-analysis",
     "reversible-vs-irreversible",
-    "goodharts-law"
+    "goodharts-law",
+    "value-stream-mapping"
   ],
-  "next": []
+  "next": [
+    {
+      "slug": "cost-of-delay",
+      "teaser": "ถ้ารอไปอีกห้ามื้อ ใครเสียเวลา?"
+    }
+  ]
 }
