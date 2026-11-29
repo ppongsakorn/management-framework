@@ -115,6 +115,35 @@
     },
     "briefHash": "3a37562a57b2"
   },
+  "gap-analysis": {
+    "lang": "th",
+    "desktop": {
+      "title": "Gap Analysis: ลูกค้ามารับเกือบครบ แล้วโต๊ะหกรออะไร?",
+      "durationSec": 136,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/gap-analysis.webm"
+      },
+      "poster": "videos/gap-analysis.webp"
+    },
+    "mobile": {
+      "title": "Gap Analysis: ลูกค้ามารับเกือบครบ แล้วโต๊ะหกรออะไร?",
+      "durationSec": 136,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/gap-analysis-mobile.webm"
+      },
+      "poster": "videos/gap-analysis-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "5927244a730c"
+  },
   "eisenhower-matrix": {
     "lang": "th",
     "desktop": {
@@ -201,6 +230,35 @@
       "ai": true
     },
     "briefHash": "561a203a66e6"
+  },
+  "reversible-vs-irreversible": {
+    "lang": "th",
+    "desktop": {
+      "title": "Reversible vs Irreversible: ลองแบ่งรอบพรุ่งนี้ หรือสั่งเตาวันนี้?",
+      "durationSec": 134,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/reversible-vs-irreversible.webm"
+      },
+      "poster": "videos/reversible-vs-irreversible.webp"
+    },
+    "mobile": {
+      "title": "Reversible vs Irreversible: ลองแบ่งรอบพรุ่งนี้ หรือสั่งเตาวันนี้?",
+      "durationSec": 134,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/reversible-vs-irreversible-mobile.webm"
+      },
+      "poster": "videos/reversible-vs-irreversible-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "e5a221a582ae"
   },
   "okr": {
     "lang": "th",
@@ -491,5 +549,34 @@
       "ai": true
     },
     "briefHash": "47aa0be5e691"
+  },
+  "goodharts-law": {
+    "lang": "th",
+    "desktop": {
+      "title": "Goodhart's Law: เจ็ดนาทีหายไปไหน?",
+      "durationSec": 134,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/goodharts-law.webm"
+      },
+      "poster": "videos/goodharts-law.webp"
+    },
+    "mobile": {
+      "title": "Goodhart's Law: เจ็ดนาทีหายไปไหน?",
+      "durationSec": 134,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/goodharts-law-mobile.webm"
+      },
+      "poster": "videos/goodharts-law-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "5e6b9d07b594"
   }
 }

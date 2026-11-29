@@ -18,7 +18,10 @@
     "porters-5-forces",
     "ansoff-matrix",
     "weighted-decision-matrix",
-    "pre-mortem"
+    "pre-mortem",
+    "gap-analysis",
+    "reversible-vs-irreversible",
+    "goodharts-law"
   ],
   "next": []
 }
