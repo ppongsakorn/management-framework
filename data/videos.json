@@ -376,6 +376,25 @@
     },
     "briefHash": "11af24ccf446"
   },
+  "backcasting": {
+    "lang": "th",
+    "desktop": {
+      "title": "Backcasting: ชุดสุดท้ายต้องออกจากร้านกี่โมง?",
+      "durationSec": 140,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/backcasting.webm"
+      },
+      "poster": "videos/backcasting.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "8f0cbf7dcf78"
+  },
   "pre-mortem": {
     "lang": "th",
     "desktop": {
