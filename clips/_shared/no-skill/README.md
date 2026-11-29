@@ -32,3 +32,20 @@ clips/_shared/finish.sh $SET 3.0
 ขั้นตอนเต็มและบทเรียนทั้งหมด: `docs/videos/production.md` ในเว็บ (branch `dev`)
 
 `clips/<slug>/case/web.json` คือร่างเนื้อหาเว็บของตอนนั้น (`exampleSteps`, `diagram` และ `how`/`steps`/`origin` ถ้าเปลี่ยน) ใช้กับ `publish/apply-examples.js` ตอนขึ้นเว็บ
+
+## เร็วขึ้น + คลังชิ้นส่วน (2026-11-29)
+
+คำสั่งเดียวต่อตอน: `make-episode.sh <set> voice|check|render|all [--at วินาทีปก]` (บันทึกเวลาแต่ละขั้นไว้ที่ `<set>/out-timings.txt`)
+
+| ขั้น | เดิม | ใหม่ |
+|---|---|---|
+| เสียง | `tts.py` แล้ว Whisper large-v3 (`pick.py`) หาเวลาคำ | `tts.py --ts` ได้เวลาทีละตัวอักษรจาก ElevenLabs `/with-timestamps` → `align.py` สร้าง `words.json` ทันที; Whisper ใช้แค่ตรวจคำ (`--check large-v3`, ปิดด้วย `none`) |
+| เช็กเลย์เอาต์ | ดูภาพนิ่งด้วยตา | `lint.mjs <size dir>`: ทุกท้ายฉาก รายงานกล่องทับกัน หลุดเฟรม และล้ำ safe zone มือถือ (ยกเว้น `data-lint="overlay"` / `"skip"`) |
+| เรนเดอร์ | หน้าเดียวต่อขนาด | `render.mjs` แบ่งเฟรมให้ `RENDER_WORKERS` หน้า (ค่าเริ่ม 2) แล้วต่อไฟล์โดยไม่เข้ารหัสใหม่ |
+| WebM | VP9 สองรอบ ทีละขนาด | VP9 รอบเดียว `-cpu-used 4` ทั้งสองขนาดพร้อมกัน (`VP9_TWO_PASS=1` กลับไปแบบเดิม) |
+
+คลังชิ้นส่วนภาพ `clips/_shared/kit.js` (`window.KIT`): คน (`who`, `people.*`, `walk`, `bubble`), ของในร้าน (`clock`, `counter`, `shelf`, `icon`),
+กราฟ (`bars`, `timeline`, `progress`, `meter`), ไดอะแกรม (`gap`, `fork`, `flow`, `grid`) และตอนจบ (`nextCard`, `siteBlock`, `endRender`, `mount`).
+โหลดหลัง `cf.js` ก่อน `scenes.js` (symlink `kit.js` ในโฟลเดอร์ตอนและแต่ละขนาด). ดูทุกชิ้นได้ที่ `clips/_shared/kit-gallery.html`
+(`node no-skill/kit-gallery.mjs` เขียน `kit-gallery.png`). ตัวอย่างการใช้เต็มตอน: `clips/gap-analysis/case/scenes.js`.
+หลักออกแบบ: ทุกฉากต้องมีภาพของร้านที่ขยับตามคำพูด (คน ของ ตัวเลขที่โตขึ้น) ไม่ใช่การ์ดตัวหนังสือบนพื้นว่าง
