@@ -521,6 +521,35 @@
     },
     "briefHash": "7bb466f8ae9c"
   },
+  "retrospective": {
+    "lang": "th",
+    "desktop": {
+      "title": "Retrospective: บัตรไปเร็วขึ้น แล้วอาหารล่ะ?",
+      "durationSec": 134,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/retrospective.webm"
+      },
+      "poster": "videos/retrospective.webp"
+    },
+    "mobile": {
+      "title": "Retrospective: บัตรไปเร็วขึ้น แล้วอาหารล่ะ?",
+      "durationSec": 134,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/retrospective-mobile.webm"
+      },
+      "poster": "videos/retrospective-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "10aca8b26d5e"
+  },
   "situational-leadership": {
     "lang": "th",
     "desktop": {

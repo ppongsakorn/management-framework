@@ -23,12 +23,8 @@
     "reversible-vs-irreversible",
     "goodharts-law",
     "value-stream-mapping",
-    "cost-of-delay"
+    "cost-of-delay",
+    "retrospective"
   ],
-  "next": [
-    {
-      "slug": "retrospective",
-      "teaser": "ลองไปแล้ว ทีมเห็นอะไร จะเปลี่ยนอะไรต่อ?"
-    }
-  ]
+  "next": []
 }
