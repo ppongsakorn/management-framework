@@ -4,6 +4,19 @@
 
 > **English summary.** Public Thai site of management frameworks (Next.js static export on GitHub Pages; `main` = prd, `dev`; stg is no longer used). A continuing restaurant clip series, one episode per framework, in 16:9 and 9:16, with each framework page's example rewritten to tell the clip's story. Episodes 1–12 are live. Episodes 1–14 are live (13 SWOT and 14 Porter's Five Forces published together). Next episode: 15, Ansoff Matrix. Reply to the owner in Thai. Never publish before the owner OKs a clip; always verify on the live site with real numbers.
 
+## 0. ทางลัด (2026-11-29): คำสั่งเดียว + คลังชิ้นส่วนภาพ
+
+เครื่องมือชุดใหม่อยู่บน branch `feature/gap-motion-remake` ใต้ `clips/_shared/` (รายละเอียดใน `clips/_shared/no-skill/README.md`)
+
+- `make-episode.sh <ตอน> voice|check|render|all [--at วินาทีปก]`: ทำทีละขั้นด้วยคำสั่งเดียว บันทึกเวลาไว้ที่ `<ตอน>/out-timings.txt`
+- เสียง: `tts.py --ts` ขอเวลาทีละตัวอักษรจาก ElevenLabs แล้ว `align.py` สร้าง `words.json` ได้เลย Whisper large-v3 ใช้แค่ตรวจว่าออกเสียงถูก
+- เลย์เอาต์: `lint.mjs` ตรวจกล่องทับกัน หลุดเฟรม และล้ำ safe zone มือถือ ทุกท้ายฉากโดยอัตโนมัติ (ยังต้องดูภาพนิ่งด้วยตาอีกรอบ)
+- เรนเดอร์: `render.mjs` แบ่งเฟรมให้หลายหน้าพร้อมกัน, `finish.sh` ทำสองขนาดพร้อมกันด้วย VP9 รอบเดียว (`VP9_TWO_PASS=1` กลับไปแบบเดิม)
+- วัดจริงบนคลิป Gap Analysis (2:16 สองขนาด): เรนเดอร์ 295 → 237 วินาที, เข้ารหัส 698 → 184 วินาที, รวมราว 16.5 → 7 นาที ไฟล์ใหญ่ขึ้นเล็กน้อย (5.6/5.4 MB)
+- คลังชิ้นส่วนภาพ `clips/_shared/kit.js` (`window.KIT`): คนในร้าน 6 แบบ, นาฬิกา, ตัวนับ, ชั้นวาง, กราฟแท่ง, ไทม์ไลน์, แถบความคืบหน้า, มาตรวัด, ช่องว่าง, ทางแยก, ขั้นตอน, ตาราง 2×2 และฉากจบ ดูทุกชิ้นใน `clips/_shared/kit-gallery.html`/`.png` ตัวอย่างใช้เต็มตอนคือ `clips/gap-analysis/case/scenes.js`
+- กฎภาพ (เจ้าของ 2026-11-29): ทุกฉากต้องมีภาพร้านที่ขยับตามคำพูด ห้ามเป็นการ์ดตัวหนังสือบนพื้นว่าง (Gap Analysis ฉบับแรกโดนติว่าน่าเบื่อ จึงทำภาพใหม่ทั้งตอนด้วยเสียงเดิม)
+- ใช้ Opus เขียนบทและออกแบบฉาก/เลย์เอาต์, Sonnet พอสำหรับรัน pipeline และขั้น publish
+
 ## 1. สถานะตอนนี้
 
 | | สถานะ |
