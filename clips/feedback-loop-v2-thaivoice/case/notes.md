@@ -1,3 +1,5 @@
+> THIS COPY (feedback-loop-v2-thaivoice) is the ThaiVoice comparison set: voice = ThaiVoice mind-lora-v2-step200 (VoxCPM2 + Mind LoRA), take a, level matched. The notes below are CodeClip.3's, written for the ElevenLabs set; picture, rig, cues and sound effects are identical. `pick.log` is also from the ElevenLabs set. The ThaiVoice facts are in the review README (Shared/EP27-thaivoice-mind-lora-v2-step200-review).
+
 # EP.27 Feedback Loop, illustrated version for review (feedback-loop-v2-episode) — CodeClip.3, branch feature/prod-ep27-v2-cc3
 
 Made from ContentWriter's EP27-production-brief.md (six scenes, narration word for word, 75-85 s target, 90 s ceiling). Separate from the earlier cards-only version (clips/feedback-loop, CodeClip.2); nothing here is registered on the site.
