@@ -637,6 +637,25 @@
     },
     "briefHash": "10aca8b26d5e"
   },
+  "feedback-loop": {
+    "lang": "th",
+    "desktop": {
+      "title": "Feedback Loop: เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?",
+      "durationSec": 167,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/feedback-loop.webm"
+      },
+      "poster": "videos/feedback-loop.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "419a126e1af8"
+  },
   "situational-leadership": {
     "lang": "th",
     "desktop": {
