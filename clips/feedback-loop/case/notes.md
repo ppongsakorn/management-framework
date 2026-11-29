@@ -8,3 +8,6 @@
 - Layout check: notes limited to a max width after the first stills pass (one note ran off the right edge on desktop, one touched the edge on mobile).
 - Page text (from the script): footer question "รอบล่าสุดคุณฟังใครอยู่ แล้วใครเป็นคนลงมือทำตามสิ่งที่คุณเปลี่ยน?"; web.json holds the six cards and the five-step flow diagram.
 - Not done here: site registration (video:add), data/series, changelog, docs/videos, frameworks.json. CodeClip.1 merges these into dev.
+
+## Result (render + finish)
+- desktop 1920x1080 and mobile 1080x1920, 166.7 s, -14.6 LUFS, VP9 + Opus. WebM 6,074,605 / 5,983,790 bytes. Cover: frame at 15 s of the opening scene for both sizes (chat praise beside the empty booking slot, side by side on desktop, stacked on mobile); the cover text in the script ("ชมว่าอร่อย = สั่งซ้ำ?") is not drawn on the frame, the frame carries the scene's own question "เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?".
