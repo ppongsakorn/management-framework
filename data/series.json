@@ -22,12 +22,13 @@
     "gap-analysis",
     "reversible-vs-irreversible",
     "goodharts-law",
-    "value-stream-mapping"
+    "value-stream-mapping",
+    "cost-of-delay"
   ],
   "next": [
     {
-      "slug": "cost-of-delay",
-      "teaser": "ถ้ารอไปอีกห้ามื้อ ใครเสียเวลา?"
+      "slug": "retrospective",
+      "teaser": "ลองไปแล้ว ทีมเห็นอะไร จะเปลี่ยนอะไรต่อ?"
     }
   ]
 }
