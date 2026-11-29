@@ -53,12 +53,12 @@
       const T = CF.heard(api, 'limit');
       const C = this.C = { eighty: T('แปดสิบ', '80'), sixty: T('หกสิบ', '60'), every: T('ทุกจาน'), here: T('ตรงนี้', 'ผ่าน'), more: T('เพิ่มคนปลายทาง', 'เพิ่มคน', 'ปลายทาง'), no: T('ไม่ได้') };
       const sim = WD.runSim({ arr: arrEvery(-1.8, 0.9, 14), rate: () => 60, wash: { w0: 0, dw: 0.96 } });
-      const extra = pin('p-ord', 'สั่ง 80 จาน/ชม.', 36, YEL, INK) + pin('p-stv', 'เตา 60 จาน/ชม.', 36, RED, '#fff') + pin('p-more', '+ คนเสิร์ฟ', 34, '#D9D2C4', INK) +
+      const extra = pin('p-ord', 'สั่ง 80 จาน/ชม.', 36, YEL, INK) + pin('p-stv', 'เตา 60 จาน/ชม.', 36, RED, '#fff') +
         '<ellipse class="ring" cx="925" cy="520" rx="250" ry="150" style="fill:none;stroke:' + RED + ';stroke-width:9;stroke-dasharray:22 14;opacity:0"/>' +
         '<path class="route" pathLength="100" d="M745 300 Q850 360 925 440 T1230 500" style="fill:none;stroke:' + RED + ';stroke-width:9;stroke-dasharray:100 100;stroke-dashoffset:100;stroke-linecap:round;opacity:0"/>' +
         '<text class="xx" x="1775" y="560" style="font-size:110px;font-weight:700;fill:' + RED + ';text-anchor:middle;opacity:0">✕</text>';
       const s = shell(host, api, 'li', sim, extra, kp('li-k1', 'สั่ง 80', 0, '') + kp('li-u', 'จานต่อชั่วโมง', 0, 'mute') + kp('li-k2', 'เตา 60', 0, 'red'));
-      Object.assign(this, s, { k1: q(host, '.li-k1'), u: q(host, '.li-u'), k2: q(host, '.li-k2'), po: q(host, '.p-ord'), ps: q(host, '.p-stv'), pm: q(host, '.p-more'), ring: q(host, '.ring'), route: q(host, '.route'), xx: q(host, '.xx') });
+      Object.assign(this, s, { k1: q(host, '.li-k1'), u: q(host, '.li-u'), k2: q(host, '.li-k2'), po: q(host, '.p-ord'), ps: q(host, '.p-stv'), ring: q(host, '.ring'), route: q(host, '.route'), xx: q(host, '.xx') });
       const V = s.L.V; this.k1.style.fontSize = (V ? 84 : 92) + 'px'; this.u.style.fontSize = (V ? 40 : 40) + 'px'; this.k2.style.fontSize = (V ? 84 : 92) + 'px';
       this.cam = keys([[0, 1100, 430, 0.8], [C.eighty - 0.4, 1100, 430, 0.8], [C.eighty + 0.3, 900, 400, 1.15], [C.sixty - 0.4, 900, 400, 1.15], [C.sixty + 0.3, 960, 440, 1.2], [C.every - 0.1, 960, 440, 1.2], [C.every + 0.6, 1060, 430, 0.85],
         [C.more - 0.3, 1060, 430, 0.85], [C.more + 0.5, 1620, 470, 0.95]]);
@@ -71,7 +71,6 @@
       put(this.po, 700, 228, 1, -2, t, C.eighty); put(this.ps, 1040, 286, 1, 2, t, C.sixty);
       this.ring.style.opacity = (seg(t, C.every, C.every + 0.3) * (0.6 + 0.4 * Math.sin(t * 8))).toFixed(2);
       const rp = eo(seg(t, C.every, C.here + 0.4)); this.route.style.opacity = seg(t, C.every, C.every + 0.1); this.route.style.strokeDashoffset = (100 * (1 - rp)).toFixed(1);
-      put(this.pm, 1775, 400, 1, 3, t, C.more + 0.2);
       this.xx.style.opacity = seg(t, C.no - 0.1, C.no + 0.2).toFixed(2);
     },
   };
@@ -115,9 +114,9 @@
       const sim = WD.runSim({ limit: { n0: 4, first: [-3.0, -2.2, -1.4, -0.6], max: 2, gap: 0.35, total: 14 }, origin: [G.TAKER + 58, 520], rate: () => 72, wash: { w0: 0, dw: 0.96 } });
       const arrow = (x1, y1, x2, y2, c) => '<path class="' + c + '" d="M' + x1 + ' ' + y1 + ' Q' + ((x1 + x2) / 2) + ' ' + (Math.min(y1, y2) - 70) + ' ' + x2 + ' ' + y2 + '" style="fill:none;stroke:' + YEL + ';stroke-width:12;stroke-linecap:round;stroke-dasharray:18 12;opacity:0"/>';
       const extra = '<ellipse class="halo" cx="925" cy="525" rx="285" ry="140" style="fill:none;stroke:' + YEL + ';stroke-width:12;opacity:0"/>' +
-        pin('p-gap', 'ว่างแล้วค่อยส่ง', 32, '#BFE5CC', INK) + pin('p-neck', 'คอขวด = เตา', 40, RED, '#fff');
+        pin('p-gap', 'ว่างแล้วค่อยส่ง', 32, '#BFE5CC', INK);
       const s = shell(host, api, 'pc', sim, extra, kp('pc-k1', 'TOC', 0, '') + kp('pc-k2', 'Theory of Constraints', 0, 'mute'));
-      Object.assign(this, s, { k1: q(host, '.pc-k1'), k2: q(host, '.pc-k2'), halo: q(host, '.halo'), pg: q(host, '.p-gap'), pn: q(host, '.p-neck') });
+      Object.assign(this, s, { k1: q(host, '.pc-k1'), k2: q(host, '.pc-k2'), halo: q(host, '.halo'), pg: q(host, '.p-gap') });
       this.k1.style.fontSize = (s.L.V ? 150 : 170) + 'px'; this.k2.style.fontSize = (s.L.V ? 50 : 52) + 'px';
       this.cam = keys([[0, 880, 440, 1.0], [C.all - 0.3, 880, 440, 1.0], [C.all + 0.5, 1000, 440, 0.85], [C.theory, 1000, 440, 0.85], [C.theory + 0.6, 935, 430, 1.1]]);
     },
@@ -126,7 +125,6 @@
       WD.update(this.W, t, { cam: WD.camAt(t, this.cam) });
       put(this.pg, G.TAKER, 408, 1, -2, t, C.rhythm);
       const h = seg(t, C.all, C.all + 0.4) * (0.7 + 0.3 * Math.sin(t * 7)); this.halo.style.opacity = h.toFixed(2);
-      put(this.pn, 935, 282, 1, 2, t, C.slow);
       CF.slam(this.k2, t, C.theory, at(L.tx, KROW(L, 0) + (L.V ? 190 : 210)), 0, 1.5);
       CF.slam(this.k1, t, C.toc, at(L.tx, KROW(L, 0) - 6), -2, 1.8);
     },
@@ -148,10 +146,10 @@
         }
       }
       const sim = this.sim = best ? best.sm : WD.runSim({ arr: arrEvery(-1.2, 0.9, 20), rate: (t) => (t < C.add + 0.5 ? 72 : 96), rack0: 6, wash: { w0: 0, dw: 1.5 }, dirty0: 5 });
-      const extra = pin('p-h4', 'เตาหัวที่ 4', 38, YEL, INK) + pin('p-out', 'หมด!', 56, RED, '#fff') + pin('p-new', 'คอขวดใหม่', 44, RED, '#fff') +
+      const extra = pin('p-h4', 'เตาหัวที่ 4', 38, YEL, INK) + pin('p-out', 'หมด!', 56, RED, '#fff') +
         '<ellipse class="ring" cx="120" cy="540" rx="150" ry="130" style="fill:none;stroke:' + RED + ';stroke-width:10;stroke-dasharray:22 14;opacity:0"/>';
       const s = shell(host, api, 'mv', sim, extra, kp('mv-k1', 'เตา 72', 0, '') + kp('mv-k2', 'จานสะอาด 0', 0, ''));
-      Object.assign(this, s, { k1: q(host, '.mv-k1'), k2: q(host, '.mv-k2'), p4: q(host, '.p-h4'), po: q(host, '.p-out'), pnw: q(host, '.p-new'), ring: q(host, '.ring') });
+      Object.assign(this, s, { k1: q(host, '.mv-k1'), k2: q(host, '.mv-k2'), p4: q(host, '.p-h4'), po: q(host, '.p-out'), ring: q(host, '.ring') });
       const V = s.L.V; this.k1.style.fontSize = (V ? 84 : 92) + 'px'; this.k2.style.fontSize = (V ? 66 : 70) + 'px';
       this.cam = keys([[0, 935, 440, 1.15], [C.add - 0.5, 935, 440, 1.15], [C.add + 0.2, 1010, 430, 1.45], [C.n96 - 0.5, 960, 440, 1.1], [C.but - 0.1, 960, 440, 1.1], [C.but + 0.9, 400, 480, 1.25],
         [C.neck - 0.1, 400, 480, 1.25], [C.neck + 0.8, 190, 470, 1.2]]);
@@ -167,12 +165,12 @@
       CF.pop(this.k2, t, C.but, undefined, at(L.tx, KROW(L, 0) + (L.V ? 110 : 120)), 1);
       put(this.p4, 1070, 392, 1, -3, t, C.add);
       put(this.po, 320, 336, 1, 4 * Math.sin(t * 10), t, C.empty - 0.1); this.po.style.opacity = (+this.po.style.opacity * (1 - seg(t, C.neck + 0.2, C.neck + 0.5))).toFixed(2);
-      put(this.pnw, 120, 348, 1, -3, t, C.neck + 0.3);
       this.ring.style.opacity = (seg(t, C.neck + 0.3, C.neck + 0.6) * (0.65 + 0.35 * Math.sin(t * 8))).toFixed(2);
     },
   };
 
   // =========================================================================================== 6 close (the whole loop, the owner, next: Eisenhower)
+  const OWN_X = -60;   // far left of the kitchen: the servers walk between the pass and the tables, so nobody crosses the owner
   CF.scenes.close = {
     init(host, api) {
       const L = LAY(api.W, api.H), V = L.V, T = CF.heard(api, 'close');
@@ -202,7 +200,7 @@
         '<p class="t mute cl-ai" style="font-size:' + (V ? 26 : 24) + 'px;font-weight:600">คลิปนี้ทำด้วยเครื่องมือ AI</p>');
       Object.assign(this, { L, W, trail: q(host, '.trail'), tr: q(host, '.tr'), qs: [q(host, '.q1'), q(host, '.q2'), q(host, '.q3')], own: q(host, '.own'), nts: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => q(host, '.nt' + i)), bk: q(host, '.bk'),
         vp: W.root, pd: q(host, '.cl-pd'), next: q(host, '.cl-next'), see: q(host, '.cl-see'), name: q(host, '.cl-name'), url: q(host, '.cl-url'), org: q(host, '.cl-org'), ai: q(host, '.cl-ai') });
-      this.ownerCam = { cx: 1795, cy: 430, z: 0.95 }; this.wide = { cx: 1030, cy: 430, z: 0.48 };
+      this.ownerCam = { cx: OWN_X + 90, cy: 430, z: 0.95 }; this.wide = { cx: 1030, cy: 430, z: 0.48 };
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V, wp = this.wp;
@@ -221,14 +219,14 @@
       this.trail.style.opacity = (0.7 * (1 - 0.65 * wk)).toFixed(2);
       WD.update(this.W, t, { cam: { cx: lerp(c1.cx, ow.cx, ok), cy: lerp(c1.cy, ow.cy, ok), z: lerp(c1.z, ow.z, ok) }, extraServers: 0 });
       const qp = [[960, 262], [120, 372], [320, 338]];
-      this.qs.forEach((el, i) => put(el, qp[i][0], qp[i][1], 1, 5 * Math.sin(t * 9 + i), t, C.pile + i * 0.4));
+      this.qs.forEach((el, i) => { put(el, qp[i][0], qp[i][1], 1, 5 * Math.sin(t * 9 + i), t, C.pile + i * 0.4); el.style.opacity = (+el.style.opacity * (1 - seg(t, C.owner - 0.3, C.owner + 0.1))).toFixed(2); });
       // the owner and the sticky notes that keep arriving
-      put(this.own, 1795, 640, 1.08, 0, t, C.owner); this.own.style.opacity = seg(t, C.owner, C.owner + 0.2).toFixed(2);
+      put(this.own, OWN_X, 640, 1.08, 0, t, C.owner); this.own.style.opacity = seg(t, C.owner, C.owner + 0.2).toFixed(2);
       this.nts.forEach((n, i) => {
         const t0 = C.owner + 0.35 + i * 0.3, u = eo(seg(t, t0, t0 + 0.45)), col = i % 3, row = Math.floor(i / 3), wob = Math.sin(t * 5 + i) * 3 * seg(t, C.over, C.over + 0.4);
-        n.setAttribute('transform', 'translate(' + (1795 + (col - 1) * 62 + wob) + ' ' + (lerp(150, 330 - row * 68, u)) + ') rotate(' + ((i * 37) % 21 - 10) + ')'); n.style.opacity = clamp01((t - t0) / 0.1).toFixed(2);
+        n.setAttribute('transform', 'translate(' + (OWN_X + (col - 1) * 62 + wob) + ' ' + (lerp(150, 330 - row * 68, u)) + ') rotate(' + ((i * 37) % 21 - 10) + ')'); n.style.opacity = clamp01((t - t0) / 0.1).toFixed(2);
       });
-      put(this.bk, 1725, 520, 1.1, -6, t, C.next - 1.0);
+      put(this.bk, OWN_X + 62, 520, 1.1, -6, t, C.next - 1.0);
       // hand over to the end card at "ตอนหน้า"
       const out = seg(t, C.next - 0.1, C.next + 0.35);
       this.vp.style.opacity = (1 - out).toFixed(2); this.W.root.parentNode.querySelector('.cl-tape').style.opacity = 1;
