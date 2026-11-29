@@ -115,6 +115,25 @@
     },
     "briefHash": "3a37562a57b2"
   },
+  "gap-analysis": {
+    "lang": "th",
+    "desktop": {
+      "title": "Gap Analysis: ลูกค้ามารับเกือบครบ แล้วโต๊ะหกรออะไร?",
+      "durationSec": 136,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/gap-analysis.webm"
+      },
+      "poster": "videos/gap-analysis.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "5927244a730c"
+  },
   "eisenhower-matrix": {
     "lang": "th",
     "desktop": {
