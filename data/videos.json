@@ -434,6 +434,35 @@
     },
     "briefHash": "0a17f74ecb94"
   },
+  "scenario-planning": {
+    "lang": "th",
+    "desktop": {
+      "title": "Scenario Planning: ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?",
+      "durationSec": 173,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/scenario-planning.webm"
+      },
+      "poster": "videos/scenario-planning.webp"
+    },
+    "mobile": {
+      "title": "Scenario Planning: ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?",
+      "durationSec": 173,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/scenario-planning-mobile.webm"
+      },
+      "poster": "videos/scenario-planning-mobile.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "fbf27911b690"
+  },
   "ansoff-matrix": {
     "lang": "th",
     "desktop": {
