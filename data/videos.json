@@ -260,6 +260,25 @@
     },
     "briefHash": "561a203a66e6"
   },
+  "second-order-thinking": {
+    "lang": "th",
+    "desktop": {
+      "title": "Second-Order Thinking: ยี่สิบชุด รับไหวไหม?",
+      "durationSec": 132,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/second-order-thinking.webm"
+      },
+      "poster": "videos/second-order-thinking.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "c12c67a11a05"
+  },
   "reversible-vs-irreversible": {
     "lang": "th",
     "desktop": {
