@@ -549,5 +549,24 @@
       "ai": true
     },
     "briefHash": "47aa0be5e691"
+  },
+  "goodharts-law": {
+    "lang": "th",
+    "desktop": {
+      "title": "Goodhart's Law: เจ็ดนาทีหายไปไหน?",
+      "durationSec": 134,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/goodharts-law.webm"
+      },
+      "poster": "videos/goodharts-law.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "5e6b9d07b594"
   }
 }
