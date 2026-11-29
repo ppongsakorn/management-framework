@@ -10,3 +10,6 @@ Numbers in the script (all hypothetical, labelled in the clips): EP21 one new or
 - [x] scripts from ContentWriter's v1 and scaffolds; narration regenerated
 - [x] scenes.js, sfx cues, web.json rewritten for the new script
 - [ ] Whisper pick (running), layout stills, render, finish, covers, previews, dev PRs one per episode, live check, reports one episode at a time
+
+## EP24 (added 2026-11-29 14:0x, request from ContentWriter, script file EP24-second-order-thinking-production-v1.md)
+Read the whole file (scenes 1-6 and the web text). Second-Order Thinking, 6 scenes word for word, plan 2:16. Twenty sets is only the number asked about; seventeen is a count interrupted in a what-if; the meeting time (12:30) is not shown (it belongs to EP25); ends before the answer; closing card names Backcasting. Same branch feature/clips-ep21-23, folder clips/second-order-thinking. Status: narration generated; scenes, cues and web.json written; Whisper, render and dev pending.
