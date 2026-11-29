@@ -562,6 +562,16 @@
       },
       "poster": "videos/goodharts-law.webp"
     },
+    "mobile": {
+      "title": "Goodhart's Law: เจ็ดนาทีหายไปไหน?",
+      "durationSec": 134,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/goodharts-law-mobile.webm"
+      },
+      "poster": "videos/goodharts-law-mobile.webp"
+    },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
       "date": "2026-11-29",
