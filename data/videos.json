@@ -61,7 +61,7 @@
     "lang": "th",
     "desktop": {
       "title": "SWOT: ร้านแรกขายดี เปิดร้านที่สองแล้วจะรวยขึ้นจริงเหรอ?",
-      "durationSec": 223,
+      "durationSec": 226,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -71,7 +71,7 @@
     },
     "mobile": {
       "title": "SWOT: ร้านแรกขายดี เปิดร้านที่สองแล้วจะรวยขึ้นจริงเหรอ?",
-      "durationSec": 223,
+      "durationSec": 226,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -81,10 +81,10 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "ai": true
     },
-    "briefHash": "a145ae4d7e6a"
+    "briefHash": "b42138721ff6"
   },
   "porters-5-forces": {
     "lang": "th",
@@ -287,7 +287,7 @@
       "date": "2026-11-29",
       "ai": true
     },
-    "briefHash": "c12c67a11a05"
+    "briefHash": "fce78a36d377"
   },
   "reversible-vs-irreversible": {
     "lang": "th",
@@ -316,7 +316,7 @@
       "date": "2026-11-29",
       "ai": true
     },
-    "briefHash": "e5a221a582ae"
+    "briefHash": "dc31ed10d44e"
   },
   "cost-of-delay": {
     "lang": "th",
@@ -496,7 +496,7 @@
     "lang": "th",
     "desktop": {
       "title": "Theory of Constraints: จ้างคนเพิ่ม ทำไมอาหารออกเท่าเดิม?",
-      "durationSec": 125,
+      "durationSec": 129,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -506,7 +506,7 @@
     },
     "mobile": {
       "title": "Theory of Constraints: จ้างคนเพิ่ม ทำไมอาหารออกเท่าเดิม?",
-      "durationSec": 125,
+      "durationSec": 129,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -516,16 +516,16 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "ai": true
     },
-    "briefHash": "379ab9edb89b"
+    "briefHash": "4dbc2d29e51e"
   },
   "pdca": {
     "lang": "th",
     "desktop": {
-      "title": "PDCA: ทำให้ร้านไม่เจ๊ง วนวงล้อสี่ขั้น",
-      "durationSec": 68,
+      "title": "PDCA: ลดเวลารอจาก 40 เหลือ 32 นาที แล้วลองอะไรต่อ?",
+      "durationSec": 75,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -534,8 +534,8 @@
       "poster": "videos/pdca.webp"
     },
     "mobile": {
-      "title": "PDCA: ทำให้ร้านไม่เจ๊ง วนวงล้อสี่ขั้น",
-      "durationSec": 68,
+      "title": "PDCA: ลดเวลารอจาก 40 เหลือ 32 นาที แล้วลองอะไรต่อ?",
+      "durationSec": 75,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -545,7 +545,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-24",
+      "date": "2026-11-29",
       "ai": true
     },
     "briefHash": "aaceb83e4a91"
@@ -635,7 +635,7 @@
       "date": "2026-11-29",
       "ai": true
     },
-    "briefHash": "10aca8b26d5e"
+    "briefHash": "f4ea052969d0"
   },
   "feedback-loop": {
     "lang": "th",
