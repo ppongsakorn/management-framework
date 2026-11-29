@@ -19,3 +19,6 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 
 ## EP21 (owner: CodeClip.1 = this agent) 2026-11-29
 Worktree repo/clips-cc1, branch feature/prod-ep21-24-cc1 (from checkpoint 7ffa0e7). EP21 built, layout-checked (fixed a class collision in the rows scene and spacing in the name scene), rendered, finished: 135.2 s, 16:9 and 9:16 WebM 5.6/5.0 MB, -14.6 LUFS, cover at 84 s, previews in Shared/EP21-26/EP21. Next: site branch from dev, dev PR, live check, report.
+
+## EP22 integrated by CodeClip.1 2026-11-29
+Files from CodeClip.2 (Shared/EP22-23-cc2/EP22, scenes.js fix cherry-picked from 973700d): 130.4 s, -14.8 LUFS, release files stored here. Site PR to dev follows.
