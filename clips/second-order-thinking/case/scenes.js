@@ -53,7 +53,7 @@
       CF.pop(this.tape, t, 0.02, undefined, at(L.tx - 120, L.tapeY), -3);
       CF.slam(this.qq, t, 0.0, V ? mid(540, 480) : mid(960, 330), -2, 1.6);
       CF.pop(this.c, t, 0.5, undefined, V ? mid(540, 700) : mid(620, 580), -1);
-      CF.pop(this.h, t, C.stop - 0.6, undefined, V ? mid(900, 800) : mid(1500, 600), 0);
+      CF.pop(this.h, t, C.stop - 0.6, undefined, V ? mid(990, 780) : mid(1500, 600), 0);
       CF.pop(this.t, t, C.stop - 0.4, undefined, V ? mid(540, 900) : mid(620, 770), 2);
       CF.pop(this.p, t, C.card - 0.5, undefined, V ? mid(540, 1060) : mid(1400, 770), -1);
       CF.slam(this.s, t, C.who - 0.5, V ? mid(540, 1280) : mid(960, 950), -2, 1.5);
@@ -165,7 +165,7 @@
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V, out = C.see - 0.3;
-      CF.slam(this.h, t, C.name - 0.3, out, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
+      slamO(this.h, t, C.name - 0.3, out, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
       CF.pop(this.t, t, C.name + 0.3, out, V ? at(L.tx, 560) : at(L.tx, 520));
       CF.pop(this.c, t, C.chain - 0.4, out, V ? mid(540, 760) : mid(620, 700), -1);
       CF.pop(this.r, t, C.reg - 0.7, out, V ? mid(540, 920) : mid(620, 830), 1);
