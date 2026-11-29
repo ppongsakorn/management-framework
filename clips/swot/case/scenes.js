@@ -214,12 +214,12 @@
   CF.scenes.check = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'check');
-      this.C = { p: T('พาเรโต้'), q: [T('ต้องการจริง'), T('หัวหน้าทีม'), T('คุ้มความเสี่ยง', 'รายได้')], kb: T('คัมบัง'), all: T('ใช้ร่วมกัน', 'เครื่องมือ') };
-      const Q = ['ลูกค้าย่านใหม่ ต้องการจริงแค่ไหน?', 'สร้างหัวหน้าทีมเพิ่มได้ทันไหม?', 'รายได้คุ้มต้นทุนและความเสี่ยงไหม?'];
-      host.insertAdjacentHTML('beforeend', '<p class="pill cx-p" style="font-size:' + (V ? 36 : 38) + 'px">Pareto: เลือก 3 เรื่องที่กระทบแผนที่สุด</p>' +
-        Q.map((s, i) => '<div class="card cx-' + i + '" style="width:' + (V ? 900 : 900) + 'px;padding:14px 26px 18px;display:flex;gap:18px;align-items:center"><p style="font-weight:700;font-size:' + (V ? 56 : 60) + 'px;color:var(--main)">' + (i + 1) + '</p><p style="font-weight:700;font-size:' + (V ? 38 : 42) + 'px">' + s + '</p></div>').join('') +
+      this.C = { p: T('ก่อนเซ็นสัญญา', 'เซ็นสัญญา'), q: [T('อยากสั่งจริง', 'สั่งจริง'), T('ฝึกหัวหน้าทีม', 'หัวหน้าทีม'), T('คุ้มต้นทุน', 'ความเสี่ยง')], kb: T('คัมบัง'), all: T('ใช้ร่วมกัน', 'เครื่องมือ') };
+      const Q = ['ลูกค้าย่านใหม่อยากสั่งจริงแค่ไหน?', 'ร้านจะฝึกหัวหน้าทีมเพิ่มได้ทันไหม?', 'รายได้จะคุ้มต้นทุนกับความเสี่ยงหรือเปล่า?'];
+      host.insertAdjacentHTML('beforeend', '<p class="pill cx-p" style="font-size:' + (V ? 36 : 38) + 'px">ก่อนเซ็นสัญญา · เลือก 3 เรื่องที่ต้องหาคำตอบ</p>' +
+        Q.map((s, i) => '<div class="card cx-' + i + '" style="width:' + (V ? 900 : 900) + 'px;padding:14px 26px 18px;display:flex;gap:18px;align-items:center"><p style="font-weight:700;font-size:' + (V ? 56 : 60) + 'px;color:var(--main)">' + '?' + '</p><p style="font-weight:700;font-size:' + (V ? 38 : 42) + 'px">' + s + '</p></div>').join('') +
         '<p class="pill cx-kb" style="font-size:' + (V ? 34 : 36) + 'px;background:var(--p)">→ ขึ้นกระดานคัมบัง · ตั้งผลลัพธ์ให้ชัด</p>' +
-        '<p class="sticker cx-all" style="font-size:' + (V ? 36 : 42) + 'px">Pareto · Kanban · OKR · SWOT ใช้ร่วมกัน!</p>');
+        '<p class="sticker cx-all" style="font-size:' + (V ? 36 : 42) + 'px">Kanban · OKR · SWOT ใช้ร่วมกัน!</p>');
       Object.assign(this, { p: q(host, '.cx-p'), qs: [0, 1, 2].map((i) => q(host, '.cx-' + i)), kb: q(host, '.cx-kb'), all: q(host, '.cx-all') });
     },
     render(t) {
