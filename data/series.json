@@ -20,12 +20,8 @@
     "weighted-decision-matrix",
     "pre-mortem",
     "gap-analysis",
-    "reversible-vs-irreversible"
+    "reversible-vs-irreversible",
+    "goodharts-law"
   ],
-  "next": [
-    {
-      "slug": "goodharts-law",
-      "teaser": "เลขบนจอสวยขึ้น แต่คนยังรอเท่าเดิม?"
-    }
-  ]
+  "next": []
 }
