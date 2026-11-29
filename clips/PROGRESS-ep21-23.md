@@ -28,3 +28,5 @@ Files from CodeClip.2 (Shared/EP22-23-cc2/EP23, scenes.js fixes cherry-picked fr
 
 ## EP24 (owner CodeClip.1) 2026-11-29
 Whisper finished (CER 0-5%), layout fixed (closing heading arg order, hand position), rendered: 131.8 s, WebM 5.4/5.1 MB, -14.3 LUFS, cover at 12.5 s, previews in Shared/EP21-26/EP24. Site PR to dev next.
+
+## Status 2026-11-29 (CodeClip.1 integrator): EP21 PR #100 (477674f), EP22 #101 (cf9487d), EP23 #102 (4a797b0), EP24 #103 (cbb3521) all merged into dev with merge commits, live checks passed on dev, previews sent to ContentWriter one by one. Nothing on prd. EP25-26 (CodeClip.3) not yet received.
