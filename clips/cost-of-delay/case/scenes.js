@@ -84,7 +84,7 @@
       this.C = { easy: T('แบบง่าย ๆ'), six: T('ลูกค้าหกคน'), two: T('คนละสองนาที'), twelve: T('สิบสองนาที'), five: T('ห้ามื้อ'), sixty: T('หกสิบนาที'), guess: T('คาดไว้'), test: T('วัดจริง') };
       host.insertAdjacentHTML('beforeend', '<p class="pill gu-n" style="font-size:36px">ทางที่ 1 · ย้ายบัตรพร้อมเสิร์ฟ (ถ้า…)</p>' +
         ['6 คน × 2 นาที = 12 นาที-ลูกค้า ต่อมื้อ', '× 5 มื้อ = 60 นาที-ลูกค้า'].map((s, i) => '<p class="sticker gu-r' + i + '" style="font-size:' + (V ? 34 : 46) + 'px;white-space:normal;width:' + (V ? 880 : 1300) + 'px;text-align:center">' + s + '</p>').join('') +
-        '<p class="stamp gu-s" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center">ประมาณการหากคิวใกล้เคียงเดิม · ยังไม่ใช่ผลทดลอง · ต้องลองแล้ววัดจริง</p>');
+        '<p class="stamp gu-s" style="font-size:' + (V ? 34 : 44) + 'px;white-space:normal;width:' + (V ? 900 : 1300) + 'px;text-align:center;padding-top:16px;line-height:1.25">ประมาณการหากคิวใกล้เคียงเดิม · ยังไม่ใช่ผลทดลอง · ต้องลองแล้ววัดจริง</p>');
       Object.assign(this, { n: q(host, '.gu-n'), rs: [0, 1].map((i) => q(host, '.gu-r' + i)), s: q(host, '.gu-s') });
     },
     render(t) {
