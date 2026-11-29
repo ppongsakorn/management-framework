@@ -115,11 +115,11 @@
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'rows');
       this.C = { cards: T('เรียงตรงหน้า', 'เอาบัตรมาเรียง'), work: T('หกนาที', 'ลงมือ'), wait: T('เก้านาที', 'ยืนรอ'), first: T('ทำไมใช้เวลา', 'นึกว่า'), who: T('ชวนใครมาคุย', 'เดินตามจริง') };
       host.insertAdjacentHTML('beforeend', '<p class="pill rw-n" style="font-size:36px">มื้อถัดมา · ออเดอร์ใหม่ (ไม่ใช่บัตรโต๊ะ 6)</p>' + barHtml('rw', V, V ? 920 : 1700) +
-        card('rw-a', V ? 880 : 760, '#BFE5CC', '<p style="font-weight:700;font-size:' + (V ? 32 : 40) + 'px">🧑‍🍳 มีคนลงมือ: 1 + 4 + 1 = 6 นาที</p>') +
-        card('rw-b', V ? 880 : 760, '#F7C6BD', '<p style="font-weight:700;font-size:' + (V ? 32 : 40) + 'px">⏳ รอ: ลูกค้ายืนรอ 4 + บัตรรอครัว 2 + อาหารรอคนเสิร์ฟ 3 = 9 นาที</p>') +
+        card('rw-wk', V ? 880 : 760, '#BFE5CC', '<p style="font-weight:700;font-size:' + (V ? 32 : 40) + 'px">🧑‍🍳 มีคนลงมือ: 1 + 4 + 1 = 6 นาที</p>') +
+        card('rw-wt', V ? 880 : 760, '#F7C6BD', '<p style="font-weight:700;font-size:' + (V ? 32 : 40) + 'px">⏳ รอ: ลูกค้ายืนรอ 4 + บัตรรอครัว 2 + อาหารรอคนเสิร์ฟ 3 = 9 นาที</p>') +
         '<p class="stamp rw-t" style="font-size:' + (V ? 36 : 46) + 'px">เวลาทำงาน 6 · เวลารอ 9 = 15 นาที</p>' +
         '<p class="note rw-q" style="font-size:' + (V ? 30 : 36) + 'px;white-space:normal;width:' + (V ? 860 : 1200) + 'px;text-align:center">ไม่ใช่แค่ถามครัวว่าทำไมใช้ 15 นาที… แต่ควรชวนใครมาคุย?</p>');
-      Object.assign(this, { n: q(host, '.rw-n'), E: barEls(host, 'rw'), a: q(host, '.rw-a'), b: q(host, '.rw-b'), t: q(host, '.rw-t'), q: q(host, '.rw-q') });
+      Object.assign(this, { n: q(host, '.rw-n'), E: barEls(host, 'rw'), a: q(host, '.rw-wk'), b: q(host, '.rw-wt'), t: q(host, '.rw-t'), q: q(host, '.rw-q') });
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V;
@@ -148,9 +148,9 @@
       const L = this.L, C = this.C, V = L.V;
       CF.slam(this.h, t, C.name - 0.2, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
       CF.pop(this.t, t, C.name + 0.6, undefined, V ? at(L.tx, 620) : at(L.tx, 520));
-      CF.pop(this.a, t, C.one - 0.4, undefined, V ? mid(540, 800) : mid(560, 700), -1);
-      CF.slam(this.l, t, C.line - 0.5, V ? mid(540, 960) : mid(1300, 700), -2, 1.5);
-      CF.pop(this.q, t, C.three - 0.6, undefined, V ? mid(540, 1170) : mid(960, 900), 1);
+      CF.pop(this.a, t, C.one - 0.4, undefined, V ? mid(540, 800) : mid(620, 650), -1);
+      CF.slam(this.l, t, C.line - 0.5, V ? mid(540, 960) : mid(1000, 770), -2, 1.5);
+      CF.pop(this.q, t, C.three - 0.6, undefined, V ? mid(540, 1170) : mid(960, 940), 1);
     },
   };
 
