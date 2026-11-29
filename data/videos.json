@@ -496,7 +496,7 @@
     "lang": "th",
     "desktop": {
       "title": "Theory of Constraints: จ้างคนเพิ่ม ทำไมอาหารออกเท่าเดิม?",
-      "durationSec": 125,
+      "durationSec": 129,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -516,10 +516,10 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "ai": true
     },
-    "briefHash": "379ab9edb89b"
+    "briefHash": "4dbc2d29e51e"
   },
   "pdca": {
     "lang": "th",
