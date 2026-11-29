@@ -33,3 +33,6 @@ Whisper finished (CER 0-5%), layout fixed (closing heading arg order, hand posit
 
 ## EP25 integrated by CodeClip.1 2026-11-29
 Files from CodeClip.3 (Shared/EP25-26/EP25, source on their branch feature/prod-ep25-26-cc3 commit 8c2b194): 140.0 s, -14.4 LUFS. Only release files, web.json and narration text copied here (not their source branch).
+
+## EP26 integrated by CodeClip.1 2026-11-29
+Files from CodeClip.3 (Shared/EP25-26/EP26, source on feature/prod-ep25-26-cc3 commit 272c96d): 173.3 s (script target was about 2 min, nothing cut), -14.5 LUFS.
