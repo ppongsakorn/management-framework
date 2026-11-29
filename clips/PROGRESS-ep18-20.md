@@ -6,3 +6,5 @@ Text kept as written except: "เจ้าของ" already "เจ้าขอ
 
 ## Status
 - [x] scripts (clips/<slug>/case/trimmed.txt) and scaffolds
+- [x] narration takes (ElevenLabs eleven_v4, voice Mind, 2 per scene), scenes.js for all three, sfx cues, web.json (example cards + diagrams)
+- [ ] Whisper pick (running), layout stills, render, finish, covers, previews
