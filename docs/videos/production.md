@@ -255,7 +255,7 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 10 | Situational Leadership | 3:14 | 2026-11-28 | #65 |
 | 11 | Kanban | 3:07 | 2026-11-28 | #70 |
 | 12 | OKR | 3:53 | 2026-11-28 | #75 |
-| 13 | SWOT | 3:43 | 2026-11-28 | #84 |
+| 13 | SWOT | 3:46 (แก้ฉากก่อนจบ 2026-11-29) | 2026-11-28 | #84 |
 | 14 | Porter's 5 Forces | 3:03 | 2026-11-28 | #84 |
 | 15 | Ansoff Matrix | 2:04 | 2026-11-28 | PR ของ `feature/clip-ep15` (dev) |
 | 16 | Weighted Decision Matrix | 2:17 | 2026-11-28 | PR ของ `feature/clip-ep16-17` (dev) |
