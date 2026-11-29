@@ -156,6 +156,16 @@
       },
       "poster": "videos/value-stream-mapping.webp"
     },
+    "mobile": {
+      "title": "Value Stream Mapping: แปดนาทีนั้น อาหารอยู่ไหน?",
+      "durationSec": 135,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/value-stream-mapping-mobile.webm"
+      },
+      "poster": "videos/value-stream-mapping-mobile.webp"
+    },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
       "date": "2026-11-29",
