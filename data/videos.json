@@ -534,8 +534,8 @@
       "poster": "videos/pdca.webp"
     },
     "mobile": {
-      "title": "PDCA: ทำให้ร้านไม่เจ๊ง วนวงล้อสี่ขั้น",
-      "durationSec": 68,
+      "title": "PDCA: ลดเวลารอจาก 40 เหลือ 32 นาที แล้วลองอะไรต่อ?",
+      "durationSec": 75,
       "aspect": "9:16",
       "source": {
         "kind": "file",
