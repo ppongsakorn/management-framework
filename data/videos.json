@@ -649,6 +649,16 @@
       },
       "poster": "videos/feedback-loop.webp"
     },
+    "mobile": {
+      "title": "Feedback Loop: เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?",
+      "durationSec": 167,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/feedback-loop-mobile.webm"
+      },
+      "poster": "videos/feedback-loop-mobile.webp"
+    },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
       "date": "2026-11-29",
