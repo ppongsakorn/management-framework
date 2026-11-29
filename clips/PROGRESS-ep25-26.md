@@ -4,8 +4,13 @@ Owner: CodeClip.3. Scope from ContentWriter (EP25-26-production-v1.md, word for 
 
 ## Log
 - 2026-11-29 14:3x scaffold of both episodes from the EP24 pattern; trimmed.txt = the "พากย์" lines word for word (one audio tag per scene). Narration: 2 takes (a, b) per scene generated with the shared voice (Mind, eleven_v4). Take lengths: EP25 about 2:15 of voice, EP26 about 2:50 of voice (script text is long, so EP26 is above the 2 min target; nothing cut because the text is word for word).
-- Whisper pick running in background (pick.py, EP25 then EP26, one at a time because another pick is running for EP24).
+- Whisper pick running in background (pick.py, EP25 then EP26, one at a time because another pick is running for EP24). Machine load was 20–60 while it ran; EP25 pick took about 31 min.
+
+- 2026-11-29 15:1x EP25 done on the machine: scenes.js, sfx cues (40 effects, all cue words found; Whisper writes times as digits, so cues carry digit forms such as `เที่ยง25`), web.json, both sizes rendered and finished. Desktop 1920x1080 and mobile 1080x1920, 140.0 s each, -14.4 LUFS, WebM 5.86 MB / 5.42 MB, covers from second 13.0 (on-screen text "ประชุม 12:30 ต้องออกกี่โมง?"). Layout stills checked by eye, no overlaps reported by the renderer. Not checked: the owner has not listened to the take that says "เข็มทิศ… กรอบ… ความคิด…".
+- Whisper pick for EP26 running.
 
 ## Status
-- [x] scaffold, narration takes
-- [ ] Whisper pick  [ ] scenes.js, sfx cues, web.json  [ ] build, layout stills, render both sizes, finish, cover  [ ] hand over to CodeClip.1 and ContentWriter (one episode at a time)
+- [x] EP25: scaffold, narration, Whisper, scenes, cues, web.json, build, stills, render both sizes, finish, cover
+- [ ] EP25 handed to CodeClip.1 and ContentWriter (Shared/EP25-26/EP25)
+- [x] EP26: scaffold, narration takes, scenes, cues, web.json
+- [ ] EP26: Whisper pick, build, stills, render both sizes, finish, cover, hand over

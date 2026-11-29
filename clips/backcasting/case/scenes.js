@@ -60,7 +60,7 @@
       this.w.style.opacity = seg(t, Math.max(0.9, C.pen), Math.max(1.4, C.pen + 0.5)).toFixed(2);
       const pw = seg(t, Math.max(0.9, C.pen), Math.max(1.4, C.pen + 0.5));
       const mv = seg(t, C.pen + 0.6, C.pen + 1.1);
-      CF.pop(this.pen, t, Math.max(0.8, C.pen - 0.1), undefined, V ? at(600 - 160 * mv, 1000 + 40 * mv) : at(1620 - 640 * mv, 650 + 30 * mv), 12);
+      CF.pop(this.pen, t, Math.max(0.8, C.pen - 0.1), undefined, V ? at(600 - 160 * mv, 1000 + 40 * mv) : at(1620 - 330 * mv, 650 + 30 * mv), 12);
       CF.pop(this.n, t, C.wait - 0.4, undefined, V ? mid(540, 1270) : mid(960, 930), 1);
     },
   };
@@ -69,7 +69,7 @@
   CF.scenes.ask = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'ask');
-      this.C = { call: T('โทรกลับ'), when: T('อยากให้ครบที่ห้อง', 'อยากให้ครบ'), r25: T('เที่ยงยี่สิบห้า', 'ยี่สิบห้า'), lift: T('ขึ้นลิฟต์', 'ลิฟต์'), ten: T('เผื่อไว้สิบนาที', 'สิบนาที'), side: T('จดไว้ข้างกัน', 'จดไว้'), r15: T('ภายในเที่ยงสิบห้า', 'เที่ยงสิบห้า') };
+      this.C = { call: T('โทรกลับ'), when: T('อยากให้ครบที่ห้อง', 'อยากให้ครบ'), r25: T('เที่ยง25', 'เที่ยงยี่สิบห้า', 'ยี่สิบห้า'), lift: T('ขึ้นลิฟต์', 'ลิฟต์'), ten: T('ไว้10', 'เผื่อไว้สิบนาที', 'สิบนาที'), side: T('จดไว้ข้างกัน', 'จดไว้'), r15: T('เที่ยง15', 'ภายในเที่ยงสิบห้า', 'เที่ยงสิบห้า') };
       const w = V ? 700 : 520;
       host.insertAdjacentHTML('beforeend', '<p class="pill as-n" style="font-size:36px">โทรถามคนที่ต้องถือกล่อง</p>' +
         card('as-q', V ? 880 : 780, '#E3EEFB', small('📞 เจ้าของร้านถาม') + big('อยากให้ครบที่ห้องกี่โมง?', V, 34, 40)) +
@@ -85,13 +85,13 @@
       CF.pop(this.q, t, C.when - 0.5, undefined, V ? mid(540, 560) : mid(520, 440), -1);
       CF.pop(this.a, t, C.r25 - 0.7, undefined, V ? mid(540, 790) : mid(1400, 440), 1);
       // drawn from the right: 12:30 first, then 12:25, then 12:15
-      const P = V ? [[540, 1010], [540, 1230], [540, 1450]] : [[1560, 830], [960, 830], [360, 830]];
+      const P = V ? [[540, 1020], [540, 1255], [540, 1490]] : [[1560, 830], [960, 830], [360, 830]];
       CF.pop(this.t3, t, C.lift - 0.4, undefined, mid(P[0][0], P[0][1]), 1);
-      CF.pop(this.a2, t, C.ten - 0.3, undefined, V ? mid(540, 1120, ' rotate(90deg)') : mid(1260, 830), 0);
+      CF.pop(this.a2, t, C.ten - 0.3, undefined, V ? mid(540, 1137, ' rotate(90deg)') : mid(1260, 830), 0);
       CF.pop(this.t2, t, C.ten - 0.2, undefined, mid(P[1][0], P[1][1]), -1);
-      CF.pop(this.a1, t, C.r15 - 0.5, undefined, V ? mid(540, 1340, ' rotate(90deg)') : mid(660, 830), 0);
+      CF.pop(this.a1, t, C.r15 - 0.5, undefined, V ? mid(540, 1372, ' rotate(90deg)') : mid(660, 830), 0);
       CF.pop(this.t1, t, C.r15 - 0.4, undefined, mid(P[2][0], P[2][1]), 1);
-      CF.pop(this.p, t, C.ten - 0.1, undefined, V ? mid(760, 1120) : mid(1110, 960), -3);
+      CF.pop(this.p, t, C.ten - 0.1, undefined, V ? mid(780, 1137) : mid(1110, 960), -3);
     },
   };
 
@@ -99,7 +99,7 @@
   CF.scenes.gap = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'gap');
-      this.C = { help: T('ออฟฟิศมีคนช่วย', 'คนช่วยถือ'), ten: T('รอบละสิบชุด', 'สิบชุด'), r1: T('สิบเอ็ดโมงห้าสิบ'), r2: T('รอบสองเขาวง', 'เที่ยงสิบห้า'), ask: T('เริ่มตรวจกล่องสุดท้ายกี่โมง', 'ตรวจกล่องสุดท้าย'), shake: T('ส่ายหน้า'), few: T('ทีละสองสามกล่อง'), never: T('ยังไม่เคยจับเวลา', 'ไม่เคยจับเวลา') };
+      this.C = { help: T('ออฟฟิศมีคนช่วย', 'คนช่วยถือ'), ten: T('รอบละสิบชุด', 'สิบชุด'), r1: T('11โมง50', 'สิบเอ็ดโมงห้าสิบ'), r2: T('รอบ2เข', 'รอบสองเขาวง', 'เที่ยงสิบห้า'), ask: T('เริ่มตรวจกล่องสุดท้ายกี่โมง', 'ตรวจกล่องสุดท้าย'), shake: T('สายหน้า', 'ส่ายหน้า'), few: T('ทีละสองสามกล่อง'), never: T('ยังไม่เคยจับเวลา', 'ไม่เคยจับเวลา') };
       const row = (a, b) => '<p style="font-weight:700;font-size:' + (V ? 34 : 40) + 'px;line-height:1.5"><span style="color:var(--main)">' + a + '</span> ' + b + '</p>';
       host.insertAdjacentHTML('beforeend', '<p class="pill ga-n" style="font-size:36px">ร่างนัดรับ 10 + 10 ชุด</p>' +
         card('ga-a', V ? 880 : 760, '#FFF4E3', small('📝 รอบแรก') + row('11:50', 'นัดรับ · 10 ชุด')) +
@@ -122,7 +122,7 @@
   CF.scenes.drill = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'drill');
-      this.C = { rows: T('เรียงกล่องเปล่า', 'กล่องเปล่า'), list: T('ถือรายการ'), count: T('นับซ้ำ'), r1: T('รอบแรก'), four: T('สี่นาที'), five: T('ห้านาที'), note: T('จดทั้งสองค่า', 'จดทั้งสอง'), wait: T('เราเพิ่งวัด'), start: T('นาฬิกาเรายังเริ่มไม่ได้', 'นาฬิกา') };
+      this.C = { rows: T('เรียงกล่องเปล่า', 'กล่องเปล่า'), list: T('ถือรายการ'), count: T('นับซ้ำ'), r1: T('รอบแรก'), four: T('ได้4นาที', 'สี่นาที'), five: T('รอบ25นาที', 'ห้านาที'), note: T('จดทั้งสองค่า', 'จดทั้งสอง'), wait: T('เราเพิ่งวัด'), start: T('นาฬิกาเรายังเริ่มไม่ได้', 'นาฬิกา') };
       const boxes = '<p style="font-size:' + (V ? 50 : 56) + 'px;letter-spacing:4px;line-height:1.35;text-align:center">📦📦📦📦📦📦📦📦📦📦<br>📦📦📦📦📦📦📦📦📦📦</p>';
       const res = (cls, a, b, bg) => card(cls, V ? 420 : 500, bg, small(a) + '<p style="font-weight:700;font-size:' + (V ? 84 : 100) + 'px;line-height:1.05;color:var(--main)">' + b + '<span style="font-size:' + (V ? 40 : 46) + 'px;color:var(--ink)"> นาที</span></p>');
       host.insertAdjacentHTML('beforeend', '<p class="pill dr-n" style="font-size:36px">ซ้อมตรวจและส่งมอบ · 10 กล่องต่อรอบ</p>' +
@@ -145,7 +145,7 @@
   CF.scenes.trace = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'trace');
-      this.C = { five: T('เอาห้านาที', 'ห้านาที'), two: T('เผื่ออีกสองนาที', 'สองนาที'), back: T('ไล่กลับ'), r2: T('ก่อนเที่ยงแปด', 'เที่ยงแปด'), r1: T('ส่วนรอบแรก', 'รอบแรก'), r143: T('สิบเอ็ดโมงสี่สิบสาม', 'สี่สิบสาม'), open: T('เปิดตารางวันศุกร์', 'ตารางวันศุกร์'), names: T('ขีดชื่อ') };
+      this.C = { five: T('เอา5นาที', 'เอาห้านาที', 'ห้านาที'), two: T('อีก2นาที', 'เผื่ออีกสองนาที', 'สองนาที'), back: T('ไล่กลับ'), r2: T('เที่ยง8', 'ก่อนเที่ยงแปด', 'เที่ยงแปด'), r1: T('ส่วนรอบแรก', 'รอบแรก'), r143: T('11โมง43', 'สิบเอ็ดโมงสี่สิบสาม', 'สี่สิบสาม'), open: T('เปิดตารางวันศุกร์', 'ตารางวันศุกร์'), names: T('ขีดชื่อ') };
       const rowc = (cls, a, b, c, d) => card(cls, V ? 900 : 1100, '#fff', small(a) + '<p style="font-weight:700;font-size:' + (V ? 40 : 56) + 'px;line-height:1.25">กล่องพร้อม <span style="color:var(--main)">' + b + '</span> → ออก <span style="color:var(--main)">' + c + '</span></p>');
       host.insertAdjacentHTML('beforeend', '<p class="pill tc-n" style="font-size:36px">ไล่เวลากลับจากที่ต้องออก</p>' +
         '<p class="sticker tc-f" style="font-size:' + (V ? 40 : 56) + 'px">ตรวจ 5 + เผื่อ 2 = 7 นาที</p>' +
@@ -167,7 +167,7 @@
   CF.scenes.call = {
     init(host, api) {
       const L = this.L, V = (this.L = LAY(api.W, api.H)).V, T = HEARD(api, 'call');
-      this.C = { add: T('เจ้าของเขียนเพิ่ม', 'เขียนเพิ่ม'), thu: T('ภายในสี่โมงเย็นวันพฤหัสฯ', 'สี่โมงเย็น'), who: T('ใครต้องพร้อมเมื่อไร'), see: T('ดูวิธี'), nm: T('เข็มทิศ'), start: T('ลองเริ่มจากภาพ', 'เริ่มจากภาพ'), back: T('เดินย้อนกลับ', 'ย้อนกลับ'), phone: T('กำลังจะโทร'), tap: T('แตะช่อง'), ask: T('คนรับยังไม่มา') };
+      this.C = { add: T('เจ้าของเขียนเพิ่ม', 'เขียนเพิ่ม'), thu: T('ภายในสี่โมงเย็นวันพฤหัสฯ', 'สี่โมงเย็น'), who: T('พร้อมเมื่อไ', 'ใครต้องพร้อมเมื่อไร'), see: T('ดูวิธี'), nm: T('เข็มทิศ'), start: T('ลองเริ่มจากภาพ', 'เริ่มจากภาพ'), back: T('เดินย้อนกลับ', 'ย้อนกลับ'), phone: T('กำลังจะโทร'), tap: T('แตะช่อง'), ask: T('คนรับยังไม่มา') };
       const row = (a, b, cls) => '<p class="' + (cls || '') + '" style="font-weight:700;font-size:' + (V ? 34 : 38) + 'px;line-height:1.5"><span style="color:var(--main)">' + a + '</span> ' + b + '</p>';
       host.insertAdjacentHTML('beforeend', '<p class="t red cl-h" style="font-size:' + (V ? 80 : 96) + 'px;line-height:1.05">Backcasting</p>' +
         '<p class="note cl-c" style="font-size:' + (V ? 28 : 36) + 'px;white-space:normal;width:' + (V ? 880 : 760) + 'px">เริ่มจากภาพที่ลูกค้าต้องเห็น แล้วเดินย้อนกลับมาหางานที่ต้องทำวันนี้</p>' +
@@ -180,7 +180,7 @@
       const L = this.L, C = this.C, V = L.V;
       CF.pop(this.p, t, C.add - 0.4, undefined, V ? mid(540, 640) : mid(1400, 440), 1);
       CF.slam(this.d, t, C.who - 0.7, V ? mid(780, 560, '') : mid(1700, 330, ''), 10, 1.8);
-      siteRender(this, t, V, C.see - 0.3, C.nm);
+      siteRender(this, t, V, C.nm - 0.35, C.nm);
       CF.slam(this.h, t, C.start - 0.4, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
       CF.pop(this.c, t, C.back - 0.8, undefined, V ? mid(540, 800, '') : mid(1400, 700), -1);
       const hl = seg(t, C.tap - 0.3, C.tap);
