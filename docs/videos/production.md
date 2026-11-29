@@ -247,7 +247,7 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 2 | PDCA | 1:08 | 2026-11-24 | #41, #45 |
 | 3 | Fishbone | 1:12 | 2026-11-25 | #48 |
 | 4 | Pareto 80/20 | 3:11 | 2026-11-27 | #52, #53 |
-| 5 | Theory of Constraints | 2:05 | 2026-11-27 | #58 |
+| 5 | Theory of Constraints | 2:09 (ทำใหม่ 2026-11-29) | 2026-11-27 | #58 |
 | 6 | Eisenhower Matrix | 2:02 | 2026-11-27 (การ์ดตอนหน้า 11-28) | #58, #61 |
 | 7 | Delegation Levels | 2:59 | 2026-11-28 | #61, #62 |
 | 8 | RACI | 2:50 | 2026-11-28 | #61 |
