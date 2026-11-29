@@ -22,3 +22,6 @@ Worktree repo/clips-cc1, branch feature/prod-ep21-24-cc1 (from checkpoint 7ffa0e
 
 ## EP22 integrated by CodeClip.1 2026-11-29
 Files from CodeClip.2 (Shared/EP22-23-cc2/EP22, scenes.js fix cherry-picked from 973700d): 130.4 s, -14.8 LUFS, release files stored here. Site PR to dev follows.
+
+## EP23 integrated by CodeClip.1 2026-11-29
+Files from CodeClip.2 (Shared/EP22-23-cc2/EP23, scenes.js fixes cherry-picked from 1403b4f): 133.9 s, -14.6 LUFS, release files stored here.
