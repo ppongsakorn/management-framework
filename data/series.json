@@ -26,12 +26,8 @@
     "cost-of-delay",
     "retrospective",
     "second-order-thinking",
-    "backcasting"
+    "backcasting",
+    "scenario-planning"
   ],
-  "next": [
-    {
-      "slug": "scenario-planning",
-      "teaser": "ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?"
-    }
-  ]
+  "next": []
 }
