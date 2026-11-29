@@ -7,4 +7,5 @@ Text kept as written except: "เจ้าของ" already "เจ้าขอ
 ## Status
 - [x] scripts (clips/<slug>/case/trimmed.txt) and scaffolds
 - [x] narration takes (ElevenLabs eleven_v4, voice Mind, 2 per scene), scenes.js for all three, sfx cues, web.json (example cards + diagrams)
-- [ ] Whisper pick (running), layout stills, render, finish, covers, previews
+- [x] Whisper pick, layout stills, render, finish (WebM ~5 MB each), covers; real narration lengths: EP18 2:16 (135.8 s), EP19 2:14 (133.9 s), EP20 2:14 (133.9 s); previews in Shared/EP18-20/EP18, EP19, EP20
+- [ ] EP18, EP19, EP20 to dev one PR each (so each dev merge commit can be promoted alone), live check, report to ContentWriter one episode at a time
