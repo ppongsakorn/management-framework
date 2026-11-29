@@ -243,6 +243,16 @@
       },
       "poster": "videos/reversible-vs-irreversible.webp"
     },
+    "mobile": {
+      "title": "Reversible vs Irreversible: ลองแบ่งรอบพรุ่งนี้ หรือสั่งเตาวันนี้?",
+      "durationSec": 134,
+      "aspect": "9:16",
+      "source": {
+        "kind": "file",
+        "src": "videos/reversible-vs-irreversible-mobile.webm"
+      },
+      "poster": "videos/reversible-vs-irreversible-mobile.webp"
+    },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
       "date": "2026-11-29",
