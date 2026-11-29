@@ -19,12 +19,13 @@
     "ansoff-matrix",
     "weighted-decision-matrix",
     "pre-mortem",
-    "gap-analysis"
+    "gap-analysis",
+    "reversible-vs-irreversible"
   ],
   "next": [
     {
-      "slug": "reversible-vs-irreversible",
-      "teaser": "ลองได้ย้อนง่าย หรือสั่งแล้วถอยยาก?"
+      "slug": "goodharts-law",
+      "teaser": "เลขบนจอสวยขึ้น แต่คนยังรอเท่าเดิม?"
     }
   ]
 }
