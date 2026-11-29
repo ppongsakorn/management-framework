@@ -21,3 +21,6 @@ ElevenLabs `eleven_v4` เสียง Mind ฉากละ 2 take เลือ�
 | 10 | close | `s10_b.mp3` | 0.087 |
 
 เครดิต: ดูการ์ดท้ายคลิป · คลิปนี้ทำด้วยเครื่องมือ AI
+
+## Fix 2026-11-29 (CodeClip.1, ContentWriter's review)
+Scene 8 (elevate): narration changed to "…เจ้าของร้านดูตัวเลขแล้วลงทุน พอเพิ่มเตาหัวที่สี่ เตาก็ทำได้เก้าสิบหกจานต่อชั่วโมง มากกว่ายอดสั่งแปดสิบจานแล้ว แต่ทำไมจานสะอาดเริ่มขาด?" (the old "รับลูกค้าได้สบาย!" is gone). Only scene 8 was regenerated (two takes, Whisper pick s8_a, CER 0.136 because it writes numbers as digits); the other nine scenes keep their chosen takes. On screen: "เตา 96 / ยอดสั่ง 80 จาน/ชม." and the stamp "แต่ทำไมจานสะอาดเริ่มขาด?" (the phone version puts the numbers line above the chain). Scene 9 still reveals dishwashing at 75. New length 128.7 s (was 125.1), -14.6 LUFS, covers unchanged. Sound cues for scene 8 follow the new words.

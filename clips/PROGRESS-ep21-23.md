@@ -46,3 +46,6 @@ Files from CodeClip.2 (Shared/EP27-cc2, source on feature/prod-ep27-cc2 commit 8
 
 ## 2026-11-29 17:3x EP21-27 promoted to prd
 Owner approval relayed by ContentWriter. release/ep21-27 pinned at dev head c5106cc, PR #107 (dev to main, 34 files = data/changelog, frameworks, series, videos, 2 docs files + 28 clip files, all EP21-27), merge commit 9bbfb16; Pages deploy for main succeeded. Before merging: npm test 17/17, typecheck clean, static build compiles 144 pages (exit 1 only from the Next.js security advisory notice, known open item). prd checked on URLs without /dev/: all 14 WebM return 200 and play (135/130/134/132/140/173/167 s, 1920x1080 and 1080x1920), no overflow, /clips and /mobile/clips list 27 clips in order, /updates has the 7 entries, EP27 card fix present. Search MRR on prd: v2 0.851, v3 0.895 (was 0.857/0.902 after EP18-20, 0.863/0.907 after EP15-17): the score keeps falling a little with each batch of rewritten examples. Audio never heard by a person.
+
+## EP5 fix 2026-11-29
+Branch fix/ep5-cc1 (worktree repo/clips-ep5, from feature/prod-ep21-24-cc1). Scene 8 narration and on-screen numbers changed per ContentWriter (96 vs 80, then why clean dishes run short); 128.7 s; previews in Shared/EP5-fix. Site PR to dev next.
