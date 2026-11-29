@@ -71,7 +71,7 @@
   CF.scenes.where = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'where');
-      this.C = { time: T('สิบเอ็ดโมงห้าสิบ'), box: T('กล่องครบสิบ'), no: T('คนรับยังไม่มา'), who: T('ใครจะอยู่เฝ้ากล่อง', 'เฝ้ากล่อง'), chair: T('เลื่อนเก้าอี้ว่าง', 'เก้าอี้ว่าง'), night: T('คืนก่อนตอบลูกค้า'), play: T('ลองเล่นเหตุการณ์'), pick: T('ยืนตรงจุดรับของ', 'จุดรับของ'), queue: T('ยืนตรงคิวหน้าร้าน', 'คิวหน้าร้าน') };
+      this.C = { time: T('11โมง50', 'สิบเอ็ดโมงห้าสิบ'), box: T('กล่องครบสิบ'), no: T('คนรับยังไม่มา'), who: T('ใครจะอยู่เฝ้ากล่อง', 'เฝ้ากล่อง'), chair: T('เลื่อนเก้าอี้ว่าง', 'เก้าอี้ว่าง'), night: T('คืนก่อนตอบลูกค้า'), play: T('ลองเล่นเหตุการณ์'), pick: T('ยืนตรงจุดรับของ', 'จุดรับของ'), queue: T('ยืนตรงคิวหน้าร้าน', 'คิวหน้าร้าน') };
       host.insertAdjacentHTML('beforeend', CF.tape(L, 'wh-tape') +
         '<p class="sticker wh-t" style="font-size:' + (V ? 38 : 66) + 'px">ก่อนยืนยันงาน · ซ้อมสถานการณ์</p>' +
         card('wh-clock', V ? 620 : 440, '#fff', small('⏰ นาฬิกา') + '<p style="font-weight:700;font-size:' + (V ? 110 : 120) + 'px;line-height:1;color:var(--main)">11:50</p><p style="font-weight:700;font-size:' + (V ? 34 : 36) + 'px">📦 กล่องครบ 10 ชุด</p>') +
@@ -86,11 +86,11 @@
       CF.pop(this.tape, t, 0.02, undefined, at(L.tx - 120, L.tapeY), -3);
       CF.slam(this.t, t, 0.0, V ? mid(540, 500) : mid(960, 340), -2, 1.6);
       CF.pop(this.clock, t, Math.max(0.25, C.time - 0.3), undefined, V ? mid(540, 700) : mid(420, 620), -1);
-      CF.pop(this.chair, t, C.chair - 0.4, undefined, V ? mid(540, 900) : mid(960, 620), 1);
-      CF.pop(this.tk, t, C.play - 0.4, undefined, V ? mid(540, 1100) : mid(1500, 620), -1);
-      CF.slam(this.q, t, C.who - 0.5, V ? mid(540, 1290) : mid(960, 860), -2, 1.5);
-      CF.pop(this.p1, t, C.pick - 0.3, undefined, V ? mid(540, 1440) : mid(560, 990), -2);
-      CF.pop(this.p2, t, C.queue - 0.3, undefined, V ? mid(540, 1520) : mid(1360, 990), 2);
+      CF.pop(this.chair, t, C.chair - 0.4, undefined, V ? mid(540, 925) : mid(960, 620), 1);
+      CF.pop(this.tk, t, C.play - 0.4, undefined, V ? mid(540, 1085) : mid(1500, 620), -1);
+      CF.slam(this.q, t, C.who - 0.5, V ? mid(540, 1270) : mid(960, 860), -2, 1.5);
+      CF.pop(this.p1, t, C.pick - 0.3, undefined, V ? mid(540, 1410) : mid(560, 990), -2);
+      CF.pop(this.p2, t, C.queue - 0.3, undefined, V ? mid(540, 1490) : mid(1360, 990), 2);
     },
   };
 
@@ -140,10 +140,10 @@
   CF.scenes.late = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'late');
-      this.C = { again: T('ลองใหม่'), chair: T('เก้าอี้ยังว่าง'), past: T('เลยสิบเอ็ดโมงห้าสิบ', 'เลยสิบเอ็ดโมง'), call: T('โทรหาผู้ประสานงาน', 'ผู้ประสานงาน'), thin: T('ถ้าคิวยังบาง', 'คิวยังบาง'), keep: T('เก็บกล่องไว้จุดนัด', 'เก็บกล่อง'), busy: T('ถ้าคิวแน่นด้วย', 'คิวแน่น'), stay: T('ให้คนเสิร์ฟอยู่กับลูกค้า', 'อยู่กับลูกค้า'), sub: T('คุยเรื่องคนรับแทน', 'รับแทน'), risk: T('เสี่ยงออกหลังเที่ยงสิบห้า', 'เที่ยงสิบห้า'), tell: T('แจ้งออฟฟิศ'), plan: T('เปลี่ยนแผนได้ทัน', 'เปลี่ยนแผน') };
+      this.C = { again: T('ลองใหม่'), chair: T('เก้าอี้ยังว่าง'), past: T('เลย11โมง50', 'พอเลย', 'เลยสิบเอ็ดโมงห้าสิบ'), call: T('โทรหาผู้ประสานงาน', 'ผู้ประสานงาน'), thin: T('ถ้าคิวยังบาง', 'คิวยังบาง'), keep: T('เก็บกล่องไว้จุดนัด', 'เก็บกล่อง'), busy: T('ถ้าคิวแน่นด้วย', 'คิวแน่น'), stay: T('ให้คนเสิร์ฟอยู่กับลูกค้า', 'อยู่กับลูกค้า'), sub: T('คุยเรื่องคนรับแทน', 'รับแทน'), risk: T('เสี่ยงออกหลังเที่ยง15', 'เสี่ยงออกหลังเที่ยงสิบห้า', 'เที่ยงสิบห้า'), tell: T('แจ้งออฟฟิศ'), plan: T('เปลี่ยนแผนได้ทัน', 'เปลี่ยนแผน') };
       host.insertAdjacentHTML('beforeend', '<p class="pill la-n" style="font-size:36px">ถ้าคนรับเลยนัด</p>' +
         card('la-a', V ? 880 : 520, '#fff', small('📞 หัวหน้าร้านโทร · คนเสิร์ฟอยู่กับคิว') + big('“รอบแรกพร้อมแล้ว คนรับอยู่ตรงไหน หรือส่งเพื่อนมารับแทน?”', V, 26, 30)) +
-        '<p class="stamp la-s" style="font-size:' + (V ? 30 : 36) + 'px;white-space:normal;width:' + (V ? 880 : 520) + 'px;text-align:center">เงื่อนไขร่วม · เสี่ยงเลย 12:15 ให้แจ้งออฟฟิศทันที</p>' + gridHTML(V));
+        '<p class="stamp la-s" style="padding:10px 24px 18px;font-size:' + (V ? 30 : 36) + 'px;white-space:normal;width:' + (V ? 880 : 520) + 'px;text-align:center">เงื่อนไขร่วม · เสี่ยงเลย 12:15 ให้แจ้งออฟฟิศทันที</p>' + gridHTML(V));
       Object.assign(this, { n: q(host, '.la-n'), a: q(host, '.la-a'), s: q(host, '.la-s') }, gridEls(host));
     },
     render(t) {
@@ -159,7 +159,7 @@
   CF.scenes.test = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = HEARD(api, 'test');
-      this.C = { cover: T('ปิดตาราง', 'เอามือปิด'), away: T('สมมติผมไม่อยู่', 'ไม่อยู่'), call: T('คนรับโทรมาบอก', 'โทรมาบอก'), twenty: T('ทั้งยี่สิบชุดทีเดียว', 'ยี่สิบชุด'), r20: T('เที่ยงยี่สิบ'), ten: T('เผื่อสิบนาที'), half: T('เที่ยงครึ่งพอดี', 'เที่ยงครึ่ง'), ask5: T('ถึงก่อนหน้านั้นห้านาที', 'ห้านาที'), phone: T('โทรหาคนประสานงาน', 'คนประสานงาน'), pick: T('เลือกคนมารับทันรอบเดิม', 'ทันรอบเดิม'), newt: T('คุยเวลาใหม่'), nod: T('พยักหน้า'), hold: T('เก็บไว้') };
+      this.C = { cover: T('ปิดตาราง', 'เอามือปิด'), away: T('สมมติผมไม่อยู่', 'ไม่อยู่'), call: T('คนรับโทรมาบอก', 'โทรมาบอก'), twenty: T('ทั้ง20ชุด', 'ทั้งยี่สิบชุดทีเดียว', 'ยี่สิบชุด'), r20: T('เที่ยง20', 'เที่ยงยี่สิบ'), ten: T('เผื่อ10นาที', 'เผื่อสิบนาที'), half: T('เที่ยงครึ่งพอดี', 'เที่ยงครึ่ง'), ask5: T('ก่อนหน้านั้น5นาที', 'ถึงก่อนหน้านั้นห้านาที', 'ห้านาที'), phone: T('โทรหาคนประสานงาน', 'คนประสานงาน'), pick: T('เลือกคนมารับทันรอบเดิม', 'ทันรอบเดิม'), newt: T('คุยเวลาใหม่'), nod: T('พยักหน้า'), hold: T('เก็บไว้') };
       const row = (a, b) => '<p style="font-weight:700;font-size:' + (V ? 36 : 44) + 'px;line-height:1.5"><span style="color:var(--main)">' + a + '</span> ' + b + '</p>';
       host.insertAdjacentHTML('beforeend', '<p class="pill te-n" style="font-size:36px">ลองให้ทีมตอบเอง</p>' +
         '<p class="stamp te-s" style="font-size:' + (V ? 54 : 70) + 'px">สมมติ</p>' +
@@ -182,7 +182,7 @@
   CF.scenes.answer = {
     init(host, api) {
       const L = this.L, V = (this.L = LAY(api.W, api.H)).V, T = HEARD(api, 'answer');
-      this.C = { call: T('เจ้าของโทรกลับ', 'โทรกลับ'), two: T('แบ่งสองรอบ'), fri: T('วันศุกร์ร้านรับยี่สิบชุดได้', 'ยี่สิบชุด'), thu: T('ยืนยันยอดสุดท้าย'), phone: T('หัวหน้าร้านจะโทรหาคุณโดยตรง', 'โทรหาคุณโดยตรง'), reply: T('ปลายสายตอบ'), names: T('ส่งชื่อคนรับ', 'ชื่อคนรับ'), note: T('จดข้อตกลง'), see: T('ดูวิธี'), nm: T('เข็มทิศ'), start: T('ถ้าพรุ่งนี้ต่างจากวันที่ซ้อม', 'ต่างจากวันที่ซ้อม'), know: T('รู้ไหมว่าต้องทำอะไร'), log: T('จะจดทั้งเวลาส่งมอบจริง', 'เวลาส่งมอบจริง') };
+      this.C = { call: T('เจ้าของโทรกลับ', 'โทรกลับ'), two: T('แบ่ง2รอบ', 'แบ่งสองรอบ'), fri: T('ร้านรับ20ชุด', 'วันศุกร์ร้านรับยี่สิบชุดได้', 'ยี่สิบชุด'), thu: T('ยืนยันยอดสุดท้าย'), phone: T('หัวหน้าร้านจะโทรหาคุณโดยตรง', 'โทรหาคุณโดยตรง'), reply: T('ปลายสายตอบ'), names: T('ส่งชื่อคนรับ', 'ชื่อคนรับ'), note: T('จดข้อตกลง'), see: T('ดูวิธี'), nm: T('เข็มทิศ'), start: T('ถ้าพรุ่งนี้ต่างจากวันที่ซ้อม', 'ต่างจากวันที่ซ้อม'), know: T('รู้ไหมว่าต้องทำอะไร'), log: T('จะจดทั้งเวลาส่งมอบจริง', 'เวลาส่งมอบจริง') };
       const tk = (cls, a, b) => card(cls, V ? 430 : 460, '#fff', small(a) + '<p style="font-weight:700;font-size:' + (V ? 34 : 38) + 'px;color:var(--main)">' + b + '</p><p style="font-weight:700;font-size:' + (V ? 26 : 30) + 'px;line-height:1.35">เวลาออกจริง <span style="border-bottom:5px dashed #B9AFA2;padding:0 26px">__:__</span></p>');
       host.insertAdjacentHTML('beforeend', '<p class="t red cl-h" style="font-size:' + (V ? 70 : 90) + 'px;line-height:1.05">Scenario Planning</p>' +
         card('an-a', V ? 880 : 760, '#E3EEFB', small('📞 เจ้าของตอบลูกค้า') + big('วันศุกร์รับ 20 ชุด · แบ่งสองรอบ รอบละ 10 · นัดรับพร้อมออกจากร้าน 11:50 กับ 12:15 · ยืนยันยอดสุดท้ายก่อน 16:00 วันพฤหัสฯ · ถ้าคนรับติดธุระ หัวหน้าร้านโทรหาคุณโดยตรง', V, 24, 28)) +
@@ -193,10 +193,10 @@
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V, gone = C.start - 0.5;
-      CF.slam(this.h, t, 0.1, undefined, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
+      CF.slam(this.h, t, 0.1, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
       CF.pop(this.a, t, C.call - 0.2, gone, V ? mid(540, 610) : mid(1400, 450), -1);
       CF.pop(this.b, t, C.reply - 0.3, gone, V ? mid(540, 830) : mid(1400, 690), 1);
-      siteRender(this, t, V, C.see - 0.3, C.nm);
+      siteRender(this, t, V, C.nm - 0.35, C.nm);
       CF.pop(this.qq, t, C.start - 0.2, undefined, V ? mid(540, 640) : mid(1400, 520), -1);
       CF.pop(this.t1, t, C.log - 0.8, undefined, V ? mid(300, 1450) : mid(1150, 860), -2);
       CF.pop(this.t2, t, C.log - 0.5, undefined, V ? mid(780, 1450) : mid(1640, 860), 2);
