@@ -18,7 +18,13 @@
     "porters-5-forces",
     "ansoff-matrix",
     "weighted-decision-matrix",
-    "pre-mortem"
+    "pre-mortem",
+    "gap-analysis"
   ],
-  "next": []
+  "next": [
+    {
+      "slug": "reversible-vs-irreversible",
+      "teaser": "ลองได้ย้อนง่าย หรือสั่งแล้วถอยยาก?"
+    }
+  ]
 }
