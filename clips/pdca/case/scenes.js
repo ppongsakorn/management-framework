@@ -244,29 +244,52 @@
     },
   };
 
-  // =========================================================================================== owner (the owner runs the shop by the wheel)
+  // =========================================================================================== owner (the result of the two trial Saturdays: 40 -> 32 minutes, goal 20, still 12 over)
   CF.scenes.owner = {
     init(host, api) {
       const L = this.L = LAY(api.W, api.H), V = L.V, T = CF.heard(api, 'owner');
-      this.C = { own: T('เจ้าของร้าน'), ok: T('ไม่เจ๊ง'), bad: T('ไม่แย่') };
-      const fig = '<svg width="360" height="420" viewBox="-180 -380 360 420" style="overflow:visible"><g transform="scale(1.15)">' + CF.body('#1D2430') + '<rect x="-34" y="-172" width="68" height="100" rx="10" style="fill:#E5402F"/><path d="M-60 -166 L-90 -120" style="stroke:#1D2430;stroke-width:22;stroke-linecap:round"/></g></svg>';
-      const badge = (cls, text, size) => '<div class="card ' + cls + '" style="padding:18px 34px 24px;border-color:var(--d)"><p style="font-weight:700;font-size:' + size + 'px;color:var(--d);white-space:nowrap">' + text + '</p></div>';
-      const rules = ['ลองเล็ก', 'วัดด้วยตัวเลข', 'จดผลทุกรอบ'].map((r, i) => '<div class="pill ow-r' + i + '" style="font-size:' + (V ? 42 : 40) + 'px;background:' + ['#245FA6', '#C7791A', '#6B3FA0'][i] + '">' + r + '</div>').join('');
-      host.insertAdjacentHTML('beforeend', CF.tape(L, 'ow-tape') + line('ow-l1', 'เจ้าของร้าน', L.mid) + line('ow-l2', 'วนวงล้อทุกเสาร์', L.mid, 'red') + '<div class="lyr ow-fig" style="inset:auto;left:0;top:0">' + fig + '</div>' +
-        badge('ow-b1', 'ร้านรอด ✓', V ? 70 : 64) + badge('ow-b2', 'บริการดี ✓', V ? 70 : 64) + rules + wheelHtml('ow-wh', V ? 220 : 200, false));
-      Object.assign(this, { l1: q(host, '.ow-l1'), l2: q(host, '.ow-l2'), fig: q(host, '.ow-fig'), b1: q(host, '.ow-b1'), b2: q(host, '.ow-b2'), rs: [0, 1, 2].map((i) => q(host, '.ow-r' + i)) });
+      // the voice transcript writes numbers as digits, so each number is looked up both ways
+      this.C = { try: T('ลอง'), now: T('32', 'สามสิบสอง'), old: T('40', 'สี่สิบ'), kitchen: T('ครัว'), over: T('เกิน'), rest: T('เวลาที่เหลือ', 'เหลือ', 'ติดตรงไหน') };
+      const cw = (this.cw = V ? 880 : 850), ch = (this.ch = 440), sc = (this.sc = (cw - 100) / 40), x0 = 40;   // minutes -> px
+      const g20 = x0 + 20 * sc, bh = 76, y1 = 130, y2 = 270;
+      const txt = (x, y, size, fill, anchor, cls, extra) => '<text class="' + (cls || '') + '" x="' + x + '" y="' + y + '" style="font-size:' + size + 'px;font-weight:700;fill:' + fill + ';text-anchor:' + (anchor || 'start') + (extra || '') + '">';
+      const svg = '<svg width="' + cw + '" height="' + ch + '" viewBox="0 0 ' + cw + ' ' + ch + '" style="overflow:visible">' +
+        txt(30, 52, 36, '#5A6270') + 'เวลารอเฉลี่ยของลูกค้า (นาที)</text>' +
+        // old: 40 minutes
+        txt(x0, y1 - 14, 40, '#1D2430', 'start', 'ow-t0', ';opacity:0') + 'เดิม</text>' +
+        '<rect class="ow-b0" x="' + x0 + '" y="' + y1 + '" width="0" height="' + bh + '" style="fill:#B9AFA2;stroke:#1D2430;stroke-width:5"/>' +
+        txt(x0 + 40 * sc - 18, y1 + 54, 42, '#1D2430', 'end', 'ow-v0', ';opacity:0') + '40 นาที</text>' +
+        // trial: 32 minutes, the part past the goal turns red
+        txt(x0, y2 - 14, 40, '#1D2430', 'start', 'ow-t1', ';opacity:0') + 'ลอง 2 วันเสาร์</text>' +
+        '<rect class="ow-b1" x="' + x0 + '" y="' + y2 + '" width="0" height="' + bh + '" style="fill:var(--d);stroke:#1D2430;stroke-width:5"/>' +
+        '<rect class="ow-red" x="' + g20 + '" y="' + y2 + '" width="0" height="' + bh + '" style="fill:#E5402F;stroke:#1D2430;stroke-width:5"/>' +
+        txt(g20 - 18, y2 + 54, 42, '#fff', 'end', 'ow-v1', ';opacity:0') + '32 นาที</text>' +
+        txt(g20 + 6 * sc, y2 + 54, 38, '#fff', 'middle', 'ow-vr', ';opacity:0') + '+12 นาที</text>' +
+        // goal line at 20 minutes
+        '<g class="ow-goal" style="opacity:0"><path d="M' + g20 + ' ' + (y1 - 6) + ' V' + (y2 + bh + 28) + '" style="stroke:#E5402F;stroke-width:6;stroke-dasharray:16 11"/>' +
+        txt(g20, y2 + bh + 70, 40, '#E5402F', 'middle') + 'เป้า 20 นาที</text></g></svg>';
+      host.insertAdjacentHTML('beforeend', CF.tape(L, 'ow-tape') + line('ow-l1', 'ลอง 2 วันเสาร์', L.mid) + line('ow-l2', 'ยังเกินเป้า 12 นาที', L.mid * (V ? 1 : 0.95), 'red') +
+        line('ow-l3', 'เวลาที่เหลือ ติดตรงไหน?', L.mid * 0.8, 'mute') +
+        '<div class="card ow-card" style="width:' + cw + 'px;height:' + ch + 'px">' + svg + '</div>' +
+        '<div class="note green ow-kit" style="width:' + (V ? 780 : 640) + 'px;font-size:' + (V ? 46 : 44) + 'px">ครัวเก็บขั้นตอน<br><u>เช็กยอดจองทุกเช้า</u> ไว้ ✓</div>');
+      const el = (c) => q(host, c);
+      Object.assign(this, { l1: el('.ow-l1'), l2: el('.ow-l2'), l3: el('.ow-l3'), card: el('.ow-card'), kit: el('.ow-kit'), b0: el('.ow-b0'), b1: el('.ow-b1'), red: el('.ow-red'),
+        t0: el('.ow-t0'), t1: el('.ow-t1'), v0: el('.ow-v0'), v1: el('.ow-v1'), vr: el('.ow-vr'), goal: el('.ow-goal') });
     },
     render(t) {
-      const L = this.L, C = this.C, V = L.V, R = L.R, host = this.l1.parentNode, lh = L.mid * 1.3;
-      CF.pop(this.l1, t, C.own - 0.05, undefined, at(L.tx, L.ty)); CF.pop(this.l2, t, C.own + 0.5, undefined, at(L.tx, L.ty + lh));
-      const fx = V ? R.x + 200 : R.x + 170, fy = V ? R.y + 520 : R.y + 560;
-      const bob = Math.sin(t * 4) * 5 * seg(t, C.ok, C.ok + 0.3);
-      CF.pop(this.fig, t, 0.15, undefined, at(fx, fy - 380 + bob), 0);
-      CF.pop(this.b1, t, C.ok - 0.05, undefined, mid(V ? R.x + 640 : R.x + 600, V ? R.y + 80 : R.y + 70), -4);
-      CF.pop(this.b2, t, C.bad - 0.05, undefined, mid(V ? R.x + 640 : R.x + 600, V ? R.y + 240 : R.y + 230), 3);
-      const rx = V ? [R.x + 580, R.x + 520, R.x + 580] : [R.x + 600, R.x + 580, R.x + 600], ry = V ? [R.y + 400, R.y + 500, R.y + 600] : [R.y + 380, R.y + 470, R.y + 560];
-      this.rs.forEach((r, i) => CF.pop(r, t, C.bad + 0.7 + i * 0.4, undefined, mid(rx[i], ry[i]), [-3, 2, -2][i]));
-      wheelRender(host, 'ow-wh', t, [1, 1, 1, 1], [V ? R.x + 780 : R.x + 760, V ? R.y + 720 : R.y + 640], 80 * t, eob(seg(t, C.own, C.own + 0.5), 1.5) * (V ? 0.9 : 0.85));
+      const L = this.L, C = this.C, V = L.V, R = L.R, lh = L.mid * 1.3, sc = this.sc, x0 = 40;
+      CF.pop(this.l1, t, C.try - 0.05, undefined, at(L.tx, L.ty));
+      CF.pop(this.l2, t, C.over - 0.1, undefined, at(L.tx, L.ty + lh));
+      CF.pop(this.l3, t, C.rest - 0.05, undefined, at(L.tx, L.ty + 2 * lh + 6));
+      const cx = R.x + R.w / 2, cy = V ? R.y + 60 + this.ch / 2 : R.y + 10 + this.ch / 2;
+      CF.pop(this.card, t, 0.2, undefined, mid(cx, cy), 0);
+      // trial bar first (the voice says 32), then the old one (40), then the goal line and the red part
+      const p1 = eo(seg(t, C.now, C.now + 0.55)), p0 = eo(seg(t, C.old, C.old + 0.55)), pr = eo(seg(t, C.over, C.over + 0.5));
+      this.b1.setAttribute('width', (p1 * 32 * sc).toFixed(1)); this.t1.style.opacity = seg(t, C.try, C.try + 0.3).toFixed(2); this.v1.style.opacity = seg(t, C.now + 0.35, C.now + 0.55).toFixed(2);
+      this.b0.setAttribute('width', (p0 * 40 * sc).toFixed(1)); this.t0.style.opacity = seg(t, C.old - 0.2, C.old + 0.1).toFixed(2); this.v0.style.opacity = seg(t, C.old + 0.35, C.old + 0.55).toFixed(2);
+      this.goal.style.opacity = seg(t, C.over - 0.1, C.over + 0.3).toFixed(2);
+      this.red.setAttribute('width', (pr * 12 * sc).toFixed(1)); this.vr.style.opacity = seg(t, C.over + 0.3, C.over + 0.5).toFixed(2);
+      CF.pop(this.kit, t, C.kitchen - 0.1, undefined, at(V ? R.x + 50 : R.x + 70, V ? R.y + 60 + this.ch + 70 : R.y + 10 + this.ch + 70), -2);
     },
   };
 

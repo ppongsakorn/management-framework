@@ -33,7 +33,7 @@ add('drop_1', st('do') + .15, .3); add('pop_1', T('do', 'ลองเล็ก')
 add('drop_1', st('check') + .15, .3); add('pop_1', T('check', 'เทียบ'), .3); add('pop_2', T('check', 'ตัวเลข', 'เลข'), .3); add('ding_1', T('check', 'ดีขึ้น'), .4); add('bonk_2', T('check', 'ไม่ถึงเป้า', 'ถึงเป้า', 'เป้า'), .55)
 add('drop_1', st('act') + .15, .3); add('pop_1', T('act', 'ได้ผล'), .3); add('drop_2', T('act', 'มาตรฐาน'), .5); add('pop_2', T('act', 'ไม่ถึงเป้า', 'เป้า'), .3); add('reveal_2', T('act', 'สมมติฐานใหม่', 'สมมติฐาน'), .3)
 # owner
-add('pop_1', T('owner', 'เจ้าของร้าน'), .35); add('ding_2', T('owner', 'ไม่เจ๊ง'), .4); add('ding_1', T('owner', 'ไม่แย่'), .4)
+add('pop_1', T('owner', 'ลอง'), .35); add('pop_2', T('owner', '32', 'สามสิบสอง'), .3); add('pop_1', T('owner', '40', 'สี่สิบ'), .3); add('ding_1', T('owner', 'ครัว'), .4); add('bonk_2', T('owner', 'เกิน'), .55); add('reveal_1', T('owner', 'เวลาที่เหลือ', 'เหลือ', 'ติดตรงไหน'), .3)
 # twist
 add('bonk_1', T('twist', 'แต่แล้ว'), .5); add('bonk_2', T('twist', 'ยังช้า'), .55); add('reveal_1', T('twist', 'ปัญหาจริง'), .3); add('reveal_2', T('twist', 'ฟิชโบน', 'ก้างปลา', 'ฟิช', 'fishbone', 'fish') - .5, .35)
 # close
