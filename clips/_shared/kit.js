@@ -175,7 +175,7 @@
   /** next card + site block in their usual places: tNext when the card pops, tSee "ดูวิธี", tName "เข็มทิศ" */
   KIT.endRender = (host, t, V, tNext, tSee, tName) => {
     const P = V ? { next: [540, 560], see: [80, 960], name: [80, 1025], url: [80, 1215], org: [80, 1265], ai: [80, 1310] } : { next: [1380, 330], see: [110, 560], name: [110, 650], url: [110, 830], org: [110, 890], ai: [110, 970] };
-    CF.pop(q(host, '.cl-next'), t, tNext, undefined, mid(P.next[0], P.next[1]), -2);
+    const nx = q(host, '.cl-next'); if (nx) CF.pop(nx, t, tNext, undefined, mid(P.next[0], P.next[1]), -2); // optional: the last episode has no next card
     CF.pop(q(host, '.cl-see'), t, tSee, undefined, at(P.see[0], P.see[1]));
     CF.pop(q(host, '.cl-name'), t, tName, undefined, at(P.name[0], P.name[1]), -2);
     CF.pop(q(host, '.cl-url'), t, tName + 0.4, undefined, at(P.url[0], P.url[1]));
