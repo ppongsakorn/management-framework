@@ -73,8 +73,8 @@
       const L = this.L, C = this.C, V = L.V;
       CF.pop(this.n, t, C.sit - 0.4, undefined, at(L.tx, L.ty - 10), -2);
       CF.pop(this.p, t, C.ppl - 0.4, undefined, V ? mid(540, 560) : mid(960, 430), -1);
-      this.hs.forEach((e, i) => CF.pop(e, t, C.h[i] - 0.5, undefined, V ? mid(540, 740 + i * 150) : mid(330 + i * 630, 640), [-1, 1, -1][i]));
-      CF.slam(this.m, t, C.me - 0.5, V ? mid(540, 1260) : mid(960, 900), -2, 1.5);
+      this.hs.forEach((e, i) => CF.pop(e, t, C.h[i] - 0.5, undefined, V ? mid(540, 740 + i * 175) : mid(330 + i * 630, 640), [-1, 1, -1][i]));
+      CF.slam(this.m, t, C.me - 0.5, V ? mid(540, 1330) : mid(960, 900), -2, 1.5);
     },
   };
 
@@ -119,7 +119,7 @@
       CF.pop(this.a, t, C.stick - 0.5, undefined, V ? mid(540, 790) : mid(1400, 470), 1);
       CF.pop(this.b, t, C.stick + 0.1, undefined, V ? mid(540, 960) : mid(520, 700), -1);
       this.e.style.opacity = seg(t, C.vote, C.vote + 0.2).toFixed(2); this.d.style.opacity = seg(t, C.most - 0.2, C.most + 0.3).toFixed(2);
-      CF.slam(this.s, t, C.q - 0.5, V ? mid(540, 1200) : mid(1400, 880), -2, 1.5);
+      CF.slam(this.s, t, C.q - 0.5, V ? mid(540, 1200) : mid(960, 900), -2, 1.5);
     },
   };
 
@@ -156,7 +156,7 @@
     },
     render(t) {
       const L = this.L, C = this.C, V = L.V, out = C.site - 0.3;
-      CF.slam(this.h, t, C.name - 0.2, out, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
+      slamO(this.h, t, C.name - 0.2, out, V ? at(L.tx, L.ty - 20) : at(L.tx, L.ty - 60), -2, 1.5);
       CF.pop(this.s, t, C.tell - 0.5, out, V ? mid(540, 660) : mid(960, 470), -1);
       CF.pop(this.m, t, C.msg - 0.5, out, V ? mid(540, 920) : mid(620, 700), 1);
       CF.pop(this.d, t, C.twenty + 1.2, out, V ? mid(540, 1170) : mid(1500, 860), 0);
