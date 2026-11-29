@@ -41,3 +41,5 @@ Files from CodeClip.3 (Shared/EP25-26/EP26, source on feature/prod-ep25-26-cc3 c
 
 ## EP27 integrated by CodeClip.1 2026-11-29
 Files from CodeClip.2 (Shared/EP27-cc2, source on feature/prod-ep27-cc2 commit 82046c1 after ContentWriter's two fixes: card 3 who tells the two-chat story, cover text 'ชมว่าอร่อย = สั่งซ้ำ?'): 166.7 s, -14.6 LUFS. Release files, web.json and as-produced script copied here only.
+
+## 2026-11-29 EP27 PR #106 (c5106cc) merged into dev after CodeClip.2's fixes (82046c1); live check passed. EP21-27 on dev (PRs #100-#106), nothing on prd.
