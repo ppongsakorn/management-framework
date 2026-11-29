@@ -25,12 +25,13 @@
     "value-stream-mapping",
     "cost-of-delay",
     "retrospective",
-    "second-order-thinking"
+    "second-order-thinking",
+    "backcasting"
   ],
   "next": [
     {
-      "slug": "backcasting",
-      "teaser": "นับถอยหลังจากเวลาเข้าประชุม"
+      "slug": "scenario-planning",
+      "teaser": "ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?"
     }
   ]
 }
