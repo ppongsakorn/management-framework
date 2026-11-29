@@ -289,6 +289,25 @@
     },
     "briefHash": "e5a221a582ae"
   },
+  "cost-of-delay": {
+    "lang": "th",
+    "desktop": {
+      "title": "Cost of Delay: ถ้ารออีกห้ามื้อ ใครเสียเวลา?",
+      "durationSec": 130,
+      "aspect": "16:9",
+      "source": {
+        "kind": "file",
+        "src": "videos/cost-of-delay.webm"
+      },
+      "poster": "videos/cost-of-delay.webp"
+    },
+    "madeWith": {
+      "tool": "Claude Motion + ElevenLabs",
+      "date": "2026-11-29",
+      "ai": true
+    },
+    "briefHash": "b54c239a46ab"
+  },
   "okr": {
     "lang": "th",
     "desktop": {
