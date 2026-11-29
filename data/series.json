@@ -24,7 +24,13 @@
     "goodharts-law",
     "value-stream-mapping",
     "cost-of-delay",
-    "retrospective"
+    "retrospective",
+    "second-order-thinking"
   ],
-  "next": []
+  "next": [
+    {
+      "slug": "backcasting",
+      "teaser": "นับถอยหลังจากเวลาเข้าประชุม"
+    }
+  ]
 }
