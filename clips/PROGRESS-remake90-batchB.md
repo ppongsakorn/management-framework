@@ -10,3 +10,10 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - 2026-11-30 EP10 done for review (fork): 81.90 s both sizes (ffprobe), packaged to Shared/Remake-90s/output/EP10/, listening excerpts in EP10/listen. Not listened to, not watched continuously.
 - 2026-11-30 EP9 round 2 (ContentWriter review): mobile scene 5 camera split per task (close on new hire + machine, notebook with dots, helpers sticking the steps card, final wide shot), dot move retimed; both sizes re-rendered, 82.60 s each; before/after stills and listen excerpts (framework name, next-episode line, site name) added to output/EP09.
 - 2026-11-30 EP10 round 2: 9:16 cover shifted down 210 px (COVER_DY in cover90.mjs) so the "?" and tick are not behind the title band; README states spoken voice 74.56 s vs voice-only file 81.867 s (EP9: 77.2 vs 82.60).
+
+## 2026-11-30 — พักงานตามที่ผู้ใช้สั่ง (ผ่าน ContentWriter)
+- ส่งแล้ว: EP9, EP10 (ไป ContentWriter) — ไฟล์ใน Shared/Remake-90s/output/EP09, EP10
+- EP11: ยังไม่ส่ง. บทฉาก 4 ใหม่ + เสียงอัดใหม่แล้ว; ยังไม่ได้เรนเดอร์รอบสุดท้ายที่ตรวจแล้ว, ไม่มี README-EP11, ไม่มี listen/
+- EP12: ยังไม่ส่ง. ฉบับใน output/EP12 เป็นรอบแรก (ก่อนแก้). ค้าง 5 ข้อ: ตัวเลขผลลัพธ์ถูกแขน/ปากกาบัง, ภาพแนวตั้งฉาก 3 ตัดขอบกราฟ/แขกขวา, ข้อความ "ชิม/ทวน" เปลี่ยนเป็นไอคอน, ปก 16:9 ครอปให้คนใหญ่ขึ้น, README แก้รอบ 2
+- ไม่มีงานเบื้องหลังของผมรันอยู่ ณ จุดนี้ (ตรวจแล้ว). ไม่ merge/deploy/แก้ทะเบียน
+- ไฟล์ case ของ EP11/EP12 ที่ commit รอบนี้คือสถานะกลางงาน (WIP) ยังไม่ผ่านการตรวจ
