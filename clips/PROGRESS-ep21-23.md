@@ -28,3 +28,4 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - `clips/gap-90/case` on branch `feature/remake90-ep18-cc1`: six scenes of the new brief word for word, rig people (EP27 kit), ElevenLabs Mind (scene 1 take b), 78.8 s both sizes, -15.1 LUFS. Output: Shared/Remake-90s/output/EP18. Nothing merged, deployed or registered.
 - Open: nobody listened; "เป้า" heard as "เฝ้า" by Whisper in scene 3; mobile figures small.
 - EP18 revision round 1 (ContentWriter's review): scene 2 re-staged (queue, bag hand-over, stopwatch, tickets written), phone cameras closer in scenes 2/3/5, chef holds his own time card instead of a pointing arm; length unchanged 78.8 s; before/after and listening excerpts in the output folder.
+- EP18: the user listened to the "เป้า" stretch and the site name ("both correct") and played both sizes continuously ("smooth in both"), as relayed by ContentWriter. Files kept as checked. Not approved for publishing.
