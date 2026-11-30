@@ -39,4 +39,5 @@ open(n, 'w').write('\n'.join(f"{i}. {s['id']}\n   sent to TTS: {s['say']}\n   sp
 json.dump({'desktop_duration': tl['duration'], 'mobile_duration': tm['duration'], 'scenes': [{k: s[k] for k in ('id', 'start', 'end')} | {'voice_at': s['voice']['at'], 'voice_dur': s['voice']['dur']} for s in tl['scenes']]}, open(t, 'w'), indent=1)
 PY
 python3 "$HERE/qc90.py" "$C" "$O/qc"
+if [ -n "${LISTEN:-}" ]; then python3 "$HERE/listen90.py" "$C" "$O/listen" $LISTEN; fi
 ls -la "$O"
