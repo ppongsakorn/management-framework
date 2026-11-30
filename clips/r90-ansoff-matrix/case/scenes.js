@@ -74,7 +74,7 @@
         R.table('r-desk', 380) + R.icon('r-pc', '💻', 90) + R.icon('r-ph', '📱', 76) + R.icon('r-call', '📞', 80) + '<p class="sticker r-try" style="font-size:' + (V ? 30 : 34) + 'px;background:#FFF4E3;border-style:dashed">ลองดู</p>' +
         R.table('r-ct', 460) + R.icon('r-tel', '☎️', 80) + R.icon('r-tk', '🧾', 70) + box('r-rail', '<div class="card" style="position:relative;width:250px;height:120px;background:#FFF4E3;text-align:center"><p style="font-weight:700;font-size:26px;margin-top:6px">ใบออเดอร์</p></div>') +
         R.icon('r-stove', '🔥', 120, 'เตา', 28) + R.icon('r-pan', '🍳', 80) + R.table('r-pass', 380) + R.icon('r-plate', '🍜', 100) + R.icon('r-heart', '❤️', 90) + R.icon('r-dash', '🔁', 90) +
-        R.person('r-g', 'guest', gw, '#6B3FA0') + R.person('r-l', 'lead', V ? 200 : 215) + R.person('r-c', 'chef', V ? 200 : 215) + R.person('r-w', 'waiter', gw)));
+        R.person('r-l', 'lead', V ? 200 : 215) + R.person('r-c', 'chef', V ? 200 : 215) + R.person('r-w', 'waiter', gw) + R.person('r-g', 'guest', gw, '#6B3FA0')));
       const g = (c) => q(host, '.' + c);
       Object.assign(this, { wd: g('r-wd'), fl: g('r-fl'), desk: g('r-desk'), pc: g('r-pc'), ph: g('r-ph'), call: g('r-call'), tryy: g('r-try'), ct: g('r-ct'), tel: g('r-tel'), tk: g('r-tk'), rail: g('r-rail'), stove: g('r-stove'), pan: g('r-pan'), pass: g('r-pass'), plate: g('r-plate'), heart: g('r-heart'), dash: g('r-dash'), g: g('r-g'), l: g('r-l'), c: g('r-c'), w: g('r-w') });
     },
@@ -93,7 +93,7 @@
       const PG = P(gx, FL, gw, 1);
       const recv = clampU(t, C.old - 0.2, C.old + 0.6);
       pose(this.g, 'r-g', { f: mv ? walkArms(t, 0, 22).f : mix(gArm, [60, 80], recv), b: mv ? walkArms(t, 0, 22).b : [-8, 4], walk: mv ? t * 12 : undefined, look: [4, 0] });
-      stand(this.g, t, -0.3, gx, FL, 1, step(t, C.before + 0.2, C.before + 2.6, 7));
+      stand(this.g, t, -0.3, gx, FL + (mv ? 58 : 0), 1, step(t, C.before + 0.2, C.before + 2.6, 7));
       const hg = hand(PG, 'f', gArm); place(this.ph, t, -0.1, mid(hg[0] + 6, hg[1] - 16), 18); this.ph.style.opacity = (t < C.before ? 1 : 0).toFixed(1);
       // the call icon flies from the desk to the shop phone
       const ci = [lerp(hg[0], 1000, call), lerp(hg[1] - 80, topC - 90, call) - 90 * Math.sin(call * Math.PI)];
@@ -120,7 +120,7 @@
       place(this.plate, t, C.short + 0.8, mid(plateAt[0], plateAt[1]), 0);
       place(this.heart, t, C.like - 0.2, mid(gx + 6, FL - R.height('guest', gw) - 60 + bob(t, 5)), 4);
       place(this.dash, t, C.back - 0.3, mid(gx + 130, FL - R.height('guest', gw) * 0.7), -6); this.dash.style.opacity = (+this.dash.style.opacity * 0.55).toFixed(2); this.dash.style.filter = 'grayscale(.4)';
-      const cam = R.path(t, V ? [[0, 400], [C.book + 0.2, 700], [C.book + 2.2, 1250], [C.short + 1, 1550], [C.before + 0.5, 1750], [C.before + 2.4, 2050], [C.old + 3, 2150]] : [[0, 760], [C.book + 0.2, 900], [C.book + 2.2, 1250], [C.before + 0.5, 1550], [C.before + 2.4, 1900], [C.old + 3, 1900]]);
+      const k1 = C.book + 2.0, k2 = Math.max(k1 + 1.4, C.book + 3.5), k3 = Math.max(k2 + 0.8, C.before + 0.5), k4 = Math.max(k3 + 1.6, C.before + 2.4), cam = R.path(t, V ? [[0, 400], [C.book + 0.2, 700], [k1, 1330], [k2, 1330], [k3, 1700], [k4, 2050], [k4 + 3, 2150]] : [[0, 760], [C.book + 0.2, 900], [C.book + 2.2, 1250], [C.before + 0.5, 1550], [C.before + 2.4, 1900], [C.old + 3, 1900]]);
       R.cam(this.wd, V, cam.cx, cam.z);
     },
   };
