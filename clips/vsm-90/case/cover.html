@@ -1,0 +1,29 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+:root { --accent:#FFC21A; --ink:#1D2430; --font: "IBM Plex Sans Thai", system-ui, sans-serif; }
+html, body { margin: 0; background: #F3EEE4; font-family: var(--font); } #cv { position: relative; overflow: hidden; } #cv p { margin: 0; }
+.title { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; border: 8px solid var(--ink); border-radius: 26px; box-shadow: 12px 14px 0 var(--ink); text-align: center; line-height: 1.12; white-space: nowrap; }
+.tag { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; font-weight: 700; padding: 4px 24px 10px; border-radius: 999px; white-space: nowrap; }
+</style></head><body><div id="cv"></div>
+<script src="cf.js"></script><script src="kit.js"></script><script src="rig.js"></script><script src="scenes.js"></script>
+<script>
+const R = window.RIG, X = window.VSM, V = innerHeight > innerWidth, W = innerWidth, H = innerHeight, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const body = X.stations() + X.person('wt') + X.person('pk') + X.person('cu') + X.ticketSVG('rtk', { text: '12:11', stroke: '#E5402F', sw: 6 }) + X.plateSVG('pl') + X.boxSVG('bx2');
+cv.innerHTML = X.svgOpen(W, H, body);
+const svg = cv.querySelector('svg.w'), q = (c) => svg.querySelector(c); const P = X.mkPeople(svg, ['wt', 'pk', 'cu']);
+R.camSet(svg, V, W, H, V ? 1700 : 1450, V ? 577 : 540, V ? 1.4 : 1.25); const rg = svg.querySelector('.stv-ring'); if (rg) rg.style.opacity = 0;
+const bk = q('.bkb'); if (bk) bk.style.opacity = 0;
+const E1 = [1515, 700];
+X.step(P.wt, 1568, 880, -1, false, 0); P.wt.rest(0, 0); const wh = X.hand(P.wt, 1, E1[0], E1[1], 1); X.gaze(P.wt, 1470, 700); P.wt.face('smile', 0, 0);
+X.step(P.pk, 1462, X.FRONT, 1, false, 0); P.pk.rest(0, 0); X.hand(P.pk, 1, E1[0], E1[1], 1); X.gaze(P.pk, 1560, 700); P.pk.face('smile', 0, 0);
+q('.bx2').setAttribute('transform', 'translate(' + (wh[0] - 4) + ' ' + (wh[1] + 16) + ')');
+X.stand(P.cu, 1930, X.FRONT, -1, 0, 4); P.cu.rest(0, 0); P.cu.reach(1, 40, -300, 1); X.gaze(P.cu, X.PASSX, 690); P.cu.face('worry', 2, 4);
+q('.pl').setAttribute('transform', 'translate(' + X.PASSX + ' 694)'); q('.pl-st').style.opacity = 0.9;
+q('.rtk').setAttribute('transform', 'translate(' + (X.PASSX - 78) + ' 668) scale(1.15) rotate(-8)');
+const div = (cls, html, st) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = st; d.innerHTML = html; cv.appendChild(d); return d; };
+const tr = (x, y, r) => 'transform:translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) rotate(' + r + 'deg);';
+div('tag', 'Value Stream Mapping', 'font-size:' + (V ? 36 : 36) + 'px;' + tr(V ? 400 : 420, V ? 300 : 70, -2));
+div('title', V ? 'สิบห้านาที<br>อาหารรอตรงไหน?' : 'สิบห้านาที อาหารรอตรงไหน?', 'font-size:' + (V ? 88 : 112) + 'px;padding:12px 44px 26px;' + tr(W / 2, V ? 470 : 200, -2));
+window.__done = true;
+</script></body></html>
