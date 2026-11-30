@@ -63,6 +63,7 @@
     '<p class="cl-name" style="position:absolute;left:0;top:0;font-weight:700;font-size:' + (V ? 80 : 76) + 'px;background:var(--ink);color:#fff;padding:10px 40px 22px;border-radius:22px;box-shadow:12px 12px 0 var(--main);white-space:nowrap;transform-origin:0 50%">เข็มทิศกรอบความคิด</p>' +
     '<p class="t mute cl-url" style="font-size:' + (V ? 32 : 30) + 'px">ppongsakorn.github.io/management-framework</p>' +
     '<p class="t mute cl-org" style="font-size:' + (V ? 24 : 26) + 'px;font-weight:600">แนวคิดจาก: Decision Making · Jeff Bezos (Type 1 / Type 2)</p><p class="t mute cl-ai" style="font-size:24px;font-weight:600">คลิปนี้ทำด้วยเครื่องมือ AI</p>';
+  const tag = (cls, text, fill) => '<g class="' + cls + '"><rect x="-96" y="-26" width="192" height="52" rx="26" fill="' + fill + '" stroke="' + INK + '" stroke-width="5"/><text y="9" text-anchor="middle" font-size="30" font-weight="700" fill="' + INK + '">' + text + '</text></g>';
   const mk = (self, host, ids) => { const o = {}; ids.forEach((k) => { o[k] = new R.Person(host, k); }); Object.assign(self, o); };
 
   // =========================================================================================== hook: two cards in two hands, the collision in the book, three places nobody can name
@@ -83,8 +84,8 @@
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, ld = this.ld, g = this.g;
-      camSet(this, t, [[0, 900, 500, 1.3]], [[0, 900, 520, 1.35]]);
-      ow.place(V ? 760 : 700, FLOOR, { flip: 1, bob: bob(t, 0) }); ld.place(V ? 1060 : 1110, FLOOR, { flip: -1, bob: bob(t, 1) });
+      camSet(this, t, [[0, 900, 500, 1.3]], [[0, 880, 600, 1.45]]);
+      ow.place(V ? 790 : 700, FLOOR, { flip: 1, bob: bob(t, 0) }); ld.place(V ? 1070 : 1110, FLOOR, { flip: -1, bob: bob(t, 1) });
       // owner: the two cards, one in each hand, lifted as they are spoken
       const upA = pulse(t, C.a - 0.1, C.b + 0.9), upB = pulse(t, C.c - 0.15, C.d + 0.5);
       const ha = handL(ow, 0, lerp(-96, -112, upA), lerp(-186, -298, upA), -1), hb = handL(ow, 1, lerp(96, 112, upB), lerp(-186, -298, upB), 1);
@@ -259,7 +260,7 @@
         [0, 1, 2].map((i) => '<rect class="cd' + i + '" x="' + (-96 + i * 66) + '" y="-34" width="52" height="52" rx="8" fill="' + ['#BFE5CC', '#FFD9A0', '#FFFDF6'][i] + '" stroke="' + INK + '" stroke-width="4" opacity="0"/><text class="ce' + i + '" x="' + (-70 + i * 66) + '" y="2" text-anchor="middle" font-size="34" opacity="0">' + ['🍽️', '🍽️', ''][i] + '</text>').join('') +
         '<path class="cr" pathLength="100" d="M60 -42 q40 4 40 40 q-4 40 -44 36 q-40 -4 -36 -44 q8 -34 44 -32" fill="none" stroke="#E5402F" stroke-width="6" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100"/></g>';
       const goal = '<g class="goal"><rect x="-150" y="-52" width="300" height="104" rx="14" fill="#FFF4E3" stroke="' + INK + '" stroke-width="6"/><text y="-8" text-anchor="middle" font-size="26" font-weight="700" fill="#5A6270">เป้าเดิม · เฉลี่ย</text><text y="38" text-anchor="middle" font-size="46" font-weight="700" fill="#E5402F">10 นาที</text></g>';
-      const flow = '<g class="flow"><circle cx="-60" cy="0" r="16" fill="#BFD6F2" stroke="' + INK + '" stroke-width="4"/><path d="M-40 0 H34" stroke="' + INK + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 12"/><path d="M34 -10 L52 0 L34 10" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="-14" width="32" height="28" rx="6" fill="#BFE5CC" stroke="' + INK + '" stroke-width="4"/></g>';
+      const flow = '<g class="flow"><text x="-60" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="' + INK + '">เข้าคิว</text><text x="76" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="' + INK + '">ได้อาหาร</text><circle cx="-60" cy="0" r="16" fill="#BFD6F2" stroke="' + INK + '" stroke-width="4"/><path d="M-40 0 H34" stroke="' + INK + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 12"/><path d="M34 -10 L52 0 L34 10" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="-14" width="32" height="28" rx="6" fill="#BFE5CC" stroke="' + INK + '" stroke-width="4"/></g>';
       const gauge = '<g class="gg"><rect x="-26" y="-190" width="52" height="190" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="6"/><rect class="gb" x="-18" y="-6" width="36" height="0" rx="6" fill="#7FD1AE"/><path d="M-40 -110 H40" stroke="#E5402F" stroke-width="6" stroke-dasharray="10 7"/></g>';
       const paddle = '<g class="pad"><path d="M0 0 V-70" stroke="' + INK + '" stroke-width="9" stroke-linecap="round"/><rect x="-62" y="-130" width="124" height="64" rx="12" fill="#E5402F" stroke="' + INK + '" stroke-width="6"/><text y="-86" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">หยุดเพิ่ม</text></g>';
       const body = R.shopBG(0) + cal + goal + flow + gauge + card('r1', 100, 74, '#BFE5CC', 'รอบ 1') + card('r2', 100, 74, '#FFD9A0', 'รอบ 2') +
@@ -269,7 +270,8 @@
     },
     render(t) {
       const C = this.C, V = this.V, ld = this.ld, gu = this.gu, g = this.g, host = this.host;
-      camSet(this, t, [[0, 1000, 500, 1.2]], [[0, 1040, 520, 1.5]]);
+      const zs = V ? 1.3 : 1;
+      camSet(this, t, [[0, 1000, 500, 1.2]], [[0, 930, 600, 2.0], [C.meals - 0.1, 930, 600, 2.0], [C.meals + 0.5, 1100, 560, 1.8], [C.rev + 1.2, 1100, 560, 1.8], [C.goal + 0.3, 960, 520, 1.8], [C.over - 0.8, 960, 520, 1.8], [C.over - 0.1, 900, 600, 1.9]]);
       ld.place(830, FLOOR, { flip: 1, bob: bob(t, 0) }); gu.place(1050, FLOOR, { flip: -1, bob: bob(t, 1) });
       // two round cards: the lead hands one to the volunteer, who raised a hand
       const raise = pulse(t, C.vol - 0.3, C.vol + 1.3), give = seg(t, C.vol + 0.3, C.vol + 1.0);
@@ -277,22 +279,22 @@
       const hl = handL(ld, 1, lerp(96, 110, give), lerp(-190, -230, give), 1); ld.rest(0, 0);
       const h2 = handL(gu, 1, lerp(96, 110, give), lerp(-190, -230, give), 1);
       const up = handL(gu, 0, -90, lerp(-150, -330, raise), -1);
-      if (give < 1) { put(g('r1'), hl[0] + 24 + 6, hl[1] - 36, 1, 4, t, C.two - 0.3); put(g('r2'), hl[0] + 10, hl[1] - 90, 1, -5, t, C.two - 0.1); }
-      else { put(g('r1'), h2[0] - 22, h2[1] - 36, 0.9, -4, 99, 0); put(g('r2'), hl[0] + 10, hl[1] - 90, 1, -5, 99, 0); }
+      if (give < 1) { put(g('r1'), hl[0] + 24 + 6, hl[1] - 36 - 8 * (zs - 1), zs, 4, t, C.two - 0.3); put(g('r2'), hl[0] + 10, hl[1] - 90 - 24 * (zs - 1), zs, -5, t, C.two - 0.1); }
+      else { put(g('r1'), h2[0] - 22, h2[1] - 36, 0.9 * zs, -4, 99, 0); put(g('r2'), hl[0] + 10, hl[1] - 90 - 24 * (zs - 1), zs, -5, 99, 0); }
       setOp(g('r1'), seg(t, C.two - 0.3, C.two)); setOp(g('r2'), seg(t, C.two - 0.1, C.two + 0.2));
       // calendar: two lunches light up, the review day is ringed
       put(g('cal'), 1240, 420, 1, 0, 99, 0);
       [0, 1].forEach((i) => { const a = seg(t, C.meals + 0.1 + i * 0.7, C.meals + 0.4 + i * 0.7); setOp(q(host, '.cd' + i), a); setOp(q(host, '.ce' + i), a); });
       setOp(q(host, '.cd2'), seg(t, C.rev - 0.1, C.rev + 0.2)); q(host, '.cr').setAttribute('stroke-dashoffset', (100 * (1 - seg(t, C.rev, C.rev + 0.9))).toFixed(1));
       // the old target on a plate with the way it is measured, from joining the queue to the food
-      put(g('goal'), 930, 340, 1, 0, t, C.goal - 0.2); put(g('flow'), 930, 436, 1, 0, t, C.from - 0.2);
+      put(g('goal'), 930, V ? 238 : 285, V ? 1.3 : 1, 0, t, C.goal - 0.2); put(g('flow'), 930, V ? 342 : 372, V ? 1.45 : 1, 0, t, C.from - 0.2);
       // queue gauge climbs past the target line; the lead flips the stop paddle; the old appointments stay
       const rise = seg(t, C.over - 0.4, C.over + 1.2), gb = q(host, '.gb'); gb.setAttribute('height', (rise * 150).toFixed(0)); gb.setAttribute('y', (-6 - rise * 150).toFixed(0)); gb.setAttribute('fill', rise > 0.75 ? '#E5402F' : '#7FD1AE');
-      put(g('gg'), 960, TOPY, 0.8, 0, t, C.over - 0.5);
+      put(g('gg'), 960, TOPY, V ? 1.05 : 0.8, 0, t, C.over - 0.5);
       const sp = pulse(t, C.stop - 0.1, 99);
-      put(g('pad'), lerp(980, 920, sp), TOPY + 4, 0.75, -8 + 8 * sp, t, C.stop - 0.2);
-      if (sp > 0.05) hand(ld, 1, 905, 598, 1);
-      put(g('oldt'), 1085, TOPY, 0.85, 3, t, C.stop + 0.2);
+      const hp0 = handL(ld, 0, lerp(-70, -98, sp), lerp(-150, -300, sp), -1);
+      put(g('pad'), hp0[0] - 4, hp0[1] + 70 * (V ? 1.05 : 0.8) - 12, V ? 1.05 : 0.8, -6, t, C.stop - 0.2);
+      put(g('oldt'), 1085, TOPY, V ? 1.15 : 0.85, 3, t, C.stop + 0.2);
     },
   };
 
@@ -303,7 +305,7 @@
       this.C = { point: T('เจ้าของชี้จอ'), time: T('ใช้เวลาตรงนี้ดูผลได้ไหม', 'ดูผลได้ไหม'), ask: T('หัวหน้าร้านถาม'), wait: T('ถ้าลูกค้ายืนรอก่อนกดรับ', 'ลูกค้ายืนรอ'), where: T('นาทีนั้นไปไหน'), tried: T('ทดลองได้แล้ว'), real: T('ต้องวัดให้เห็นเวลาจริง', 'เวลาจริง'), nm: T('เข็มทิศ') };
       const screen = '<g class="scr"><rect x="-130" y="-100" width="260" height="190" rx="16" fill="' + INK + '"/><rect x="-114" y="-84" width="228" height="158" rx="8" fill="#E3F0E8"/><text y="-52" text-anchor="middle" font-size="26" font-weight="700" fill="#5A6270">ออร์เดอร์</text>' +
         '<text class="tm" y="30" text-anchor="middle" font-size="82" font-weight="700" fill="#2B7A4B">0:00</text><rect x="-34" y="84" width="68" height="14" fill="#8E99A8"/></g>';
-      const body = R.shopBG(0) + '<g class="line"><path d="M620 828 H760" stroke="#8A8F99" stroke-width="8" stroke-dasharray="16 12"/></g>' + clock('cl', 62) + screen + P('ow', 'owner') + P('ld', 'lead') + P('gu', 'guest') + qm('qw') +
+      const body = R.shopBG(0) + '<g class="line"><path d="M620 828 H760" stroke="#8A8F99" stroke-width="8" stroke-dasharray="16 12"/></g>' + clock('cl', 62) + screen + tag('t1', 'ยืนรออยู่', '#FFE680') + tag('t2', 'ยังไม่กดรับ', '#BFE5CC') + P('ow', 'owner') + P('ld', 'lead') + P('gu', 'guest') + qm('qw') +
         '<g class="spk"><text text-anchor="middle" font-size="90" font-weight="700" fill="#E5402F">?</text></g>';
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body) + '<div class="endc" style="position:absolute;inset:0;background:rgba(243,238,228,.95);opacity:0"></div>' + siteBlock(this.V));
       finish(host, this); mk(this, host, ['ow', 'ld', 'gu']);
@@ -311,12 +313,14 @@
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, ld = this.ld, gu = this.gu, g = this.g, host = this.host, ec = seg(t, C.nm - 0.5, C.nm - 0.1);
-      camSet(this, t, [[0, 900, 500, 1.2]], [[0, 860, 520, 1.35]]);
-      ow.place(800, FLOOR, { flip: 1, bob: bob(t, 0) }); ld.place(1130, FLOOR, { flip: -1, bob: bob(t, 1) }); gu.place(610, FLOOR, { flip: 1, bob: bob(t, 2) });
-      put(g('scr'), 960, TOPY, 1, 0, 99, 0); put(g('line'), 0, 0, 1, 0, 99, 0);
+      camSet(this, t, [[0, 900, 500, 1.2]], [[0, 990, 640, 1.9], [C.wait - 0.3, 990, 640, 1.9], [C.wait + 0.5, 880, 620, 1.4]]);
+      const OW = V ? 800 : 800, LD = V ? 1160 : 1130, GU = V ? 640 : 610, SX = V ? 975 : 960, SS = V ? 1.3 : 1;
+      ow.place(OW, FLOOR, { flip: 1, bob: bob(t, 0) }); ld.place(LD, FLOOR, { flip: -1, bob: bob(t, 1) }); gu.place(GU, FLOOR, { flip: 1, bob: bob(t, 2) });
+      put(g('scr'), SX, TOPY, SS, 0, 99, 0); put(g('line'), 0, 0, 1, 0, 99, 0);
+      put(g('t1'), GU + (V ? 30 : 20), 222, V ? 1.1 : 1, -3, t, C.wait - 0.1); put(g('t2'), SX, TOPY - 150 * SS - 40, V ? 1.1 : 1, 2, t, C.wait + 0.3);
       // the screen: owner points at it; it stays at 0:00 the whole time
       const pt = pulse(t, C.point - 0.1, C.ask + 0.2);
-      if (pt > 0.01) hand(ow, 1, lerp(850, 935, pt), lerp(640, 560, pt), 1); else ow.rest(1, 0); ow.rest(0, 0);
+      if (pt > 0.01) hand(ow, 1, lerp(OW + 50, SX - 40 * SS, pt), lerp(640, 528, pt), 1); else ow.rest(1, 0); ow.rest(0, 0);
       ow.look(pt > 0.2 ? 0.9 : t > C.wait ? -0.9 : 0.4, 0.3); ow.face(t > C.where ? 'worry' : 'smile', t > C.where ? 1 : 0, 0);
       // lead: points toward the customer standing before the line
       const pl = pulse(t, C.wait - 0.2, C.where + 0.8);
@@ -324,10 +328,10 @@
       ld.look(pl > 0.2 ? 1 : 0.2, 0.2); ld.face(t > C.ask - 0.2 ? 'open' : 'smile', 0, 0);
       // the customer waits: arms down, shifts weight, looks at the clock; the clock hand keeps turning
       gu.rest(0, 0); gu.rest(1, 0); gu.look(-0.2, -0.7); gu.face('flat', 0, 0);
-      put(g('cl'), 600, 400, 1, 0, 99, 0); clockHand(host, 'cl', t * 70);
-      put(g('qw'), 680, 410, 0.9, 6, t, C.where - 0.1);
+      put(g('cl'), GU, V ? 350 : 380, V ? 1.25 : 1, 0, 99, 0); clockHand(host, 'cl', t * 70);
+      put(g('qw'), GU + (V ? 105 : 90), V ? 350 : 380, V ? 1.1 : 0.9, 6, t, C.where - 0.1);
       q(host, '.tm').textContent = '0:00';
-      put(g('spk'), 960, 340, 1, 0, t, C.tried - 0.6); setOp(g('spk'), pulse(t, C.where - 0.2, C.tried));
+      put(g('spk'), SX, 340, 1, 0, t, C.tried - 0.6); setOp(g('spk'), pulse(t, C.where - 0.2, C.tried));
       // end card
       setOp(this.endc, ec);
       const Pp = V ? { h: [80, 640], name: [80, 900], url: [80, 1075], org: [80, 1125], ai: [80, 1175] } : { h: [110, 280], name: [110, 560], url: [110, 740], org: [110, 800], ai: [110, 860] };
