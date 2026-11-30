@@ -159,8 +159,8 @@
     },
     render(t) {
       const C = this.C, V = this.V, fa = (e, t0, t1) => { e.style.opacity = sg(t, t0 - 0.3, t0).toFixed(2); };
-      camSet(this, t, [[0, 330, 540, 0.95], [C.k - 0.8, 330, 540, 0.95], [C.k, 1400, 540, 0.92], [C.b - 0.8, 1400, 540, 0.92], [C.b, 2400, 540, 0.95], [C.all - 0.4, 2400, 540, 0.95], [C.all + 0.8, 1250, 540, 0.62], [C.prep + 1.5, 1250, 540, 0.62]],
-        [[0, 330, 627, 1.4], [C.k - 0.8, 330, 627, 1.4], [C.k, 1400, 627, 1.3], [C.b - 0.8, 1400, 627, 1.3], [C.b, 2420, 627, 1.4], [C.all - 0.4, 2420, 627, 1.4], [C.prep + 1.5, 2420, 627, 1.4]]);
+      camSet(this, t, [[0, 330, 540, 0.95], [C.k - 0.8, 330, 540, 0.95], [C.k, 1500, 540, 0.9], [C.b - 0.8, 1500, 540, 0.9], [C.b, 2400, 540, 0.95], [C.all - 0.4, 2400, 540, 0.95], [C.all + 0.8, 1250, 540, 0.62], [C.prep + 1.5, 1250, 540, 0.62]],
+        [[0, 330, 627, 1.4], [C.k - 0.8, 330, 627, 1.4], [C.k, 1700, 627, 1.1], [C.b - 0.8, 1700, 627, 1.1], [C.b, 2420, 627, 1.4], [C.all - 0.4, 2420, 627, 1.4], [C.prep + 1.5, 2420, 627, 1.4]]);
       fa(this.f0, C.f); fa(this.f1, C.k); fa(this.f2, C.b);
       // ---- front: the lead puts three boxes on the pickup shelf one by one, looks at the door; rain outside, nobody comes
       const ld = this.ld, sx = 790, tbl = this.shelf; put(tbl, sx, FLOOR - 170, 1, 0, 99, 0); op(tbl, 1);
@@ -178,7 +178,7 @@
       const ch = this.ch; ch.place(1210, FLOOR, { flip: 1, bob: bob(t, 1) }); const jug = Math.sin(t * 7) * 40, jug2 = Math.cos(t * 7) * 40;
       P(ch, 0, 1210 + 130 + jug2 * 0.3, FLOOR - 380 + jug * 0.5, 1); P(ch, 1, 1210 + 130 - jug2 * 0.3, FLOOR - 380 - jug * 0.5, 1); ch.look(0.7, -0.3); ch.face('worry', 3, Math.sin(t * 4) * 5);
       const gg = [['g1', 1540, 1840], ['g2', 1480, 1960], ['sg', 1420, 2060]];
-      gg.forEach(([k, a, b], i) => { const p = this[k], tt = C.same - 0.8 + i * 0.25, u = sg(t, tt, tt + 1.4), x = lerp(1900 + i * 210, 1480 + i * 120, u), mv = u > 0 && u < 1;
+      gg.forEach(([k, a, b], i) => { const p = this[k], tt = C.same - 0.8 + i * 0.25, u = sg(t, tt, tt + 1.4), x = lerp(2250 + i * 230, 1520 + i * 230, u), mv = u > 0 && u < 1;
         p.place(x, FLOOR, { flip: -1, bob: mv ? -Math.abs(Math.sin(t * 11 + i)) * 7 : bob(t, i + 2) }); if (mv) p.walk(t * 11 + i, 26); else p.walk(0, 0);
         const sl = this['sl' + i]; const hp = P(p, 1, x - 70, FLOOR - 300, 1); P(p, 0, x - 20, FLOOR - 200, 1); put(sl, hp[0] - 22, hp[1] - 36, 0.9, -10 + i * 6, t, tt); p.look(-0.8, 0); p.face('smile', 0, 0); });
       // the shop guest at a table with an empty plate looks at the clock
@@ -203,46 +203,57 @@
       const trayH = (cls, label) => '<g class="' + cls + '"><rect x="-120" y="-20" width="240" height="20" rx="6" fill="#B98B5E" stroke="' + INK + '" stroke-width="5"/><path d="M-120 -20 L-104 -86 H104 L120 -20" fill="none" stroke="' + INK + '" stroke-width="5"/><text y="40" text-anchor="middle" font-size="30" font-weight="700" fill="' + INK + '">' + label + '</text></g>';
       const body = backdrop({ windows: [-250, 1900, 2750], menu: 1900 }) + '<g class="wall"><rect x="-470" y="-190" width="940" height="360" rx="18" fill="#FFFDF6" stroke="' + INK + '" stroke-width="7"/><text y="-140" text-anchor="middle" font-size="30" font-weight="700" fill="#5A6270">ความเสี่ยงที่เลือก</text></g>' + cards.map(([e, n, c], i) => S.card('cd' + i, e, n, c)).join('') +
         [['หน้าร้าน', '#245FA6'], ['ครัว', '#1D2430'], ['จัดซื้อ', '#6B3FA0']].map(([n, c], i) => S.tag('nm' + i, n, c)).join('') + PERSON('ow', cast.owner) + PERSON('ld', cast.lead) + PERSON('ch', cast.chef) + PERSON('by', cast.buyer) + frontL() +
-        G('tagtray', '<rect x="-150" y="-20" width="300" height="20" rx="6" fill="#B98B5E" stroke="' + INK + '" stroke-width="5"/>') + R.phone('tel', '#fff') + S.clock('ck') + trayH('t1', 'ยอดจอง') + trayH('t2', 'มารับจริง') + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => R.ticket('sl' + i, 80, 58, 'จอง', '')).join('') +
+        R.phone('tel', '#fff') + S.clock('ck') + trayH('t1', 'ยอดจอง') + trayH('t2', 'มารับจริง') + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => R.ticket('sl' + i, 80, 58, 'จอง', '')).join('') +
+        G('tbl4', '<rect x="-190" y="-24" width="380" height="24" rx="6" fill="#B98B5E" stroke="' + INK + '" stroke-width="6"/><rect x="-170" y="0" width="14" height="150" fill="' + INK + '"/><rect x="156" y="0" width="14" height="150" fill="' + INK + '"/>') +
         [0, 1, 2].map((i) => S.plate('lp' + i)).join('') + '<g class="sold"><rect x="-130" y="-42" width="260" height="84" rx="14" fill="#E5402F" stroke="' + INK + '" stroke-width="6"/><text y="14" text-anchor="middle" font-size="52" font-weight="700" fill="#fff">ขายหมด</text></g>' + R.bubble('qq', 'ใครจะเห็นก่อน?', H > W ? 30 : 34, '#FFE680', 0);
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body)); this.svg = q(host, 'svg.w'); this.host = host;
       ['ow', 'ld', 'ch', 'by'].forEach((k) => (this[k] = new R.Person(host, k)));
-      ['wall', 'cd0', 'cd1', 'cd2', 'nm0', 'nm1', 'nm2', 'tel', 'ck', 't1', 't2', 'sl0', 'sl1', 'sl2', 'sl3', 'sl4', 'sl5', 'sl6', 'sl7', 'lp0', 'lp1', 'lp2', 'sold', 'qq'].forEach((c) => (this[c] = q(host, '.' + c)));
+      ['wall', 'cd0', 'cd1', 'cd2', 'nm0', 'nm1', 'nm2', 'tel', 'ck', 't1', 't2', 'tbl4', 'sl0', 'sl1', 'sl2', 'sl3', 'sl4', 'sl5', 'sl6', 'sl7', 'lp0', 'lp1', 'lp2', 'sold', 'qq'].forEach((c) => (this[c] = q(host, '.' + c)));
     },
     render(t) {
-      const C = this.C, V = this.V, bx = 1000, wy = FLOOR - 560;
-      camSet(this, t, [[0, 980, 540, 0.98], [C.front - 0.5, 980, 540, 0.98], [C.front + 0.2, 560, 540, 1.0], [C.left - 0.6, 700, 540, 1.0], [C.sold + 1.5, 780, 540, 1.0]],
-        [[0, 900, 627, 1.4], [C.pick - 0.4, 900, 627, 1.4], [C.ask - 0.3, 1080, 627, 1.4], [C.what + 0.3, 1400, 627, 1.4], [C.front - 0.6, 640, 627, 1.4], [C.split - 0.2, 500, 627, 1.4], [C.left - 0.4, 640, 627, 1.4], [C.sold + 1.5, 700, 627, 1.4]]);
+      const C = this.C, V = this.V, bx = 600, wy = FLOOR - 420, cx = [bx - 270, bx, bx + 270];
+      const tA = [C.pick - 0.2, C.pick + 0.9, C.pick + 1.6], tB = [C.ask - 0.1, C.what - 0.4, C.what + 0.5];
+      // the camera goes to each person at the board in turn (their face, hand and card in view), then to the lead's phone and the trays, then the leftovers
+      camSet(this, t, [[0, 700, 540, 1.1], [C.pick - 0.5, 640, 540, 1.15], [tB[2] + 1.0, 640, 540, 1.15], [C.front - 0.5, 450, 540, 1.1], [C.left - 0.6, 600, 540, 1.1], [C.sold + 1.5, 700, 540, 1.1]],
+        [[0, 520, 627, 1.5], [tA[0] - 0.6, 330, 627, 1.55], [tA[1] - 0.8, 330, 627, 1.55], [tA[1] + 0.2, 560, 627, 1.55], [tA[2] - 0.6, 640, 627, 1.55], [tA[2] + 0.3, 820, 627, 1.55], [tB[2] + 1.1, 700, 627, 1.35], [C.front - 0.5, 330, 627, 1.5], [C.split + 1.5, 450, 627, 1.5], [C.left - 0.6, 680, 627, 1.5], [C.sold + 1.5, 700, 627, 1.5]]);
       const ow = this.ow, ld = this.ld, ch = this.ch, by = this.by;
       put(this.wall, bx, wy, 1, 0, 99, 0); op(this.wall, 1); this.wall.setAttribute('transform', at(bx, wy));
-      const cx = [bx - 300, bx, bx + 300], who = [ld, ch, by], xs = [[1320, 1560, 0], [1500, 1700, 1], [1700, 1900, 2]];
-      // each person walks to the wall, sticks their risk card, then their own name tag beside it (one after another)
-      const tA = [C.pick - 0.2, C.pick + 0.9, C.pick + 1.6], tB = [C.ask - 0.1, C.what - 0.4, C.what + 0.5];
+      const who = [ld, ch, by], homes = [330, 1210, 2500], px = cx.map((c) => c - 125), pos = [0, 0, 0];
       who.forEach((p, i) => {
-        const home = [380, 1210, 2500][i], u1 = sg(t, tA[i] - 0.9, tA[i]), u2 = sg(t, tB[i] + 0.6, tB[i] + 1.5), px = cx[i] + (i === 2 ? 190 : -190) + (i === 1 ? 190 : 0);
-        const stand = lerp(lerp(home, px, u1), home + (i === 0 ? 120 : 0), u2); const mv = (u1 > 0 && u1 < 1) || (u2 > 0 && u2 < 1);
+        const u1 = sg(t, tA[i] - 0.9, tA[i]), stand = lerp(homes[i], px[i], u1), mv = u1 > 0 && u1 < 1; pos[i] = stand;
         p.place(stand, FLOOR, { flip: 1, bob: mv ? -Math.abs(Math.sin(t * 11 + i)) * 7 : bob(t, i) }); if (mv) p.walk(t * 11 + i, 26); else p.walk(0, 0);
-        const stick = sg(t, tA[i] - 0.1, tA[i] + 0.3) * (1 - sg(t, tA[i] + 0.5, tA[i] + 0.9)), tag = sg(t, tB[i] - 0.2, tB[i] + 0.3) * (1 - sg(t, tB[i] + 0.5, tB[i] + 0.9));
-        const hp = P(p, 1, lerp(stand + 110, cx[i], Math.max(stick, tag)), lerp(FLOOR - 330, wy + (tag > stick ? 130 : 20), Math.max(stick, tag)), 1); rest(p, 0); P(p, 1, lerp(stand + 110, cx[i], Math.max(stick, tag)), lerp(FLOOR - 330, wy + (tag > stick ? 130 : 20), Math.max(stick, tag)), 1);
-        p.look(0.8, -0.2); p.face('smile', 0, 0);
-        const c = this['cd' + i], nm = this['nm' + i];
-        const cardPos = u1 < 1 && stick > 0.01 ? [hp[0] + 20, hp[1] - 20] : (t < tA[i] ? [stand + 100, FLOOR - 330] : [cx[i], wy + 20]);
-        put(c, t < tA[i] - 0.2 ? stand + 110 : (t < tA[i] + 0.3 ? hp[0] + 14 : cx[i]), t < tA[i] - 0.2 ? FLOOR - 340 : (t < tA[i] + 0.3 ? hp[1] - 4 : wy + 20), 0.78, (i - 1) * 2, t, tA[i] - 1.0);
-        put(nm, t < tB[i] - 0.1 ? stand + 150 : (t < tB[i] + 0.3 ? hp[0] + 10 : cx[i]), t < tB[i] - 0.1 ? FLOOR - 280 : (t < tB[i] + 0.3 ? hp[1] + 6 : wy + 150), 0.9, -3, t, tB[i] - 0.5);
+        const stick = sg(t, tA[i] - 0.1, tA[i] + 0.35) * (1 - sg(t, tA[i] + 0.55, tA[i] + 0.95)), tag = sg(t, tB[i] - 0.2, tB[i] + 0.35) * (1 - sg(t, tB[i] + 0.55, tB[i] + 0.95)), act = Math.max(stick, tag);
+        const tgt = [cx[i] - 40, tag > stick ? wy + 120 : wy + 25];
+        if (act > 0.02 || (t >= tA[i] - 0.1 && t < tB[i] + 1.0)) {
+          const from = [stand + 100, FLOOR - 330], hp = [lerp(from[0], tgt[0], act), lerp(from[1], tgt[1], act)]; P(p, 1, hp[0], hp[1], 1); P(p, 0, stand + 60, FLOOR - 270, 1);
+        } else { rest(p, 0); }
+        p.look(0.9, tag > stick ? 0.5 : -0.3); p.face(act > 0.4 ? 'smile' : 'flat', 0, 0);
+        // the card is held in the front hand until it is stuck on the wall, the name tag likewise; both then stay
+        const c = this['cd' + i], nm = this['nm' + i], hand1 = p.toW(100, -250);
+        const cardAt = t < tA[i] + 0.3 ? [lerp(hand1[0] + 24, cx[i], sg(t, tA[i] - 0.1, tA[i] + 0.35)), lerp(hand1[1] - 30, wy + 25, sg(t, tA[i] - 0.1, tA[i] + 0.35))] : [cx[i], wy + 25];
+        put(c, cardAt[0], cardAt[1], 0.78, (i - 1) * 2, t, tA[i] - 1.0);
+        const nmAt = t < tB[i] + 0.3 ? [lerp(hand1[0] + 20, cx[i], sg(t, tB[i] - 0.2, tB[i] + 0.35)), lerp(hand1[1] + 8, wy + 125, sg(t, tB[i] - 0.2, tB[i] + 0.35))] : [cx[i], wy + 125];
+        put(nm, nmAt[0], nmAt[1], 0.9, -3, t, tB[i] - 0.6); if (t < tB[i] - 0.5) op(nm, 0);
       });
-      put(this.qq, bx, wy - 250, 1, 0, t, C.ask - 0.2); op(this.qq, +this.qq.style.opacity * (1 - seg(t, C.front - 0.4, C.front - 0.1)));
-      // owner stays on the right, watching, and is the one who wrote nothing on the wall
-      ow.place(1780, FLOOR, { flip: -1, bob: bob(t, 7) }); rest(ow, 0); ow.look(-0.9, -0.1); ow.face('flat', 0, 0);
-      // lead confirms the pickup time by phone, then moves slips from "booked" to "collected" (fewer), then lifts the sold-out sign off the leftovers
-      const lx = 380, call = sg(t, C.front - 0.4, C.front + 0.4) * (1 - sg(t, C.split - 0.1, C.split + 0.4));
-      const tray1 = [250, FLOOR - 650], tray2 = [520, FLOOR - 650]; put(this.t1, tray1[0], tray1[1], 0.95, 0, 99, 0); put(this.t2, tray2[0], tray2[1], 0.95, 0, 99, 0); op(this.t1, seg(t, C.front, C.front + 0.4)); op(this.t2, seg(t, C.front, C.front + 0.4));
+      put(this.qq, bx, wy - 260, 1, 0, t, C.ask - 0.2); op(this.qq, +this.qq.style.opacity * (1 - seg(t, C.front - 0.4, C.front - 0.1)));
+      ow.place(1250, FLOOR, { flip: -1, bob: bob(t, 7) }); rest(ow, 0); ow.look(-0.9, -0.1); ow.face('flat', 0, 0);
+      // lead (left end): phones to confirm the pickup time, then moves slips from "booked" to "collected" (fewer)
+      const call = sg(t, C.front - 0.4, C.front + 0.4) * (1 - sg(t, C.split - 0.1, C.split + 0.4)), tray1 = [330, 622], tray2 = [570, 622];
+      put(this.t1, tray1[0], tray1[1], 0.95, 0, 99, 0); put(this.t2, tray2[0], tray2[1], 0.95, 0, 99, 0); op(this.t1, seg(t, C.front, C.front + 0.4)); op(this.t2, seg(t, C.front, C.front + 0.4));
       for (let i = 0; i < 8; i++) { const mvT = C.split - 0.1 + i * 0.28, moved = i < 3 ? sg(t, mvT, mvT + 0.5) : 0; put(this['sl' + i], lerp(tray1[0] - 50 + (i % 4) * 34, tray2[0] - 40 + (i % 3) * 36, moved), lerp(tray1[1] - 24 - Math.floor(i / 4) * 12, tray2[1] - 24, moved) - 40 * Math.sin(moved * Math.PI), 0.7, (i - 3) * 3, t, C.front); }
-      if (t > C.front - 0.5 && t < C.left - 0.6) { ld.place(lerp(lx + 120, lx, 0), FLOOR, { flip: 1, bob: bob(t, 0) }); const sp = sg(t, C.split - 0.2, C.split + 2.2), hx = lerp(tray1[0], tray2[0], (Math.sin(t * 7) * 0.5 + 0.5) * sp); if (call > 0.02) { const tp = ld.reach(1, 62, -300 + 0 * call, 1); put(this.tel, tp[0] + 8, tp[1] - 20, 0.85, 20, 99, 0); op(this.tel, call); rest(ld, 0); ld.reach(1, 62, -300, 1); } else { op(this.tel, 0); P(ld, 1, hx + 60, tray1[1] + 20, 1); P(ld, 0, tray1[0] + 40, tray1[1] + 20, 1); } ld.look(0.6, -0.2); }
-      put(this.ck, 90, FLOOR - 470, 1.2, 0, t, C.front); op(this.ck, +this.ck.style.opacity * (call > 0.02 ? 1 : 0));
-      // leftover plates behind a sold-out sign; the lead lifts the sign away
-      const lift = sg(t, C.sold + 0.2, C.sold + 1.2), px = 880;
-      [0, 1, 2].forEach((i) => put(this['lp' + i], px + (i - 1) * 100, FLOOR - 200, 0.95, 0, t, C.left - 0.2 + i * 0.12));
-      put(this.sold, px, lerp(FLOOR - 230, FLOOR - 400, lift), 1.0, lerp(0, -12, lift), t, C.gone - 0.4); op(this.sold, +this.sold.style.opacity * (1 - sg(t, C.sold + 1.0, C.sold + 1.3)));
+      const lw = sg(t, C.gone - 1.0, C.gone - 0.2), lmv = t > C.gone - 1.0 && t < C.gone - 0.2, lift = sg(t, C.sold + 0.2, C.sold + 1.2);
+      if (t >= C.front - 0.5) {
+        const lx = lerp(px[0], 790, lw); ld.place(lx, FLOOR, { flip: 1, bob: lmv ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 0) }); if (lmv) ld.walk(t * 11, 26); else ld.walk(0, 0);
+        if (call > 0.02) { const tp = ld.reach(1, 62, -300, 1); put(this.tel, tp[0] + 8, tp[1] - 20, 0.85, 20, 99, 0); op(this.tel, call); ld.reach(0, 40, -160, 1); }
+        else if (t < C.gone - 1.0) { op(this.tel, 0); const sp = sg(t, C.split - 0.2, C.split + 2.2), hx = lerp(tray1[0], tray2[0], (Math.sin(t * 7) * 0.5 + 0.5) * sp); P(ld, 1, hx, tray1[1] - 10, 1); P(ld, 0, tray1[0] + 40, tray1[1] - 10, 1); }
+        else { op(this.tel, 0); const sg_ = this.sold.getAttribute('transform') || ''; P(ld, 1, lerp(lx + 140, lx + 200, lift), FLOOR - lerp(260, 400, lift), 1); rest(ld, 0); P(ld, 1, lerp(lx + 140, lx + 200, lift), FLOOR - lerp(260, 400, lift), 1); }
+        ld.look(0.7, -0.1); ld.face('smile', 0, 0);
+      }
+      put(this.ck, 120, FLOOR - 470, 1.2, 0, t, C.front); op(this.ck, +this.ck.style.opacity * (call > 0.02 ? 1 : 0));
+      // leftovers on a small table, hidden behind a sold-out sign; the lead lifts the sign away
+      put(this.tbl4, 890, FLOOR - 150, 1, 0, t, C.left - 0.4); op(this.tbl4, seg(t, C.left - 0.4, C.left - 0.1));
+      [0, 1, 2].forEach((i) => put(this['lp' + i], 820 + i * 100, FLOOR - 198, 0.95, 0, t, C.left - 0.2 + i * 0.12));
+      put(this.sold, 890, lerp(FLOOR - 232, FLOOR - 400, lift), 1.0, lerp(0, -12, lift), t, C.gone - 0.4); op(this.sold, +this.sold.style.opacity * (1 - sg(t, C.sold + 1.0, C.sold + 1.3)));
     },
   };
 
@@ -308,11 +319,11 @@
     },
     render(t) {
       const C = this.C, V = this.V, ec = seg(t, C.nm - 0.5, C.nm - 0.1);
-      camSet(this, t, [[0, 1000, 540, 1.0], [C.day1 - 0.4, 1000, 540, 1.0], [C.day1 + 0.4, 1000, 540, 1.05], [C.nm, 1100, 540, 1.0]], [[0, 920, 627, 1.5], [C.day1 - 0.4, 920, 627, 1.5], [C.ask, 1250, 627, 1.2], [C.plates + 0.4, 1420, 627, 1.3], [C.nm, 1420, 627, 1.3]]);
-      const ow = this.ow, ox = 900, home = [[this.ld, 'nm0', 640], [this.ch, 'nm1', 1210], [this.by, 'nm2', 2500]];
+      camSet(this, t, [[0, 1000, 540, 1.0], [C.day1 - 0.4, 1000, 540, 1.0], [C.day1 + 0.4, 1000, 540, 1.05], [C.nm, 1100, 540, 1.0]], [[0, 920, 627, 1.5], [C.this_ - 0.5, 920, 627, 1.5], [C.team, 930, 627, 1.15], [C.day1 - 0.4, 930, 627, 1.15], [C.ask, 1180, 627, 1.05], [C.nm, 1180, 627, 1.05]]);
+      const ow = this.ow, ox = 900, home = [[this.ld, 'nm0', 640, ox - 280], [this.ch, 'nm1', 1210, ox + 240], [this.by, 'nm2', 2500, ox + 470]];
       // the three walk up behind the owner, each with the name tag on their chest
-      home.forEach(([p, nm, h], i) => { const tx = ox - 170 - i * 120, u = sg(t, C.this_ - 0.6 + i * 0.35, C.team + 0.4 + i * 0.3), x = lerp(h, tx, u), mv = u > 0 && u < 1;
-        p.place(x, FLOOR, { flip: 1, bob: mv ? -Math.abs(Math.sin(t * 11 + i)) * 7 : bob(t, i + 1) }); if (mv) p.walk(t * 11 + i, 26); else p.walk(0, 0); rest(p, 0); p.look(0.7, -0.1); p.face('smile', 0, 0);
+      home.forEach(([p, nm, h, tx], i) => { const  u = sg(t, C.this_ - 0.6 + i * 0.35, C.team + 0.4 + i * 0.3), x = lerp(h, tx, u), mv = u > 0 && u < 1;
+        const fl = tx < ox ? 1 : -1; p.place(x, FLOOR, { flip: mv ? (tx >= h ? 1 : -1) : fl, bob: mv ? -Math.abs(Math.sin(t * 11 + i)) * 7 : bob(t, i + 1) }); if (mv) p.walk(t * 11 + i, 26); else p.walk(0, 0); rest(p, 0); p.look(0.8, -0.1); p.face('smile', 0, 0);
         const hp = p.toW(4, -190); put(this[nm], hp[0] + 6, hp[1] + 70, 0.65, 0, t, C.this_ + i * 0.4); });
       // owner back at his phone; he presses the button on day one
       ow.place(ox, FLOOR, { flip: 1, bob: bob(t, 5) }); const phA = ow.toW(62, -205); this.ph.setAttribute('transform', at(phA[0] + 8, phA[1] - 36) + ' rotate(12)'); op(this.ph, seg(t, C.this_ - 0.4, C.this_ - 0.1));
