@@ -1,0 +1,61 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-500-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(../../_shared/fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(../../_shared/fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+
+  :root { --ground:#F3EEE4; --paper:#FFFFFF; --ink:#1D2430; --ink2:#5A6270; --line:#D9D2C4; --main:#E5402F; --accent:#FFC21A; --card:#FFF4E3;
+          --p:#245FA6; --d:#2B7A4B; --c:#C7791A; --a:#6B3FA0; --font: "IBM Plex Sans Thai", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a0e; }
+  body { font-family: var(--font); color: var(--ink); overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--font); }
+  #stage p { margin: 0; }
+  .scene, .lyr { position: absolute; inset: 0; }
+  .art { position: absolute; left: 0; top: 0; overflow: visible; }
+  .t { position: absolute; left: 0; top: 0; font-weight: 700; white-space: nowrap; line-height: 1.15; transform-origin: 0 50%; color: var(--ink); }
+  .t.red { color: var(--main); }
+  .t.mute { color: var(--ink2); font-weight: 600; }
+  .tape { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; padding: 6px 60px 10px; box-shadow: 0 8px 0 rgba(0,0,0,.18); white-space: nowrap; transform-origin: 0 50%; }
+  .sticker { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; padding: 6px 30px 14px; border: 6px solid var(--ink); border-radius: 18px; box-shadow: 8px 10px 0 var(--ink); white-space: nowrap; transform-origin: 50% 50%; }
+  .stamp { position: absolute; left: 0; top: 0; color: var(--main); border: 12px solid var(--main); border-radius: 24px; padding: 0 34px 14px; font-weight: 700; line-height: 1.1; white-space: nowrap; transform-origin: 50% 50%; background: rgba(255,255,255,.7); }
+  .stamp.green { color: var(--d); border-color: var(--d); }
+  .note { position: absolute; left: 0; top: 0; padding: 22px 26px 26px; font-weight: 700; line-height: 1.25; color: var(--ink); background: #FFE680; box-shadow: 10px 12px 0 rgba(0,0,0,.14); transform-origin: 50% 50%; }
+  .note.green { background: #BFE5CC; } .note.blue { background: #BFD6F2; } .note.pink { background: #F7C6BD; }
+  .card { position: absolute; left: 0; top: 0; background: var(--paper); border: 6px solid var(--ink); border-radius: 22px; box-shadow: 10px 12px 0 rgba(0,0,0,.16); transform-origin: 50% 50%; }
+  .pill { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; font-weight: 700; padding: 4px 22px 9px; border-radius: 999px; white-space: nowrap; transform-origin: 50% 50%; }
+  .cap { position: absolute; left: 0; top: 0; font-weight: 700; white-space: nowrap; transform-origin: 50% 50%; color: var(--ink); }
+
+  /* runtime pieces: captions (this clip has none, like the 5 Whys case file) */
+  #cmc-captions { position: absolute; left: 0; right: 0; bottom: 22%; display: flex; justify-content: center; pointer-events: none; }
+  .cmc-caption { position: absolute; bottom: 0; max-width: 84%; padding: 12px 30px; border-radius: 18px; background: rgb(255 255 255 / 0.9); color: var(--ink); font: 600 44px/1.45 var(--font); text-align: center; }
+
+ body{margin:0} #cv{position:relative;overflow:hidden;background:var(--ground)}
+</style></head><body><div id="cv"></div>
+<script src="cf.js"></script><script src="rig.js"></script><script>
+const R = window.RIG, INK = '#1D2430', V = innerHeight > innerWidth, W = innerWidth, H = innerHeight, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const cast = { hs: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' }, cu: { shirt: '#6B3FA0', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' } };
+const body = R.shopBG(0) +
+  '<g transform="translate(1430 820)"><rect x="-10" y="-130" width="20" height="130" fill="#5A6270"/><rect x="-100" y="-20" width="200" height="20" rx="6" fill="#5A6270"/></g>' +
+  '<g transform="translate(1430 690)"><rect x="-110" y="-158" width="220" height="160" rx="16" fill="' + INK + '"/><rect x="-96" y="-144" width="192" height="130" rx="8" fill="#F3F7FA"/><text text-anchor="middle" y="-62" font-size="108" font-weight="700" fill="' + INK + '">8</text><text text-anchor="middle" y="-28" font-size="30" font-weight="700" fill="#5A6270">นาที</text></g>' +
+  '<g transform="translate(1690 820)"><rect x="-115" y="-124" width="230" height="24" rx="8" fill="#B98B5E" stroke="' + INK + '" stroke-width="5"/><rect x="-91" y="-100" width="18" height="100" fill="' + INK + '"/><rect x="73" y="-100" width="18" height="100" fill="' + INK + '"/>' +
+  '<ellipse cx="0" cy="-128" rx="64" ry="15" fill="#fff" stroke="' + INK + '" stroke-width="5"/><path d="M-30 -132 Q-22 -160 0 -156 Q24 -160 30 -132 Z" fill="#C9894A" stroke="' + INK + '" stroke-width="4"/></g>' +
+  R.personSVG('hs', cast.hs) + R.personSVG('cu', cast.cu) +
+  '<g transform="translate(1690 450) rotate(-3)"><rect x="-120" y="-78" width="240" height="156" rx="26" fill="#FBE6E1" stroke="' + INK + '" stroke-width="7"/><text text-anchor="middle" y="22" font-size="104" font-weight="700" fill="#E5402F">15</text><text text-anchor="middle" y="62" font-size="32" font-weight="700" fill="' + INK + '">นาที</text></g>';
+cv.innerHTML = '<svg id="sv" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0">' + body + '</svg>';
+const sv = document.getElementById('sv');
+// camera: desktop sees the screen and the table together; the phone version is its own composition (screen and guest closer, title above)
+if (V) R.camSet(sv, V, W, H, 1620, 520, 1.32); else R.camSet(sv, V, W, H, 1340, 460, 1.0);
+const hs = new R.Person(cv, 'hs'), cu = new R.Person(cv, 'cu');
+hs.place(V ? 1285 : 1220, 820, { flip: 1 }); cu.place(V ? 1870 : 1900, 820, { flip: -1 });
+hs.reach(1, 90, -250, 1); hs.rest(0); hs.look(0.9, -0.3); hs.face('worry', 1, -3);
+cu.rest(0); cu.reach(1, -80, -130, 1); cu.look(-0.6, 0.5); cu.face('worry', 1, 3);
+const t = document.createElement('div'); t.className = 'ttl';
+t.innerHTML = '<p class="pill" style="position:static;display:inline-block;font-size:' + (V ? 38 : 40) + 'px;margin-bottom:10px;transform:rotate(-2deg)">Goodhart’s Law</p><br><p class="sticker" style="position:static;display:inline-block;white-space:' + (V ? 'normal' : 'nowrap') + ';text-align:center;line-height:1.12;font-size:' + (V ? 84 : 104) + 'px;padding:10px 46px 22px;transform:rotate(-2deg)">' + (V ? 'จอบอกแปดนาที<br>ลูกค้ารอสิบห้า' : 'จอบอกแปดนาที ลูกค้ารอสิบห้า') + '</p>';
+t.style.cssText = 'position:absolute;left:0;right:0;text-align:center;top:' + (V ? 270 : 24) + 'px'; cv.appendChild(t);
+window.__done = true;
+</script></body></html>

@@ -23,3 +23,8 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Timings: voice 23 s (6 scenes, one take each); render 35 s and finish 102 s for both sizes (machine otherwise idle, load about 5); whole render command 2 m 20 s including the cover.
 - Open: nobody has listened to it; 43 % on screen comes from the original EP.13 facts and is not in the new narration; cover has no text yet.
 - 2026-11-30 (v2, after ContentWriter's review): removed the 43 % counter from scene 2; added a cover with «ร้านพร้อมขยายหรือยัง?» (`cover.html`, measured: no overlap with figures or paper objects, inside the phone safe zone, readable at 400 px wide). Render 50 s, finish 133 s (machine busy, load about 27). Review folder: Shared/EP13-swot-review-v2. v1 folder marked superseded.
+
+## EP.20 Goodhart's Law 90 s remake, batch D (review only, 2026-11-30)
+- `clips/goodhart-90/case` on branch `feature/remake90-ep20-cc1` (from `feature/swot-motion-remake-cc1`). Narration = batch D brief word for word (one "…" added after "เจ็ดนาที"), ElevenLabs eleven_v4 voice Mind, take a, `tts.py --ts` + `align.py`. Pictures: the EP27 rig (people with arms and eyes, props that follow hands, one wide shop, a camera) plus idle motion on every person.
+- Result: 84.30 s both sizes (2,529 frames), −14.8 LUFS, true peak −1.3 dBFS; lint clean at every scene end; voice-to-mix envelope correlation 0.85 at 0 ms. Voice 19 s, render 35 s, finish 140 s per both sizes (machine heavily loaded by other jobs).
+- Not listened to by anyone, not watched in motion; pronunciation to hear: Goodhart's Law, สายธารคุณค่า, คิว, the site name. Review folder: Shared/Remake-90s/output/EP20.
