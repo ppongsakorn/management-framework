@@ -99,23 +99,23 @@
     bg: 'both',
     cues: { r2: ['รอบ2ต้องวางครบ', 'ต้องวางครบก่อนเที่ยง'], r1: ['รอบแรกก่อน11โมง43', 'รอบแรกก่อน'], check: ['เช็คทั้งคนและที่วาง', 'ทั้งคนและที่วาง'], sign: ['ลงชื่อ'], who: ['ใครจัดแต่ละรอบ', 'แต่ละรอบ'], thu: ['ยืนยันยอดก่อน', 'ก่อน4โมงเย็น'], day: ['วันพฤหัส'] },
     actors: {
-      ch: { style: S.CH, x: [[0, 1560]], flip: 1, arm1: [[0, 'l', 78, -190], ['check', 'w', 1700, 560], ['sign-0.2', 'w', 1670, 600], ['sign+0.8', 'w', 1680, 600], ['who', 'l', 78, -190]], arm0: [[0, 'l', 40, -210]], look: [[0, 0.6, 0.8], ['r1', 0.6, 0.8], ['check', 1, 0.3], ['sign', 0.6, 0.8]], face: [[0, 'flat'], ['r2', 'open']], talk: [['r2', 'who+1']] },
+      ch: { style: S.CH, x: [[0, 1640]], flip: 1, arm1: [[0, 'l', 78, -190], ['check', 'w', 1790, 560], ['sign-0.2', 'w', 1950, 770], ['sign+0.8', 'w', 1965, 774], ['who', 'l', 78, -190]], arm0: [[0, 'l', 40, -210]], look: [[0, 0.6, 0.8], ['r1', 0.6, 0.8], ['check', 1, 0.3], ['sign', 0.6, 0.8]], face: [[0, 'flat'], ['r2', 'open']], talk: [['r2', 'who+1']] },
       wa: { style: S.WA, x: [[0, 2040]], flip: -1, arm1: [[0, 'rest'], ['check-0.4', 'w', 2090, 600]], arm0: [[0, 'rest']], look: [[0, -1, 0.3]], face: [[0, 'smile']] },
       wb: { style: S.WB, x: [[0, 2250]], flip: -1, arm1: [[0, 'rest'], ['check+0.6', 'w', 2230, 600]], arm0: [[0, 'rest']], look: [[0, -1, 0.3]], face: [[0, 'smile']] },
     },
     props: {
-      clip: { svg: '<rect x="-190" y="-120" width="380" height="240" rx="14" fill="#FFFDF6" stroke="' + INK + '" stroke-width="6"/><rect x="-70" y="-138" width="140" height="30" rx="10" fill="#9AA6B3" stroke="' + INK + '" stroke-width="5"/>' + T('a', -160, -40, '12:15 − 7 = 12:08', 44, INK) + T('b', -160, 40, '11:50 − 7 = 11:43', 44, INK) + T('c', -160, 100, 'วางครบก่อนเริ่มตรวจ', 30, '#C7791A'), attach: [[0, 'ch', 0, 40, -60, 0, 1.15, 1]] },
+      clip: { svg: '<rect x="-260" y="-120" width="520" height="240" rx="14" fill="#FFFDF6" stroke="' + INK + '" stroke-width="6"/><rect x="-70" y="-138" width="140" height="30" rx="10" fill="#9AA6B3" stroke="' + INK + '" stroke-width="5"/>' + T('a', -230, -40, '12:15 − 7 = 12:08', 44, INK) + T('b', -230, 40, '11:50 − 7 = 11:43', 44, INK) + T('c', -230, 100, 'วางครบก่อนเริ่มตรวจ', 30, '#C7791A'), attach: [[0, 'ch', 0, 50, -60, 0, 0.95, 1]] },
       m1: { svg: '<rect x="-84" y="-14" width="168" height="28" rx="6" fill="#BFE5CC" stroke="' + INK + '" stroke-width="5"/><text y="-30" text-anchor="middle" font-size="26" font-weight="700" fill="' + INK + '">รอบ 1</text>', track: [[0, 2030, 822, 1, 0, 1]], pop: 'r1-0.3', back: true },
       m2: { svg: '<rect x="-84" y="-14" width="168" height="28" rx="6" fill="#FFD9B0" stroke="' + INK + '" stroke-width="5"/><text y="-30" text-anchor="middle" font-size="26" font-weight="700" fill="' + INK + '">รอบ 2</text>', track: [[0, 2230, 822, 1, 0, 1]], pop: 'r2-0.3', back: true },
       bx1: { svg: R.boxes('', 2), track: [[0, 2030, 818, 1, 0, 1]], pop: 'r1', back: true }, bx2: { svg: R.boxes('', 2), track: [[0, 2230, 818, 1, 0, 1]], pop: 'r2', back: true },
       tk1: { svg: '<path d="M-14 4 l10 12 l20 -26" fill="none" stroke="#2B7A4B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>', track: [[0, 2030, 740, 1.3, 0, 1]], pop: 'check+0.2' },
       tk2: { svg: '<path d="M-14 4 l10 12 l20 -26" fill="none" stroke="#2B7A4B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>', track: [[0, 2230, 740, 1.3, 0, 1]], pop: 'check+0.8' },
-      sg: { svg: '<path d="M-30 6 q10 -30 20 0 t20 0 t20 0" fill="none" stroke="#245FA6" stroke-width="6" stroke-linecap="round"/>', track: [[0, 1620, 600, 1, 0, 1]], pop: 'sign+0.4' },
-      cal: { svg: R.label('', 'พฤหัสฯ 16:00 ยืนยันยอด', 34, '#FFE680'), track: [[0, 1700, 330, 1, -3, 1]], pop: 'thu-0.2' },
+      sg: { svg: '<path d="M-30 6 q10 -30 20 0 t20 0 t20 0" fill="none" stroke="#245FA6" stroke-width="6" stroke-linecap="round"/>', track: [[0, 1985, 790, 1, 0, 1]], pop: 'sign+0.4' },
+      cal: { svg: R.label('', 'พฤหัสฯ 16:00 ยืนยันยอด', 34, '#FFE680'), track: [[0, 1850, 300, 1, -3, 1]], pop: 'thu-0.2' },
       pen: { svg: P(), attach: [['sign-0.3', 'ch', 1, 0, 0, 0]] },
     },
     fx(t, s, k) { const c = k.q(s.P.clip, 'text.a'), b = k.q(s.P.clip, 'text.b'), d = k.q(s.P.clip, 'text.c'); if (c) { c.style.opacity = k.seg(t, s.cue.r2 - 0.3, s.cue.r2 + 0.5); b.style.opacity = k.seg(t, s.cue.r1 - 0.3, s.cue.r1 + 0.5); d.style.opacity = k.seg(t, s.cue.r2 + 0.5, s.cue.r2 + 1.3); } },
-    cam: { d: [[0, 1900, 540, 1.15]], m: [[0, 1600, 535, 1.45], ['check-0.5', 2050, 535, 1.35]] },
+    cam: { d: [[0, 1900, 540, 1.15]], m: [[0, 1890, 535, 1.1]] },
   });
 
   // ---------------------------------------------------------------- 6: the notebook is closed (Backcasting on its cover); the head points to the receiver's chair, still empty at 11:50 — a rehearsal, nothing was missed yet
