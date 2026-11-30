@@ -118,8 +118,8 @@
   "gap-analysis": {
     "lang": "th",
     "desktop": {
-      "title": "Gap Analysis: ลูกค้ามารับเกือบครบ แล้วโต๊ะหกรออะไร?",
-      "durationSec": 136,
+      "title": "Gap Analysis: มารับเกือบครบ แล้วโต๊ะหกรออะไร?",
+      "durationSec": 79,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -128,8 +128,8 @@
       "poster": "videos/gap-analysis.webp"
     },
     "mobile": {
-      "title": "Gap Analysis: ลูกค้ามารับเกือบครบ แล้วโต๊ะหกรออะไร?",
-      "durationSec": 136,
+      "title": "Gap Analysis: มารับเกือบครบ แล้วโต๊ะหกรออะไร?",
+      "durationSec": 79,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -139,10 +139,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "5927244a730c"
+    "briefHash": "5927244a730c",
+    "note": "ยอดมารับกับเวลารอเป็นคนละเรื่อง ร้านใช้จุดเริ่มและจุดจบเดียวกันวัดปัจจุบันกับเป้าหมาย ก่อนเลือกช่องว่างที่จะทดลองแก้"
   },
   "value-stream-mapping": {
     "lang": "th",
@@ -176,8 +177,8 @@
   "eisenhower-matrix": {
     "lang": "th",
     "desktop": {
-      "title": "Eisenhower Matrix: งานไหนสำคัญ งานไหนแค่ด่วน",
-      "durationSec": 122,
+      "title": "Eisenhower Matrix: ด่วนทุกเรื่อง แล้วงานสำคัญล่ะ?",
+      "durationSec": 82,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -186,8 +187,8 @@
       "poster": "videos/eisenhower-matrix.webp"
     },
     "mobile": {
-      "title": "Eisenhower Matrix: งานไหนสำคัญ งานไหนแค่ด่วน",
-      "durationSec": 122,
+      "title": "Eisenhower Matrix: ด่วนทุกเรื่อง แล้วงานสำคัญล่ะ?",
+      "durationSec": 82,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -197,16 +198,17 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "270284470777"
+    "briefHash": "270284470777",
+    "note": "หลังแก้คอขวด เจ้าของร้านใช้ความสำคัญกับความเร่งด่วนแยกงาน จัดเวลาป้องกันปัญหา และส่งต่องานที่ทีมทำได้"
   },
   "pareto-80-20": {
     "lang": "th",
     "desktop": {
-      "title": "Pareto 80/20: แก้ทุกเรื่อง หรือเลือกแก้ให้ถูกเรื่อง?",
-      "durationSec": 191,
+      "title": "Pareto 80/20: แปดเรื่อง เริ่มแก้อะไรก่อน?",
+      "durationSec": 77,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -215,8 +217,8 @@
       "poster": "videos/pareto-80-20.webp"
     },
     "mobile": {
-      "title": "Pareto 80/20: แก้ทุกเรื่อง หรือเลือกแก้ให้ถูกเรื่อง?",
-      "durationSec": 191,
+      "title": "Pareto 80/20: แปดเรื่อง เริ่มแก้อะไรก่อน?",
+      "durationSec": 77,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -226,10 +228,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "1832f803d317"
+    "briefHash": "1832f803d317",
+    "note": "ร้านมีปัญหาแปดเรื่อง แต่สามเรื่องกินเวลาที่เสียไปถึง 80% ทีมใช้ข้อมูลเลือกจุดเริ่ม แล้วกลับไปหาสาเหตุและทดลองแก้ โดยไม่ละเลยความปลอดภัย"
   },
   "weighted-decision-matrix": {
     "lang": "th",
@@ -582,8 +585,8 @@
   "raci": {
     "lang": "th",
     "desktop": {
-      "title": "RACI: ใครทำ ใครรับผิดชอบ ใครต้องรู้",
-      "durationSec": 170,
+      "title": "RACI: นึกว่าอีกคนสั่ง แล้วใครรับผิดชอบ?",
+      "durationSec": 84,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -592,8 +595,8 @@
       "poster": "videos/raci.webp"
     },
     "mobile": {
-      "title": "RACI: ใครทำ ใครรับผิดชอบ ใครต้องรู้",
-      "durationSec": 170,
+      "title": "RACI: นึกว่าอีกคนสั่ง แล้วใครรับผิดชอบ?",
+      "durationSec": 84,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -603,10 +606,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "7bb466f8ae9c"
+    "briefHash": "7bb466f8ae9c",
+    "note": "ใช้งานสั่งวัตถุดิบแยกคนลงมือ คนรับผิดชอบผลลัพธ์ คนที่ต้องปรึกษา และคนที่ต้องแจ้ง เพื่อลดช่องว่างระหว่างหน้าที่"
   },
   "retrospective": {
     "lang": "th",
@@ -698,8 +702,8 @@
   "delegation-levels": {
     "lang": "th",
     "desktop": {
-      "title": "Delegation Levels: ใครตัดสินใจได้แค่ไหน",
-      "durationSec": 179,
+      "title": "Delegation Levels: มอบงานแล้ว ทำไมยังต้องถามทุกเรื่อง?",
+      "durationSec": 83,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -708,8 +712,8 @@
       "poster": "videos/delegation-levels.webp"
     },
     "mobile": {
-      "title": "Delegation Levels: ใครตัดสินใจได้แค่ไหน",
-      "durationSec": 179,
+      "title": "Delegation Levels: มอบงานแล้ว ทำไมยังต้องถามทุกเรื่อง?",
+      "durationSec": 83,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -719,10 +723,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "aa9458fd6afc"
+    "briefHash": "40a9f87d013f",
+    "note": "มอบงานพร้อมอำนาจที่เหมาะกับความเสี่ยงและความพร้อมของคน ตกลงเรื่องที่ตัดสินใจเองได้ เรื่องที่ต้องปรึกษา และขอบเขตที่ต้องขออนุมัติ"
   },
   "skill-will-matrix": {
     "lang": "th",
