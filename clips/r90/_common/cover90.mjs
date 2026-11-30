@@ -9,6 +9,7 @@ const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComp
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: W, height: H } });
 await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?capture`); await pg.evaluate(() => window.__ready); await pg.evaluate((t) => window.__frameAt(t), +tS);
 if (process.env.COVER_CAM) { const [cx, cy, z] = process.env.COVER_CAM.split(',').map(Number); await pg.evaluate(({ cx, cy, z, W, H }) => { const vw = W / z, vh = H / z; document.querySelectorAll('svg.w').forEach((sv) => sv.setAttribute('viewBox', (cx - vw / 2) + ' ' + (cy - vh / 2) + ' ' + vw + ' ' + vh)); }, { cx, cy, z, W, H }); }
+if (process.env.COVER_DY) { await pg.evaluate((dy) => { document.querySelectorAll('svg.w').forEach((sv) => { const v = sv.getAttribute('viewBox').split(' ').map(Number); sv.setAttribute('viewBox', v[0] + ' ' + (v[1] - dy * v[3] / sv.getAttribute('height')) + ' ' + v[2] + ' ' + v[3]); }); }, +process.env.COVER_DY); }
 await pg.evaluate(({ l1, l2, pos, V, W, H }) => {
   const top = pos === 'top' ? (V ? 270 : 70) : pos === 'bottom' ? (V ? H - 700 : H - 330) : (V ? 640 : 330);
   const d = document.createElement('div');

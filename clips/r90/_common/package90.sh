@@ -20,7 +20,7 @@ PY
 # covers
 mkdir -p "$O/cover-tmp"
 COVER_CAM="${CAM_D:-}" node "$HERE/cover90.mjs" "$C" desktop "$TD" "$O/cover-tmp/d.png" "$L1" "$L2" "$PD"
-COVER_CAM="${CAM_M:-}" node "$HERE/cover90.mjs" "$C" mobile "$TM" "$O/cover-tmp/m.png" "$L1" "$L2" "$PM"
+COVER_CAM="${CAM_M:-}" COVER_DY="${DY_M:-}" node "$HERE/cover90.mjs" "$C" mobile "$TM" "$O/cover-tmp/m.png" "$L1" "$L2" "$PM"
 python3 - "$O" "$EP" <<'PY'
 import sys
 from PIL import Image
