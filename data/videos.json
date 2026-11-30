@@ -584,8 +584,8 @@
   "raci": {
     "lang": "th",
     "desktop": {
-      "title": "RACI: ใครทำ ใครรับผิดชอบ ใครต้องรู้",
-      "durationSec": 170,
+      "title": "RACI: นึกว่าอีกคนสั่ง แล้วใครรับผิดชอบ?",
+      "durationSec": 84,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -605,10 +605,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "7bb466f8ae9c"
+    "briefHash": "7bb466f8ae9c",
+    "note": "ใช้งานสั่งวัตถุดิบแยกคนลงมือ คนรับผิดชอบผลลัพธ์ คนที่ต้องปรึกษา และคนที่ต้องแจ้ง เพื่อลดช่องว่างระหว่างหน้าที่"
   },
   "retrospective": {
     "lang": "th",
