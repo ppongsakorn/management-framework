@@ -176,8 +176,8 @@
   "eisenhower-matrix": {
     "lang": "th",
     "desktop": {
-      "title": "Eisenhower Matrix: งานไหนสำคัญ งานไหนแค่ด่วน",
-      "durationSec": 122,
+      "title": "Eisenhower Matrix: ด่วนทุกเรื่อง แล้วงานสำคัญล่ะ?",
+      "durationSec": 82,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -197,10 +197,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "270284470777"
+    "briefHash": "270284470777",
+    "note": "หลังแก้คอขวด เจ้าของร้านใช้ความสำคัญกับความเร่งด่วนแยกงาน จัดเวลาป้องกันปัญหา และส่งต่องานที่ทีมทำได้"
   },
   "pareto-80-20": {
     "lang": "th",
