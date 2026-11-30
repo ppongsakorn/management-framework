@@ -110,8 +110,8 @@
     '<rect x="340" y="640" width="1180" height="180" rx="10" fill="#B98B5E" stroke="' + INK + '" stroke-width="6"/><rect x="326" y="622" width="1208" height="30" rx="8" fill="#D9AC7A" stroke="' + INK + '" stroke-width="6"/>' +
     '<path d="M420 668 V800 M700 668 V800 M980 668 V800 M1260 668 V800" stroke="' + INK + '" stroke-width="3" opacity=".25"/></g>';
   R.lobbyBG = (ox) => '<g transform="translate(' + ox + ' 0)">' +
-    '<rect x="-200" y="-1500" width="9000" height="2320" fill="#DDE4EB"/><rect x="-200" y="540" width="9000" height="280" fill="#CCD6E0"/>' +
-    '<rect x="-200" y="820" width="9000" height="1500" fill="#B4BEC9"/><rect x="-200" y="808" width="9000" height="16" fill="#9AA6B3"/>' +
+    '<rect x="-330" y="-1500" width="9000" height="2320" fill="#DDE4EB"/><rect x="-330" y="540" width="9000" height="280" fill="#CCD6E0"/>' +
+    '<rect x="-330" y="820" width="9000" height="1500" fill="#B4BEC9"/><rect x="-330" y="808" width="9000" height="16" fill="#9AA6B3"/>' +
     '<path d="M-200 1010 H7400 M-200 1210 H7400 M-200 1410 H7400" stroke="#A3AEBB" stroke-width="4"/>' +
     '<g transform="translate(250 820)"><rect x="-44" y="-70" width="88" height="70" rx="10" fill="#7F8CA0" stroke="' + INK + '" stroke-width="5"/><path d="M0 -70 Q-70 -170 -40 -250 Q-10 -190 0 -70 Q10 -200 60 -260 Q70 -160 0 -70 Q40 -150 100 -170 Q80 -90 0 -70" fill="#4C9A5F" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/></g>' +
     '</g>';

@@ -11,7 +11,7 @@
   const q = (h, c) => h.querySelector(c);
   const STAGE = (window.STAGE = { missing: [] });
   STAGE.at = (x, y) => 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-  const siteBlock = (V, head, org) => '<p class="t red ec-h" style="font-size:' + (V ? 92 : 110) + 'px;line-height:1.05;white-space:normal;width:' + (V ? 920 : 1500) + 'px">' + head + '</p>' +
+  const siteBlock = (V, head, org) => '<p class="t red ec-h" style="font-size:' + Math.min(V ? 92 : 110, Math.floor((V ? 900 : 1500) / (head.length * 0.56))) + 'px;line-height:1.05;white-space:nowrap">' + head + '</p>' +
     '<p class="cl-name" style="position:absolute;left:0;top:0;font-weight:700;font-size:' + (V ? 80 : 76) + 'px;background:var(--ink);color:#fff;padding:10px 40px 22px;border-radius:22px;box-shadow:12px 12px 0 var(--main);white-space:nowrap;transform-origin:0 50%">เข็มทิศกรอบความคิด</p>' +
     '<p class="t mute cl-url" style="font-size:' + (V ? 32 : 30) + 'px">ppongsakorn.github.io/management-framework</p>' +
     '<p class="t mute cl-org" style="font-size:26px;font-weight:600">แนวคิดจาก: ' + org + '</p><p class="t mute cl-ai" style="font-size:24px;font-weight:600">คลิปนี้ทำด้วยเครื่องมือ AI</p>';
