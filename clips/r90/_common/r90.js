@@ -215,11 +215,11 @@
   /** things drawn in front of people standing behind them: prep table front, order desk, table tops */
   R.worldFront = () => {
     const F = R.FLOOR; let s = '';
-    s += '<g transform="translate(1630 ' + F + ')">' + rect(-230, -150, 460, 150, '#B98B5E', stroke) + rect(-250, -176, 500, 30, '#D9AC7A', stroke) + '<path d="M-150 -130 V-10 M0 -130 V-10 M150 -130 V-10" stroke="' + INK + '" stroke-width="3" opacity=".22"/></g>';   // order desk front
+    s += '<g transform="translate(1630 ' + F + ')">' + rect(-230, -112, 460, 112, '#B98B5E', stroke) + rect(-250, -140, 500, 30, '#D9AC7A', stroke) + '<path d="M-150 -92 V-10 M0 -92 V-10 M150 -92 V-10" stroke="' + INK + '" stroke-width="3" opacity=".22"/></g>';   // order desk front
     s += '<g transform="translate(2100 ' + F + ')">' + table(0, -180) + '</g><g transform="translate(2450 ' + F + ')">' + table(0, -180) + '</g>';
     return s;
   };
-  R.DESK = R.FLOOR - 176; R.tableTop = (cx) => ({ x: cx, y: R.FLOOR - 194 });    // y of the tabletop surface line for the dining tables at 2100 and 2450 (and 2800 regular)
+  R.DESK = R.FLOOR - 140; R.tableTop = (cx) => ({ x: cx, y: R.FLOOR - 194 });    // y of the tabletop surface line for the dining tables at 2100 and 2450 (and 2800 regular)
   R.regularTable = () => '<g transform="translate(2800 ' + R.FLOOR + ')">' + chair(-170, 0) + '</g>' + seated(2800 - 170, R.FLOOR - 100, '#245FA6') + '<g transform="translate(2800 ' + R.FLOOR + ')">' + table(0, -180) + '</g>';
 
 

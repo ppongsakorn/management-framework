@@ -5,8 +5,9 @@
 import json, os, re, subprocess, sys
 def run(CUES, skip_drop=('hook',)):
     d, src, out = sys.argv[1:4]
-    HERE = os.path.dirname(os.path.abspath(sys.argv[0])); SND = os.path.join(HERE, '..', '..', '_shared', 'sound')
-    snd = lambda k: os.path.join(HERE, 'sound', k + '.mp3') if os.path.exists(os.path.join(HERE, 'sound', k + '.mp3')) else os.path.join(SND, k + '.mp3')
+    HERE = os.path.dirname(os.path.abspath(sys.argv[0])); SND = os.path.join(HERE, '..', '..', '..', '_shared', 'sound')
+    CMN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sound')   # page_flip, spoon_clink, chair_scrape, lift_ding (from EP13)
+    snd = lambda k: next((q for q in (os.path.join(HERE, 'sound', k + '.mp3'), os.path.join(CMN, k + '.mp3'), os.path.join(SND, k + '.mp3')) if os.path.exists(q)), os.path.join(SND, k + '.mp3'))
     tl = json.load(open(f'{d}/timeline.json')); lead = tl.get('cue_lead', 0.08)
     nm = lambda s: re.sub(r'[^\w฀-๿]', '', s.lower()).replace('_', '')
     S = {s['id']: s for s in tl['scenes']}

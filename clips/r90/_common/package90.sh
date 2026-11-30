@@ -19,8 +19,8 @@ subprocess.run(a + ['-filter_complex', ';'.join(f), '-map', '[a]', '-c:a', 'aac'
 PY
 # covers
 mkdir -p "$O/cover-tmp"
-node "$HERE/cover90.mjs" "$C" desktop "$TD" "$O/cover-tmp/d.png" "$L1" "$L2" "$PD"
-node "$HERE/cover90.mjs" "$C" mobile "$TM" "$O/cover-tmp/m.png" "$L1" "$L2" "$PM"
+COVER_CAM="${CAM_D:-}" node "$HERE/cover90.mjs" "$C" desktop "$TD" "$O/cover-tmp/d.png" "$L1" "$L2" "$PD"
+COVER_CAM="${CAM_M:-}" node "$HERE/cover90.mjs" "$C" mobile "$TM" "$O/cover-tmp/m.png" "$L1" "$L2" "$PM"
 python3 - "$O" "$EP" <<'PY'
 import sys
 from PIL import Image
@@ -29,9 +29,9 @@ for k, name, size in (('d', '16x9', (1280, 720)), ('m', '9x16', (720, 1280))):
     im = Image.open(f'{o}/cover-tmp/{k}.png').convert('RGB'); im.resize(size, Image.LANCZOS).save(f'{o}/{ep}-cover-{name}.webp', quality=82, method=6)
     for w in (400, 180): im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(f'{o}/cover-tmp/{k}-{w}.png')
 PY
-mv "$O/cover-tmp" "$O/cover-previews"
+rm -rf "$O/cover-previews"; mv "$O/cover-tmp" "$O/cover-previews"
 # source (symlinks followed), narration as recorded, timings
-tar -chzf "$O/$EP-source.tar.gz" -C "$(dirname "$C")" --exclude='out' --exclude='check' --exclude='sheets' --exclude='raw' --exclude='audio.m4a' --exclude='fonts' --exclude='music' --exclude='runtime.js' "$(basename "$C")" 2>/dev/null
+tar -chzf "$O/$EP-source.tar.gz" -C "$(dirname "$C")" --exclude='out' --exclude='check' --exclude='sheets' --exclude='raw' --exclude='audio.m4a' --exclude='fonts' --exclude='*.mp3' --exclude='tts.log' --exclude='music' --exclude='runtime.js' "$(basename "$C")" 2>/dev/null
 python3 - "$C" "$O/$EP-narration-as-recorded.txt" "$O/$EP-scene-timings.json" <<'PY'
 import json, re, sys
 c, n, t = sys.argv[1:]; clip = json.load(open(f'{c}/desktop/clip.json')); tl = json.load(open(f'{c}/desktop/timeline.json')); tm = json.load(open(f'{c}/mobile/timeline.json'))
