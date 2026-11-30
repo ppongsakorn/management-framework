@@ -128,8 +128,8 @@
       "poster": "videos/gap-analysis.webp"
     },
     "mobile": {
-      "title": "Gap Analysis: ลูกค้ามารับเกือบครบ แล้วโต๊ะหกรออะไร?",
-      "durationSec": 136,
+      "title": "Gap Analysis: มารับเกือบครบ แล้วโต๊ะหกรออะไร?",
+      "durationSec": 79,
       "aspect": "9:16",
       "source": {
         "kind": "file",
