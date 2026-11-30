@@ -23,3 +23,7 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Timings: voice 23 s (6 scenes, one take each); render 35 s and finish 102 s for both sizes (machine otherwise idle, load about 5); whole render command 2 m 20 s including the cover.
 - Open: nobody has listened to it; 43 % on screen comes from the original EP.13 facts and is not in the new narration; cover has no text yet.
 - 2026-11-30 (v2, after ContentWriter's review): removed the 43 % counter from scene 2; added a cover with «ร้านพร้อมขยายหรือยัง?» (`cover.html`, measured: no overlap with figures or paper objects, inside the phone safe zone, readable at 400 px wide). Render 50 s, finish 133 s (machine busy, load about 27). Review folder: Shared/EP13-swot-review-v2. v1 folder marked superseded.
+
+## EP.18 Gap Analysis, 90 s remake, batch D (review only, 2026-11-30)
+- `clips/gap-90/case` on branch `feature/remake90-ep18-cc1`: six scenes of the new brief word for word, rig people (EP27 kit), ElevenLabs Mind (scene 1 take b), 78.8 s both sizes, -15.1 LUFS. Output: Shared/Remake-90s/output/EP18. Nothing merged, deployed or registered.
+- Open: nobody listened; "เป้า" heard as "เฝ้า" by Whisper in scene 3; mobile figures small.
