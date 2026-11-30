@@ -1,0 +1,8 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3741.57it/s]
+scene 1: s1_a.mp3 CER 0.136 (mlx)
+scene 2: s2_a.mp3 CER 0.000 (mlx)
+scene 3: s3_a.mp3 CER 0.000 (mlx)
+scene 4: s4_a.mp3 CER 0.057 (mlx)
+scene 5: s5_a.mp3 CER 0.211 (mlx)
+scene 6: s6_b.mp3 CER 0.025 (mlx)
+done in 16 s; scenes that fell back to faster-whisper: none

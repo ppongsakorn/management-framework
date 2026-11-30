@@ -1,0 +1,3 @@
+# EP22 Cost of Delay — Remake-90s (CodeClip.3, branch feature/remake90-batch-e-cc3)
+Brief: Shared/Remake-90s/batch-E-EP22-23-24-25-26.md (six scenes, narration word for word, delivery tags only for the voice). Voice: ElevenLabs eleven_v4, Mind (series voice). 2 takes per scene, best by Whisper (pick_fast). Review package: Shared/Remake-90s/output/EP22/. Not merged, not deployed, no registry change.
+Kit: ../_kit (rig.js people/props/camera, world.js shop layout + props, stage.js declarative scenes). Scenes: scenes.js. Cover: cover.html (coverkit.js). Sound effects: sfx.py (one effect per spoken cue).
