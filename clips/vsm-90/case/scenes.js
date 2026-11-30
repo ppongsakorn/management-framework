@@ -31,6 +31,10 @@
   const stand = (p, x, y, flip, t, k) => p.place(x, y, { flip, s: y > FLOOR + 5 ? FS : 1, bob: Math.sin(t * 2.1 + (k || 0)) * 2.5 });
   const step = (p, x, y, flip, mov, t, big) => { p.place(x, y, { flip, s: big || (y > FLOOR + 5 ? (y > FRONT + 5 ? 1.1 : FS) : 1), bob: mov ? -Math.abs(Math.sin(t * 12)) * 5 : 0 }); p.walk(t * 13, mov ? 26 : 0); };
   const ez = K.eio, fall = (x) => 1 - x;
+  // arriving or leaving along the camera axis: the person walks toward the camera and fades (k 0 = standing at (x, y0), k 1 = gone), so nobody crosses anybody sideways
+  const OUT = 110, PX = BOXX, CPASS = 1985;
+  const fadeDown = (p, x, y0, k, t, flip) => { const e = ez(k); step(p, x, y0 + OUT * e, flip, k > 0 && k < 1, t, FS * (1 + 0.15 * e)); p.show(+(1 - seg(k, 0.35, 1)).toFixed(2)); };
+  const fadeUp = (p, x, y0, k, t, flip) => fadeDown(p, x, y0, 1 - k, t, flip);
 
   // ------------------------------------------------------------------------------------------------ props (svg strings; class names are looked up after insertion)
   const svgOpen = (W, H, body) => '<svg class="w" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0;overflow:hidden">' + body + '</svg>';
@@ -88,10 +92,10 @@
       Object.assign(this, { host, ot: q(host, '.ot'), nt: q(host, '.nt'), bt: q(host, '.bt'), cbd: q(host, '.cbd'), pn: q(host, '.pn'), cal: q(host, '.cal'), calS: q(host, '.cal-s'), flash: q(host, '.flash'), stvFl: q(host, '.stv-fl'), stvPan: q(host, '.stv-pan'), ppl: q(host, '.ppl') });
     },
     render(t) {
-      const C = this.C, V = this.V, P = this.P, host = this.host, { ow, hs, ck, ca, cb, cu } = P;
-      const m = V ? 1 : 0;
-      camSet(this, t, [[0, 1060, 500, 1.1], [C.next - 0.2, 1060, 500, 1.1], [C.follow + 0.6, 600, 500, 1.1], [C.got, 600, 500, 1.1]],
-        [[0, 1090, 600, 1.4], [C.next - 0.2, 1090, 600, 1.4], [C.follow + 0.6, 480, 600, 1.4], [C.got, 480, 600, 1.4]]);
+      const C = this.C, P = this.P, host = this.host, { ow, hs, ck, ca, cb, cu } = P;
+      // "the next day" is a cut under the white flash: before it the camera looks at the middle of the shop (owner, lead, chef), after it at the queue by the order desk
+      const cut = C.next + 0.25, post = t >= cut;
+      camSet(this, t, post ? [[0, 600, 500, 1.1]] : [[0, 1060, 500, 1.1]], post ? [[0, 480, 600, 1.4]] : [[0, 1040, 600, 1.4]]);
       // stove keeps simmering: pan and flame move a little (the chef is cooking another order)
       this.stvFl.style.opacity = (0.75 + 0.25 * Math.sin(t * 17)).toFixed(2); q(host, '.stv-ring').style.opacity = 0; this.ppl.style.opacity = 0;
       // chef: stirs the pan, then turns to the owner and shrugs at "how many minutes?"
@@ -100,55 +104,58 @@
       stand(ck, 1345, FLOOR, facing, t, 3);
       if (facing === 1) { hand(ck, 1, STOVEX - 32, 596 + Math.sin(t * 7) * 4, 1); ck.rest(0, 0); gaze(ck, STOVEX, 600); ck.face('flat', 0, 0); }
       else { ck.reach(0, 40 + 20 * shrug, -170 - 50 * shrug, 1); ck.reach(1, 40 + 20 * shrug, -170 - 50 * shrug, 1); ck.look(0.8, 0); ck.face('worry', 1, 6 * shrug); }
-      // owner: holds the old ticket up in the right hand, looks at it, points at the kitchen, flips it to show the empty back, then lays it on the counter
-      const toDesk = seg(t, C.startq + 0.2, C.got + 0.2), owx = lerp(800, DESK, ez(toDesk)), owFlip = toDesk > 0.5 ? -1 : 1;
-      if (toDesk > 0 && toDesk < 1) step(ow, owx, FLOOR, owFlip, true, t); else stand(ow, owx, FLOOR, owFlip, t, 0);
-      const lay = seg(t, C.next + 0.1, C.next + 0.8), grab = seg(t, C.next + 1.0, C.next + 1.6), give = seg(t, C.follow + 0.2, C.follow + 0.9), back = seg(t, C.follow + 1.2, C.follow + 1.8);
-      const hold = [880, 585], stackP = [STACKX + 60, 628], cntr = [940, 622];
-      let tx = hold[0], ty = hold[1];
-      if (lay > 0) { tx = lerp(hold[0], cntr[0], lay); ty = lerp(hold[1], cntr[1], lay); }
+      // owner (before the cut at x 800): holds the old ticket up in the right hand, looks at it, points at the kitchen, flips it to show the empty back, lays it on the counter,
+      // takes a blank ticket from the stack and hands it to the lead. After the cut he stands behind the order desk and serves the first customer.
+      const lay = seg(t, C.next - 1.0, C.next - 0.57), grab = seg(t, C.next - 0.57, C.next - 0.22), give = seg(t, C.next - 0.22, C.next + 0.18);
+      const hold = [880, 585], stackP = [STACKX + 60, 628], cntr = [940, 622], pass = [925, 604];
       let hpos;
-      if (t < C.next + 1.0) { hpos = hand(ow, 1, tx, ty, 1); }
-      else if (t < C.follow + 0.2) { const e = ez(grab); hpos = hand(ow, 1, lerp(cntr[0], stackP[0], e), lerp(cntr[1], stackP[1], e), 1); }
-      else { const e = ez(give); hpos = hand(ow, 1, lerp(stackP[0], 905, e), lerp(stackP[1], 604, e), 1); }
-      const pointing = t > C.kit - 0.1 && t < C.howm + 0.6; if (pointing) hand(ow, 0, 180, -190, 1); else ow.rest(0, 0);
-      gaze(ow, t < C.kit - 0.2 || (t > C.howm + 0.8 && t < C.next + 0.2) ? 920 : (t < C.howm + 0.8 ? 1300 : 900), 560); ow.face(t < C.next ? 'worry' : 'smile', t < C.next ? 1 : 0, 0);
-      // old ticket (front, then back), lying on the counter after
+      if (!post) {
+        stand(ow, 800, FLOOR, 1, t, 0);
+        let tx = lerp(hold[0], cntr[0], ez(lay)), ty = lerp(hold[1], cntr[1], ez(lay));
+        if (grab > 0) { tx = lerp(cntr[0], stackP[0], ez(grab)); ty = lerp(cntr[1], stackP[1], ez(grab)); }
+        if (give > 0) { tx = lerp(stackP[0], pass[0], ez(give)); ty = lerp(stackP[1], pass[1], ez(give)); }
+        hpos = hand(ow, 1, tx, ty, 1);
+        const pointing = t > C.kit - 0.1 && t < C.howm + 0.6; if (pointing) hand(ow, 0, 180, -190, 1); else ow.rest(0, 0);
+        gaze(ow, t < C.kit - 0.2 || t > C.howm + 0.8 ? 920 : 1300, 560); ow.face('worry', 1, 0);
+      } else {
+        stand(ow, DESK, FLOOR, -1, t, 0); hpos = hand(ow, 1, PADX + 6, 628, 1); ow.rest(0, 0); gaze(ow, ORD, 640); ow.face('smile', 0, 0);
+      }
+      // old ticket (front, then back), lying on the counter after; gone on the next day
       const flipP = seg(t, C.old, C.old + 0.6);
-      if (t < C.next + 0.1) flipTicket(this.ot, flipP, hpos[0] + 50, hpos[1] - 60, 1.55, -4);
-      else if (t < C.next + 0.8) flipTicket(this.ot, 1, hpos[0] + 20, hpos[1] - 20, lerp(1.55, 0.9, lay), -4 + 10 * lay);
-      else flipTicket(this.ot, 1, cntr[0] + 20, cntr[1] - 24, 0.9, 6);
-      this.ot.style.opacity = 1;
-      // blank ticket: taken from the stack, handed to the lead, clipped on her board
-      const bShow = t >= C.next + 1.6, handedOver = t > C.follow + 0.9;
-      // lead: waits at x 940 (facing left) and receives the ticket, then walks left to the door side, passing in front of everybody
-      const wlk0 = C.one - 0.8, wlk1 = C.startq - 0.3, hx = lerp(1060, 112, ez(seg(t, wlk0, wlk1))), walking = t > wlk0 && t < wlk1 - 0.15;
-      const hy = FLOOR + (FRONT - FLOOR + 68) * ez(seg(t, wlk0, wlk0 + 0.6)) - 68 * ez(seg(t, wlk1 - 0.6, wlk1));
-      const lflip = (t < wlk1 - 0.3) ? -1 : 1;
-      if (t < wlk0) { step(hs, 1060, FLOOR, -1, false, t); hs.walk(0, 0); } else step(hs, hx, hy, lflip, walking, t);
-      const recv = handedOver ? [hs.reach(1, 78, -150, 1)] : (t > C.follow - 0.3 ? [hand(hs, 1, 905, 604, 1)] : (hs.rest(1, 0), [[0, 0]]));
+      if (post) T0(this.ot, 0);
+      else {
+        if (lay <= 0) flipTicket(this.ot, flipP, hpos[0] + 50, hpos[1] - 60, 1.55, -4);
+        else if (lay < 1) flipTicket(this.ot, 1, hpos[0] + lerp(50, 20, lay), hpos[1] + lerp(-60, -20, lay), lerp(1.55, 0.9, lay), -4 + 10 * lay);
+        else flipTicket(this.ot, 1, cntr[0] + 20, cntr[1] - 24, 0.9, 6);
+        this.ot.style.opacity = 1;
+      }
+      // lead: stands at x 1060 (facing left) and receives the blank ticket; after the cut she walks in from the left, one step behind the new customer
+      const handedOver = t >= C.next + 0.18;
+      const cWalk0 = C.next + 0.4, cWalk1 = C.one + 0.75, cwalk = post && t > cWalk0 && t < cWalk1;
+      const wk = (x) => 0.5 * x + 0.5 * ez(x);
+      const cx = lerp(-340, 370, wk(seg(t, cWalk0, cWalk1)));
+      if (!post) { step(hs, 1060, FLOOR, -1, false, t); hs.walk(0, 0); } else { step(hs, Math.min(cx - 185, 185), FRONT, 1, cwalk, t, FS); if (!cwalk) idle(hs, t, 7); }
+      if (!post) { if (t > C.next - 0.5 && !handedOver) hand(hs, 1, pass[0], pass[1], 1); else if (handedOver) hs.reach(1, 78, -150, 1); else hs.rest(1, 0); }
+      else if (cwalk) hs.rest(1, 0); else if (t < C.startq - 0.1) hs.reach(1, 78, -150, 1);
       // board in her other hand
       const bd = hand(hs, 0, hs.st.x + hs.st.flip * 56 * hs.st.s, hs.st.y - 120 * hs.st.s, 1);
       put(this.cbd, bd[0] + hs.st.flip * 18, bd[1] - 8, hs.st.s, hs.st.flip * -8, 99, 0); this.cbd.style.opacity = 1;
-      // blank ticket position
+      // blank ticket position: in the owner's hand from the stack to the lead, then on her board
       let bx = 0, by = 0, bs = 1.0, bo = 0;
-      if (t >= C.next + 1.6 && t < C.follow + 0.9) { bx = hpos[0] + 8; by = hpos[1] - 22; bs = 1.2; bo = 1; }
-      else if (t >= C.follow + 0.9) { bx = bd[0] + hs.st.flip * 16; by = bd[1] - 14; bs = hs.st.s * 0.9; bo = 1; }
+      if (!post && t >= C.next - 0.4 && !handedOver) { bx = hpos[0] + 8; by = hpos[1] - 22; bs = 1.2; bo = 1; }
+      else if (handedOver) { bx = bd[0] + hs.st.flip * 16; by = bd[1] - 14; bs = hs.st.s * 0.9; bo = 1; }
       put(this.bt, bx, by, bs, 8, 99, 0); this.bt.style.opacity = bo;
       // the first time is written at "from the customer joins the queue"
       const written = seg(t, C.startq - 0.1, C.startq + 0.6);
       if (written > 0 && t > C.startq - 0.1) { const pw = hand(hs, 1, hs.st.x + hs.st.flip * 70 * hs.st.s, hs.st.y - 170 * hs.st.s + Math.sin(t * 22) * 3 * (1 - written), 1); put(this.pn, pw[0], pw[1], 1, 24, 99, 0); this.pn.style.opacity = 1 - seg(t, C.startq + 0.7, C.startq + 1.0); this.bt.style.opacity = 0; put(this.nt, bd[0] + hs.st.flip * 20, bd[1] - 30, hs.st.s * 1.15, 4, t, C.startq - 0.1); } else { this.pn.style.opacity = 0; T0(this.nt, 0); }
       if (t > C.startq + 0.7) { hand(hs, 1, hs.st.x + hs.st.flip * 66 * hs.st.s, hs.st.y - 150 * hs.st.s, 1); }
-      gaze(hs, t < C.follow ? 920 : (t > C.got - 0.2 ? 900 : 300), 560); hs.face('smile', 0, 0);
-      // calendar: the old sheet peels away at "the next day", with a soft flash
-      const pe = seg(t, C.next - 0.1, C.next + 0.6); this.calS.setAttribute('transform', 'translate(0 -50) scale(1 ' + (1 - pe).toFixed(3) + ') translate(0 50)'); this.cal.style.opacity = 1; this.flash.style.opacity = (0.55 * Math.sin(pe * Math.PI)).toFixed(2);
-      // the queue: two customers ahead, the new customer walks in and joins at the end
+      gaze(hs, !post ? 920 : ORD, 600); hs.face('smile', 0, 0);
+      // calendar: the old sheet peels away at "the next day", under a white flash that hides the cut
+      const pe = seg(t, C.next - 0.1, C.next + 0.6); this.calS.setAttribute('transform', 'translate(0 -50) scale(1 ' + (1 - pe).toFixed(3) + ') translate(0 50)'); this.cal.style.opacity = 1; this.flash.style.opacity = Math.pow(Math.sin(pe * Math.PI), 0.6).toFixed(2);
+      // the queue by the desk: the first customer is being served; ours walks in from the left and joins behind (the second customer of the old draft is gone, so nobody overlaps)
       stand(ca, ORD, FRONT, 1, t, 1); idle(ca, t, 1); gaze(ca, DESK, 600);
-      stand(cb, 400, FRONT, 1, t, 2); idle(cb, t, 2); gaze(cb, ORD, 560);
-      const cx = lerp(-170, 272, ez(seg(t, C.next + 0.8, C.one + 0.8))), cwalk = t > C.next + 0.8 && t < C.one + 0.7;
-      step(cu, cx, FRONT, 1, cwalk, t, FS); if (!cwalk) idle(cu, t, 4); else { cu.rest(0, 0); cu.rest(1, 0); } cu.look(0.7, 0.05); cu.face('flat', 0, 0);
-      // the order desk is manned by the owner in the next scene; here only the owner's walk back to the desk at the end
-      void m;
+      cb.show(0); stand(cb, -900, FRONT, 1, t, 2);
+      step(cu, post ? cx : -900, FRONT, 1, cwalk, t, FS); if (!cwalk) idle(cu, t, 4); else { cu.rest(0, 0); cu.rest(1, 0); } cu.look(0.7, 0.05); cu.face('flat', 0, 0);
     },
   };
 
@@ -172,23 +179,23 @@
       const tm = (m) => { for (let i = 0; i < an.length - 1; i++) if (m <= an[i + 1][0]) return lerp(an[i][1], an[i + 1][1], (m - an[i][0]) / (an[i + 1][0] - an[i][0])); return an[an.length - 1][1] + (m - 11) * 0.5; };
       const mm = (t_) => { if (t_ <= an[0][1]) return 0; for (let i = 0; i < an.length - 1; i++) if (t_ <= an[i + 1][1]) return lerp(an[i][0], an[i + 1][0], (t_ - an[i][1]) / (an[i + 1][1] - an[i][1])); return 11; };
       setClock(host, 'clk', mm(t));
-      camSet(this, t, [[0, 640, 500, 1.2], [C.acc + 0.5, 700, 500, 1.2], [C.kq + 0.2, 1000, 500, 1.15], [C.cook, 1230, 500, 1.15], [C.ready, 1330, 500, 1.1], [C.ok + 0.2, 1560, 500, 1.1], [C.not + 0.3, 1660, 500, 1.1]],
-        [[0, 590, 600, 1.4], [C.acc + 0.5, 640, 600, 1.4], [C.kq + 0.2, 1000, 600, 1.4], [C.cook, 1250, 600, 1.4], [C.ready, 1330, 600, 1.4], [C.ok + 0.2, 1590, 600, 1.4], [C.not + 0.3, 1680, 600, 1.4]]);
+      camSet(this, t, [[0, 600, 500, 1.1], [C.acc + 0.5, 700, 500, 1.2], [C.kq + 0.2, 1000, 500, 1.15], [C.cook, 1230, 500, 1.15], [C.ready, 1330, 500, 1.1], [C.ok + 0.2, 1560, 500, 1.1], [C.not + 0.3, 1660, 500, 1.1]],
+        [[0, 480, 600, 1.4], [C.acc + 0.5, 560, 600, 1.4], [C.kq + 0.2, 1000, 600, 1.4], [C.cook, 1250, 600, 1.4], [C.ready, 1330, 600, 1.4], [C.ok + 0.2, 1590, 600, 1.4], [C.not + 0.3, 1680, 600, 1.4]]);
       const t2 = tm(2), t37 = tm(3.7), t4 = C.acc, t5 = C.kq;
-      // ---- queue and the order desk
-      const aGo = seg(t, t2, t2 + 2.4), ax = lerp(ORD, -190, ez(aGo)), ay = FRONT + (PASSL - FRONT) * ez(seg(t, t2, t2 + 0.5)); step(ca, ax, ay, aGo > 0 ? -1 : 1, aGo > 0 && aGo < 1, t); if (aGo <= 0) idle(ca, t, 1); else { ca.rest(0, 0); ca.rest(1, 0); } ca.show(aGo >= 1 ? 0 : 1);
-      const bUp = seg(t, t2 + 0.5, t2 + 1.2), bGo = seg(t, t37, t37 + 2.6), bx = bGo > 0 ? lerp(ORD, -190, ez(bGo)) : lerp(400, ORD, ez(bUp)), by = FRONT + (PASSL - FRONT) * ez(seg(t, t37, t37 + 0.5)), bmove = (bUp > 0 && bUp < 1) || (bGo > 0 && bGo < 1);
-      step(cb, bx, by, bGo > 0 ? -1 : 1, bmove, t); if (!bmove) idle(cb, t, 2); else { cb.rest(0, 0); cb.rest(1, 0); } cb.show(bGo >= 1 ? 0 : 1);
-      const cUp = seg(t, t2 + 0.8, t2 + 1.5), cUp2 = seg(t, t4 - 0.1, t4 + 0.6), cLeave = seg(t, t5 + 0.2, C.ready - 0.4);
-      let cx = lerp(272, 400, ez(cUp)); cx = lerp(cx, ORD, ez(cUp2)); cx = lerp(cx, 1930, ez(cLeave));
-      const cy = FRONT + (PASSL - FRONT) * Math.sin(Math.min(1, cLeave * 3) * Math.PI / 2) * (cLeave < 0.88 ? 1 : 1 - (cLeave - 0.88) / 0.12);
-      const cmove = (cUp > 0 && cUp < 1) || (cUp2 > 0 && cUp2 < 1) || (cLeave > 0 && cLeave < 1);
-      step(cu, cx, cy, cLeave > 0 ? 1 : 1, cmove, t); if (cmove) { cu.rest(0, 0); cu.rest(1, 0); } else idle(cu, t, 4);
-      const atDesk = t > t4 + 0.3 && t < t5 + 0.2; cu.face(atDesk ? 'smile' : 'flat', 0, 0);
-      if (cLeave >= 1) { step(cu, 1930, FRONT, -1, false, t); idle(cu, t, 4); gaze(cu, PASSX, 690); cu.face(t > C.not - 0.4 ? 'worry' : 'flat', t > C.not - 0.4 ? 1 : 0, 0); } else cu.look(0.8, 0);
+      // ---- queue: A is served first and leaves toward the camera (fades); ours waits behind A, steps up and orders, then leaves the same way; the lead stands one step behind ours
+      const CW = 370, LX0 = 185, LW = 345;
+      const aK = seg(t, t2 + 0.6, t2 + 1.4);
+      if (aK > 0) fadeDown(ca, ORD, FRONT, aK, t, 1); else { stand(ca, ORD, FRONT, 1, t, 1); idle(ca, t, 1); ca.show(1); gaze(ca, DESK, 600); }
+      cb.show(0); stand(cb, -900, FRONT, 1, t, 2);
+      const cUp2 = seg(t, t4 - 0.1, t4 + 0.6), cOut = seg(t, t5 + 0.25, t5 + 1.05), cIn = seg(t, C.ready + 0.4, C.ready + 1.2);
+      const cx = lerp(CW, ORD, ez(cUp2)), cmove = cUp2 > 0 && cUp2 < 1;
+      if (t < t5 + 0.25) { step(cu, cx, FRONT, 1, cmove, t, FS); if (cmove) { cu.rest(0, 0); cu.rest(1, 0); } else idle(cu, t, 4); cu.look(0.8, 0); cu.show(1); }
+      else if (t < C.ready + 0.4) { fadeDown(cu, ORD, FRONT, cOut, t, 1); cu.rest(0, 0); cu.rest(1, 0); cu.look(0.8, 0); }
+      else { fadeUp(cu, CPASS, FRONT, cIn, t, -1); if (cIn >= 1) idle(cu, t, 4); else { cu.rest(0, 0); cu.rest(1, 0); } gaze(cu, PASSX, 690); cu.face(t > C.not - 0.4 ? 'worry' : 'flat', t > C.not - 0.4 ? 1 : 0, 0); }
+      if (t < C.ready + 0.4) cu.face(t > t4 + 0.3 && t < t5 + 0.2 ? 'smile' : 'flat', 0, 0);
       // ---- owner: serves A, then B, then ours; writes on the pad, tears the ticket, walks to the rail and clips it on the left-most hook
-      const walkOut = seg(t, t5 + 0.1, t5 + 1.1), walkBack = seg(t, tm(6.0), tm(6.0) + 1.0), ox = lerp(DESK, 1010, ez(walkOut)) - (1010 - DESK) * ez(walkBack), oWalk = (walkOut > 0 && walkOut < 1) || (walkBack > 0 && walkBack < 1);
-      const oFlip = (t > t5 + 0.1 && t < tm(6.0)) ? 1 : -1; step(ow, ox, FLOOR, oFlip, oWalk, t);
+      const OXR = 940, walkOut = seg(t, t5 + 0.1, t5 + 1.1), walkBack = seg(t, C.ready + 0.6, C.ready + 2.4), ox = lerp(DESK, OXR, ez(walkOut)) - (OXR - DESK) * ez(walkBack), oWalk = (walkOut > 0 && walkOut < 1) || (walkBack > 0 && walkBack < 1);
+      const oFlip = (t > t5 + 0.1 && t < C.ready + 0.6) ? 1 : -1; step(ow, ox, FLOOR, oFlip, oWalk, t);
       const writing = t < t4 + 1.0, tearT = t4 + 1.0;
       let oh = null;
       if (t < t5 + 0.1) { const wob = writing ? Math.sin(t * 20) * 4 : 0; oh = hand(ow, 1, PADX + 6 + wob, 628, 1); ow.rest(0, 0); gaze(ow, t < t4 - 0.2 ? ORD : ORD, 780); }
@@ -241,21 +248,19 @@
       put(E.rtk, PASSX - 78, 668, 1.15, -8, t, C.ok + 0.4);
       // ---- waiter: near the table side, back to the pass, looks toward the counter where the next customer arrives
       step(wt, 1790, FLOOR, 1, false, t); idle(wt, t, 5); wt.look(t > C.not ? -0.6 : 0.3, 0.1); wt.face('flat', 0, 0);
-      // ---- pick-up customer walks in along the passing lane and steps up beside the booking box
-      const pIn = seg(t, C.ready + 0.8, C.not + 2.0); const px = lerp(160, BOXX, ez(pIn)), py = PASSL - (PASSL - FRONT) * seg(t, C.not + 1.3, C.not + 2.0);
-      step(pk, px, py, 1, pIn > 0 && pIn < 1, t); if (!(pIn > 0 && pIn < 1)) idle(pk, t, 6); else { pk.rest(0, 0); pk.rest(1, 0); } pk.show(pIn > 0 ? 1 : 0); pk.look(0.8, 0); pk.face('flat', 0, 0);
-      // ---- the lead follows the order: behind the customer in the queue, then at the rail, the stove, and the pass; she jots on her board when the stage changes
-      const ls = [[0, 112, FRONT], [t2 + 0.8, 112, FRONT], [t5 + 0.4, 112, FRONT]];
-      const f1 = seg(t, t5 + 0.5, t5 + 1.5), f2 = 0, f3 = seg(t, C.ok + 0.6, C.not + 2.2);
-      let lx = 112 + (990 - 112) * ez(f1); lx = lerp(lx, 2190, ez(f3));
-      const lfollow = lx; const lmove = (f1 > 0 && f1 < 1) || (f2 > 0 && f2 < 1) || (f3 > 0 && f3 < 1);
-      // behind the customer while he is in the queue (x follows him), then free
-      const hsx = t < t5 + 0.5 ? Math.max(112, cu.st.x - 165) : lfollow, hsy = t < t5 + 0.5 ? FRONT : PASSL - (PASSL - FRONT) * seg(f3, 0.88, 1);
-      step(hs, hsx, hsy, f3 > 0.97 ? -1 : 1, lmove || (t < t5 + 0.5 && cmove), t);
-      const lb = hand(hs, 0, hs.st.x + hs.st.flip * 56 * hs.st.s, hs.st.y - 120 * hs.st.s, 1); put(E.cbd, lb[0] + 18, lb[1] - 8, hs.st.s, -8, 99, 0); E.cbd.style.opacity = 1;
-      const jot = [t2 + 0.2, t4 + 0.2, t5 + 1.8, C.cook + 0.9, C.ready + 1.5, C.not + 0.3].some((a) => t > a && t < a + 0.7);
-      if (jot) { const w = hand(hs, 1, hs.st.x + 66 * hs.st.s, hs.st.y - 170 * hs.st.s + Math.sin(t * 22) * 3, 1); put(E.pn, w[0], w[1], 1, 24, 99, 0); E.pn.style.opacity = 1; } else { hs.rest(1, 0); E.pn.style.opacity = 0; }
-      gaze(hs, t < t5 + 0.5 ? ORD : (t < C.ok + 0.6 ? 1230 : PASSX), 520); hs.face('flat', 0, 0);
+      // ---- pick-up customer arrives from the camera side (fades in) and stands by the booking box
+      const pIn = seg(t, C.not + 0.9, C.not + 1.7);
+      fadeUp(pk, PX, FRONT, pIn, t, 1); if (pIn >= 1) idle(pk, t, 6); else { pk.rest(0, 0); pk.rest(1, 0); } pk.look(0.8, 0); pk.face('flat', 0, 0);
+      // ---- the lead follows the order: behind ours in the queue; once ours has left she walks to a spot one step behind the owner at the rail; leaves toward the camera at the stove and shows up again at the pass
+      const hw = seg(t, t5 + 0.9, t5 + 2.3), hOut = seg(t, C.cook + 1.7, C.cook + 2.5), hIn = seg(t, C.ok + 0.3, C.ok + 1.1), hq = seg(t, t4 + 0.1, t4 + 0.8);
+      if (t < t5 + 0.9) step(hs, Math.min(lerp(LX0, LW, ez(hq)), cx - 185), FRONT, 1, hq > 0 && hq < 1, t, FS);
+      else if (t < C.cook + 1.7) step(hs, lerp(LW, 780, ez(hw)), FRONT, 1, hw > 0 && hw < 1, t, FS);
+      else if (t < C.ok + 0.3) fadeDown(hs, 780, FRONT, hOut, t, 1);
+      else fadeUp(hs, 2190, FRONT, hIn, t, -1);
+      const lb = hand(hs, 0, hs.st.x + hs.st.flip * 56 * hs.st.s, hs.st.y - 120 * hs.st.s, 1); put(E.cbd, lb[0] + hs.st.flip * 18, lb[1] - 8, hs.st.s, hs.st.flip * -8, 99, 0); E.cbd.style.opacity = hs.root.style.opacity === '' ? 1 : hs.root.style.opacity;
+      const jot = [t2 + 0.2, t4 + 0.9, C.cook + 0.9, C.not + 0.3].some((a) => t > a && t < a + 0.7);
+      if (jot) { const w = hand(hs, 1, hs.st.x + hs.st.flip * 66 * hs.st.s, hs.st.y - 170 * hs.st.s + Math.sin(t * 22) * 3, 1); put(E.pn, w[0], w[1], 1, 24 * hs.st.flip, 99, 0); E.pn.style.opacity = 1; } else { hs.rest(1, 0); E.pn.style.opacity = 0; }
+      gaze(hs, t < t5 + 0.9 ? ORD : (t < C.ok + 0.3 ? 1230 : PASSX), 520); hs.face('flat', 0, 0);
     },
   };
 
@@ -286,23 +291,23 @@
       // waiter: turns to the pick-up customer, takes the booked box from the counter, hands it over; comes back, takes the plate, carries it to our customer
       const w1 = seg(t, C.turn, C.bk + 0.4), w2 = seg(t, C.bk + 0.5, C.bk + 1.0), w3 = seg(t, C.bk + 1.0, C.bk + 1.6), hov = C.bk + 1.7;
       const back = seg(t, hov + 0.5, C.lift - 0.2), carry = seg(t, C.lift + 0.1, C.hand - 0.1), wy = (x) => x;
-      let wx = lerp(1790, 1560, ez(w1)); wx = lerp(wx, 1640, ez(back)); wx = lerp(wx, 1835, ez(carry));
+      let wx = lerp(1790, 1625, ez(w1)); wx = lerp(wx, 1640, ez(back)); wx = lerp(wx, 1845, ez(carry));
       let wyy = FLOOR + (880 - FLOOR) * ez(w3) * (1 - ez(seg(t, hov + 0.4, hov + 0.9))) + (880 - FLOOR) * ez(carry) * 1;
       wyy = Math.min(880, wyy);
       let wflip = t < C.turn ? 1 : (t < hov + 0.5 ? -1 : 1);
       const wmov = (w1 > 0 && w1 < 1) || (back > 0 && back < 1) || (carry > 0 && carry < 1);
       step(wt, wx, wyy, wflip, wmov, t); wt.face('flat', 0, 0);
       let bxp = null, wh = null;
-      const E1 = [1515, 700];
+      const E1 = [1552, 700];
       if (t < C.bk + 0.5) { E.bx2.setAttribute('transform', at(BOXX, 640)); E.bx2.style.opacity = 1; if (t >= C.turn) wt.rest(0, 0), wt.rest(1, 0); else idle(wt, t, 5); if (t < C.turn) wt.look(0.3, 0.1); else gaze(wt, BOXX, 700); }
       else if (t < hov + 0.35) { const g = seg(t, C.bk + 0.5, C.bk + 1.0), e = seg(t, C.bk + 1.3, hov); const tgt = [lerp(BOXX, E1[0], ez(e)), lerp(626, E1[1], ez(e))]; wh = hand(wt, 1, tgt[0], tgt[1], 1); wt.rest(0, 0); E.bx2.setAttribute('transform', at(wh[0] - 4, wh[1] + 16)); E.bx2.style.opacity = 1; gaze(wt, 1470, 700); }
       else if (t < hov + 1.0) { wt.rest(0, 0); wt.rest(1, 0); }
       else { wt.rest(0, 0); }
       // pick-up customer: waits at the counter facing the waiter, receives the box, then leaves along the passing lane
-      const pOut = seg(t, hov + 0.9, hov + 3.3), px = lerp(BOXX - 10, 120, ez(pOut)), py = FRONT + (PASSL - FRONT) * ez(seg(t, hov + 0.9, hov + 1.4));
-      const pmov = pOut > 0 && pOut < 1; const pflip = t < hov + 0.8 ? 1 : -1; step(pk, t < hov + 0.9 ? BOXX - 10 : px, t < hov + 0.9 ? FRONT : py, pflip, pmov, t);
+      const pOut = seg(t, hov + 0.9, hov + 1.9), pflip = t < hov + 0.8 ? 1 : -1;
+      if (t < hov + 0.9) step(pk, PX, FRONT, pflip, false, t); else fadeDown(pk, PX, FRONT, pOut, t, pflip);
       if (t < hov + 0.9) { const ph = t > hov - 0.3 ? hand(pk, 1, E1[0], E1[1], 1) : (pk.rest(1, 0), null); pk.rest(0, 0); gaze(pk, 1560, 700); pk.face(t > hov ? 'smile' : 'flat', 0, 0); if (t >= hov - 0.05 && ph) { E.bx2.setAttribute('transform', at(ph[0] - 4, ph[1] + 16)); } }
-      else { const ph = hand(pk, 1, pk.st.x + pk.st.flip * 60, pk.st.y - 150 * pk.st.s, 1); pk.rest(0, 0); E.bx2.setAttribute('transform', at(ph[0] - 4 * pk.st.flip, ph[1] + 14)); E.bx2.style.opacity = 1; pk.look(0.7, 0); pk.face('smile', 0, 0); }
+      else { const ph = hand(pk, 1, pk.st.x + pk.st.flip * 60, pk.st.y - 150 * pk.st.s, 1); pk.rest(0, 0); E.bx2.setAttribute('transform', at(ph[0] - 4 * pk.st.flip, ph[1] + 14)); E.bx2.style.opacity = pk.root.style.opacity; pk.look(0.7, 0); pk.face('smile', 0, 0); }
       if (t >= hov - 0.05 && t < hov + 0.9) { /* box passes from the waiter's hand to the pick-up customer's hand at the same point */ }
       // plate and ready ticket: on the pass, steam thins while it waits, then in the waiter's hand, then in ours, then on the table
       const steam = q(host, '.pl-st'); steam.style.opacity = t < C.lift ? (1 - 0.8 * clamp(t / C.lift, 0, 1)).toFixed(2) : 0.15;
@@ -310,15 +315,15 @@
       const pickT = C.lift + 0.1;
       if (t >= C.bk + 1.0 && t < pickT) { /* waiter walking back, plate still on the pass */ }
       let plp = [PASSX, 694];
-      if (t >= pickT && t < C.hand) { wh = hand(wt, 1, lerp(wt.st.x + 70, 1888, ez(seg(t, C.hand - 0.5, C.hand))), lerp(wt.st.y - 150 * wt.st.s, 700, ez(seg(t, C.hand - 0.5, C.hand))) , 1); const lift = seg(t, pickT, pickT + 0.4); plp = [lerp(PASSX, wh[0] + 2, ez(lift)), lerp(694, wh[1] + 20, ez(lift))]; }
+      if (t >= pickT && t < C.hand) { wh = hand(wt, 1, lerp(wt.st.x + 70, 1915, ez(seg(t, C.hand - 0.5, C.hand))), lerp(wt.st.y - 150 * wt.st.s, 700, ez(seg(t, C.hand - 0.5, C.hand))) , 1); const lift = seg(t, pickT, pickT + 0.4); plp = [lerp(PASSX, wh[0] + 2, ez(lift)), lerp(694, wh[1] + 20, ez(lift))]; }
       if (t >= pickT && t < C.hand) { if (seg(t, pickT, pickT + 0.4) < 1) { wh = hand(wt, 1, PASSX - 6, 690, 1); plp = [PASSX, 694]; const l = seg(t, pickT, pickT + 0.4); wh = hand(wt, 1, lerp(PASSX, wt.st.x + 70, ez(l)), lerp(690, wt.st.y - 150 * wt.st.s, ez(l)), 1); plp = [wh[0] + 2, wh[1] + 20]; } }
       wt.rest(0, 0); if (t < pickT && t > hov + 1.0) wt.rest(1, 0);
       // our customer: waits facing the pass, receives the plate, turns to the table and puts it down
       const recv = t >= C.hand, turnT = C.hand + 0.5, placeP = seg(t, turnT + 0.2, C.exact + 0.4);
-      const cflip = t < turnT ? -1 : 1; stand(cu, 1930, FRONT, cflip, t, 4);
-      if (!recv) { cu.rest(0, 0); cu.rest(1, 0); if (t > C.hand - 0.7) hand(cu, 1, 1888, 700, 1); gaze(cu, PASSX, 690); cu.face(t < C.lift ? 'worry' : 'flat', t < C.lift ? 1 : 0, 0); }
+      const cflip = t < turnT ? -1 : 1; stand(cu, CPASS, FRONT, cflip, t, 4);
+      if (!recv) { cu.rest(0, 0); cu.rest(1, 0); if (t > C.hand - 0.7) hand(cu, 1, 1915, 700, 1); gaze(cu, PASSX, 690); cu.face(t < C.lift ? 'worry' : 'flat', t < C.lift ? 1 : 0, 0); }
       else {
-        const ch = placeP > 0 ? hand(cu, 1, lerp(1888, TABLEX, ez(placeP)), lerp(700, 724, ez(placeP)), 1) : hand(cu, 1, cflip === -1 ? 1888 : cu.st.x + 70, cflip === -1 ? 700 : 690, 1);
+        const ch = placeP > 0 ? hand(cu, 1, lerp(1915, TABLEX, ez(placeP)), lerp(700, 724, ez(placeP)), 1) : hand(cu, 1, cflip === -1 ? 1915 : cu.st.x + 70, cflip === -1 ? 700 : 690, 1);
         cu.rest(0, 0); plp = [ch[0] + 2, ch[1] + 20]; cu.look(0.7, 0.3); cu.face('smile', 0, 0);
         if (placeP >= 1) plp = [TABLEX, 736];
       }
@@ -331,7 +336,7 @@
       const lb = hand(hs, 0, hs.st.x - 56 * hs.st.s, hs.st.y - 120 * hs.st.s, 1); put(E.cbd, lb[0] - 18, lb[1] - 8, hs.st.s, 8, 99, 0); E.cbd.style.opacity = 1;
       const jot = [C.stuck + 0.3, C.lift + 1.2, C.exact + 0.2].some((a) => t > a && t < a + 0.7);
       if (jot) { const w = hand(hs, 1, hs.st.x - 66 * hs.st.s, hs.st.y - 170 * hs.st.s + Math.sin(t * 22) * 3, 1); put(E.pn, w[0], w[1], 1, -24, 99, 0); E.pn.style.opacity = 1; } else { hs.rest(1, 0); E.pn.style.opacity = 0; }
-      gaze(hs, t < C.lift ? PASSX : (t < C.hand ? 1860 : TABLEX), 600); hs.face('flat', 0, 0);
+      gaze(hs, t < C.lift ? PASSX : (t < C.hand ? 1900 : TABLEX), 600); hs.face('flat', 0, 0);
     },
   };
 
@@ -372,12 +377,12 @@
       const meet = seg(t, C.who - 0.3, C.who + 0.9);
       stand(ow, DESK, FLOOR, -1, t, 0); idle(ow, t, 0); gaze(ow, 1100, 1000); ow.face('flat', 0, 0);
       ca.show(0); cb.show(0);
-      const cmx = lerp(1330, 1500, ez(meet)); step(ck, cmx, FLOOR, 1, meet > 0 && meet < 1, t); if (meet <= 0 || meet >= 1) { hand(ck, 1, STOVEX - 30 + Math.sin(t * 8) * 6, 598, 1); ck.rest(0, 0); } else { ck.rest(0, 0); ck.rest(1, 0); } ck.face('flat', 0, 0); gaze(ck, meet > 0 ? 1580 : STOVEX, 600);
-      const wmx = lerp(1700, 1590, ez(meet)); step(wt, wmx, FLOOR, -1, meet > 0 && meet < 1, t); wt.rest(0, 0); wt.rest(1, 0); wt.face('flat', 0, 0); gaze(wt, 1500, 560);
-      stand(cu, 1930, FRONT, 1, t, 4); idle(cu, t, 4); cu.rest(0, 0); gaze(cu, TABLEX, 720); cu.face('smile', 0, 0);
+      const cmx = lerp(1330, 1470, ez(meet)); step(ck, cmx, FLOOR, 1, meet > 0 && meet < 1, t); if (meet <= 0 || meet >= 1) { hand(ck, 1, STOVEX - 30 + Math.sin(t * 8) * 6, 598, 1); ck.rest(0, 0); } else { ck.rest(0, 0); ck.rest(1, 0); } ck.face('flat', 0, 0); gaze(ck, meet > 0 ? 1580 : STOVEX, 600);
+      const wmx = lerp(1790, 1630, ez(meet)); step(wt, wmx, FLOOR, -1, meet > 0 && meet < 1, t); wt.rest(0, 0); wt.rest(1, 0); wt.face('flat', 0, 0); gaze(wt, 1500, 560);
+      stand(cu, CPASS, FRONT, 1, t, 4); idle(cu, t, 4); cu.rest(0, 0); gaze(cu, TABLEX, 720); cu.face('smile', 0, 0);
       E.pl.setAttribute('transform', at(TABLEX, 736)); E.pl.style.opacity = 1; q(host, '.pl-st').style.opacity = 0.2;
       // the lead steps in front of the shop and points at the strip, then looks along it
-      const hwalk = seg(t, 0, 1.6), hx = lerp(2190, 900, ez(hwalk)), hy = FRONT + (PASSL - FRONT) * ez(seg(t, 0.2, 0.8)); step(hs, hx, hy, hwalk < 1 ? -1 : -1, hwalk > 0 && hwalk < 1, t);
+      const hwalk = 1; step(hs, 900, FRONT, -1, false, t);
       const point = t > C.ord - 0.1; const swing = [C.ord, C.cook, C.send, C.wait, C.notk, C.who].filter((a) => t > a - 0.1).length;
       const tgt = [hs.st.x - 70 * hs.st.s, hs.st.y - 60 * hs.st.s]; if (hwalk >= 1) hand(hs, 1, tgt[0] - 40 + Math.sin(t * 3) * 6, tgt[1] + 40, 1); else hs.rest(1, 0);
       const lb = hand(hs, 0, hs.st.x + 56 * hs.st.s, hs.st.y - 120 * hs.st.s, 1); put(E.cbd, lb[0] + 18, lb[1] - 8, hs.st.s, -8, 99, 0); E.cbd.style.opacity = 1; E.pn.style.opacity = 0;
@@ -422,9 +427,9 @@
       camSet(this, t, [[0, 1100, 520, 1.12], [C.more - 0.4, 1100, 520, 1.12], [C.more + 0.6, 1100, 520, 1.12]], [[0, 1090, 560, 1.1], [C.more + 0.6, 1090, 560, 1.1]]);
       const bd = q(host, '.bd'); const r = (i) => q(host, '.bd-r' + i);
       // owner (left) and the chef (right) read the board; the lead stands at its left edge with two more tickets
-      stand(ow, 640, FLOOR, 1, t, 0); idle(ow, t, 0); gaze(ow, t < C.more ? 1000 : 1100, 480); ow.face(t > C.hit ? 'worry' : 'smile', t > C.hit ? 1 : 0, 0);
+      stand(ow, 600, FLOOR, 1, t, 0); idle(ow, t, 0); gaze(ow, t < C.more ? 1000 : 1100, 480); ow.face(t > C.hit ? 'worry' : 'smile', t > C.hit ? 1 : 0, 0);
       stand(ck, 1480, FLOOR, -1, t, 3); const cp = t > C.foll && t < C.e2e + 1.0; if (cp) hand(ck, 1, 1240 - 30 * Math.sin(t * 2), 470, 1); else ck.rest(1, 0); ck.rest(0, 0); gaze(ck, 1200, 480); ck.face('flat', 0, 0);
-      stand(hs, 745, FLOOR, 1, t, 1);
+      stand(hs, 760, FLOOR, 1, t, 1);
       const lb = hand(hs, 0, hs.st.x + 40, hs.st.y - 120, 1); put(E.cbd, lb[0] + 14, lb[1] - 8, 1, -8, 99, 0); E.cbd.style.opacity = 1;
       const pin1 = seg(t, C.more, C.more + 0.9), pin2 = seg(t, C.two, C.two + 0.9);
       let lh;
@@ -459,7 +464,7 @@
     },
     render(t) {
       const C = this.C, V = this.V, P = this.P, E = this.E, host = this.host, { ow, hs, ca, cb, cu } = P; const sb = q(host, '.bkb'); if (sb) sb.style.opacity = 0; q(host, '.stv-ring').style.opacity = 0;
-      camSet(this, t, [[0, 1190, 520, 1.1], [C.cost - 0.4, 1190, 520, 1.1], [C.cost + 0.8, 1330, 520, 1.0]], [[0, 1150, 627, 1.5], [C.cost - 0.4, 1150, 627, 1.5], [C.cost + 0.8, 1380, 627, 1.35]]);
+      camSet(this, t, [[0, 1190, 520, 1.1], [C.cost - 0.4, 1190, 520, 1.1], [C.cost + 0.8, 1330, 520, 1.0]], [[0, 1150, 627, 1.5], [C.cost - 0.4, 1150, 627, 1.5], [C.cost + 0.8, 1420, 627, 1.35]]);
       // the pass already shows a ticket holder (the lead's draft): a ticket stands up where the waiter can see it
       put(E.hold, PASSX - 70, 668, 1.0, 0, 99, 0); E.hold.style.opacity = t > C.move + 0.4 ? 1 : 0;
       // lead (left) holds the two draft cards, owner (right) holds up one finger and points at the first
@@ -478,7 +483,7 @@
       // calendar: the five meals light up in turn at "five meals"
       for (let i = 0; i < 5; i++) { const e = q(host, '.mcal-m' + i); const on = t > C.five + i * 0.22 && t < C.cost + 0.4; e.firstChild.setAttribute('fill', on ? '#FFE680' : '#fff'); }
       // three customers wait on the right while the owner asks what it costs them
-      const cp = seg(t, C.cost - 0.4, C.cost + 0.4); const xs = [1450, 1570, 1690];
+      const cp = seg(t, C.cost - 0.4, C.cost + 0.4); const xs = [1440, 1590, 1740];
       [ca, cb, cu].forEach((p, i) => { p.show(cp); stand(p, xs[i], FRONT, -1, t, i + 2); idle(p, t, i + 2); p.look(-0.8, 0); p.face(t > C.cost ? 'worry' : 'flat', 1, 0); });
       put(E.qq, 1570, 330, 1, 0, t, C.cost + 0.2); E.qq.style.opacity = (+E.qq.style.opacity * (1 - seg(t, C.next - 0.6, C.next - 0.2))).toFixed(2);
       // end card: the world falls back, the next episode and the site name arrive with the spoken words
