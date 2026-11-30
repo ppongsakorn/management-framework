@@ -215,8 +215,8 @@
       "poster": "videos/pareto-80-20.webp"
     },
     "mobile": {
-      "title": "Pareto 80/20: แก้ทุกเรื่อง หรือเลือกแก้ให้ถูกเรื่อง?",
-      "durationSec": 191,
+      "title": "Pareto 80/20: แปดเรื่อง เริ่มแก้อะไรก่อน?",
+      "durationSec": 77,
       "aspect": "9:16",
       "source": {
         "kind": "file",
