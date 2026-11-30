@@ -103,43 +103,70 @@
     },
   };
 
-  // =========================================================================================== 2 goal: ten guests timed, ten tickets, 150 minutes, 15 on average
+  // =========================================================================================== 2 goal: guests queue and are served, a ticket is written for each, ten tickets, 150 minutes, 15 on average
   CF.scenes.goal = {
     init(host, api) {
       const Tt = HEARD(api, 'goal'), W = api.W, H = api.H;
-      this.C = { agree: Tt('ทีมตกลง'), ten: Tt('ไม่เกิน10', 'ไม่เกินสิบ', 'เฉลี่ยไม่เกิน'), from: Tt('ตั้งแต่เข้าคิว', 'เข้าคิว'), to: Tt('ได้อาหาร'), first: Tt('10คนแรก', 'สิบคนแรก', 'คนแรก'), sum: Tt('150', 'ร้อยห้าสิบ'), div: Tt('หารสิบ', 'หาร10'), avg: Tt('15นาที', 'สิบห้านาที', 'เฉลี่ย15') };
+      this.C = { agree: Tt('ทีมตกลง'), ten: Tt('ไม่เกิน10', 'ไม่เกินสิบ', 'เฉลี่ยไม่เกิน'), from: Tt('ตั้งแต่เข้าคิว', 'เข้าคิว'), to: Tt('ได้อาหาร'), first: Tt('10คนแรก', 'สิบคนแรก', 'คนแรก'), sum: Tt('150', 'ร้อยห้าสิบ'), div: Tt('หารสิบ', 'หาร10'), avg: Tt('สิบห้านาที', '15นาที') };
       let tks = ''; for (let i = 0; i < 10; i++) tks += ticketTxt('k' + i, 88, 112, String(WAITS[i]), 'นาที', i === 5 ? '#F7C6BD' : '#FFF4E3', i === 5 ? '#E5402F' : '#245FA6');
       const rail = '<g class="rl"><rect x="-420" y="-8" width="840" height="16" rx="8" fill="' + INK + '"/></g>';
       const sum = '<g class="sm"><rect x="-210" y="-82" width="420" height="164" rx="18" fill="#fff" stroke="' + INK + '" stroke-width="6"/>' + T('รวม 150 นาที', 0, -26, 42, INK, 'text-anchor="middle" class="s1"') + T('÷ 10 = 15 นาที', 0, 44, 52, '#E5402F', 'text-anchor="middle" class="s2"') + '</g>';
       const note = '<g class="nt"><rect x="-120" y="-70" width="240" height="140" rx="8" fill="#FFE680" stroke="' + INK + '" stroke-width="5"/>' + T('เฉลี่ย', 0, -14, 34, INK, 'text-anchor="middle"') + T('≤ 10 นาที', 0, 38, 46, '#2B7A4B', 'text-anchor="middle"') + '</g>';
-      const body = R.shopBG(0) + '<g transform="translate(1000 470)">' + rail + '</g>' + tks + sum + note + people('ow', 'hs', 'g1', 'g2') + stopwatch('sw') + pen('pn', '#245FA6');
+      // exits are drawn first so a guest walking away passes behind the ones still waiting
+      const body = R.shopBG(0) + '<g transform="translate(1000 470)">' + rail + '</g>' + people('g1', 'g2', 'g3', 'ow', 'hs') + tks + sum + note + '<g transform="translate(1340 240)">' + wallClock('wc') + '</g>' + stopwatch('sw') + pen('pn', '#245FA6') + bag('b0') + bag('b1') + bag('b2');
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body)); finish(host, this);
-      this.ow = new R.Person(host, 'ow'); this.hs = new R.Person(host, 'hs'); this.g1 = new R.Person(host, 'g1'); this.g2 = new R.Person(host, 'g2');
-      Object.assign(this, { host, sw: q(host, '.sw'), swh: q(host, '.sw-h'), pn: q(host, '.pn'), sm: q(host, '.sm'), nt: q(host, '.nt'), s1: q(host, '.s1'), s2: q(host, '.s2'), ks: [...Array(10).keys()].map((i) => q(host, '.k' + i)) });
+      this.ow = new R.Person(host, 'ow'); this.hs = new R.Person(host, 'hs'); this.g1 = new R.Person(host, 'g1'); this.g2 = new R.Person(host, 'g2'); this.g3 = new R.Person(host, 'g3');
+      Object.assign(this, { host, sw: q(host, '.sw'), swh: q(host, '.sw-h'), pn: q(host, '.pn'), sm: q(host, '.sm'), nt: q(host, '.nt'), s1: q(host, '.s1'), s2: q(host, '.s2'), wch: q(host, '.wc-h'), bags: [q(host, '.b0'), q(host, '.b1'), q(host, '.b2')], ks: [...Array(10).keys()].map((i) => q(host, '.k' + i)) });
     },
     render(t) {
-      const C = this.C, V = this.V, ow = this.ow, hs = this.hs, g1 = this.g1, g2 = this.g2;
-      camSet(this, t, [[0, 880, 540, 1.15], [C.first - 0.3, 880, 540, 1.15], [C.first + 0.4, 1000, 520, 1.2], [C.sum + 0.3, 1000, 480, 1.25]], [[0, 640, 620, 1.1], [C.first - 0.3, 640, 620, 1.1], [C.first + 0.5, 1000, 600, 1.1], [C.sum + 0.3, 1000, 560, 1.1]]);
-      // owner sticks the target note on the wall at "ไม่เกินสิบนาที"
-      ow.place(520, FLOOR, { flip: -1, bob: bob(t, 0) });
-      const st = A(t, C.ten - 0.5, C.ten + 0.1), nh = reachW(ow, 1, mix(500, 418, st), mix(600, 520, st), 1); ow.rest(0, 0);
-      put(this.nt, st >= 1 ? 380 : nh[0] - 18, st >= 1 ? 505 : nh[1] - 6, 0.78, st >= 1 ? -2 : -6, 99, 0); this.nt.style.opacity = t > C.ten - 0.7 ? 1 : 0;
-      ow.look(-1, 0.1); ow.face('smile', 0, 0);
-      // head of shop with the stopwatch, walking along under the rail and writing one ticket after another
-      const t0 = C.first - 0.1, step = 0.27, pos = (i) => 640 + i * 80 - 70;
-      const prog = Math.min(10, Math.max(0, (t - t0) / step)), idx = Math.floor(prog), fr = prog - idx;
-      const hx = prog <= 0 ? 780 : mix(pos(Math.max(0, idx - 1)), pos(Math.min(9, idx)), Math.min(1, fr * 1.2)) - 10;
-      hs.place(Math.min(1330, hx), FLOOR, { flip: 1, bob: bob(t, 1) }); hs.walk(t * 10, prog > 0 && prog < 10 ? 16 : 0);
-      const tgt = [Math.min(1330, hx) + 100, 590 - 70 * Math.sin(Math.min(1, fr) * Math.PI) + 12];
-      const hh = reachW(hs, 1, tgt[0], tgt[1] - 8, 1), lh = reachW(hs, 0, Math.min(1330, hx) + 70, 640, 1);
-      put(this.sw, lh[0] + 2, lh[1] - 30, 0.8, 0, 99, 0); this.sw.style.opacity = 1; this.swh.setAttribute('transform', 'rotate(' + (t * 90).toFixed(0) + ')');
-      this.pn.setAttribute('transform', at(hh[0], hh[1]) + ' rotate(-16)'); this.pn.style.opacity = prog > 0 && prog < 10 ? 1 : 0;
-      hs.look(0.8, -0.4); hs.face('smile', 0, 0);
-      this.ks.forEach((k, i) => { const o = A(t, t0 + i * step, t0 + i * step + 0.12); put(k, 640 + i * 80, 530, 0.8, (i % 2 ? 1 : -1) * 1.5, t, t0 + i * step - 0.1); k.style.opacity = o.toFixed(2); });
-      // guests in the queue at the left, one steps forward at every few tickets
-      const adv = A(t, t0, t0 + 2.6);
-      g1.place(mix(300, 380, adv), FLOOR, { flip: 1, bob: bob(t, 2) }); g1.rest(0, 0); g1.rest(1, 0); g1.look(0.9, 0.1); g1.face('flat', 0, 0);
-      g2.place(mix(190, 260, adv), FLOOR, { flip: 1, bob: bob(t, 3) }); g2.rest(0, 0); g2.rest(1, 0); g2.look(0.9, 0.1); g2.face('flat', 0, 0);
+      const C = this.C, V = this.V, ow = this.ow, hs = this.hs, gs = [this.g1, this.g2, this.g3];
+      camSet(this, t, [[0, 880, 540, 1.15], [C.first - 0.3, 880, 540, 1.15], [C.first + 0.4, 1000, 520, 1.2], [C.sum + 0.3, 1000, 480, 1.25]],
+        [[0, 400, 600, 1.5], [C.ten, 400, 600, 1.5], [C.first - 0.5, 400, 600, 1.5], [C.first + 0.5, 1000, 600, 1.2], [C.sum + 0.3, 1000, 560, 1.2]]);
+      const PS = 430, FRONT = FLOOR, BACK = FLOOR - 24;                       // pick-up spot for guests, floor lines of the queue and of the exits
+      // owner serves at the pick-up spot (faces left); before that he sticks the target note on the wall at "ไม่เกินสิบนาที"
+      ow.place(600, FLOOR, { flip: -1, bob: bob(t, 0) });
+      const st = A(t, C.ten - 0.5, C.ten + 0.1), noteDone = st >= 1;
+      // serve times: guest 1 at "ได้อาหาร", guests 2 and 3 in the quick run after "สิบคนแรก"
+      const serve = [C.to, C.first + 0.2, C.first + 1.0], arrive = serve.map((v) => v - 0.9), leave = serve.map((v) => v + 0.5);
+      const handing = serve.map((v) => A(t, v - 0.45, v)), after = serve.map((v) => t > v);
+      let owHand;
+      const hi = serve.findIndex((v, i) => t > v - 0.7 && t < v + 0.3);
+      if (!noteDone || hi < 0) {
+        const nh = reachW(ow, 1, mix(580, 498, st), mix(610, 520, st), 1); owHand = nh;
+        put(this.nt, noteDone ? 380 : nh[0] - 18, noteDone ? 505 : nh[1] - 6, 0.78, noteDone ? -2 : -6, 99, 0); this.nt.style.opacity = t > C.ten - 0.7 ? 1 : 0;
+        ow.rest(0, 0);
+      } else { owHand = reachW(ow, 1, PS + 80, 625, 1); ow.rest(0, 0); put(this.nt, 380, 505, 0.78, -2, 99, 0); this.nt.style.opacity = 1; }
+      ow.look(hi >= 0 ? -1 : -0.9, hi >= 0 ? 0.3 : 0.1); ow.face('smile', 0, 0);
+      // the three guests: step up to the spot, take a bag from the owner's hand, then walk off to the left behind the others
+      const wait = [PS - 90, PS - 200, PS - 300];
+      gs.forEach((g, i) => {
+        const a = A(t, arrive[i], arrive[i] + 0.7), lv = A(t, leave[i], leave[i] + 1.8);
+        const start = i === 0 ? wait[0] : wait[i];
+        const x = t < leave[i] ? mix(start, PS, a) : mix(PS, -160, lv);
+        const walking = (a > 0 && a < 1) || (lv > 0 && lv < 1);
+        g.place(x, t < leave[i] ? FRONT : BACK, { flip: t < leave[i] ? 1 : -1, bob: bob(t, 2 + i) }); g.walk(t * 10, walking ? 20 : 0);
+        const h = t >= serve[i] - 0.05 && t < leave[i] + 1.9 ? reachW(g, 1, x + (t < leave[i] ? 96 : -96), 640, 1) : (g.rest(1, 0), null); g.rest(0, 0);
+        g.look(t < leave[i] ? 0.9 : -0.9, 0.1); g.face(after[i] ? 'smile' : 'flat', 0, 0);
+        const bg = this.bags[i]; const give = handing[i];
+        if (t > serve[i] - 0.5 && t < leave[i] + 1.9) { const pos = give < 1 ? owHand : (h || [x + 96, 640]); put(bg, pos[0] + (give < 1 ? -4 : 4), pos[1] + 36, 0.8, 0, 99, 0); bg.style.opacity = 1; } else bg.style.opacity = 0;
+      });
+      // head of shop with the stopwatch (runs from "เข้าคิว", stops with the first serve) walks along under the rail writing the tickets
+      const tw0 = C.to + 0.35, gaps = (i) => (i === 0 ? tw0 : C.first - 0.1 + (i - 1) * 0.27 + 0.1);
+      const pos = (i) => 640 + i * 80 - 70;
+      let idx = 0; for (let i = 0; i < 10; i++) if (t >= gaps(i)) idx = i + 1;
+      const cur = Math.max(0, idx - 1), nxt = Math.min(9, idx), tt0 = gaps(cur), tt1 = idx >= 10 ? tt0 + 0.3 : gaps(nxt);
+      const f = idx === 0 ? 0 : Math.min(1, (t - tt0) / Math.max(0.12, tt1 - tt0));
+      const hx = idx === 0 ? mix(780, pos(0), A(t, C.from - 0.3, tw0)) : mix(pos(cur), pos(nxt), idx >= 10 ? 0 : Math.min(1, f * 1.2));
+      const hX = Math.min(1330, hx) - 10;
+      hs.place(hX, FLOOR, { flip: 1, bob: bob(t, 1) }); hs.walk(t * 10, (idx > 0 && idx < 10) || (idx === 0 && t > C.from) ? 14 : 0);
+      const writing = t > tw0 - 0.2 && idx < 10; const tgt = [hX + 100, 590 - (writing ? 60 * Math.sin(Math.min(1, f) * Math.PI) : 0) + 12];
+      const hh = reachW(hs, 1, tgt[0], tgt[1] - 8, 1), lh = reachW(hs, 0, hX + 70, 640, 1);
+      const runs = t > C.from && t < tw0 + 0.1; put(this.sw, lh[0] + 2, lh[1] - 30, 0.8, 0, 99, 0); this.sw.style.opacity = t > C.from - 0.4 ? 1 : 0; this.swh.setAttribute('transform', 'rotate(' + (runs ? (t - C.from) * 160 : 360 * 0.6).toFixed(0) + ')');
+      this.pn.setAttribute('transform', at(hh[0], hh[1]) + ' rotate(-16)'); this.pn.style.opacity = writing ? 1 : 0;
+      hs.look(0.8, -0.2); hs.face('smile', 0, 0);
+      this.ks.forEach((k, i) => { const a0 = gaps(i); const o = A(t, a0, a0 + 0.12); put(k, 640 + i * 80, 530, 0.8, (i % 2 ? 1 : -1) * 1.5, t, a0 - 0.1); k.style.opacity = o.toFixed(2); });
+      // wall clock: slow while the first guest waits, a time-lapse once the run of ten begins
+      this.wch.setAttribute('transform', 'rotate(' + (t < C.first ? t * 14 : C.first * 14 + (t - C.first) * 150).toFixed(1) + ')');
       put(this.sm, 1000, 300, 1, 0, t, C.sum - 0.4);
       setOp(this.s1, A(t, C.sum - 0.3, C.sum)); setOp(this.s2, A(t, C.div - 0.2, C.div + 0.2));
     },
@@ -160,7 +187,7 @@
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, hs = this.hs;
-      camSet(this, t, [[0, 900, 540, 1.15], [C.gap - 0.4, 900, 540, 1.15], [C.gap + 0.4, 900, 520, 1.2]], [[0, 900, 580, 1.45], [C.gap - 0.4, 900, 580, 1.45], [C.gap + 0.4, 900, 560, 1.45]]);
+      camSet(this, t, [[0, 900, 540, 1.15], [C.gap - 0.4, 900, 540, 1.15], [C.gap + 0.4, 900, 520, 1.2]], [[0, 900, 600, 1.7], [C.gap - 0.4, 900, 600, 1.7], [C.gap + 0.4, 900, 580, 1.7]]);
       // owner between the plates: left hand sets 15 on the counter, right hand sets 10; then both hands hold the ruler between them
       ow.place(900, FLOOR, { flip: 1, bob: bob(t, 0) });
       const a1 = A(t, C.now - 0.6, C.now + 0.1), a2 = A(t, C.tgt - 0.6, C.tgt + 0.1), rl = A(t, C.gap - 0.6, C.gap + 0.1);
@@ -229,14 +256,14 @@
         T('คนที่ไม่มารับ', -125, -86, 32, '#5A6270', 'text-anchor="middle"') + T('นาทีที่รอ', 125, -86, 32, '#5A6270', 'text-anchor="middle"') +
         '<g class="xl" opacity="0">' + T('1 คน', -125, -10, 54, '#7B8696', 'text-anchor="middle"') + '</g><g class="xr" opacity="0"><rect x="30" y="-40" width="190" height="34" rx="6" fill="#BFD6F2" stroke="' + INK + '" stroke-width="4"/><rect x="30" y="8" width="130" height="34" rx="6" fill="#F7C6BD" stroke="' + INK + '" stroke-width="4"/>' + T('15 → ?', 125, 100, 46, '#E5402F', 'text-anchor="middle" class="gp"') + '</g>' +
         '<path class="cx" d="M-165 70 l50 50 M-115 70 l-50 50" stroke="#E5402F" stroke-width="9" stroke-linecap="round" opacity="0"/>' + '<g class="st" opacity="0">' + T('✱', 205, -4, 60, '#C7791A', 'text-anchor="middle"') + '</g></g>';
-      const body = R.shopBG(0) + '<g class="nbw" transform="translate(800 540)">' + nb + '</g>' + people('ow', 'hs', 'ck') + stopwatch('sw') + pen('pn');
+      const body = R.shopBG(0) + '<g class="nbw" transform="translate(800 540)">' + nb + '</g>' + people('ow', 'hs', 'ck') + stopwatch('sw') + pen('pn') + ticketTxt('ct', 150, 100, 'ครัว', 'เวลาครัว', '#E3F3EA', '#2B7A4B');
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body)); finish(host, this); chefHat(host);
       this.ow = new R.Person(host, 'ow'); this.hs = new R.Person(host, 'hs'); this.ck = new R.Person(host, 'ck');
-      Object.assign(this, { host, sw: q(host, '.sw'), swh: q(host, '.sw-h'), pn: q(host, '.pn'), xl: q(host, '.xl'), xr: q(host, '.xr'), st: q(host, '.st'), nbw: q(host, '.nbw'), gp: q(host, '.gp') });
+      Object.assign(this, { host, ct: q(host, '.ct'), sw: q(host, '.sw'), swh: q(host, '.sw-h'), pn: q(host, '.pn'), xl: q(host, '.xl'), xr: q(host, '.xr'), st: q(host, '.st'), nbw: q(host, '.nbw'), gp: q(host, '.gp') });
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, hs = this.hs, ck = this.ck;
-      camSet(this, t, [[0, 900, 540, 1.2], [C.back - 0.4, 900, 540, 1.2], [C.back + 0.3, 820, 500, 1.55]], [[0, 880, 600, 1.2], [C.back - 0.4, 880, 600, 1.2], [C.back + 0.3, 820, 560, 1.45]]);
+      camSet(this, t, [[0, 900, 540, 1.2], [C.back - 0.4, 900, 540, 1.2], [C.back + 0.3, 820, 500, 1.55]], [[0, 800, 600, 1.4], [C.mark - 0.5, 800, 600, 1.4], [C.mark + 0.3, 980, 600, 1.3], [C.back - 0.4, 980, 600, 1.3], [C.back + 0.3, 880, 570, 1.45]]);
       setOp(this.xl, A(t, C.split - 0.1, C.split + 0.3)); setOp(this.xr, A(t, C.from - 0.1, C.from + 0.3));
       this.nbw.setAttribute('transform', 'translate(800 540)');
       q(this.host, '.cx').setAttribute('opacity', A(t, C.split + 0.2, C.split + 0.6).toFixed(2));
@@ -253,8 +280,9 @@
       reachW(hs, 1, px, py, 1); this.pn.setAttribute('transform', at(px, py) + ' rotate(18)'); this.pn.style.opacity = t > C.note - 0.4 ? 1 : 0;
       ow.look(0.5, 0.3); ow.face('smile', 0, 0); hs.look(-0.8, 0.5); hs.face(t > C.lead ? 'smile' : 'flat', 0, 0);
       // chef points at the time of his own ticket (kitchen minutes), looking at the same page as the others
-      ck.place(1380, FLOOR, { flip: -1, bob: bob(t, 2) });
-      const cp = A(t, C.mark - 0.2, C.mark + 0.4); reachW(ck, 1, mix(1300, 1160, cp), mix(660, 600, cp), 1); ck.rest(0, 0); ck.look(-0.8, 0.4); ck.face('flat', 0, 0);
+      const cw = A(t, C.mark - 0.6, C.mark + 0.1); ck.place(mix(1420, 1250, cw), FLOOR, { flip: -1, bob: bob(t, 2) }); ck.walk(t * 9, cw > 0 && cw < 1 ? 18 : 0);
+      const ch = reachW(ck, 1, mix(1420, 1250, cw) - 112, 590, 1); ck.rest(0, 0); put(this.ct, ch[0] - 40, ch[1] - 6, 0.85, -4, 99, 0); this.ct.style.opacity = t > C.mark - 0.7 ? 1 : 0;
+      ck.look(-0.9, 0.35); ck.face('flat', 0, 0);
     },
   };
 
