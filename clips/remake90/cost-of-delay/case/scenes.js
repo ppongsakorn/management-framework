@@ -141,8 +141,8 @@
     actors: {
       hs: { style: S.HS, x: [[0, 720]], flip: 1, arm1: [[0, 'rest'], ['note-0.3', 'w', 840, 600], ['note+1.2', 'w', 850, 598], ['first', 'rest']], arm0: [[0, 'rest']], look: [[0, 0.9, 0.8], ['first', 1, -0.1]], face: [[0, 'flat'], ['note', 'open']], talk: [['note', 'first+2.2']] },
       ch: { style: S.CH, x: [[0, 330], ['first-2.4', 330], ['first-0.1', 940]], flip: 1, arm1: [[0, 'rest'], ['first-2.2', 'l', 60, -170], ['first', 'w', 1040, 480], ['first+0.5', 'w', 1040, 478], ['first+1.2', 'rest']], arm0: [[0, 'rest']], look: [[0, 1, 0.3], ['first', 1, -0.4]], face: [[0, 'smile'], ['first+1', 'flat']] },
-      wa: { style: S.WA, x: [[0, 1200]], flip: -1, arm0: [[0, 'rest']], arm1: [[0, 'rest']], look: [[0, 0.4, 0.5], ['turn', -0.9, -0.3]], face: [[0, 'flat'], ['seen', 'worry', 1, 0]] },
-      wb: { style: S.WB, x: [[0, 1400]], flip: -1, arm0: [[0, 'rest']], arm1: [[0, 'rest']], look: [[0, 0.3, 0.5], ['turn', -1, -0.3]], face: [[0, 'flat'], ['seen', 'worry', 1, 0]] },
+      wa: { style: S.WA, x: [[0, 1270]], flip: -1, arm0: [[0, 'rest']], arm1: [[0, 'rest']], look: [[0, 0.4, 0.5], ['turn', -0.9, -0.3]], face: [[0, 'flat'], ['seen', 'worry', 1, 0]] },
+      wb: { style: S.WB, x: [[0, 1410]], flip: -1, arm0: [[0, 'rest']], arm1: [[0, 'rest']], look: [[0, 0.3, 0.5], ['turn', -1, -0.3]], face: [[0, 'flat'], ['seen', 'worry', 1, 0]] },
     },
     props: {
       sheet: { svg: '<rect x="-125" y="-80" width="250" height="160" rx="10" fill="#FFFDF6" stroke="' + INK + '" stroke-width="5"/><text x="-100" y="-22" font-size="30" font-weight="700" fill="' + INK + '">อาหารพร้อม</text><rect x="52" y="-50" width="64" height="34" rx="6" fill="#fff" stroke="#B9AFA2" stroke-width="4" stroke-dasharray="8 6"/><text x="-100" y="48" font-size="30" font-weight="700" fill="' + INK + '">ถึงมือ</text><rect x="52" y="20" width="64" height="34" rx="6" fill="#fff" stroke="#B9AFA2" stroke-width="4" stroke-dasharray="8 6"/>', track: [[0, 880, 560, 0.9, 0, 1]], pop: 0.2, back: true },
@@ -150,7 +150,7 @@
       rail: { svg: R.rail('', 3, ['#fff', '#fff', '#fff']), track: [[0, 1040, 470, 1, 0, 1]], pop: 0.3, back: true },
       slip: { svg: R.slip('', '#BFE5CC', 56, 84), attach: [['first-0.5', 'ch', 1, 10, -10, 0, 1, 1], ['first+0.5', null]] },
       slipIn: { svg: R.slip('', '#BFE5CC', 56, 84), track: [[0, 1040, 505, 1, 0, 1]], pop: 'first+0.5', back: true },
-      plate: { svg: R.plate('', true), track: [[0, 1180, 625, 1, 0, 1]], pop: 'first-1.5' },
+      plate: { svg: R.plate('', true), track: [[0, 1095, 625, 1, 0, 1]], pop: 'first-1.5', back: true },
       hot: { svg: R.plate('', true), track: [[0, 330, 628, 1, 0, 1]], back: true },
     },
     endCard: { head: 'Cost of Delay', org: 'Lean Product Development · Don Reinertsen', cue: 'nm', pd: STAGE.endPos.pd, pm: STAGE.endPos.pm },
