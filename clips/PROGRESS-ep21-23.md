@@ -23,3 +23,8 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Timings: voice 23 s (6 scenes, one take each); render 35 s and finish 102 s for both sizes (machine otherwise idle, load about 5); whole render command 2 m 20 s including the cover.
 - Open: nobody has listened to it; 43 % on screen comes from the original EP.13 facts and is not in the new narration; cover has no text yet.
 - 2026-11-30 (v2, after ContentWriter's review): removed the 43 % counter from scene 2; added a cover with «ร้านพร้อมขยายหรือยัง?» (`cover.html`, measured: no overlap with figures or paper objects, inside the phone safe zone, readable at 400 px wide). Render 50 s, finish 133 s (machine busy, load about 27). Review folder: Shared/EP13-swot-review-v2. v1 folder marked superseded.
+
+## EP.19 Reversible vs Irreversible, 90 s remake for review (batch D, 2026-11-30)
+- `clips/reversible-90/case` on branch `feature/remake90-ep19-cc1` (from `feature/swot-motion-remake-cc1`), rig.js copied from the EP27 illustrated version plus a chef hat option. Narration = brief word for word, ElevenLabs Mind take a, character timings from ElevenLabs (no Whisper timing).
+- 81.6 s both sizes (voice 73.6 s, nothing cut or sped up). Voice 18 s, render 23 s, finish 75 s. Output: Shared/Remake-90s/output/EP19/. Nothing merged, deployed or registered.
+- Nobody has listened to it or watched it in motion; checks were ffprobe, ebur128, envelope correlation, frame differences, frame sheets every 2 s, Whisper CER.
