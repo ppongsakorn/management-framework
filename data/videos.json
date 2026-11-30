@@ -700,8 +700,8 @@
   "delegation-levels": {
     "lang": "th",
     "desktop": {
-      "title": "Delegation Levels: ใครตัดสินใจได้แค่ไหน",
-      "durationSec": 179,
+      "title": "Delegation Levels: มอบงานแล้ว ทำไมยังต้องถามทุกเรื่อง?",
+      "durationSec": 83,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -721,10 +721,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "aa9458fd6afc"
+    "briefHash": "40a9f87d013f",
+    "note": "มอบงานพร้อมอำนาจที่เหมาะกับความเสี่ยงและความพร้อมของคน ตกลงเรื่องที่ตัดสินใจเองได้ เรื่องที่ต้องปรึกษา และขอบเขตที่ต้องขออนุมัติ"
   },
   "skill-will-matrix": {
     "lang": "th",
