@@ -259,11 +259,11 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 1 | 5 Whys | 0:58 | 2026-11-24 | ทำด้วย skill |
 | 2 | PDCA | 1:15 (แก้ฉากจบ 2026-11-29) | 2026-11-24 | #41, #45 |
 | 3 | Fishbone | 1:12 | 2026-11-25 | #48 |
-| 4 | Pareto 80/20 | 3:11 | 2026-11-27 | #52, #53 |
+| 4 | Pareto 80/20 | 1:17 (ภาพคนชุดใหม่ 2026-11-30 แทน 3:11) | 2026-11-27 | #52, #53 |
 | 5 | Theory of Constraints | 1:16 (ภาพเคลื่อนไหวชุดใหม่ 2026-11-30 แทน 2:09) | 2026-11-27 | #58 |
-| 6 | Eisenhower Matrix | 2:02 | 2026-11-27 (การ์ดตอนหน้า 11-28) | #58, #61 |
-| 7 | Delegation Levels | 2:59 | 2026-11-28 | #61, #62 |
-| 8 | RACI | 2:50 | 2026-11-28 | #61 |
+| 6 | Eisenhower Matrix | 1:22 (ภาพคนชุดใหม่ 2026-11-30 แทน 2:02) | 2026-11-27 (การ์ดตอนหน้า 11-28) | #58, #61 |
+| 7 | Delegation Levels | 1:23 (ภาพคนชุดใหม่ 2026-11-30 แทน 2:59) | 2026-11-28 | #61, #62 |
+| 8 | RACI | 1:24 (ภาพคนชุดใหม่ 2026-11-30 แทน 2:50) | 2026-11-28 | #61 |
 | 9 | Skill / Will Matrix | 3:16 | 2026-11-28 | #61 |
 | 10 | Situational Leadership | 3:14 | 2026-11-28 | #65 |
 | 11 | Kanban | 3:07 | 2026-11-28 | #70 |
@@ -273,7 +273,7 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 15 | Ansoff Matrix | 2:04 | 2026-11-28 | PR ของ `feature/clip-ep15` (dev) |
 | 16 | Weighted Decision Matrix | 2:17 | 2026-11-28 | PR ของ `feature/clip-ep16-17` (dev) |
 | 17 | Pre-mortem | 2:17 | 2026-11-28 | PR ของ `feature/clip-ep16-17` (dev) |
-| 18 | Gap Analysis | 2:16 | 2026-11-29 | PR ของ `feature/clip-ep18` (dev) |
+| 18 | Gap Analysis | 1:19 (ฉบับย่อ 2026-11-30 แทน 2:16) | 2026-11-29 | PR ของ `feature/clip-ep18` (dev) |
 | 19 | Reversible vs Irreversible | 2:14 | 2026-11-29 | PR ของ `feature/clip-ep19` (dev) |
 | 20 | Goodhart's Law | 2:14 | 2026-11-29 | PR ของ `feature/clip-ep20` (dev) |
 | 21 | Value Stream Mapping | 2:15 | 2026-11-29 | PR ของ `feature/clip-ep21` (dev) |
