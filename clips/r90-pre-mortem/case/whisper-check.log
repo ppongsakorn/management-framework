@@ -1,0 +1,13 @@
+[2026-11-30 10:44:31.628] [ctranslate2] [thread 1674311] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+1 open 124 chars 11.84 s
+2 silent 125 chars 11.92 s
+3 risks 146 chars 13.28 s
+4 owners 139 chars 12.72 s
+5 plans 125 chars 12.0 s
+6 close 143 chars 14.32 s
+check 1 open CER 0.024 
+check 2 silent CER 0.0 
+check 3 risks CER 0.014 
+check 4 owners CER 0.022 
+check 5 plans CER 0.008 
+check 6 close CER 0.042 

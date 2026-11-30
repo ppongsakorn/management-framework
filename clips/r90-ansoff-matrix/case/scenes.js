@@ -72,7 +72,7 @@
       const W = 3000, gw = V ? 190 : 205;
       host.insertAdjacentHTML('beforeend', R.world('r-wd', W, R.decor('in', W, { x0: 160, gap: 640 }) + R.floor('r-fl', W) +
         R.table('r-desk', 380) + R.icon('r-pc', '💻', 90) + R.icon('r-ph', '📱', 76) + R.icon('r-call', '📞', 80) + '<p class="sticker r-try" style="font-size:' + (V ? 30 : 34) + 'px;background:#FFF4E3;border-style:dashed">ลองดู</p>' +
-        R.table('r-ct', 460) + R.icon('r-tel', '☎️', 80) + R.icon('r-tk', '🧾', 70) + box('r-rail', '<div style="width:300px;height:12px;background:var(--ink);border-radius:6px"></div>') +
+        R.table('r-ct', 460) + R.icon('r-tel', '☎️', 80) + R.icon('r-tk', '🧾', 70) + box('r-rail', '<div class="card" style="position:relative;width:250px;height:120px;background:#FFF4E3;text-align:center"><p style="font-weight:700;font-size:26px;margin-top:6px">ใบออเดอร์</p></div>') +
         R.icon('r-stove', '🔥', 120, 'เตา', 28) + R.icon('r-pan', '🍳', 80) + R.table('r-pass', 380) + R.icon('r-plate', '🍜', 100) + R.icon('r-heart', '❤️', 90) + R.icon('r-dash', '🔁', 90) +
         R.person('r-g', 'guest', gw, '#6B3FA0') + R.person('r-l', 'lead', V ? 200 : 215) + R.person('r-c', 'chef', V ? 200 : 215) + R.person('r-w', 'waiter', gw)));
       const g = (c) => q(host, '.' + c);
@@ -101,10 +101,10 @@
       // the lead at the counter takes the order, pins the ticket on the rail
       place(this.tel, t, 0.0, mid(1000, topC - 36), -4);
       const take = clampU(t, C.book + 1.3, C.book + 2.0), pin = clampU(t, C.book + 2.2, C.book + 3.0), PL = P(1250, FL, ow, pin > 0.05 ? 1 : -1);
-      const railPos = [1400, FL - 395], tkPos = [lerp(1060, railPos[0], pin), lerp(topC - 40, railPos[1], pin)];
+      const railPos = [1400, FL - 410], tkPos = [lerp(1060, railPos[0], pin), lerp(topC - 40, railPos[1], pin)];
       const lArm = mix(mix([8, 6], R.reach(PL, 1010, topC - 40), take), R.reach(PL, railPos[0] - 14, railPos[1]), pin);
       pose(this.l, 'r-l', { f: t > C.book + 1.0 ? lArm : [8, 6], b: [-8, 4], look: [-4, 0] }); stand(this.l, t, -0.2, 1250, FL, pin > 0.05 ? 1 : -1);
-      place(this.rail, t, 0.0, mid(1400, FL - 378), 0);
+      place(this.rail, t, 0.0, mid(1400, FL - 410), 0);
       place(this.tk, t, C.book + 1.3, mid(tkPos[0], tkPos[1] + (pin >= 1 ? 6 : 0)), pin >= 1 ? 4 : 10);
       // the chef cooks to the ticket; the plate goes to the pass
       place(this.stove, t, 0.0, mid(1760, FL - 100), 0);
