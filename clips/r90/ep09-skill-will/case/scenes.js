@@ -217,7 +217,7 @@
     props: { mach: MACHINE, plate: R.plate('pl-i', '#E5402F'), stps: STEPS, ok: R.mark('ok-i', '✓', 100, '#2B7A4B'), q: R.mark('q-i', '?', 100), nb: NB({ dots: true }) },
     cues: (T) => ({ same: T('คนเดียวกัน'), good1: T('คล่องงานหนึ่ง'), learn: T('ต้องฝึกอีกงาน'), ready: T('ความพร้อมเปลี่ยนได้'), back: T('กลับมาคุย'), result: T('ดูผล'), notuse: T('ไม่ใช้ตาราง'), good: T('เก่ง'), lazy: T('ขี้เกียจ') }),
     cam: (C, V) => V
-      ? [[0, 720, 610, 1.28], [C.notuse + 3, 720, 610, 1.28]]
+      ? [[0, 520, 600, 2.0], [C.learn - 0.2, 520, 600, 2.0], [C.learn + 0.5, 600, 600, 2.0], [C.ready - 0.3, 600, 600, 2.0], [C.ready + 0.5, 1000, 590, 2.0], [C.back - 0.4, 1000, 590, 2.0], [C.back + 0.5, 600, 600, 1.9], [C.result + 1.0, 600, 600, 1.9], [C.result + 1.7, 1000, 590, 2.0], [C.notuse + 0.6, 1000, 590, 2.0], [C.notuse + 1.6, 780, 600, 1.35], [C.notuse + 5, 780, 600, 1.35]]
       : [[0, 600, 540, 1.45], [C.ready - 0.3, 600, 540, 1.45], [C.ready + 0.6, 700, 540, 1.4], [C.notuse + 3, 700, 540, 1.4]],
     frame(t, S, C, V) {
       const { nw, sn, vt, ow } = S.p, TOP = 636, MX = 665;
@@ -228,7 +228,7 @@
       const plating = t < C.learn - 0.3, wig = Math.sin(t * 11) * 10;
       nw.hands(t, { l: [[0.1, 500, TOP - 60], [C.learn - 0.4, 500, TOP - 60]], r: plating ? [[0.1, 480, TOP - 70], [C.same + 0.2, 470 + wig, TOP - 55 - Math.abs(wig) * 0.5], [C.learn - 0.5, 470 + wig, TOP - 55]] : [[C.learn - 0.2, 600, TOP - 120], [C.learn + 0.5, 620, 575], [C.ready + 1.5, 620, 575], [C.back + 1.0, 618, 572], [C.back + 1.4, 625, 560], [C.back + 1.7, 618, 572], [C.result + 1.4, 618, 572], [C.result + 1.8, 580, 650]] });
       S.put('plate', 478, TOP - 8, 0.9, 0);
-      nw.lookAt(plating ? 478 : (t < C.back + 0.6 ? 665 : 665), plating ? TOP - 20 : 560); nw.face(t < C.learn ? 'smile' : (t < C.back + 1.0 ? 'worry' : (t > C.result ? 'grin' : 'smile')), t > C.learn && t < C.back + 1.0 ? 1 : 0, 0);
+      const gather = t > C.notuse + 0.3; nw.lookAt(gather ? 1000 : (plating ? 478 : 665), gather ? F - 200 : (plating ? TOP - 20 : 560)); nw.face(t < C.learn ? 'smile' : (t < C.back + 1.0 ? 'worry' : (t > C.result ? 'grin' : 'smile')), t > C.learn && t < C.back + 1.0 ? 1 : 0, 0);
       S.put('ok', 478, F - 520, 1, 0, C.good1 + 0.1); if (t > C.learn - 0.3) S.e.ok.style.opacity = 0;
       S.put('q', MX, F - 520, 1, 0, C.learn + 0.4); if (t > C.back + 0.4) S.e.q.style.opacity = 0;
       // machine screen: idle, then pressed correctly
@@ -237,16 +237,16 @@
       const sx = kl(t, [[0, 120], [C.back - 0.2, 120], [C.back + 1.0, 430]])[0];
       sn.move(t, [[0, 120], [C.back - 0.2, 120], [C.back + 1.0, 430]], F, 1); sn.show(seg(t, C.back - 0.3, C.back - 0.1) * 1);
       sn.hands(t, { l: null, r: [[C.back + 1.0, 500, 600], [C.back + 1.5, 560, 575], [C.result - 0.2, 560, 575], [C.result + 1.2, 440, 640]] });
-      sn.lookAt(t < C.back + 1.2 ? 545 : 610, 560); sn.face('smile', 0, 0);
+      sn.lookAt(gather ? 1000 : (t < C.back + 1.2 ? 545 : 610), gather ? F - 200 : 560); sn.face('smile', 0, 0);
       // vt: shows a steps card for the machine and sticks it on
       vt.move(t, [[0, 775]], F, -1); const stick = seg(t, C.back + 0.3, C.back + 1.2);
       vt.hands(t, { l: null, r: [[C.back - 0.2, 760, 600], [C.back + 0.3, 745, 560], [C.back + 1.0, 705, 565], [C.back + 2.0, 700, 565], [C.back + 2.6, 760, 640]] });
       if (t > C.back - 0.5) { if (t < C.back + 1.1) held(S, 'stps', vt, 1, -10, -30, 0.9, -4); else S.put('stps', 706, 560, 0.7, -3); }
-      vt.lookAt(t < C.back + 1.2 ? 700 : 620, 560); vt.face('smile', 0, 0);
+      vt.lookAt(gather ? 1000 : (t < C.back + 1.2 ? 700 : 620), gather ? F - 200 : 560); vt.face('smile', 0, 0);
       // owner: notebook with two dots, one person two tasks; the second dot moves up when it works
       ow.move(t, [[0, 975]], F, 1);
       ow.hands(t, { l: [[C.ready - 0.4, 880, F - 170], [C.notuse + 4, 880, F - 170]], r: [[C.ready - 0.4, 1125, F - 170], [C.notuse + 4, 1125, F - 170]] });
-      if (t > C.ready - 0.4) { S.put('nb', 1000, F - 200, 0.9, 0, C.ready - 0.3); const u = eio(seg(t, C.result, C.result + 1.0));
+      if (t > C.ready - 0.4) { S.put('nb', 1000, F - 200, 0.9, 0, C.ready - 0.3); const u = eio(seg(t, C.result + 1.5, C.result + 2.5));
         const d1 = S.e.nb.querySelector('.nb-d1'), d2 = S.e.nb.querySelector('.nb-d2'), lk = S.e.nb.querySelector('.nb-lk'), t1 = S.e.nb.querySelector('.nb-t1'), t2 = S.e.nb.querySelector('.nb-t2');
         ['.nb-ay', '.nb-ax'].forEach((c) => S.e.nb.querySelector(c).setAttribute('stroke-dashoffset', 0)); S.e.nb.querySelector('.nb-hy').style.opacity = 1; S.e.nb.querySelector('.nb-hx').style.opacity = 1; S.e.nb.querySelector('.nb-ly').style.opacity = 1; S.e.nb.querySelector('.nb-lx').style.opacity = 1;
         const y2 = lerp(36, 4, u), a1 = seg(t, C.ready, C.ready + 0.4), a2 = seg(t, C.ready + 0.5, C.ready + 0.9);
