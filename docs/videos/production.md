@@ -260,7 +260,7 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 2 | PDCA | 1:15 (แก้ฉากจบ 2026-11-29) | 2026-11-24 | #41, #45 |
 | 3 | Fishbone | 1:12 | 2026-11-25 | #48 |
 | 4 | Pareto 80/20 | 3:11 | 2026-11-27 | #52, #53 |
-| 5 | Theory of Constraints | 2:09 (ทำใหม่ 2026-11-29) | 2026-11-27 | #58 |
+| 5 | Theory of Constraints | 1:16 (ภาพเคลื่อนไหวชุดใหม่ 2026-11-30 แทน 2:09) | 2026-11-27 | #58 |
 | 6 | Eisenhower Matrix | 2:02 | 2026-11-27 (การ์ดตอนหน้า 11-28) | #58, #61 |
 | 7 | Delegation Levels | 2:59 | 2026-11-28 | #61, #62 |
 | 8 | RACI | 2:50 | 2026-11-28 | #61 |
@@ -268,7 +268,7 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 10 | Situational Leadership | 3:14 | 2026-11-28 | #65 |
 | 11 | Kanban | 3:07 | 2026-11-28 | #70 |
 | 12 | OKR | 3:53 | 2026-11-28 | #75 |
-| 13 | SWOT | 3:46 (แก้ฉากก่อนจบ 2026-11-29) | 2026-11-28 | #84 |
+| 13 | SWOT | 1:17 (ภาพเคลื่อนไหวชุดใหม่ 2026-11-30 แทน 3:46) | 2026-11-28 | #84 |
 | 14 | Porter's 5 Forces | 3:03 | 2026-11-28 | #84 |
 | 15 | Ansoff Matrix | 2:04 | 2026-11-28 | PR ของ `feature/clip-ep15` (dev) |
 | 16 | Weighted Decision Matrix | 2:17 | 2026-11-28 | PR ของ `feature/clip-ep16-17` (dev) |
@@ -282,7 +282,7 @@ clips/_shared/finish.sh clips/<slug>/case 3.0                          # เส�
 | 24 | Second-Order Thinking | 2:12 | 2026-11-29 | PR ของ `feature/clip-ep24` (dev) |
 | 25 | Backcasting | 2:20 | 2026-11-29 | PR ของ `feature/clip-ep25` (dev) |
 | 26 | Scenario Planning | 2:53 | 2026-11-29 | PR ของ `feature/clip-ep26` (dev) |
-| 27 | Feedback Loop | 2:47 | 2026-11-29 | PR ของ `feature/clip-ep27` (dev) |
+| 27 | Feedback Loop | 1:17 (ภาพคนชุดใหม่ 2026-11-30 แทน 2:47) | 2026-11-29 | PR ของ `feature/clip-ep27` (dev) |
 
 PR ที่ส่งต่อ dev → stg → main (ก่อนตัด stg): ตอน 7–9 #63, #64 · ตอน 10 และ `/clips` #67, #68 (หน้า `/clips` #66) · ตอน 11 และบันทึกนี้ #71, #72 · ตอน 12 ภาพปก best shot (#73) และปุ่มตอนถัดไป (#74) #76, #77 · ตอน 13–14 #85, #86
 
