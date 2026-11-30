@@ -594,8 +594,8 @@
       "poster": "videos/raci.webp"
     },
     "mobile": {
-      "title": "RACI: ใครทำ ใครรับผิดชอบ ใครต้องรู้",
-      "durationSec": 170,
+      "title": "RACI: นึกว่าอีกคนสั่ง แล้วใครรับผิดชอบ?",
+      "durationSec": 84,
       "aspect": "9:16",
       "source": {
         "kind": "file",
