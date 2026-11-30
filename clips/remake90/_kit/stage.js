@@ -43,41 +43,41 @@
       render(t) {
         const S = this, def = S.def, V = S.V, tm = S.tm, host = S.host;
         const cams = (def.cam || {})[V ? 'm' : 'd'] || [[0, 900, 540, 1.2]];
-        const c = kf(t, cams.map((e) => [tm(e[0])].concat(e.slice(1)))); R.camSet(S.svg, V, S.W, S.H, c[0], c[1], c[2]);
+        const srt = (l) => l.sort((a, b) => a[0] - b[0]); const c = kf(t, srt(cams.map((e) => [tm(e[0])].concat(e.slice(1))))); R.camSet(S.svg, V, S.W, S.H, c[0], c[1], c[2]);
         if (def.lift) { const o = def.lift(t, S); R.liftSet(host, 'lfx', o[0], o[1]); }
         // props with their own track first (hands may aim at them)
         const setProp = (n, x, y, s, r, op) => { const el = S.P[n]; el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(2) + ') scale(' + s.toFixed(3) + ')'); el.style.opacity = op.toFixed(2); S.pos[n] = [x, y]; };
         const defProps = def.props || {};
         for (const [n, p] of Object.entries(defProps)) if (p.track) {
-          const v = kf(t, p.track.map((e) => [tm(e[0])].concat(e.slice(1).map((z, i) => z)))); const d = [0, 0, 1, 0, 1]; for (let i = 0; i < 5; i++) if (v[i] === undefined || Number.isNaN(v[i])) v[i] = d[i];
+          const v = kf(t, srt(p.track.map((e) => [tm(e[0])].concat(e.slice(1))))); const d = [0, 0, 1, 0, 1]; for (let i = 0; i < 5; i++) if (v[i] === undefined || Number.isNaN(v[i])) v[i] = d[i];
           let s = v[2], op = v[4]; if (p.pop !== undefined) { const t0 = tm(p.pop), a = clamp((t - t0) / 0.36), e = K.eob(a, 1.8); op *= clamp((t - t0) / 0.1); s *= 0.35 + 0.65 * e; }
           setProp(n, v[0], v[1], s, v[3], op);
         }
         // actors
         for (const [n, a] of Object.entries(def.actors || {})) {
-          const P = S.A[n], xs = a.x.map((e) => [tm(e[0]), e[1]]), x = kf(t, xs)[0], v = (kf(t + 0.1, xs)[0] - kf(t - 0.1, xs)[0]) / 0.2;
-          let flip = a.flip === undefined ? 1 : a.flip; if (Array.isArray(flip)) { flip = flip[0][1]; for (const e of a.flip) if (tm(e[0]) <= t) flip = e[1]; } if (Math.abs(v) > 35 && !Array.isArray(a.flip)) flip = v > 0 ? 1 : -1;
+          const P = S.A[n], xs = srt(a.x.map((e) => [tm(e[0]), e[1]])), x = kf(t, xs)[0], v = (kf(t + 0.1, xs)[0] - kf(t - 0.1, xs)[0]) / 0.2;
+          let flip = a.flip === undefined ? 1 : a.flip; if (Array.isArray(flip)) { const fl = a.flip.slice().sort((p, q2) => tm(p[0]) - tm(q2[0])); flip = fl[0][1]; for (const e of fl) if (tm(e[0]) <= t) flip = e[1]; } if (Math.abs(v) > 35 && !Array.isArray(a.flip)) flip = v > 0 ? 1 : -1;
           if (S['f_' + n] === undefined) S['f_' + n] = flip; if (Math.abs(v) > 35 || Array.isArray(a.flip)) S['f_' + n] = flip; flip = S['f_' + n];
-          const y = a.y ? kf(t, a.y.map((e) => [tm(e[0]), e[1]]))[0] : FLOOR;
+          const y = a.y ? kf(t, srt(a.y.map((e) => [tm(e[0]), e[1]])))[0] : FLOOR;
           P.place(x, y, { flip, s: a.s || 1, bob: Math.abs(v) > 35 ? 0 : Math.sin(t * 2.1 + n.length) * 2.5 }); P.walk(t * 13, Math.abs(v) > 35 ? 26 : 0);
-          const vis = a.show ? kf(t, a.show.map((e) => [tm(e[0]), e[1]]))[0] : 1; P.show(vis);
+          const vis = a.show ? kf(t, srt(a.show.map((e) => [tm(e[0]), e[1]])))[0] : 1; P.show(vis);
           for (let i = 0; i < 2; i++) {
             const list = a['arm' + i]; if (!list) { P.rest(i); continue; }
             const res = list.map((e) => { let l; const m = e[1];
               if (m === 'rest') l = [R.REST[i][0], R.REST[i][1]]; else if (m === 'l') l = [e[2], e[3]];
               else if (m === 'w') l = P.toL(e[2], e[3]); else if (m === 'p') { const pp = S.pos[e[2]] || [0, 0]; l = P.toL(pp[0] + e[3], pp[1] + e[4]); } else if (m === 'h') { const o = S.A[e[2]]; const hw = o.toW(o.hand[e[3]][0], o.hand[e[3]][1]); l = P.toL(hw[0] + e[4], hw[1] + e[5]); }
               return [tm(e[0]), l[0], l[1]]; });
-            const tg = kf(t, res); P.reach(i, tg[0], tg[1], 1);
+            const tg = kf(t, srt(res)); P.reach(i, tg[0], tg[1], 1);
           }
-          if (a.look) { const l = kf(t, a.look.map((e) => [tm(e[0]), e[1], e[2]])); P.look(l[0], l[1]); } else P.look(0.3, 0.1);
+          if (a.look) { const l = kf(t, srt(a.look.map((e) => [tm(e[0]), e[1], e[2]]))); P.look(l[0], l[1]); } else P.look(0.3, 0.1);
           let mouth = 'smile', brow = 0, tilt = 0;
-          if (a.face) { let last = a.face[0]; for (const e of a.face) if (tm(e[0]) <= t) last = e; mouth = last[1]; const bt = kf(t, a.face.map((e) => [tm(e[0]), e[2] || 0, e[3] || 0])); brow = bt[0]; tilt = bt[1]; }
+          if (a.face) { const fs = a.face.slice().sort((p, q2) => tm(p[0]) - tm(q2[0])); let last = fs[0]; for (const e of fs) if (tm(e[0]) <= t) last = e; mouth = last[1]; const bt = kf(t, srt(a.face.map((e) => [tm(e[0]), e[2] || 0, e[3] || 0]))); brow = bt[0]; tilt = bt[1]; }
           if (a.talk) for (const w of a.talk) if (t >= tm(w[0]) && t <= tm(w[1])) mouth = Math.floor(t * 7) % 2 ? 'open' : (mouth === 'open' ? 'smile' : mouth);
           P.face(mouth, brow, tilt);
         }
         // props attached to a hand
         for (const [n, p] of Object.entries(defProps)) if (p.attach) {
-          let cur = null; for (const e of p.attach) if (tm(e[0]) <= t) cur = e; const el = S.P[n];
+          let cur = null; for (const e of p.attach.slice().sort((x, y2) => tm(x[0]) - tm(y2[0]))) if (tm(e[0]) <= t) cur = e; const el = S.P[n];
           if (!cur || cur[1] === null) { if (!p.track) el.style.opacity = 0; continue; }
           const o = S.A[cur[1]], hw = o.toW(o.hand[cur[2]][0], o.hand[cur[2]][1]); let s = cur[6] === undefined ? 1 : cur[6], op = cur[7] === undefined ? 1 : cur[7];
           if (p.pop !== undefined) { const t0 = tm(p.pop), a = clamp((t - t0) / 0.36); op *= clamp((t - t0) / 0.1); s *= 0.35 + 0.65 * K.eob(a, 1.8); }
