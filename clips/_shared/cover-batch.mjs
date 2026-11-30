@@ -13,9 +13,9 @@ await pg.evaluate(({ V, title, fw, fsz }) => {
   document.querySelectorAll('#stage .t, #stage .tape, #stage .stamp').forEach((e) => { e.style.display = 'none'; });
   const st = document.querySelector('#stage');
   const el = document.createElement('p'); el.className = 'sticker'; el.innerHTML = title;
-  el.style.cssText = `font-size:${fsz || (V ? 98 : 96)}px;white-space:normal;text-align:center;line-height:1.12;width:${V ? 940 : 650}px;transform:translate(${V ? 540 : 430}px,${V ? 400 : 470}px) translate(-50%,-50%) rotate(-2deg);z-index:50`;
+  el.style.cssText = `font-size:${fsz || (V ? 98 : 96)}px;white-space:normal;text-align:center;line-height:1.12;width:${V ? 940 : 1500}px;transform:translate(${V ? 540 : 960}px,${V ? 420 : 175}px) translate(-50%,-50%) rotate(-2deg);z-index:50`;
   st.appendChild(el);
-  if (fw) { const p = document.createElement('p'); p.textContent = fw; p.style.cssText = `position:absolute;left:0;top:0;font-weight:700;font-size:${V ? 64 : 58}px;background:#1D2430;color:#fff;padding:8px 36px 16px;border-radius:20px;box-shadow:8px 8px 0 #E5402F;white-space:nowrap;transform:translate(${V ? 540 : 430}px,${V ? 600 : 740}px) translate(-50%,-50%) rotate(1deg);z-index:50`; st.appendChild(p); }
+  if (fw) { const p = document.createElement('p'); p.textContent = fw; p.style.cssText = `position:absolute;left:0;top:0;font-weight:700;font-size:${V ? 64 : 58}px;background:#1D2430;color:#fff;padding:8px 36px 16px;border-radius:20px;box-shadow:8px 8px 0 #E5402F;white-space:nowrap;transform:translate(${V ? 540 : 960}px,${V ? 640 : 345}px) translate(-50%,-50%) rotate(1deg);z-index:50`; st.appendChild(p); }
 }, { V, title, fw, fsz });
 await pg.screenshot({ path: outPng });
 await br.close(); srv.close();

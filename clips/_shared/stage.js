@@ -29,7 +29,7 @@
   }
 
   // hand targets relative to the shoulder, in actor units (facing +x). y is down.
-  const POSE = { down: [10, 124], hold: [62, 66], chest: [48, 52], front: [104, 34], point: [126, -16], up: [48, -112], high: [34, -136], ear: [30, -92], write: [84, 66], give: [112, 38], low: [70, 108], wave: [52, -122], hip: [-8, 84] };   // hand targets from the shoulder, in rig units (facing +x)
+  const POSE = { down: [10, 124], hold: [62, 66], chest: [48, 52], front: [104, 34], point: [126, -16], up: [48, -112], high: [34, -136], ear: [30, -92], write: [84, 66], give: [112, 38], low: [70, 108], wave: [52, -122], hip: [-8, 84], writeNb: [-19, 34], writeNb2: [-8, 36], deskW: [16, 80], deskW2: [34, 84] };   // hand targets from the shoulder, in rig units (facing +x)
   const pv = (x) => (typeof x === 'string' ? POSE[x] : x);
 
   // two-bone arm: shoulder (sx,sy), hand offset (px,py) -> [elbow x, elbow y, hand x, hand y]
@@ -231,8 +231,8 @@
       e.b[0].setAttribute('transform', 'rotate(' + (br * -9) + ' -18 -342)'); e.b[1].setAttribute('transform', 'rotate(' + (br * 9) + ' 18 -342)');
       // gaze
       const lk = a.look.cur ? a.look.cur(t) : [1, 0], lx = lk[0], ly = lk[1];
-      e.hd.setAttribute('transform', 'rotate(' + ((ex.tilt || 0) + lx * 2).toFixed(1) + ' 0 -280)');
-      e.p.forEach((pu) => pu.setAttribute('transform', 'translate(' + (lx * 5).toFixed(2) + ' ' + (ly * 5).toFixed(2) + ')'));
+      e.hd.setAttribute('transform', 'rotate(' + ((ex.tilt || 0) + lx * 2 + Math.max(0, ly) * 5).toFixed(1) + ' 0 -280)');
+      e.p.forEach((pu) => pu.setAttribute('transform', 'translate(' + (lx * 5).toFixed(2) + ' ' + (ly * 8).toFixed(2) + ')'));
     });
     // props
     Object.keys(P).forEach((k) => {
@@ -257,7 +257,7 @@
     const A = S.cfg.actors || {}, V = S.vh > S.vw; let lo = 1e9, hi = -1e9;
     (f.ids || []).forEach((id) => { const x = typeof id === 'number' ? id : (typeof id === 'string' && id[0] === '#') ? (S.propW[id.slice(1)] ? S.propW[id.slice(1)][0] : null) : A[id] ? A[id].x.at(t) : null; if (x === null) return; lo = Math.min(lo, x); hi = Math.max(hi, x); });
     if (lo > hi) { lo = hi = 0; }
-    const mn = f.min || (V ? 440 : 1000), mx = f.max || (V ? 1300 : 1900), vis = Math.min(mx, Math.max(mn, hi - lo + (f.pad === undefined ? (V ? 200 : 420) : f.pad)));
+    const mn = f.min || (V ? 440 : (f.minD || 1000)), mx = f.max || (V ? 1300 : 1900), vis = Math.min(mx, Math.max(mn, hi - lo + (f.pad === undefined ? (V ? 200 : 420) : f.pad)));
     return { cx: (lo + hi) / 2 + (f.dx || 0), vis, dy: f.dy || 0 };
   };
   const cameraAt = (S, t, camKeys) => {

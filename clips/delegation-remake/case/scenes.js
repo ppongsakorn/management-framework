@@ -17,13 +17,14 @@
     const cAll = T('คนมาถาม', 'ทั้งวัน'), c1 = T('จัดโต๊ะได้ไหม', 'จัดโต๊ะ'), c2 = T('สั่งของได้หรือยัง', 'สั่งของ'), cNeck = T('คอขวด'), cStove = T('ไม่ได้อยู่ที่เตา', 'ที่เตา'), cOwner = T('อยู่ที่เจ้าของ', 'เจ้าของร้าน');
     const owner = actor('owner', 600), cook = actor('chef', 310, { ph: 1 }), srv = actor('server', 1250, { face: -1 }), chef = actor('chef', 1350, { face: -1, ph: 1 }), buyer = actor('buyer', 1450, { face: -1 });
     const P = {};
-    P.nb = prop('notebook', { scale: 0.42, z: 1 }, at(600, 530)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('owner', 'R', 4, -20));
+    P.nb = prop('notebook', { scale: 0.42, z: 1 }, at(600, 530)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('owner', 'R', -6, -8, -30));
     P.p1 = prop('paper', { w: 66, h: 80, label: ['ผัง', 'โต๊ะ'], fs: 18, z: 3 }, hand('srv', 'R', 0, -26)); P.p2 = prop('paper', { w: 66, h: 80, label: ['รายการ', 'ซื้อ'], fs: 16, z: 3 }, hand('chef', 'R', 0, -26)); P.p3 = prop('paper', { w: 70, h: 80, label: ['ใบเสนอ', 'ราคา'], fs: 15, z: 3 }, hand('buyer', 'R', 0, -26));
     P.pan = prop('pan', { scale: 0.7, z: 1 }, at(300, 508)); P.ok = prop('check', { z: 5, hidden: true, scale: 0.8 }, at(280, 400)); P.ok.appear(cStove);
     P.bottle = prop('custom', { svg: bottle(), z: 5, hidden: true, scale: 0.9 }, at(600, 330)); P.bottle.appear(cOwner - 0.2);
     P.ring = prop('custom', { z: 5, hidden: true, svg: '<ellipse class="rg" rx="150" ry="150" style="fill:none;stroke:' + RED + ';stroke-width:8;stroke-dasharray:22 14"/>', update: (el, t) => el.pi.querySelector('.rg').setAttribute('transform', 'rotate(' + (t * 40).toFixed(1) + ')') }, at(800, 480)); P.ring.appear(cOwner);
-    owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb'); for (let k = 0; k < 6; k++) owner.pose('R', 0.2 + k * 0.4, k % 2 ? 'low' : 'write', 0.18);
+    owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb'); for (let k = 0; k < 6; k++) owner.pose('R', 0.2 + k * 0.4, k % 2 ? 'deskW2' : 'deskW', 0.18);
     srv.pose('R', 0, 'hold', 0.01); chef.pose('R', 0, 'hold', 0.01); buyer.pose('R', 0, 'hold', 0.01);
+    owner.expr(0, 'flat', 0).expr(c1, 'worry', 1); [srv, chef, buyer].forEach((a) => a.expr(0, 'flat', 1)); cook.expr(0, 'smile', 0);
     KIT.go(srv, 1.0, 2.0, 760, -1); KIT.go(chef, 1.8, 2.8, 880, -1); KIT.go(buyer, 2.6, 3.6, 1000, -1);
     owner.gaze(1.4, '@srv').pose('R', 2.0, 'down', 0.3).gaze(c1, '#p1').gaze(c2, '#p2').gaze(c2 + 1.0, '#p3').pose('LR', cNeck, 'front', 0.4);
     [srv, chef, buyer].forEach((a, i) => { a.gaze(0, '@owner'); a.pose('R', [c1 - 0.6, c2 - 0.6, c2 + 0.4][i], 'front', 0.3); });
@@ -33,8 +34,8 @@
       bg: SC.room() + SC.window(480, 230) + SC.window(1000, 230) + SC.stove(300, 300, 3) + SC.plant(1140),
       fg: SC.counter(600, 260, 560),
       actors: { owner, cook, srv, chef, buyer }, props: P, pins: N,
-      cam: [[0, 640, 450, 0.88]],
-      kpis: [{ text: 'ถามทั้งวัน', t: cAll, row: 0 }, { text: 'คอขวดคือเจ้าของ', color: 'red', t: cOwner, row: 1, size: V ? 64 : 74 }],
+      focus: [{ t: 0, ids: ['owner', 310], pad: 160 }, { t: 1.0, ids: ['owner', 'srv'], pad: 200 }, { t: c2 - 0.4, ids: ['owner', 'buyer'], pad: 200 }, { t: cNeck, ids: ['cook'], pad: 200 }, { t: cOwner - 0.6, ids: ['owner', 'buyer'], pad: 220 }],
+      kpis: [],
     };
   });
 
@@ -44,7 +45,7 @@
     const owner = actor('owner', 470), mgr = actor('manager', 640, { face: -1 }), lx = 1000, ly = 400;
     const P = {};
     P.list = prop('paper', { w: 62, h: 78, label: ['รายการ', 'ซื้อ'], fs: 16, z: 3 }, hand('owner', 'L', 0, -24));
-    P.pen = prop('pen', { scale: 1.3, z: 4 }, hand('owner', 'R', 4, -30));
+    P.pen = prop('pen', { scale: 1.3, z: 4 }, hand('owner', 'R', -6, -8, -30));
     P.ladder = prop('custom', { svg: ladderSvg(), z: 1, update: (el, t) => { for (let i = 1; i <= 7; i++) { const g = el.pi.querySelector('.rg' + i), a = seg(t, c7 + (i - 1) * 0.16, c7 + (i - 1) * 0.16 + 0.25); g.style.opacity = (0.25 + 0.75 * a).toFixed(2); } } }, at(lx, ly));
     P.tokO = prop('custom', { z: 3, hidden: true, svg: '<circle r="22" style="fill:' + RED + ';stroke:' + INK + ';stroke-width:5"/>' }, at(lx - 110, rungY(ly, 1))); P.tokO.appear(cOwn);
     P.tokT = prop('custom', { z: 3, hidden: true, svg: '<circle cx="-16" r="16" style="fill:' + GRN + ';stroke:' + INK + ';stroke-width:4"/><circle cx="16" r="16" style="fill:' + BLU + ';stroke:' + INK + ';stroke-width:4"/><circle cy="-22" r="16" style="fill:' + YEL + ';stroke:' + INK + ';stroke-width:4"/>' }, at(lx + 110, rungY(ly, 7))); P.tokT.appear(cTeam);
@@ -55,12 +56,13 @@
     owner.gaze(1.9, '#pen').gaze(cAuth + 0.8, '@mgr');
     owner.pose('R', cAuth + 1.0, 'down', 0.4); P.pen.vanish(cAuth + 1.2);
     mgr.turn(cName - 0.4, 1, 0.3).gaze(cName - 0.3, [lx, ly, 'w']); owner.gaze(cName - 0.3, [lx, ly, 'w']); owner.pose('R', cName, 'point', 0.4).pose('R', cTeam + 1.2, 'down', 0.4);
+    owner.expr(0, 'flat', 0); mgr.expr(0, 'flat', 0).expr(1.8, 'worry', 1).expr(cAuth + 1.0, 'smile', 0);
     const N = { q: show(pin('?', head('mgr', -60), { size: 58, fg: RED }), 2.0, cAuth + 1.0) };
     return {
       bg: SC.room() + SC.window(280, 230) + SC.plant(780) + SC.window(1250, 230),
       actors: { owner, mgr }, props: P, pins: N,
-      cam: [[0, 760, 450, 0.88]],
-      kpis: [{ text: 'ให้ทำ ≠ ให้อำนาจ', t: cAuth, row: 0, size: V ? 62 : 72, out: cName - 0.1 }, { text: 'Delegation Levels', t: cName, row: 0, size: V ? 64 : 72 }, { text: '7 ระดับ', color: 'red', t: c7, row: 1 }],
+      focus: [{ t: 0, ids: ['owner', 'mgr'], pad: 160 }, { t: cName - 0.5, ids: ['mgr', 860, 1140], pad: 140, tr: 1.2 }],
+      kpis: [{ text: 'Delegation Levels', t: cName, row: 0, size: V ? 64 : 72, core: true }, { text: '7 ระดับ', color: 'red', t: c7, row: 1, core: true }],
     };
   });
 
@@ -92,12 +94,13 @@
     KIT.go(owner, cSell + 2.2, cAsk - 0.2, 1100, 1); owner.gaze(cSell + 2.3, '@wash'); owner.pose('L', cAsk - 0.4, 'give', 0.3); wash.gaze(0, '@owner'); mgr.gaze(0, '@wash');
     wash.pose('R', cAsk + 0.5, 'chest', 0.3).pose('R', cAsk + 1.1, 'down', 0.3); owner.pose('L', cOwnPick, 'chest', 0.3).pose('R', cOwnPick + 0.4, 'high', 0.3).pose('R', cShift + 1.2, 'down', 0.4);
     owner.gaze(cOwnPick, [sbx, 380, 'w']);
+    chef.expr(0, 'worry', 1).expr(cTell + 1.2, 'flat', 0); owner.expr(0, 'flat', 1); cook.expr(0, 'flat', 0); wash.expr(0, 'flat', 0); mgr.expr(0, 'flat', 0);
     const N = { tell: show(pin('บอก', at(250, 400), { size: 44, bg: YEL }), cTell + 0.1, cTell + 2.0), sell: show(pin('อธิบาย', at(760, 280), { size: 44, bg: '#BFD6F2' }), cSell, cSell + 2.4), ask: show(pin('ปรึกษา', at(sbx, 220), { size: 44, bg: '#BFE5CC' }), cAsk - 0.3) };
     return {
       bg: SC.room() + SC.window(560, 230) + SC.fridge(180, true) + SC.rail(660, 260) + SC.counter(790, 220, 548) + board + SC.plant(1000),
       actors: { owner, chef, cook, mgr, wash }, props: P, pins: N,
-      cam: [[0, 380, 450, 0.88], [cTell + 1.2, 380, 450, 0.88], [cSell - 0.5, 740, 450, 0.88], [cSell + 1.8, 740, 450, 0.88], [cAsk - 0.8, 1200, 450, 0.88]],
-      kpis: [{ text: 'บอก', t: cTell, row: 0 }, { text: 'อธิบาย', t: cSell, row: 1 }, { text: 'ปรึกษา', t: cAsk, row: 2 }],
+      focus: [{ t: 0, ids: ['chef', 'owner'], pad: 150 }, { t: cSell - 0.6, ids: ['owner', 'cook'], pad: 160 }, { t: cAsk - 1.0, ids: ['owner', 'wash'], pad: 200, tr: 1.2 }],
+      kpis: [],
     };
   });
 
@@ -125,15 +128,16 @@
     mgr2.pose('R', 0, 'hold', 0.01).gaze(0, [1300, 480, 'w']);
     KIT.go(owner, cInq - 0.7, cInq + 0.4, 1290, 1); owner.gaze(cInq, '@mgr2');
     KIT.go(mgr2, cInq - 0.1, cInq + 0.6, 1400, -1); mgr2.gaze(cInq + 0.6, '@owner'); KIT.pass(mgr2, 'R', owner, 'L', P.shift, cInq + 1.0, cInq + 1.5, hand('owner', 'L', 0, -24));
-    owner.pose('R', cDel - 0.5, 'write', 0.3); for (let k = 0; k < 6; k++) owner.pose('R', cDel + k * 0.45, k % 2 ? 'low' : 'write', 0.2); owner.gaze(cDel - 0.4, [1290, 540, 'w']);
+    owner.pose('R', cDel - 0.5, 'deskW', 0.3); for (let k = 0; k < 6; k++) owner.pose('R', cDel + k * 0.45, k % 2 ? 'deskW2' : 'deskW', 0.2); owner.gaze(cDel - 0.4, [1290, 540, 'w']);
     s1.pose('R', 0, 'hold', 0.01).gaze(0, [1800, 520, 'w']); s2.pose('R', 0, 'hold', 0.01).gaze(0, [1800, 520, 'w']); s1.pose('R', cDel + 0.4, 'give', 0.3).pose('R', cDel + 1.0, 'down', 0.3); s2.pose('R', cDel + 1.0, 'give', 0.3).pose('R', cDel + 1.6, 'down', 0.3);
+    [owner, mgr1, chef, mgr2, s1, s2].forEach((a) => a.expr(0, 'smile', 0));
     const N = {};
     return {
       bg: SC.room() + SC.window(300, 230) + SC.shelf(1030) + SC.stove(860, 300, 3) + SC.window(1520, 230) + SC.plant(1650) + SC.table(1810, 220, 548),
       fg: SC.counter(430, 170, 548) + SC.counter(1290, 200, 560),
       actors: { owner, mgr1, chef, mgr2, s1, s2 }, props: P, pins: N,
-      cam: [[0, 430, 450, 0.9], [cAdv - 0.9, 430, 450, 0.9], [cAdv - 0.2, 900, 450, 0.9], [cInq - 0.8, 900, 450, 0.9], [cInq - 0.1, 1340, 450, 0.9], [cDel - 0.8, 1340, 450, 0.9], [cDel - 0.1, 1800, 450, 0.9], [cNot, 1800, 450, 0.9], [cNot + 1.4, 1100, 450, 0.5]],
-      kpis: [{ text: 'ระดับ 4', t: cAgree, row: 0, out: cAdv - 0.1 }, { text: 'ระดับ 5', t: cAdv, row: 0, out: cInq - 0.1 }, { text: 'ระดับ 6', t: cInq, row: 0, out: cDel - 0.1 }, { text: 'ระดับ 7', color: 'red', t: cDel, row: 0 }],
+      focus: [{ t: 0, ids: ['owner', 'mgr1'], pad: 150 }, { t: cAdv - 0.9, ids: ['owner', 'chef'], pad: 150 }, { t: cInq - 0.9, ids: ['owner', 'mgr2'], pad: 150 }, { t: cDel - 0.7, ids: ['s1', 's2'], pad: 160 }, { t: cNot, ids: [880, 1810], pad: 300, tr: 1.4, minD: 1300 }],
+      kpis: [],
     };
   });
 
@@ -142,13 +146,13 @@
     const cTable = T('จัดโต๊ะ'), cBudget = T('อยู่ในงบ', 'ในงบ'), cBig = T('ลงทุนใหญ่', 'ใหญ่'), cApp = T('ขออนุมัติ', 'ขออนุ'), cBack = T('แจ้งกลับ', 'เมื่อไหร่'), cRisk = T('ความเสี่ยง', 'เสี่ยง'), cReady = T('ความพร้อม', 'พร้อม');
     const owner = actor('owner', 360), s1 = actor('server', 1150), s2 = actor('server', 1290, { face: -1, ph: 1 }), chef = actor('chef', 700, { ph: 2 }), buyer = actor('buyer', 840, { face: -1 });
     const P = {};
-    P.nb = prop('notebook', { scale: 0.45, z: 2 }, at(360, 536)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('owner', 'R', 4, -20));
+    P.nb = prop('notebook', { scale: 0.45, z: 2 }, at(360, 536)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('owner', 'R', -6, -8, -30));
     P.lt = prop('sign', { label: 'โต๊ะ', fs: 20, z: 3 }, hand('s1', 'R', 0, -10)); P.lt2 = prop('sign', { label: 'โต๊ะ', fs: 20, z: 3 }, hand('s2', 'R', 0, -10));
     P.bg = prop('paper', { w: 62, h: 78, label: ['งบ'], fs: 22, z: 3 }, hand('chef', 'L', 0, -24)); P.list = prop('paper', { w: 62, h: 78, label: ['รายการ', 'ซื้อ'], fs: 16, z: 3 }, hand('chef', 'R', 0, -24));
     P.big = prop('paper', { w: 70, h: 84, label: ['ใบซื้อ', 'เตาใหญ่'], fs: 15, fill: '#FFE680', z: 3, hidden: true }, hand('chef', 'R', 0, -24));
     P.ok = prop('check', { z: 5, hidden: true, scale: 0.7 }, at(700, 400)); P.ok.appear(cBudget + 0.7);
     P.sl = prop('custom', { z: 3, svg: '<rect x="-110" y="-46" width="220" height="100" rx="10" style="fill:#fff;stroke:' + INK + ';stroke-width:5"/><text x="-96" y="-14" style="font-size:20px;font-weight:700;fill:' + RED + '">ความเสี่ยง</text><path d="M-96 6 H96" style="stroke:#B9AFA2;stroke-width:8;stroke-linecap:round"/><circle class="k1" cx="-96" cy="6" r="11" style="fill:' + RED + ';stroke:' + INK + ';stroke-width:3"/><text x="-96" y="38" style="font-size:20px;font-weight:700;fill:' + GRN + '">ความพร้อม</text><path d="M-96 46 H96" style="stroke:#B9AFA2;stroke-width:8;stroke-linecap:round"/><circle class="k2" cx="-96" cy="46" r="11" style="fill:' + GRN + ';stroke:' + INK + ';stroke-width:3"/>', hidden: true, update: (el, t) => { el.pi.querySelector('.k1').setAttribute('cx', (-96 + 150 * eo(seg(t, cRisk, cRisk + 0.8))).toFixed(1)); el.pi.querySelector('.k2').setAttribute('cx', (-96 + 120 * eo(seg(t, cReady, cReady + 0.8))).toFixed(1)); } }, at(520, 380)); P.sl.appear(cRisk - 0.3);
-    owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb'); for (let k = 0; k < 10; k++) owner.pose('R', 0.2 + k * 0.5, k % 2 ? 'low' : 'write', 0.2);
+    owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb'); for (let k = 0; k < 10; k++) owner.pose('R', 0.2 + k * 0.5, k % 2 ? 'deskW2' : 'deskW', 0.2);
     // tables: done by the servers, no asking
     [s1, s2].forEach((a, i) => { a.pose('R', 0, 'hold', 0.01).gaze(0, [1190 + i * 60, 520, 'w']); });
     P.lt.go(cTable + 0.3, cTable + 0.8, at(1190, 520), 18); P.lt2.go(cTable + 0.8, cTable + 1.3, at(1250, 520), 18); s1.pose('R', cTable + 0.1, 'give', 0.3).pose('R', cTable + 0.8, 'down', 0.3); s2.pose('R', cTable + 0.6, 'give', 0.3).pose('R', cTable + 1.3, 'down', 0.3);
@@ -158,13 +162,14 @@
     P.big.appear(cBig - 0.2); P.big.set(cBig - 0.2, hand('chef', 'R', 0, -24)); chef.pose('R', cBig - 0.4, 'hold', 0.3);
     KIT.go(chef, cBig, cBig + 2.0, 520, -1); KIT.go(owner, cBig + 1.0, cBig + 1.5, 400, 1); owner.gaze(cBig + 1.0, '@chef');
     KIT.pass(chef, 'R', owner, 'R', P.big, cBig + 2.4, cBig + 2.9, hand('owner', 'R', 0, -24));
+    owner.expr(0, 'flat', 0).expr(cBig + 2.6, 'smile', 0); chef.expr(0, 'flat', 0);
     const N = { back: show(pin('แจ้งกลับ', at(360, 400), { size: 40, bg: '#BFD6F2' }), cBack, cBack + 1.8) };
     return {
       bg: SC.room() + SC.window(560, 230) + SC.window(900, 230) + SC.table(1220, 300, 548) + SC.plant(1040),
       fg: SC.counter(360, 280, 560),
       actors: { owner, s1, s2, chef, buyer }, props: P, pins: N,
-      cam: [[0, 1000, 450, 0.88], [cTable + 1.6, 1000, 450, 0.88], [cBudget - 0.8, 760, 450, 0.88], [cBig + 0.4, 760, 450, 0.88], [cBig + 1.6, 520, 450, 0.88]],
-      kpis: [{ text: 'จัดโต๊ะ: ทำได้เลย', t: cTable, row: 0, size: V ? 60 : 70, color: '' }, { text: 'สั่งของ: ในงบ', t: cBudget, row: 1, size: V ? 60 : 70 }, { text: 'ลงทุนใหญ่: ขออนุมัติ', color: 'red', t: cBig, row: 2, size: V ? 58 : 68 }],
+      focus: [{ t: 0, ids: ['s1', 's2'], pad: 150 }, { t: cBudget - 0.7, ids: ['chef', 'buyer'], pad: 170, tr: 1.1 }, { t: cBig + 0.2, ids: ['chef', 'owner'], pad: 160, tr: 1.2 }, { t: cRisk - 0.4, ids: ['owner', 520], pad: 200 }],
+      kpis: [],
     };
   });
 
@@ -177,19 +182,20 @@
     P.ph = prop('phone', { z: 2, update: (el, t) => { el.pi.querySelector('.scr').style.fill = '#E3E3E3'; } }, at(560, 515)); P.mute = prop('custom', { z: 3, svg: '<path d="M-12 -8 H-4 L8 -18 V18 L-4 8 H-12 Z" style="fill:' + INK + '"/><path d="M14 -12 L30 12 M30 -12 L14 12" style="stroke:' + RED + ';stroke-width:6;stroke-linecap:round"/>', scale: 0.8 }, at(560, 470));
     P.list = prop('paper', { w: 70, h: 86, label: ['รายการ', 'สั่งของ'], fs: 16, z: 3 }, at(960, 515));
     P.sat = prop('sign', { label: 'เสาร์', fs: 34, fill: YEL, z: 2 }, at(960, 300));
-    owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb'); for (let k = 0; k < 8; k++) owner.pose('R', 0.2 + k * 0.5, k % 2 ? 'low' : 'write', 0.2);
+    owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb'); for (let k = 0; k < 8; k++) owner.pose('R', 0.2 + k * 0.5, k % 2 ? 'deskW2' : 'deskW', 0.2);
     owner.gaze(cLess + 0.5, '#ph').gaze(cSat + 0.5, '#nb');
     chef.gaze(0, '#list'); buyer.gaze(0, '#list');
     chef.pose('R', cWho - 0.3, 'point', 0.4).pose('R', cNext + 0.5, 'down', 0.4); buyer.pose('R', cWho - 0.1, 'point', 0.4).pose('R', cNext + 0.5, 'down', 0.4);
     chef.gaze(cWho, '@buyer').gaze(cWho + 0.8, '#list'); buyer.gaze(cWho, '@chef').gaze(cWho + 0.8, '#list');
     chef.pose('R', cAll, 'front', 0.3);
+    owner.expr(0, 'smile', 0); chef.expr(0, 'flat', 1).expr(cWho, 'worry', 1); buyer.expr(0, 'flat', 1).expr(cWho, 'worry', 1);
     const N = { q1: show(pin('?', head('chef', -105), { size: 58, fg: RED }), cWho + 0.2), q2: show(pin('?', head('buyer', -60), { size: 58, fg: RED }), cWho + 0.4) };
     return {
       bg: SC.room() + SC.window(600, 230) + SC.fridge(1300, true) + SC.plant(760) + SC.table(1000, 260, 548) + SC.window(1500, 230),
       fg: SC.counter(420, 260, 560),
       actors: { owner, chef, buyer }, props: P, pins: N,
-      cam: [[0, 500, 450, 0.9], [cSat - 0.2, 500, 450, 0.9], [cSat + 1.0, 950, 450, 0.88]],
-      kpis: [{ text: 'ขออนุมัติน้อยลง', t: cLess, row: 0, size: V ? 62 : 72 }, { text: 'แต่ของไม่มา', color: 'red', t: cEmpty, row: 1 }],
+      focus: [{ t: 0, ids: ['owner', 560], pad: 200 }, { t: cSat - 0.2, ids: ['chef', 'buyer', 1300], pad: 140, tr: 1.2 }],
+      kpis: [],
       end: { stamp: 'Delegation', next: { big: 'RACI ▶', sub: 'ใครต้องดูให้งานสำเร็จ?', icon: '<svg width="' + (V ? 210 : 190) + '" height="' + (V ? 210 : 190) + '" viewBox="0 0 200 200" style="flex:none">' + ['R', 'A', 'C', 'I'].map((l, i) => '<rect x="' + (14 + (i % 2) * 90) + '" y="' + (14 + Math.floor(i / 2) * 90) + '" width="76" height="76" rx="12" style="fill:' + ['#BFD6F2', '#F7C6BD', '#FFE680', '#BFE5CC'][i] + ';stroke:#1D2430;stroke-width:6"/><text x="' + (52 + (i % 2) * 90) + '" y="' + (66 + Math.floor(i / 2) * 90) + '" style="font-size:50px;font-weight:700;fill:#1D2430;text-anchor:middle">' + l + '</text>').join('') + '</svg>' }, origin: 'Management 3.0 · Jurgen Appelo (Delegation Poker)', tNext: cNext, tName: cName },
     };
   });

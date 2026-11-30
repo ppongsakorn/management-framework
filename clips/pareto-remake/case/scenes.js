@@ -51,8 +51,8 @@
     const cMonth = T('เดือน'), cK = T('1000', 'หนึ่งพัน'), cSort = T('เรียง'), cMore = T('มากไปน้อย', 'มาก'), cLoud = T('ไม่เลือก', 'ไม่'), cLoud2 = T('บ่นดัง', 'ดัง');
     const mgr = actor('manager', 120), chefA = actor('chef', 330, { face: -1 }), cook = actor('chef', 700, { ph: 1 }), srv = actor('server', 940, { face: -1 }), owner = actor('owner', 1170), cash = actor('cashier', 1730, { face: -1 });
     const P = {};
-    P.nb = prop('notebook', { scale: 0.42, z: 3 }, hand('mgr', 'L', 0, -18));
-    P.pen = prop('pen', { z: 4, scale: 0.8 }, hand('mgr', 'R', 4, -20));
+    P.nb = prop('notebook', { scale: 0.42, z: 3 }, hand('mgr', 'L', 0, 12));
+    P.pen = prop('pen', { z: 4, scale: 0.8 }, hand('mgr', 'R', -6, -8, -30));
     P.pan = prop('pan', { scale: 0.7, z: 1 }, at(660, 508));
     P.tix = prop('ticket', { scale: 0.8, z: 1 }, at(925, 520));
     P.dish = prop('plate', { z: 2 }, hand('srv', 'R', 0, 0)); P.dishx = prop('ticket', { x: true, scale: 0.75, z: 3 }, { p: 'dish', dx: 0, dy: -44 });
@@ -67,12 +67,14 @@
       P['st' + i].go(cSort + 0.15 + i * 0.12, cSort + 0.75 + i * 0.12, at(x0 + w / 2, rowY(rs)), 18);
     }
     // manager visits the three waits and writes
-    mgr.pose('L', 0, 'chest', 0.01); KIT.go(mgr, 0.0, 0.5, 215); mgr.pose('R', 0.5, 'write', 0.3).pose('R', 1.5, 'down', 0.2);
-    P.c1.vanish(1.5); KIT.go(mgr, 1.6, 2.5, 585); mgr.pose('R', 2.5, 'write', 0.3).pose('R', 3.3, 'down', 0.2); P.c2.vanish(3.3);
-    KIT.go(mgr, 3.4, 4.1, 825); mgr.pose('R', 4.1, 'write', 0.3).pose('R', 4.7, 'down', 0.2); P.c3.vanish(4.7);
-    KIT.go(mgr, 4.8, 5.6, 1060); mgr.gaze(0, '#nb').gaze(1.6, '@cook').gaze(3.4, '@srv').gaze(4.8, [1400, 380, 'w']);
-    chefA.gaze(0, [230, 480, 'w']).gaze(1.6, '@mgr'); cook.gaze(0, '#pan').gaze(2.6, '@mgr'); srv.gaze(0, '#tix').gaze(4.2, '@mgr');
-    chefA.pose('LR', 0.3, 'front', 0.4).pose('LR', 1.6, 'down', 0.3); cook.pose('R', 0.0, 'front', 0.01); srv.pose('R', 0, 'hold', 0.01);
+    mgr.pose('L', 0, 'chest', 0.01);
+    const wr = (t0, t1) => { mgr.pose('R', t0, 'writeNb', 0.3); for (let k = 0; t0 + 0.3 + k * 0.28 < t1; k++) mgr.pose('R', t0 + 0.3 + k * 0.28, k % 2 ? 'writeNb' : 'writeNb2', 0.14); mgr.pose('R', t1, 'down', 0.25); };
+    KIT.go(mgr, 0.0, 0.5, 215); mgr.gaze(0, '@chefA').gaze(0.9, '#nb'); wr(0.9, 1.7); P.c1.vanish(1.7);
+    KIT.go(mgr, 1.8, 2.6, 585); mgr.gaze(1.8, '@cook').gaze(2.9, '#nb'); wr(2.9, 3.6); P.c2.vanish(3.6);
+    KIT.go(mgr, 3.7, 4.4, 825); mgr.gaze(3.7, '@srv').gaze(4.5, '#nb'); wr(4.5, 5.0); P.c3.vanish(5.0);
+    KIT.go(mgr, 5.1, 5.8, 1060); mgr.gaze(5.1, [1400, 380, 'w']);
+    chefA.gaze(0, [230, 480, 'w']).gaze(0.5, '@mgr').expr(0, 'flat', 1); cook.gaze(0, '#pan').gaze(2.6, '@mgr').expr(0, 'flat', 1); srv.gaze(0, '#tix').gaze(4.2, '@mgr').expr(0, 'worry', 1); mgr.expr(0, 'flat', 0); owner.expr(0, 'flat', 0);
+    chefA.pose('LR', 0.3, 'hold', 0.4).pose('LR', 1.7, 'down', 0.3); cook.pose('R', 0.0, 'front', 0.01); srv.pose('R', 0, 'hold', 0.01);
     // the owner sorts the strips with his hand at the board
     owner.gaze(0, [1400, 380, 'w']).pose('R', cSort - 0.2, 'point', 0.4).pose('R', cMore + 0.8, 'down', 0.4);
     // the loud one
@@ -100,11 +102,11 @@
     const bx = [1150, 1235, 1320, 1405], hts = [380, 250, 170, 200].map((v) => v * 0.9), base = 585, cols = [GRN, ORG, RED, '#A9B1BF'], labs = ['380', '250', '170', '200'], ct = [c1, c2, c3, cTot + 1.3];
     let svg = '<path d="M1105 ' + base + ' H1460" style="stroke:' + INK + ';stroke-width:6;stroke-linecap:round"/>';
     bx.forEach((x, i) => { svg += '<rect class="b' + i + '" x="' + (x - 30) + '" y="' + base + '" width="60" height="0" style="fill:' + cols[i] + ';stroke:' + INK + ';stroke-width:5"/><text class="v' + i + '" x="' + x + '" y="' + (base - hts[i] - 14) + '" style="font-size:38px;font-weight:700;fill:' + INK + ';text-anchor:middle;opacity:0">' + labs[i] + '</text>'; });
-    svg += '<text class="o3" x="1405" y="' + (base + 40) + '" style="font-size:24px;font-weight:700;fill:#5A6270;text-anchor:middle;opacity:0">อีก 5 เรื่อง</text>';
+    svg += '<text class="o3" x="1430" y="' + (base + 38) + '" style="font-size:24px;font-weight:700;fill:#5A6270;text-anchor:middle;opacity:0">อีก 5 เรื่อง</text><text class="o3" x="1430" y="' + (base + 66) + '" style="font-size:24px;font-weight:700;fill:#5A6270;text-anchor:middle;opacity:0">รวม 200</text>';
     svg += '<g class="br" style="opacity:0"><path d="M1122 616 V630 H1353 V616" style="fill:none;stroke:' + RED + ';stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><text x="1238" y="676" style="font-size:44px;font-weight:700;fill:' + RED + ';text-anchor:middle">800 นาที</text></g>';
     P.bars = prop('custom', { svg, z: 1, update: (el, t) => {
       bx.forEach((x, i) => { const h = hts[i] * eo(seg(t, ct[i], ct[i] + 0.7)); const r = el.pi.querySelector('.b' + i); r.setAttribute('y', (base - h).toFixed(1)); r.setAttribute('height', h.toFixed(1)); el.pi.querySelector('.v' + i).style.opacity = seg(t, ct[i] + 0.45, ct[i] + 0.7).toFixed(2); });
-      el.pi.querySelector('.o3').style.opacity = seg(t, ct[3] + 0.3, ct[3] + 0.7).toFixed(2); el.pi.querySelector('.br').style.opacity = seg(t, c800 - 0.1, c800 + 0.3).toFixed(2);
+      el.pi.querySelectorAll('.o3').forEach((o) => { o.style.opacity = seg(t, ct[3] + 0.3, ct[3] + 0.7).toFixed(2); }); el.pi.querySelector('.br').style.opacity = seg(t, c800 - 0.1, c800 + 0.3).toFixed(2);
     } }, at(0, 0));
     // the three waits, each acted out just before its number grows
     chef.gaze(0, [260, 470, 'w']).pose('LR', 0.2, 'front', 0.4).pose('LR', c1 + 1, 'down', 0.4); P.tub.go(0.2, 0.6, hand('chef', 'R', 0, -4));
@@ -113,11 +115,12 @@
     srv.pose('R', 0, 'hold', 0.01).gaze(0, '#dish').gaze(c3 - 0.5, '@mgr');
     mgr.gaze(0, [1280, 380, 'w']).pose('R', c1 - 0.2, 'point', 0.4).pose('R', c1 + 0.9, 'down', 0.3).pose('R', c2 - 0.2, 'point', 0.4).pose('R', c2 + 0.9, 'down', 0.3).pose('R', c3 - 0.2, 'point', 0.4).pose('R', c3 + 0.9, 'down', 0.3);
     mgr.pose('R', c800 - 0.3, 'point', 0.4).pose('R', c800 + 1.0, 'down', 0.3);
+    chef.expr(0, 'worry', 1); cook.expr(0, 'flat', 1); srv.expr(0, 'worry', 1); mgr.expr(0, 'flat', 0);
     P.k1.vanish(c1 + 1.6); P.k2.vanish(c2 + 1.6); P.k3.vanish(c3 + 1.6);
     return {
-      bg: SC.room() + SC.window(120, 260) + SC.shelf(250) + SC.stove(590, 300, 3) + SC.counter(830, 190) + SD.R(1070, 190, 410, 400, '#fff', ST) + SD.R(1060, 590, 430, 12, WOOD, ';stroke:' + INK + ';stroke-width:4'),
+      bg: SC.room() + SC.window(120, 260) + SC.shelf(250) + SC.stove(590, 300, 3) + SC.counter(830, 190) + SD.R(1070, 215, 410, 375, '#fff', ST) + SD.R(1060, 590, 430, 12, WOOD, ';stroke:' + INK + ';stroke-width:4'),
       actors: { chef, cook, srv, mgr }, props: P, pins: {},
-      focus: [{ t: 0, ids: ['chef', 'cook', 'srv'], pad: 300 }, { t: c1 - 0.5, ids: ['mgr', 1480], pad: 200 }, { t: c800 - 0.6, ids: ['mgr', 1480], pad: 200 }],
+      focus: [{ t: 0, ids: ['chef'], pad: 120, minD: 1150 }, { t: c1 + 0.1, ids: ['mgr', 1480], pad: 200, minD: 1150 }, { t: c2 - 1.3, ids: ['cook'], pad: 120, minD: 1150 }, { t: c2 - 0.1, ids: ['mgr', 1480], pad: 200, minD: 1150 }, { t: c3 - 1.3, ids: ['srv'], pad: 120, minD: 1150 }, { t: c3 - 0.1, ids: ['mgr', 1480], pad: 200, minD: 1150 }],
       kpis: [{ text: '800 นาที', color: 'red', t: c800, row: 0, core: true }],
     };
   });
@@ -153,7 +156,7 @@
         '<g transform="translate(1260 360)"><rect x="-70" y="-26" width="140" height="42" rx="10" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:5"/><text y="6" style="font-size:28px;font-weight:700;fill:' + INK + ';text-anchor:middle">เตรียมของ</text></g><g transform="translate(1470 360)"><rect x="-50" y="-26" width="100" height="42" rx="10" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:5"/><text y="6" style="font-size:28px;font-weight:700;fill:' + INK + ';text-anchor:middle">เตา</text></g><g transform="translate(1680 360)"><rect x="-86" y="-26" width="172" height="42" rx="10" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:5"/><text y="6" style="font-size:28px;font-weight:700;fill:' + INK + ';text-anchor:middle">ตรวจออร์เดอร์</text></g>',
       fg: flatbook(300, 548, 560) + SC.counter(300, 590, 548),
       actors: { owner, chef, mgr, srv }, props: P, pins: N,
-      focus: [{ t: 0, ids: ['owner', 'chef', 300] }, { t: c3of8 - 1.0, ids: ['owner', 'chef', 'mgr', 'srv'], pad: 200 }, { t: c3of8 + 0.2, ids: ['srv', 'mgr', 'chef'], pad: 200, tr: 1.3 }, { t: c80 - 0.9, ids: [1700, 1985], pad: 160, tr: 1.2 }],
+      focus: [{ t: 0, ids: ['owner', 'chef', 300] }, { t: c3of8 - 1.0, ids: ['owner', 'chef', 'mgr', 'srv'], pad: 200 }, { t: c3of8 + 0.2, ids: ['srv', 'mgr'], pad: 180, tr: 1.3 }, { t: c80 - 0.9, ids: [1700, 2190], pad: 160, tr: 1.2 }],
       kpis: [{ text: 'Pareto 80/20', t: cName, row: 0, size: V ? 76 : 84, core: true }, { text: '80%', color: 'red', t: c80, row: 1, size: V ? 100 : 110, core: true }],
     };
   });
@@ -161,35 +164,40 @@
   // =============================================================== 5 try: fix the cause, re-measure, 80/20 is not a rule, safety first
   SD.defScene('try', ({ L, V, T }) => {
     const cTry = T('ทดลองแก้', 'ทดลอง'), cTime = T('เก็บเวลาใหม่', 'เวลาใหม่'), cDrop = T('ลดจริง', 'จริงไหม'), c8020 = T('80', 'แปดสิบ'), cRule = T('ไม่ใช่สูตร', 'สูตร'), cSafe = T('ความปลอดภัย', 'ปลอดภัย'), cRare = T('ไม่บ่อย', 'แม้เกิด');
-    const chef = actor('chef', 720, { face: -1 }), mgr = actor('manager', 1020, { face: -1 }), owner = actor('owner', 480), srv = actor('server', 1500, { face: -1 }), helper = actor('server', 1860, { face: -1, ph: 2 });
+    const owner = actor('owner', 380), mgr = actor('manager', 620), chef = actor('chef', 790, { face: 1 }), srv = actor('server', 1500, { face: -1 }), helper = actor('server', 1860, { face: -1, ph: 2 });
     const P = {};
-    P.tub = prop('tub', { z: 3, scale: 1.1 }, hand('chef', 'R', 0, -4)); P.pan = prop('pan', { scale: 0.7, z: 1 }, at(760, 508));
-    P.tix = prop('ticket', { z: 3 }, hand('mgr', 'R', 0, -10)); P.stoveT = prop('ticket', { scale: 0.8, z: 2 }, at(880, 500));
-    P.nb = prop('notebook', { scale: 0.42, z: 3 }, hand('owner', 'L', 0, -18)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('owner', 'R', 4, -20));
-    P.shelfTub = prop('tub', { z: 1 }, at(300, 556));
-    P.ok = prop('check', { z: 4, hidden: true, scale: 0.8 }, at(1060, 380));
+    P.tub = prop('tub', { z: 3, scale: 1.1 }, at(1160, 548)); P.shelfTub = prop('tub', { z: 1 }, at(1120, 548)); P.pan = prop('pan', { scale: 0.7, z: 1 }, at(790, 508));
+    P.tix = prop('ticket', { z: 3 }, hand('mgr', 'R', 0, -10)); P.stoveT = prop('ticket', { scale: 0.8, z: 2 }, at(740, 500));
+    P.nb = prop('notebook', { scale: 0.42, z: 3 }, hand('owner', 'L', 0, 12)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('owner', 'R', -6, -8, -30));
+    P.ok = prop('check', { z: 4, hidden: true, scale: 0.8 }, at(690, 400));
     P.rule = prop('sign', { label: '80/20', fs: 40, fill: YEL, z: 3, hidden: true }, hand('owner', 'R', 0, -40));
     P.cord = prop('custom', { z: 1, svg: '<rect x="-34" y="-30" width="68" height="60" rx="8" style="fill:#8D97A5;stroke:' + INK + ';stroke-width:6"/><path d="M0 -30 V-60 M-14 -30 L-22 -56 M14 -30 L22 -56" style="stroke:' + INK + ';stroke-width:6;stroke-linecap:round"/>' }, at(1640, 512));
     P.spark = prop('spark', { z: 4, update: KIT.flick }, at(1610, 470)); P.spark.vanish(cSafe + 1.5);
     P.noUse = prop('sign', { label: 'ห้ามใช้', fs: 30, fill: RED, color: '#fff', z: 5, hidden: true }, at(1640, 430));
-    P.note = prop('paper', { w: 60, h: 78, label: ['เวลา', 'ใหม่'], fs: 17, z: 4, hidden: true }, hand('owner', 'R', 0, -30));
-    // prep tub moves next to the stove, ticket is checked before cooking
-    chef.pose('R', 0, 'hold', 0.01); P.tub.go(0.4, 1.6, at(840, 520), 40); chef.pose('R', 0.5, 'give', 0.3).pose('R', 1.6, 'down', 0.3); chef.gaze(0, '#tub').gaze(1.8, '#pan');
-    mgr.pose('R', 0, 'hold', 0.01).gaze(0, '#tix'); KIT.go(mgr, 1.8, 2.4, 960); mgr.pose('R', 2.5, 'front', 0.3); mgr.gaze(2.5, '#stoveT'); P.tix.go(2.5, 2.9, at(900, 470), 14); P.ok.appear(3.0); P.ok.vanish(4.2); mgr.pose('R', 3.0, 'down', 0.3);
-    // owner records the new times
-    owner.pose('L', 0, 'chest', 0.01); owner.pose('R', cTime, 'write', 0.3).pose('R', cDrop + 0.6, 'down', 0.3); owner.gaze(0, '#nb');
+    // the chef fetches the prep tub from the shelf with both hands and puts it next to the stove (he picks it up, he carries it, he sets it down)
+    chef.pose('LR', 0, 'down', 0.01); KIT.go(chef, 0.1, 1.2, 1060, 1); chef.gaze(0.1, '#tub');
+    chef.pose('LR', 1.2, 'give', 0.3); P.tub.go(1.5, 1.8, hand('chef', 'R', -34, -4), 10); chef.pose('LR', 1.8, 'hold', 0.3);
+    KIT.go(chef, 2.0, 3.1, 800, -1); chef.gaze(2.0, [880, 520, 'w']);
+    chef.pose('LR', 3.1, 'give', 0.3); P.tub.go(3.4, 3.8, at(900, 520), 22); chef.pose('LR', 3.8, 'down', 0.3); chef.gaze(3.9, '#pan').expr(3.9, 'smile', 1);
+    chef.expr(0, 'flat', 0); mgr.expr(0, 'flat', 1); owner.expr(0, 'flat', 0);
+    // the manager checks the ticket before the dish is cooked
+    mgr.pose('R', 0, 'hold', 0.01).gaze(0, '#tix'); mgr.pose('R', 2.5, 'front', 0.3); mgr.gaze(2.5, '#stoveT'); P.tix.go(2.5, 2.9, at(740, 470), 14); P.ok.appear(3.0); P.ok.vanish(4.4); mgr.pose('R', 3.0, 'down', 0.3); mgr.expr(3.2, 'smile', 0);
+    // the owner records the new times: pen in his own hand, tip on the page, eyes on the page
+    owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb');
+    owner.pose('R', cTime, 'writeNb', 0.3); for (let k = 0; cTime + 0.3 + k * 0.28 < cDrop + 0.6; k++) owner.pose('R', cTime + 0.3 + k * 0.28, k % 2 ? 'writeNb' : 'writeNb2', 0.14); owner.pose('R', cDrop + 0.6, 'down', 0.3);
+    P.pen.vanish(c8020 - 0.3, 0.2);
     // 80/20 is not a rule: he sets the sign down and spreads his hands
-    P.rule.appear(c8020 - 0.1); P.rule.go(c8020 + 0.5, c8020 + 1.0, at(560, 520), 20); owner.pose('R', c8020 - 0.2, 'front', 0.3).pose('LR', cRule - 0.2, 'front', 0.4).pose('LR', cRule + 1.2, 'down', 0.4);
-    owner.gaze(c8020 + 0.3, '#rule');
+    P.rule.appear(c8020 - 0.1); P.rule.go(c8020 + 0.5, c8020 + 1.0, at(450, 520), 20); owner.pose('R', c8020 - 0.2, 'front', 0.3).pose('LR', cRule - 0.2, 'front', 0.4).pose('LR', cRule + 1.2, 'down', 0.4);
+    owner.gaze(c8020 + 0.3, '#rule').expr(cRule, 'flat', 1);
     // the unsafe item: spotted, unplugged, marked, ahead of any queue
     srv.gaze(0, [1100, 480, 'w']).gaze(cSafe - 0.6, '#cord'); KIT.go(srv, cSafe - 0.3, cSafe + 0.7, 1720);
     srv.pose('R', cSafe + 0.8, 'give', 0.25); P.noUse.appear(cSafe + 1.2); srv.expr(cSafe - 0.6, 'open', 1); srv.pose('R', cSafe + 1.6, 'down', 0.3);
-    helper.gaze(0, '@srv');
+    helper.gaze(0, '@srv').expr(cSafe - 0.4, 'worry', 1);
     const N = { warn: show(pin('!', at(1640, 380), { size: 62, bg: YEL, fg: RED }), cSafe - 0.7, cSafe + 1.2) };
     return {
-      bg: SC.room() + SC.window(150, 260) + SC.shelf(300) + SC.stove(820, 300, 3) + SC.counter(1060, 150) + SC.rail(700, 400) + SC.counter(1640, 140),
-      actors: { chef, mgr, owner, srv, helper }, props: P, pins: N,
-      focus: [{ t: 0, ids: ['chef', 'mgr'], pad: 140 }, { t: cTime - 0.2, ids: ['owner', 'chef'], pad: 140 }, { t: c8020 - 0.4, ids: ['owner', 'chef'], pad: 200 }, { t: cSafe - 1.2, ids: ['srv', 'helper', 1100], pad: 200, tr: 1.3 }, { t: cSafe + 0.6, ids: ['srv', 'helper'], pad: 120 }],
+      bg: SC.room() + SC.window(150, 260) + SC.shelf(1150) + SC.stove(820, 300, 3) + SC.counter(1060, 150, 548) + SC.rail(700, 400) + SC.counter(1640, 140),
+      actors: { owner, mgr, chef, srv, helper }, props: P, pins: N,
+      focus: [{ t: 0, ids: ['chef', 1160], pad: 160 }, { t: 1.9, ids: ['mgr', 'chef', 900], pad: 140 }, { t: cTime + 0.3, ids: ['owner', 'mgr'], pad: 180 }, { t: c8020 - 0.4, ids: ['owner', 'mgr'], pad: 200 }, { t: cSafe - 1.2, ids: ['srv', 'helper', 1100], pad: 200, tr: 1.3 }, { t: cSafe + 0.6, ids: ['srv', 'helper'], pad: 120 }],
       kpis: [],
     };
   });
@@ -224,7 +232,7 @@
       bg: SC.room() + SC.window(150, 250) + SC.window(1000, 250) + SC.rail(1250, 480) + SC.stove(1500, 300, 3) + SC.pass(1705) + SC.window(2300, 250),
       fg: SC.counter(380, 330, 560),
       actors: { owner, cook, s1, s2, n1, n2 }, props: P, pins: N,
-      focus: [{ t: 0, ids: ['owner'], pad: 220 }, { t: cProve + 0.1, ids: ['#tk'], min: 760, tr: 0.6 }, { t: cStove - 0.4, ids: ['cook', 1705], pad: 220, tr: 0.8 }, { t: cMore - 0.3, ids: ['cook', 's1', 'n1', 'n2'], pad: 160, tr: 1.0 }],
+      focus: [{ t: 0, ids: ['owner'], pad: 220 }, { t: cProve + 0.1, ids: ['#tk'], min: 520, tr: 0.6 }, { t: cStove - 0.4, ids: ['cook', 1705], pad: 220, tr: 0.8 }, { t: cMore - 0.3, ids: ['s1', 'n1', 1705], pad: 140, tr: 1.0 }],
       kpis: [],
       end: { stamp: 'Pareto', next: { big: 'Theory of<br>Constraints ▶', sub: 'เพิ่มคนแล้วเร็วขึ้นไหม?', icon: '<svg width="' + (V ? 210 : 190) + '" height="' + (V ? 210 : 190) + '" viewBox="0 0 200 200" style="flex:none"><rect x="6" y="70" width="52" height="60" rx="10" style="fill:#fff;stroke:#1D2430;stroke-width:7"/><rect x="74" y="70" width="52" height="60" rx="10" style="fill:#F7C6BD;stroke:#E5402F;stroke-width:9"/><rect x="142" y="70" width="52" height="60" rx="10" style="fill:#fff;stroke:#1D2430;stroke-width:7"/><path d="M58 100 H74 M126 100 H142" style="stroke:#1D2430;stroke-width:7"/></svg>' }, origin: 'Economics &amp; Quality Management · Vilfredo Pareto, Joseph Juran', tNext: cNext, tName: cName },
     };

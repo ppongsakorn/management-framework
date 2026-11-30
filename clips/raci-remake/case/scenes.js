@@ -35,13 +35,14 @@
     chef.pose('R', cK, 'point', 0.3).pose('R', cB, 'hold', 0.3);
     buyer.pose('R', 0, 'ear', 0.01).gaze(0, '@chef'); buyer.pose('R', cB, 'hold', 0.3).gaze(cB, '@chef').gaze(cB + 0.9, '#phone');
     owner.gaze(0, [1400, 480, 'w']).gaze(cNo, '@chef').gaze(cAuth, '@buyer').pose('LR', cWho, 'front', 0.4);
+    chef.expr(0, 'flat', 0).expr(cNo, 'worry', 1); buyer.expr(0, 'smile', 0).expr(cB + 0.8, 'worry', 1); owner.expr(0, 'smile', 0).expr(cNo, 'worry', 1);
     const N = { q: show(pin('?', head('owner', -52), { size: 64, fg: RED }), cWho) };
     return {
       bg: SC.room() + SC.window(520, 230) + SC.fridge(190, true) + SC.cust(1260) + SC.cust(1460) + SC.cust(1660) + SC.plant(1060),
       fg: SC.counter(890, 220, 560),
       actors: { chef, buyer, owner }, props: P, pins: N,
-      cam: [[0, 780, 450, 0.84], [cNo, 780, 450, 0.84], [cB, 640, 450, 0.9]],
-      kpis: [{ text: 'ลูกค้าเต็มร้าน', t: cFull, row: 0, size: V ? 66 : 76 }, { text: 'แต่ของไม่มา', color: 'red', t: cNo, row: 1 }, { text: 'ใครรับผิดชอบ?', t: cWho, row: 2, size: V ? 62 : 72 }],
+      focus: [{ t: 0, ids: [1260, 1660], pad: 160 }, { t: cNo - 0.3, ids: ['chef'], pad: 240 }, { t: cK - 0.2, ids: ['chef', 'buyer'], pad: 160 }, { t: cB + 0.4, ids: ['buyer', 'owner'], pad: 200 }, { t: cWho - 0.3, ids: ['buyer', 'owner'], pad: 140 }],
+      kpis: [],
     };
   });
 
@@ -70,8 +71,8 @@
     return {
       bg: SC.room() + SC.window(380, 190) + SC.plant(1330),
       actors: { owner, buyer, chef, mgr, fin }, props: P, pins: N,
-      cam: [[0, 860, 410, 0.78]],
-      kpis: [{ text: 'RACI', t: cName, row: 0, size: V ? 56 : 64, color: 'mute' }, { text: 'R', t: cR, row: 1, x: 0, size: V ? 100 : 110, css: 'color:#3F78C0' }, { text: 'A', t: cA, row: 1, x: V ? 140 : 150, size: V ? 100 : 110, css: 'color:#D9503C' }, { text: 'C', t: cCc, row: 1, x: V ? 280 : 300, size: V ? 100 : 110, css: 'color:#C79300' }, { text: 'I', t: cI, row: 1, x: V ? 420 : 450, size: V ? 100 : 110, css: 'color:#2B7A4B' }],
+      focus: [{ t: 0, ids: [560, 920], pad: 220 }, { t: cA - 0.6, ids: [920, 1280], pad: 220 }, { t: cCc - 0.6, ids: [740, 1100], pad: 220 }, { t: cI - 0.6, ids: [1100, 1280, 'owner'], pad: 120, minD: 1100 }],
+      kpis: [{ text: 'RACI', t: cName, row: 0, size: V ? 56 : 64, color: 'mute', core: true }, { text: 'R', t: cR, row: 1, x: 0, size: V ? 100 : 110, css: 'color:#3F78C0', core: true }, { text: 'A', t: cA, row: 1, x: V ? 140 : 150, size: V ? 100 : 110, css: 'color:#D9503C', core: true }, { text: 'C', t: cCc, row: 1, x: V ? 280 : 300, size: V ? 100 : 110, css: 'color:#C79300', core: true }, { text: 'I', t: cI, row: 1, x: V ? 420 : 450, size: V ? 100 : 110, css: 'color:#2B7A4B', core: true }],
     };
   });
 
@@ -106,8 +107,8 @@
       bg: SC.room() + SC.window(560, 230) + SC.plant(640) + SC.table(900, 260, 548) + SC.window(1320, 230),
       fg: SC.counter(300, 200, 560),
       actors: { buyer, chef, srv, wash }, props: P, pins: N,
-      cam: [[0, 480, 450, 0.88], [cCall + 1.0, 700, 450, 0.88], [cCheck - 1.0, 1000, 450, 0.82], [cMany - 0.3, 1000, 450, 0.82]],
-      kpis: [{ text: 'ซื้อ = R', t: cR, row: 0, out: cA - 0.1 }, { text: 'ตรวจรับ = A', color: 'red', t: cA, row: 0 }, { text: 'A คนเดียว', t: cOne, row: 1, size: V ? 70 : 80 }],
+      focus: [{ t: 0, ids: ['buyer', 'chef'], pad: 220 }, { t: cCheck - 1.3, ids: ['chef', 1480], pad: 140, tr: 1.2 }, { t: cMany - 0.4, ids: ['chef', 'srv', 'wash'], pad: 170 }],
+      kpis: [],
     };
   });
 
@@ -119,6 +120,7 @@
     P.book = prop('notebook', { scale: 0.4, z: 3, label: 'ยอดจอง', fs: 20 }, hand('mgr', 'R', 0, -26)); P.bud = prop('paper', { w: 62, h: 78, label: ['งบ'], fs: 24, z: 3 }, hand('fin', 'R', 0, -26));
     P.phone = prop('phone', { z: 3 }, at(800, 520)); P.rep = prop('paper', { w: 64, h: 70, label: ['ของ', 'พร้อม'], fs: 17, fill: '#BFE5CC', z: 3, hidden: true }, hand('buyer', 'L', 0, -22));
     P.nb = prop('notebook', { scale: 0.42, z: 2 }, at(960, 536));
+    [mgr, fin].forEach((a) => a.expr(0, 'smile', 0)); buyer.expr(0, 'flat', 0); owner.expr(0, 'flat', 0).expr(cReady + 0.6, 'smile', 0);
     P.ok1 = prop('check', { z: 5, scale: 0.6, hidden: true }, head('buyer', -120)); P.ok2 = prop('check', { z: 5, scale: 0.6, hidden: true }, head('buyer', -120)); P.ok1.set(0, at(710, 400)); P.ok2.set(0, at(770, 400)); P.ok1.appear(cFront + 1.4); P.ok2.appear(cFin + 1.4);
     mgr.pose('R', 0, 'hold', 0.01).gaze(0, '@buyer'); fin.pose('R', 0, 'hold', 0.01).gaze(0, '@buyer'); buyer.gaze(0, '@mgr');
     mgr.pose('R', cFront - 0.3, 'front', 0.3).pose('R', cFront + 1.6, 'hold', 0.3); buyer.gaze(cFin - 0.3, '@fin'); fin.pose('R', cFin - 0.3, 'front', 0.3).pose('R', cFin + 1.6, 'hold', 0.3);
@@ -132,8 +134,8 @@
       bg: SC.room() + SC.window(280, 230) + SC.window(900, 230) + SC.plant(700) + SC.window(1250, 230),
       fg: SC.counter(960, 220, 560),
       actors: { mgr, fin, buyer, owner }, props: P, pins: N,
-      cam: [[0, 660, 450, 0.9]],
-      kpis: [{ text: 'ปรึกษาก่อน', t: cFront, row: 0, size: V ? 66 : 76 }, { text: 'แจ้งให้รู้หลัง', color: 'red', t: cOwn, row: 1, size: V ? 62 : 72 }],
+      focus: [{ t: 0, ids: ['mgr', 'fin', 'buyer'], pad: 100 }, { t: cOwn - 1.2, ids: ['buyer', 'owner'], pad: 200, tr: 1.1 }],
+      kpis: [],
     };
   });
 
@@ -150,22 +152,22 @@
     P.sat = prop('sign', { label: 'เสาร์ถัดมา', fs: 30, fill: YEL, z: 5, hidden: true }, at(1250, 330)); P.sat.appear(cSat);
     P.truck = prop('custom', { svg: truck(), z: 1 }, at(1900, 590)); P.truck.go(cSat + 0.2, cSat + 1.5, at(1480, 590), 0);
     for (let i = 0; i < 3; i++) { P['bx' + i] = prop('box', { w: 30, h: 22, z: 3, hidden: true }, at(1200, 520)); const t = cFull - 0.2 + i * 0.35; P['bx' + i].appear(t); P['bx' + i].set(t, at(1400, 520)); P['bx' + i].go(t + 0.05, t + 0.55, at(1130 + i * 36, 556), 28); }
-    P.rcpt = prop('paper', { w: 62, h: 78, label: ['ใบรับ'], fs: 18, z: 3 }, hand('chef2', 'L', 0, -24)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('chef2', 'R', 4, -22));
+    P.rcpt = prop('paper', { w: 62, h: 78, label: ['ใบรับ'], fs: 18, z: 3 }, hand('chef2', 'L', 0, 12)); P.pen = prop('pen', { scale: 0.8, z: 4 }, hand('chef2', 'R', -6, -8, -30));
     P.sig = prop('check', { z: 5, hidden: true, scale: 0.6 }, at(1200, 470)); P.sig.appear(cCheck + 0.9);
     // actors: the team around the sheets; after the Saturday cut the chef at the delivery
     const chef2 = actor('chef', 1250, { face: -1, ph: 2 });
     owner.gaze(0, '#sh1'); mgr.gaze(0, '#sh0').gaze(cGap - 0.3, '#sh1'); chef.gaze(0, '#sh2').gaze(cGap - 0.3, '#sh1'); buyer.gaze(0, '#sh2').gaze(cGap - 0.3, '#sh1');
     [mgr, chef, buyer].forEach((a, i) => { a.pose('R', cGap + i * 0.15, 'point', 0.3).pose('R', cAgree + 1.2, 'down', 0.3); });
     owner.pose('R', cAgree + 0.5, 'give', 0.3).pose('R', cAgree + 1.5, 'down', 0.3);
-    chef2.pose('L', 0, 'hold', 0.01).gaze(0, [1250, 500, 'w']); chef2.pose('R', cCheck - 0.3, 'write', 0.3); for (let k = 0; k < 4; k++) chef2.pose('R', cCheck + k * 0.4, k % 2 ? 'low' : 'write', 0.2);
+    chef2.pose('L', 0, 'chest', 0.01).gaze(0, [1250, 500, 'w']); chef2.pose('R', cCheck - 0.3, 'writeNb', 0.3); for (let k = 0; k < 4; k++) chef2.pose('R', cCheck + k * 0.4, k % 2 ? 'writeNb2' : 'writeNb', 0.2); chef2.expr(0, 'flat', 0).expr(cCheck + 1.6, 'smile', 0);
     chef2.gaze(cFull, [1160, 540, 'w']).gaze(cCheck + 1.0, '#rcpt');
     owner.turn(cNoAsk - 1.0, -1, 0.3).gaze(cNoAsk - 1.0, '#nb');
-    P.nb = prop('notebook', { scale: 0.42, z: 2 }, at(400, 536)); owner.pose('R', cNoAsk - 0.8, 'write', 0.3); for (let k = 0; k < 4; k++) owner.pose('R', cNoAsk - 0.3 + k * 0.45, k % 2 ? 'low' : 'write', 0.2);
+    P.nb = prop('notebook', { scale: 0.42, z: 2 }, at(400, 536)); owner.pose('R', cNoAsk - 0.8, 'deskW', 0.3); for (let k = 0; k < 4; k++) owner.pose('R', cNoAsk - 0.3 + k * 0.45, k % 2 ? 'deskW2' : 'deskW', 0.2); owner.expr(0, 'flat', 1).expr(cAgree + 1.2, 'smile', 0);
     return {
       bg: SC.room() + SC.window(300, 230) + SC.window(880, 230) + SC.plant(1020) + SC.table(640, 380, 548),
       actors: { owner, mgr, chef, buyer, chef2 }, props: P, pins: {},
-      cam: [[0, 680, 450, 0.9], [cSat - 0.4, 680, 450, 0.9], [cSat + 0.8, 1300, 450, 0.88], [cNoAsk - 0.4, 1300, 450, 0.88], [cNoAsk + 0.3, 900, 450, 0.7]],
-      kpis: [{ text: 'ทุกงานมี A', t: cAgree, row: 0, size: V ? 76 : 86, out: cSat - 0.1 }, { text: 'เสาร์ถัดมา', t: cSat, row: 0 }, { text: 'ของครบ มีคนตรวจ', color: 'red', t: cFull, row: 1, size: V ? 62 : 72 }],
+      focus: [{ t: 0, ids: ['owner', 'buyer'], pad: 130 }, { t: cSat - 0.4, ids: ['chef2', 1480], pad: 240, tr: 1.3 }, { t: cNoAsk - 0.3, ids: ['owner', 'chef2'], pad: 200, minD: 1200, tr: 1.2 }],
+      kpis: [],
     };
   });
 
@@ -178,7 +180,7 @@
     P.fix = prop('ticket', { z: 4, hidden: true, fill: '#BFE5CC' }, hand('newb', 'R', 0, -20));
     P.stack = prop('paper', { w: 70, h: 86, label: ['งานใหม่'], fs: 17, z: 2 }, at(1130, 505)); P.stack2 = prop('paper', { w: 70, h: 86, label: ['งานใหม่'], fs: 17, z: 2 }, at(1140, 498));
     // the new hire takes an order wrong and quickly corrects it
-    newb.pose('R', 0, 'hold', 0.01).gaze(0, '#ord'); P.wrong.appear(cNew); P.ord.vanish(cNew, 0.15); newb.pose('R', cNew + 0.2, 'low', 0.2).gaze(cNew, '#wrong');
+    newb.pose('R', 0, 'hold', 0.01).gaze(0, '#ord'); P.wrong.appear(cNew); P.ord.vanish(cNew, 0.15); newb.expr(0, 'smile', 0).expr(cNew, 'worry', 1).expr(cNew + 1.3, 'smile', 0); vet.expr(0, 'flat', 1); owner.expr(0, 'smile', 0); newb.pose('R', cNew + 0.2, 'low', 0.2).gaze(cNew, '#wrong');
     P.wrong.vanish(cNew + 1.2, 0.15); P.fix.appear(cNew + 1.3); newb.pose('R', cNew + 1.2, 'hold', 0.3).pose('R', cNew + 2.2, 'down', 0.3);
     // the veteran puts his hands down and looks at the new pile without taking it
     vet.pose('LR', 0, 'front', 0.01).pose('LR', cVet, 'hip', 0.5).gaze(0, '#stack').gaze(cVet + 0.8, [800, 480, 'w']);
@@ -191,8 +193,8 @@
       bg: SC.room() + SC.window(560, 230) + SC.plant(780) + SC.table(1130, 230, 548) + SC.window(1400, 230),
       fg: SC.counter(420, 200, 560),
       actors: { newb, owner, vet }, props: P, pins: N,
-      cam: [[0, 700, 450, 0.9]],
-      kpis: [{ text: 'คนใหม่ ทำผิด', t: cNew, row: 0, size: V ? 66 : 76 }, { text: 'คนเก่ง ไม่รับเพิ่ม', color: 'red', t: cVet, row: 1, size: V ? 62 : 72 }],
+      focus: [{ t: 0, ids: ['newb', 'owner'], pad: 180 }, { t: cVet - 0.5, ids: ['owner', 'vet'], pad: 180 }, { t: cBoth - 0.3, ids: ['newb', 'owner', 'vet'], pad: 150 }],
+      kpis: [],
       end: { stamp: 'RACI', next: { big: 'Skill / Will<br>Matrix ▶', sub: 'ช่วยคนสองแบบเหมือนกันไหม?', icon: '<svg width="' + (V ? 210 : 190) + '" height="' + (V ? 210 : 190) + '" viewBox="0 0 200 200" style="flex:none"><rect x="6" y="6" width="188" height="188" rx="14" style="fill:#fff;stroke:#1D2430;stroke-width:7"/><path d="M100 10 V190 M10 100 H190" style="stroke:#1D2430;stroke-width:6"/><rect x="108" y="14" width="80" height="80" style="fill:#BFE5CC"/><rect x="14" y="14" width="80" height="80" style="fill:#FFE680"/><rect x="108" y="106" width="80" height="80" style="fill:#BFD6F2"/><rect x="14" y="106" width="80" height="80" style="fill:#F7C6BD"/></svg>' }, origin: 'Project Management', tNext: cNext, tName: cName },
     };
   });
