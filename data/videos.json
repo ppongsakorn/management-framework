@@ -205,8 +205,8 @@
   "pareto-80-20": {
     "lang": "th",
     "desktop": {
-      "title": "Pareto 80/20: แก้ทุกเรื่อง หรือเลือกแก้ให้ถูกเรื่อง?",
-      "durationSec": 191,
+      "title": "Pareto 80/20: แปดเรื่อง เริ่มแก้อะไรก่อน?",
+      "durationSec": 77,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -226,10 +226,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "1832f803d317"
+    "briefHash": "1832f803d317",
+    "note": "ร้านมีปัญหาแปดเรื่อง แต่สามเรื่องกินเวลาที่เสียไปถึง 80% ทีมใช้ข้อมูลเลือกจุดเริ่ม แล้วกลับไปหาสาเหตุและทดลองแก้ โดยไม่ละเลยความปลอดภัย"
   },
   "weighted-decision-matrix": {
     "lang": "th",
