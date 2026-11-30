@@ -35,14 +35,14 @@
     mgr.pose('R', 4.2, 'give', 0.3).pose('R', 4.7, 'down', 0.3); srv.pose('R', 5.0, 'give', 0.3).pose('R', 5.5, 'down', 0.3);
     owner.gaze(0, '#cash').gaze(3.2, '@mgr').gaze(4.4, '#cash').gaze(5.6, '@srv').gaze(cWhere - 0.3, '@chef');
     [chef, mgr, srv].forEach((a) => a.gaze(5.8, '@owner'));
-    owner.pose('LR', cWhere - 0.2, 'front', 0.4);
+    owner.pose('LR', cWhere - 0.2, 'front', 0.4).expr(0, 'flat', 0).expr(cWhere - 0.4, 'worry', 1); [chef, mgr, srv].forEach((a) => a.expr(0, 'flat', 0));
     const N = { q: show(pin('?', head('owner', -52), { size: 70, fg: RED }), cWhere, undefined) };
     return {
       bg: SC.room() + SC.window(300, 230) + SC.window(1300, 230) + SC.plant(1420),
       fg: flatbook(775, 548, 470) + SC.counter(825, 580, 548),
       actors: { owner, chef, mgr, srv }, props: P, pins: N,
-      cam: [[0, 850, 450, 0.95], [cWhere - 1, 850, 450, 0.95], [cWhere + 0.8, 890, 450, 1.0]],
-      kpis: [{ text: 'ปัญหา 8 เรื่อง', t: c8, row: 0 }, { text: 'เริ่มตรงไหน?', color: 'red', t: cWhere, row: 1 }],
+      focus: [{ t: 0, ids: ['srv'] }, { t: 2.0, ids: ['chef', 'mgr', 'srv'] }, { t: 5.4, ids: ['mgr', 'srv', 'owner'], pad: 200 }, { t: cWhere - 0.6, ids: ['srv', 'owner'], pad: 150 }],
+      kpis: [],
     };
   });
 
@@ -58,12 +58,13 @@
     P.dish = prop('plate', { z: 2 }, hand('srv', 'R', 0, 0)); P.dishx = prop('ticket', { x: true, scale: 0.75, z: 3 }, { p: 'dish', dx: 0, dy: -44 });
     P.c1 = prop('clock', { z: 4, update: KIT.clockUpdate, scale: 0.9 }, head('chefA', -120)); P.c2 = prop('clock', { z: 4, update: KIT.clockUpdate, scale: 0.9 }, head('cook', -130)); P.c3 = prop('clock', { z: 4, update: KIT.clockUpdate, scale: 0.9 }, head('srv', -100));
     P.emptytub = prop('tub', { z: 2 }, hand('chefA', 'R', 0, -4));
-    // eight strips on the board: unsorted rows -> sorted rows, widths proportional to the minutes
-    const order0 = [1, 7, 0, 6, 2, 5, 3, 4], x0 = 1230, rowY = (r) => 262 + r * 38;
-    for (let i = 0; i < 8; i++) {
-      const w = MIN[i] * 0.78, r0 = order0.indexOf(i);
-      P['st' + i] = prop('custom', { svg: '<rect x="' + -w / 2 + '" y="-14" width="' + w + '" height="28" rx="7" style="fill:' + TOKCOL[i] + ';stroke:' + INK + ';stroke-width:4"/>', z: 2 }, at(x0 + w / 2, rowY(r0)));
-      P['st' + i].go(cSort + 0.15 + i * 0.1, cSort + 0.7 + i * 0.1, at(x0 + w / 2, rowY(i)), 18);
+    // the board: three named problems and the other five as ONE group (no per-problem minutes were given for them)
+    const order0 = [1, 3, 0, 2], x0 = 1230, rowY = (r) => 266 + r * 74, lens = [380, 250, 170, 200], cols4 = [GRN, ORG, RED, '#A9B1BF'];
+    for (let i = 0; i < 4; i++) {
+      const w = lens[i] * 0.78, r0 = order0.indexOf(i), g = i === 3;
+      P['st' + i] = prop('custom', { svg: '<rect x="' + -w / 2 + '" y="-20" width="' + w + '" height="40" rx="9" style="fill:' + cols4[i] + ';stroke:' + INK + ';stroke-width:4' + (g ? ';stroke-dasharray:10 6' : '') + '"/>' + (g ? '<text x="' + (w / 2 + 12) + '" y="8" style="font-size:22px;font-weight:700;fill:' + INK + '">อีก 5 เรื่อง รวม 200</text>' : ''), z: 2 }, at(x0 + w / 2, rowY(r0)));
+      const rs = g ? 3 : [0, 1, 2][i === 0 ? 0 : i === 1 ? 1 : 2];
+      P['st' + i].go(cSort + 0.15 + i * 0.12, cSort + 0.75 + i * 0.12, at(x0 + w / 2, rowY(rs)), 18);
     }
     // manager visits the three waits and writes
     mgr.pose('L', 0, 'chest', 0.01); KIT.go(mgr, 0.0, 0.5, 215); mgr.pose('R', 0.5, 'write', 0.3).pose('R', 1.5, 'down', 0.2);
@@ -75,14 +76,14 @@
     // the owner sorts the strips with his hand at the board
     owner.gaze(0, [1400, 380, 'w']).pose('R', cSort - 0.2, 'point', 0.4).pose('R', cMore + 0.8, 'down', 0.4);
     // the loud one
-    cash.gaze(0, '@owner'); for (let k = 0; k < 7; k++) cash.pose('LR', cLoud + k * 0.28, k % 2 ? 'wave' : 'up', 0.14);
+    cash.gaze(0, '@owner').expr(cLoud, 'open', 1); for (let k = 0; k < 7; k++) cash.pose('LR', cLoud + k * 0.28, k % 2 ? 'wave' : 'up', 0.14);
     cash.pose('LR', cLoud2 + 1.2, 'down', 0.3);
     const N = { loud: show(pin('!!!', head('cash', -105), { size: 66, bg: YEL, fg: RED }), cLoud, cLoud2 + 1.6) };
     return {
       bg: SC.room() + SC.window(120, 250) + SC.shelf(230) + SC.stove(700, 300, 3) + SC.counter(1120, 200) + SC.plant(1560) + SD.R(1200, 190, 440, 400, '#fff', ST) + SD.R(1190, 590, 460, 12, WOOD, ';stroke:' + INK + ';stroke-width:4'),
       actors: { mgr, chefA, cook, srv, owner, cash }, props: P, pins: N,
-      cam: [[0, 620, 450, 0.85], [3.6, 620, 450, 0.85], [4.6, 1350, 450, 0.85]],
-      kpis: [{ text: '1 เดือน', t: cMonth, row: 0, out: cSort }, { text: '1,000 นาที', color: 'red', t: cK, row: 1, out: cSort }, { text: 'มาก → น้อย', t: cSort, row: 0 }],
+      focus: [{ t: 0, ids: ['mgr', 'chefA'], pad: 120 }, { t: 1.5, ids: ['mgr', 'cook'], pad: 120 }, { t: 3.3, ids: ['mgr', 'srv'], pad: 120 }, { t: 4.6, ids: ['owner', 'mgr', 1450], pad: 260 }, { t: cLoud - 0.3, ids: ['owner', 'cash', 1450], pad: 200 }],
+      kpis: [{ text: '1,000 นาที', color: 'red', t: cK, row: 0, core: true }],
     };
   });
 
@@ -96,11 +97,11 @@
     P.t1 = prop('ticket', { scale: 0.8, z: 1 }, at(560, 330)); P.t2 = prop('ticket', { scale: 0.8, z: 1 }, at(590, 335)); P.t3 = prop('ticket', { scale: 0.8, z: 1 }, at(620, 330));
     P.dish = prop('plate', { z: 2 }, hand('srv', 'R', 0, 0)); P.dx = prop('ticket', { x: true, scale: 0.75, z: 3 }, { p: 'dish', dx: 0, dy: -44 });
     P.k1 = prop('clock', { z: 4, update: KIT.clockUpdate, scale: 0.9 }, head('chef', -125)); P.k2 = prop('clock', { z: 4, update: KIT.clockUpdate, scale: 0.9 }, head('cook', -135)); P.k3 = prop('clock', { z: 4, update: KIT.clockUpdate, scale: 0.9 }, head('srv', -105));
-    const bx = [1050, 1135, 1220, 1305], hts = [380, 250, 170, 200].map((v) => v * 0.9), base = 585, cols = [GRN, ORG, RED, '#A9B1BF'], labs = ['380', '250', '170', '200'], ct = [c1, c2, c3, cTot + 1.3];
-    let svg = '<path d="M1005 ' + base + ' H1360" style="stroke:' + INK + ';stroke-width:6;stroke-linecap:round"/>';
+    const bx = [1150, 1235, 1320, 1405], hts = [380, 250, 170, 200].map((v) => v * 0.9), base = 585, cols = [GRN, ORG, RED, '#A9B1BF'], labs = ['380', '250', '170', '200'], ct = [c1, c2, c3, cTot + 1.3];
+    let svg = '<path d="M1105 ' + base + ' H1460" style="stroke:' + INK + ';stroke-width:6;stroke-linecap:round"/>';
     bx.forEach((x, i) => { svg += '<rect class="b' + i + '" x="' + (x - 30) + '" y="' + base + '" width="60" height="0" style="fill:' + cols[i] + ';stroke:' + INK + ';stroke-width:5"/><text class="v' + i + '" x="' + x + '" y="' + (base - hts[i] - 14) + '" style="font-size:38px;font-weight:700;fill:' + INK + ';text-anchor:middle;opacity:0">' + labs[i] + '</text>'; });
-    svg += '<text class="o3" x="1305" y="' + (base + 40) + '" style="font-size:24px;font-weight:700;fill:#5A6270;text-anchor:middle;opacity:0">อีก 5 เรื่อง</text>';
-    svg += '<g class="br" style="opacity:0"><path d="M1022 616 V630 H1253 V616" style="fill:none;stroke:' + RED + ';stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><text x="1138" y="676" style="font-size:44px;font-weight:700;fill:' + RED + ';text-anchor:middle">800 นาที</text></g>';
+    svg += '<text class="o3" x="1405" y="' + (base + 40) + '" style="font-size:24px;font-weight:700;fill:#5A6270;text-anchor:middle;opacity:0">อีก 5 เรื่อง</text>';
+    svg += '<g class="br" style="opacity:0"><path d="M1122 616 V630 H1353 V616" style="fill:none;stroke:' + RED + ';stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><text x="1238" y="676" style="font-size:44px;font-weight:700;fill:' + RED + ';text-anchor:middle">800 นาที</text></g>';
     P.bars = prop('custom', { svg, z: 1, update: (el, t) => {
       bx.forEach((x, i) => { const h = hts[i] * eo(seg(t, ct[i], ct[i] + 0.7)); const r = el.pi.querySelector('.b' + i); r.setAttribute('y', (base - h).toFixed(1)); r.setAttribute('height', h.toFixed(1)); el.pi.querySelector('.v' + i).style.opacity = seg(t, ct[i] + 0.45, ct[i] + 0.7).toFixed(2); });
       el.pi.querySelector('.o3').style.opacity = seg(t, ct[3] + 0.3, ct[3] + 0.7).toFixed(2); el.pi.querySelector('.br').style.opacity = seg(t, c800 - 0.1, c800 + 0.3).toFixed(2);
@@ -110,14 +111,14 @@
     chef.gaze(0.9, [300, 480, 'w']).gaze(1.6, '@mgr');
     cook.gaze(0, '#pan').pose('R', 0.0, 'front', 0.01).pose('L', 0, 'chest', 0.01); cook.gaze(c2, '@mgr');
     srv.pose('R', 0, 'hold', 0.01).gaze(0, '#dish').gaze(c3 - 0.5, '@mgr');
-    mgr.gaze(0, [1180, 380, 'w']).pose('R', c1 - 0.2, 'point', 0.4).pose('R', c1 + 0.9, 'down', 0.3).pose('R', c2 - 0.2, 'point', 0.4).pose('R', c2 + 0.9, 'down', 0.3).pose('R', c3 - 0.2, 'point', 0.4).pose('R', c3 + 0.9, 'down', 0.3);
+    mgr.gaze(0, [1280, 380, 'w']).pose('R', c1 - 0.2, 'point', 0.4).pose('R', c1 + 0.9, 'down', 0.3).pose('R', c2 - 0.2, 'point', 0.4).pose('R', c2 + 0.9, 'down', 0.3).pose('R', c3 - 0.2, 'point', 0.4).pose('R', c3 + 0.9, 'down', 0.3);
     mgr.pose('R', c800 - 0.3, 'point', 0.4).pose('R', c800 + 1.0, 'down', 0.3);
     P.k1.vanish(c1 + 1.6); P.k2.vanish(c2 + 1.6); P.k3.vanish(c3 + 1.6);
     return {
-      bg: SC.room() + SC.window(120, 260) + SC.shelf(250) + SC.stove(590, 300, 3) + SC.counter(830, 190) + SD.R(970, 190, 410, 400, '#fff', ST) + SD.R(960, 590, 430, 12, WOOD, ';stroke:' + INK + ';stroke-width:4'),
+      bg: SC.room() + SC.window(120, 260) + SC.shelf(250) + SC.stove(590, 300, 3) + SC.counter(830, 190) + SD.R(1070, 190, 410, 400, '#fff', ST) + SD.R(1060, 590, 430, 12, WOOD, ';stroke:' + INK + ';stroke-width:4'),
       actors: { chef, cook, srv, mgr }, props: P, pins: {},
-      cam: [[0, 800, 440, 0.7]],
-      kpis: [{ text: '3 เรื่อง', t: cTot + 0.9, row: 0 }, { text: '800 นาที', color: 'red', t: c800, row: 1 }],
+      focus: [{ t: 0, ids: ['chef', 'cook', 'srv'], pad: 300 }, { t: c1 - 0.5, ids: ['mgr', 1480], pad: 200 }, { t: c800 - 0.6, ids: ['mgr', 1480], pad: 200 }],
+      kpis: [{ text: '800 นาที', color: 'red', t: c800, row: 0, core: true }],
     };
   });
 
@@ -152,8 +153,8 @@
         '<g transform="translate(1260 360)"><rect x="-70" y="-26" width="140" height="42" rx="10" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:5"/><text y="6" style="font-size:28px;font-weight:700;fill:' + INK + ';text-anchor:middle">เตรียมของ</text></g><g transform="translate(1470 360)"><rect x="-50" y="-26" width="100" height="42" rx="10" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:5"/><text y="6" style="font-size:28px;font-weight:700;fill:' + INK + ';text-anchor:middle">เตา</text></g><g transform="translate(1680 360)"><rect x="-86" y="-26" width="172" height="42" rx="10" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:5"/><text y="6" style="font-size:28px;font-weight:700;fill:' + INK + ';text-anchor:middle">ตรวจออร์เดอร์</text></g>',
       fg: flatbook(300, 548, 560) + SC.counter(300, 590, 548),
       actors: { owner, chef, mgr, srv }, props: P, pins: N,
-      cam: [[0, 500, 450, 0.85], [c3of8 - 1.0, 500, 450, 0.85], [c3of8 + 0.5, 1250, 450, 0.82], [c80 - 0.5, 1600, 450, 0.82], [c80 + 0.6, 1850, 440, 0.84]],
-      kpis: [{ text: 'Pareto 80/20', t: cName, row: 0, size: V ? 76 : 84 }, { text: '3 ใน 8 เรื่อง', t: c3of8, row: 1 }, { text: '80% ของเวลา', color: 'red', t: c80, row: 2, size: V ? 62 : 70 }],
+      focus: [{ t: 0, ids: ['owner', 'chef', 300] }, { t: c3of8 - 1.0, ids: ['owner', 'chef', 'mgr', 'srv'], pad: 200 }, { t: c3of8 + 0.2, ids: ['srv', 'mgr', 'chef'], pad: 200, tr: 1.3 }, { t: c80 - 0.9, ids: [1700, 1985], pad: 160, tr: 1.2 }],
+      kpis: [{ text: 'Pareto 80/20', t: cName, row: 0, size: V ? 76 : 84, core: true }, { text: '80%', color: 'red', t: c80, row: 1, size: V ? 100 : 110, core: true }],
     };
   });
 
@@ -182,14 +183,14 @@
     owner.gaze(c8020 + 0.3, '#rule');
     // the unsafe item: spotted, unplugged, marked, ahead of any queue
     srv.gaze(0, [1100, 480, 'w']).gaze(cSafe - 0.6, '#cord'); KIT.go(srv, cSafe - 0.3, cSafe + 0.7, 1720);
-    srv.pose('R', cSafe + 0.8, 'give', 0.25); P.noUse.appear(cSafe + 1.2); srv.pose('R', cSafe + 1.6, 'down', 0.3);
+    srv.pose('R', cSafe + 0.8, 'give', 0.25); P.noUse.appear(cSafe + 1.2); srv.expr(cSafe - 0.6, 'open', 1); srv.pose('R', cSafe + 1.6, 'down', 0.3);
     helper.gaze(0, '@srv');
     const N = { warn: show(pin('!', at(1640, 380), { size: 62, bg: YEL, fg: RED }), cSafe - 0.7, cSafe + 1.2) };
     return {
       bg: SC.room() + SC.window(150, 260) + SC.shelf(300) + SC.stove(820, 300, 3) + SC.counter(1060, 150) + SC.rail(700, 400) + SC.counter(1640, 140),
       actors: { chef, mgr, owner, srv, helper }, props: P, pins: N,
-      cam: [[0, 700, 450, 0.88], [cTime + 1.5, 780, 450, 0.88], [c8020 - 0.3, 600, 450, 0.95], [cSafe - 1.0, 1250, 450, 0.88], [cSafe + 1.0, 1500, 450, 0.95]],
-      kpis: [{ text: 'ลองแก้ → วัดใหม่', t: cTry, row: 0, size: V ? 66 : 76 }, { text: '80/20 ≠ สูตรตายตัว', color: 'red', t: cRule, row: 1, size: V ? 56 : 66 }],
+      focus: [{ t: 0, ids: ['chef', 'mgr'], pad: 140 }, { t: cTime - 0.2, ids: ['owner', 'chef'], pad: 140 }, { t: c8020 - 0.4, ids: ['owner', 'chef'], pad: 200 }, { t: cSafe - 1.2, ids: ['srv', 'helper', 1100], pad: 200, tr: 1.3 }, { t: cSafe + 0.6, ids: ['srv', 'helper'], pad: 120 }],
+      kpis: [],
     };
   });
 
@@ -223,8 +224,8 @@
       bg: SC.room() + SC.window(150, 250) + SC.window(1000, 250) + SC.rail(1250, 480) + SC.stove(1500, 300, 3) + SC.pass(1705) + SC.window(2300, 250),
       fg: SC.counter(380, 330, 560),
       actors: { owner, cook, s1, s2, n1, n2 }, props: P, pins: N,
-      cam: [[0, 480, 450, 0.95], [cProve, 520, 450, 0.95], [cProve + 1.5, 1250, 440, 0.9], [cStove + 0.2, 1640, 450, 0.9], [cMore + 1.5, 1800, 450, 0.82]],
-      kpis: [{ text: 'เลือกก่อน', t: cPick, row: 0 }, { text: 'หน้าเตา', color: 'red', t: cStove, row: 1 }],
+      focus: [{ t: 0, ids: ['owner'], pad: 220 }, { t: cProve + 0.1, ids: ['#tk'], min: 760, tr: 0.6 }, { t: cStove - 0.4, ids: ['cook', 1705], pad: 220, tr: 0.8 }, { t: cMore - 0.3, ids: ['cook', 's1', 'n1', 'n2'], pad: 160, tr: 1.0 }],
+      kpis: [],
       end: { stamp: 'Pareto', next: { big: 'Theory of<br>Constraints ▶', sub: 'เพิ่มคนแล้วเร็วขึ้นไหม?', icon: '<svg width="' + (V ? 210 : 190) + '" height="' + (V ? 210 : 190) + '" viewBox="0 0 200 200" style="flex:none"><rect x="6" y="70" width="52" height="60" rx="10" style="fill:#fff;stroke:#1D2430;stroke-width:7"/><rect x="74" y="70" width="52" height="60" rx="10" style="fill:#F7C6BD;stroke:#E5402F;stroke-width:9"/><rect x="142" y="70" width="52" height="60" rx="10" style="fill:#fff;stroke:#1D2430;stroke-width:7"/><path d="M58 100 H74 M126 100 H142" style="stroke:#1D2430;stroke-width:7"/></svg>' }, origin: 'Economics &amp; Quality Management · Vilfredo Pareto, Joseph Juran', tNext: cNext, tName: cName },
     };
   });

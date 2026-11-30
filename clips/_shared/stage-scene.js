@@ -5,10 +5,11 @@
 (() => {
   const CF = window.CF, K = CF.K, { clamp01, seg, eo, eio } = K, SD = CF.stage;
   const at = (x, y, extra) => 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' + (extra || '');
+  // full-bleed stage for both sizes; the tape and the few key words sit on top (vertical: below the top safe zone)
   const LAYOUT = (W, H) => {
     const V = H > W;
-    return V ? { V, W, H, tx: 80, tapeY: 262, ty: 372, mid: 74, vp: { x: 40, y: 664, w: 1000, h: 826 } }
-             : { V, W, H, tx: 110, tapeY: 120, ty: 250, mid: 84, vp: { x: 760, y: 60, w: 1100, h: 960 } };
+    return V ? { V, W, H, tx: 70, tapeY: 262, ty: 345, mid: 72, vp: { x: 0, y: 0, w: W, h: H }, full: true }
+             : { V, W, H, tx: 90, tapeY: 56, ty: 150, mid: 78, vp: { x: 0, y: 0, w: W, h: H }, full: true };
   };
   SD.defScene = (id, def) => {
     CF.scenes[id] = {
@@ -17,11 +18,11 @@
         const d = def({ L, V, T, api, SD });
         this.L = L; this.d = d; this.id = id;
         host.insertAdjacentHTML('beforeend', CF.tape(L, id + '-tape'));
-        this.k = (d.kpis || []).map((k, i) => {
-          host.insertAdjacentHTML('beforeend', '<p class="t ' + (k.color || '') + ' ' + id + '-k' + i + '" style="font-size:' + (k.size || (V ? 80 : 88)) + 'px;' + (k.css || '') + '">' + (k.text || '') + '</p>');
+        this.k = (d.kpis || []).filter((k) => k.core).map((k, i) => {
+          host.insertAdjacentHTML('beforeend', '<p class="t ' + (k.color || '') + ' ' + id + '-k' + i + '" style="font-size:' + (k.size || (V ? 80 : 88)) + 'px;text-shadow:0 3px 0 rgba(243,238,228,.9),0 0 18px rgba(243,238,228,.9);' + (k.css || '') + '">' + (k.text || '') + '</p>');
           return host.querySelector('.' + id + '-k' + i);
         });
-        this.S = SD.finish(SD.build(host, L, { id, bg: d.bg, fg: d.fg, actors: d.actors, props: d.props, pins: d.pins, cam: d.cam, update: d.update, zk: d.zk, cyoff: d.cyoff }));
+        this.S = SD.finish(SD.build(host, L, { id, bg: d.bg, fg: d.fg, actors: d.actors, props: d.props, pins: d.pins, cam: d.cam, focus: d.focus, gf: d.gf, update: d.update, zk: d.zk, cyoff: d.cyoff }));
         if (d.end) {
           const e = d.end, P = V ? { pd: [80, 300], next: [520, 860], see: [80, 1130], name: [80, 1195], url: [80, 1360], org: [80, 1410], ai: [80, 1455] }
                                  : { pd: [110, 150], next: [1370, 360], see: [110, 560], name: [110, 650], url: [110, 830], org: [110, 890], ai: [110, 970] };
@@ -42,7 +43,7 @@
       render(t) {
         const L = this.L, d = this.d, V = L.V;
         SD.update(this.S, t);
-        (d.kpis || []).forEach((k, i) => {
+        (d.kpis || []).filter((k) => k.core).forEach((k, i) => {
           const el = this.k[i];
           if (k.fn) el.textContent = k.fn(t);
           if (k.color2) el.style.color = k.color2(t) || '';

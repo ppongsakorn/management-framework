@@ -29,7 +29,7 @@
   }
 
   // hand targets relative to the shoulder, in actor units (facing +x). y is down.
-  const POSE = { down: [8, 98], hold: [46, 44], chest: [42, 14], front: [72, 14], point: [98, -14], up: [38, -92], high: [26, -118], ear: [26, -64], write: [62, 56], give: [88, 26], low: [56, 84], wave: [44, -104], hip: [-6, 60] };
+  const POSE = { down: [10, 124], hold: [62, 66], chest: [48, 52], front: [104, 34], point: [126, -16], up: [48, -112], high: [34, -136], ear: [30, -92], write: [84, 66], give: [112, 38], low: [70, 108], wave: [52, -122], hip: [-8, 84] };   // hand targets from the shoulder, in rig units (facing +x)
   const pv = (x) => (typeof x === 'string' ? POSE[x] : x);
 
   // two-bone arm: shoulder (sx,sy), hand offset (px,py) -> [elbow x, elbow y, hand x, hand y]
@@ -44,30 +44,69 @@
     return [ex, ey, sx + px, sy + py];
   };
 
-  // ---------------------------------------------------------------- people
+  // ---------------------------------------------------------------- people (illustrated rig: faces, brows, hair, costume; two-bone arms that reach)
+  const L1 = 68, L2 = 62, SHO = [[-50, -240], [50, -240]], PF = 1;
+  const HAIR = {
+    short: (c) => '<path d="M-47 -322 Q-52 -376 0 -376 Q52 -376 47 -322 Q30 -348 0 -348 Q-30 -348 -47 -322 Z" fill="' + c + '"/>',
+    long: (c) => '<path d="M-49 -318 Q-56 -380 0 -380 Q56 -380 49 -318 L52 -268 Q40 -258 36 -282 Q34 -342 0 -346 Q-34 -342 -36 -282 Q-40 -258 -52 -268 Z" fill="' + c + '"/>',
+    bun: (c) => '<circle cx="0" cy="-388" r="22" fill="' + c + '"/><path d="M-47 -322 Q-52 -376 0 -376 Q52 -376 47 -322 Q30 -348 0 -348 Q-30 -348 -47 -322 Z" fill="' + c + '"/>',
+    none: () => '',
+  };
+  const MOUTH = { smile: 'M-13 -298 Q0 -284 13 -298', flat: 'M-10 -295 H10', worry: 'M-13 -291 Q0 -303 13 -291', open: 'M-11 -297 Q0 -276 11 -297 Z' };
   const KINDS = {
-    owner: { apron: RED, s: 0.9 }, chef: { coat: true, hat: 'toque', s: 0.9 }, manager: { apron: BLU, hat: 'cap', capc: BLU, s: 0.88 }, server: { apron: YEL, hat: 'cap', capc: YEL, s: 0.86 },
-    cashier: { apron: PUR, hat: 'cap', capc: PUR, s: 0.86 }, buyer: { apron: GRN, badge: true, s: 0.88 }, finance: { apron: ORG, glasses: true, s: 0.88 }, wash: { apron: TEAL, s: 0.86 },
-    tech: { coverall: ORG, hat: 'helmet', s: 0.88 }, newbie: { apron: '#7BC47F', s: 0.8 }, vet: { apron: '#8A5A2B', hat: 'band', s: 0.9 }, guest: { guest: true, s: 0.8 },
+    owner: { skin: '#EBC3A0', hair: 'short', hairColor: '#33261F', shirt: '#34415E', apron: RED, stache: true },
+    chef: { skin: '#F0C8A5', hair: 'none', shirt: '#FFF8EC', coat: true, hat: 'toque', hairColor: '#6B5A4A' },
+    manager: { skin: '#D9A87C', hair: 'short', hairColor: '#1F1B22', shirt: BLU, hat: 'cap', capc: '#1D4F8C' },
+    server: { skin: '#F3D2B5', hair: 'bun', hairColor: '#4A2E22', shirt: '#F0B820', apron: '#FFF4E3' },
+    cashier: { skin: '#B98A65', hair: 'long', hairColor: '#1E1A22', shirt: PUR },
+    buyer: { skin: '#F0C8A5', hair: 'short', hairColor: '#1E1A22', shirt: '#F4F1EA', apron: GRN, lanyard: true, glasses: true },
+    finance: { skin: '#E7BE9B', hair: 'short', hairColor: '#7C7F88', shirt: ORG, tie: '#4A2C7A', glasses: true },
+    wash: { skin: '#C79A72', hair: 'bun', hairColor: '#2A2A33', shirt: TEAL, apron: '#17696B' },
+    tech: { skin: '#D9A87C', hair: 'none', shirt: ORG, coverall: true, hat: 'helmet', stache: true, hairColor: '#2A2A33' },
+    newbie: { skin: '#F3D2B5', hair: 'short', hairColor: '#6A4A2E', shirt: '#7BC47F', s: 0.62 },
+    vet: { skin: '#C79A72', hair: 'short', hairColor: '#8A8D96', shirt: '#8A5A2B', hat: 'band', glasses: true, stache: true },
+    guest: { skin: '#C9CED8', hair: 'short', hairColor: '#7A8394', shirt: '#9AA2B2', guest: true },
+  };
+  const hatSVG = (k) => {
+    if (k.hat === 'toque') return '<g transform="translate(0 -392) scale(1.5)"><path d="M-30 38 V2 Q-48 -8 -38 -30 Q-24 -52 0 -40 Q24 -52 38 -30 Q48 -8 30 2 V38 Z" fill="#FFF8EC" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/></g>';
+    if (k.hat === 'cap') return '<path d="M-50 -332 Q0 -402 50 -332 Z" fill="' + k.capc + '"/><path d="M12 -336 H78 V-322 H12 Z" fill="' + k.capc + '"/>';
+    if (k.hat === 'helmet') return '<path d="M-54 -330 Q0 -414 54 -330 Z" fill="' + YEL + '" stroke="' + INK + '" stroke-width="5"/><rect x="-58" y="-334" width="116" height="12" rx="5" fill="' + YEL + '" stroke="' + INK + '" stroke-width="5"/>';
+    if (k.hat === 'band') return '<rect x="-47" y="-354" width="94" height="15" rx="4" fill="' + RED + '"/>';
+    return '';
   };
   const actorSVG = (id, k) => {
-    const body = k.guest ? GRY : INK, tor = k.coverall || (k.coat ? CREAM : body);
-    let s = '<g class="a-' + id + '"><g class="fl">';
-    s += '<path class="lg0" d="M0 0" style="fill:none;stroke:' + body + ';stroke-width:22;stroke-linecap:round"/><path class="lg1" d="M0 0" style="fill:none;stroke:' + body + ';stroke-width:22;stroke-linecap:round"/>';
-    s += '<path class="am0" d="M0 0" style="fill:none;stroke:' + (k.guest ? '#8C94A4' : '#4B5468') + ';stroke-width:25;stroke-linecap:round;stroke-linejoin:round"/><path class="ab0" d="M0 0" style="fill:none;stroke:' + (k.coat || k.coverall ? tor : body) + ';stroke-width:19;stroke-linecap:round;stroke-linejoin:round"/><path class="ah0" d="M0 0" style="fill:none;stroke:' + body + ';stroke-width:2"/><circle class="hd0" r="11" style="fill:' + body + '"/>';
-    s += '<path d="M-58 -62 Q-64 -160 -40 -178 H40 Q64 -160 58 -62 Z" style="fill:' + tor + ';stroke:' + (k.coat || k.coverall ? INK : 'none') + ';stroke-width:7;stroke-linejoin:round"/>';
-    if (k.apron) s += '<rect x="-34" y="-150" width="68" height="84" rx="8" style="fill:' + k.apron + '"/>';
-    if (k.coat) s += '<circle cy="-140" r="6" style="fill:' + INK + '"/><circle cy="-112" r="6" style="fill:' + INK + '"/>';
-    if (k.badge) s += '<rect x="-12" y="-170" width="24" height="34" rx="4" style="fill:#fff;stroke:' + INK + ';stroke-width:3"/>';
-    s += '<circle cy="-210" r="34" style="fill:' + (k.coat ? '#3A3340' : body) + '"/>';
-    if (k.hat === 'toque') s += '<g transform="translate(0 -266)"><path d="M-30 38 V2 Q-48 -8 -38 -30 Q-24 -52 0 -40 Q24 -52 38 -30 Q48 -8 30 2 V38 Z" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:7;stroke-linejoin:round"/></g>';
-    if (k.hat === 'cap') s += '<path d="M-34 -222 Q0 -262 34 -222 Z" style="fill:' + k.capc + '"/><path d="M12 -224 H56 V-216 H12 Z" style="fill:' + k.capc + '"/>';
-    if (k.hat === 'helmet') s += '<path d="M-38 -218 Q0 -272 38 -218 Z" style="fill:' + YEL + ';stroke:' + INK + ';stroke-width:5"/>';
-    if (k.hat === 'band') s += '<rect x="-34" y="-232" width="68" height="12" style="fill:' + RED + '"/>';
-    if (k.glasses) s += '<circle cx="12" cy="-214" r="13" style="fill:none;stroke:#fff;stroke-width:3.5"/>';
-    s += '<g class="eye"><circle r="8.5" style="fill:#fff"/><circle class="pu" r="4.2" style="fill:' + INK + '"/></g>';
-    s += '<path class="am1" d="M0 0" style="fill:none;stroke:' + (k.guest ? '#8C94A4' : '#4B5468') + ';stroke-width:25;stroke-linecap:round;stroke-linejoin:round"/><path class="ab1" d="M0 0" style="fill:none;stroke:' + (k.coat || k.coverall ? tor : body) + ';stroke-width:19;stroke-linecap:round;stroke-linejoin:round"/><circle class="hd1" r="11" style="fill:' + body + '"/>';
-    return s + '</g></g>';
+    const sk = k.skin, sh = k.shirt, pa = k.guest ? '#7A8394' : '#3A4258', sl = k.coat || k.coverall ? sh : sh;
+    const arm = (i) => '<g class="a' + i + '"><rect x="-14" y="-10" width="28" height="' + (L1 + 20) + '" rx="14" fill="' + sl + '"/><g class="f' + i + '" transform="translate(0 ' + L1 + ')"><rect x="-11" y="-8" width="22" height="' + (L2 + 12) + '" rx="11" fill="' + sk + '"/><circle cy="' + (L2 + 6) + '" r="15" fill="' + sk + '"/></g></g>';
+    let acc = '';
+    if (k.coat) acc += '<path d="M-58 -230 Q0 -180 58 -230 L58 -150 H-58 Z" fill="#fff" opacity=".35"/><circle cx="-14" cy="-210" r="6" fill="' + INK + '"/><circle cx="-14" cy="-178" r="6" fill="' + INK + '"/><circle cx="-14" cy="-146" r="6" fill="' + INK + '"/><path d="M0 -262 V-96" stroke="#D9CFC0" stroke-width="4"/>';
+    if (k.coverall) acc += '<path d="M0 -262 V-96" stroke="#8A5A1E" stroke-width="6"/><rect x="-44" y="-200" width="26" height="22" rx="4" fill="none" stroke="#8A5A1E" stroke-width="4"/>';
+    if (k.apron) acc += '<path d="M-46 -236 H46 L52 -96 Q0 -76 -52 -96 Z" fill="' + k.apron + '" opacity=".97"/><path d="M-26 -262 L-30 -236 M26 -262 L30 -236" stroke="' + k.apron + '" stroke-width="8"/>';
+    if (k.lanyard) acc += '<path d="M-20 -262 L0 -196 L20 -262" stroke="' + RED + '" stroke-width="7" fill="none"/><rect x="-14" y="-200" width="28" height="36" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="4"/><rect x="-8" y="-192" width="16" height="6" fill="' + INK + '"/>';
+    if (k.tie) acc += '<path d="M0 -262 L-11 -246 L0 -150 L11 -246 Z" fill="' + k.tie + '"/>';
+    const glasses = k.glasses ? '<circle cx="-17" cy="-318" r="19" fill="none" stroke="' + INK + '" stroke-width="4"/><circle cx="17" cy="-318" r="19" fill="none" stroke="' + INK + '" stroke-width="4"/><path d="M-1 -318 H1" stroke="' + INK + '" stroke-width="4"/>' : '';
+    const stache = k.stache ? '<path d="M-20 -299 Q-10 -310 0 -302 Q10 -310 20 -299 Q10 -293 0 -297 Q-10 -293 -20 -299 Z" fill="' + k.hairColor + '"/>' : '';
+    return '<g class="a-' + id + '"><g class="fl">' +
+      '<ellipse cx="0" cy="2" rx="86" ry="14" fill="rgba(0,0,0,.14)"/>' +
+      '<g class="l0"><rect x="-38" y="-114" width="32" height="112" rx="14" fill="' + pa + '"/><ellipse cx="-22" cy="-3" rx="27" ry="12" fill="#2A2F3A"/></g>' +
+      '<g class="l1"><rect x="6" y="-114" width="32" height="112" rx="14" fill="' + pa + '"/><ellipse cx="22" cy="-3" rx="27" ry="12" fill="#2A2F3A"/></g>' +
+      '<rect x="-58" y="-266" width="116" height="176" rx="46" fill="' + sh + '"/>' + acc +
+      '<g class="ar0" transform="translate(' + SHO[0][0] + ' ' + SHO[0][1] + ')">' + arm(0) + '</g><g class="ar1" transform="translate(' + SHO[1][0] + ' ' + SHO[1][1] + ')">' + arm(1) + '</g>' +
+      '<rect x="-15" y="-286" width="30" height="30" fill="' + sk + '"/>' +
+      '<g class="hd"><circle cy="-318" r="45" fill="' + sk + '"/>' + HAIR[k.hair || 'short'](k.hairColor || '#2A2A33') +
+      '<ellipse cx="-17" cy="-318" rx="11" ry="13" fill="#fff"/><ellipse cx="17" cy="-318" rx="11" ry="13" fill="#fff"/><circle class="p0" cx="-17" cy="-318" r="6" fill="' + INK + '"/><circle class="p1" cx="17" cy="-318" r="6" fill="' + INK + '"/>' +
+      '<path class="b0" d="M-30 -342 H-6" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path class="b1" d="M6 -342 H30" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+      glasses + stache + '<path class="m" d="' + MOUTH.smile + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round" fill="none"/>' + hatSVG(k) + '</g></g></g>';
+  };
+  // two-bone reach of arm i (container ar[i], forearm f[i]) to a point in local coordinates (facing right)
+  const reach = (e, i, tx, ty, bend) => {
+    const S = SHO[i], dx = tx - S[0], dy = ty - S[1]; let d = Math.hypot(dx, dy); const max = L1 + L2 - 1, min = Math.abs(L1 - L2) + 1; d = Math.min(max, Math.max(min, d));
+    const base = Math.atan2(dy, dx), A = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
+    const up = base + (bend === undefined ? 1 : bend) * A, E = [S[0] + L1 * Math.cos(up), S[1] + L1 * Math.sin(up)];
+    const hx = S[0] + d * Math.cos(base), hy = S[1] + d * Math.sin(base), fa = Math.atan2(hy - E[1], hx - E[0]);
+    const th1 = up - Math.PI / 2, th2 = fa - Math.PI / 2 - th1;
+    e.ar[i].setAttribute('transform', 'translate(' + S[0] + ' ' + S[1] + ') rotate(' + (th1 * 180 / Math.PI).toFixed(2) + ')');
+    e.f[i].setAttribute('transform', 'translate(0 ' + L1 + ') rotate(' + (th2 * 180 / Math.PI).toFixed(2) + ')');
+    return [hx, hy];
   };
 
   // ---------------------------------------------------------------- props
@@ -126,7 +165,7 @@
 
   // ---------------------------------------------------------------- the stage
   const build = (host, L, cfg) => {
-    const vp = L.vp, vw = vp.w - 16, vh = vp.h - 16, id = cfg.id;
+    const vp = L.vp, fr = L.full ? 0 : 16, vw = vp.w - fr, vh = vp.h - fr, id = cfg.id;
     const A = cfg.actors || {}, P = cfg.props || {}, N = cfg.pins || {};
     let svg = '<svg width="' + vw + '" height="' + vh + '" viewBox="0 0 ' + vw + ' ' + vh + '" style="display:block"><g class="cam">';
     svg += (cfg.bg || SC.room()) + '<g class="lyr-a">';
@@ -140,10 +179,10 @@
       svg += '<g class="n-' + k + '" style="opacity:0"><path d="M-14 0 L0 22 L14 0 Z" style="fill:' + INK + '"/><rect x="' + -w / 2 + '" y="' + -h + '" width="' + w + '" height="' + h + '" rx="16" style="fill:' + (n.bg || '#fff') + ';stroke:' + INK + ';stroke-width:6"/>' + T(0, -h / 2 + (n.size || 34) * 0.36, n.size || 34, n.text, n.fg || INK) + '</g>';
     });
     svg += '</g></g></svg>';
-    host.insertAdjacentHTML('beforeend', '<div class="lyr ' + id + '-vp" style="inset:auto;left:' + vp.x + 'px;top:' + vp.y + 'px;width:' + vp.w + 'px;height:' + vp.h + 'px;border:8px solid ' + INK + ';border-radius:28px;overflow:hidden;box-shadow:12px 14px 0 rgba(0,0,0,.18);background:#DDD2BC">' + svg + '</div>');
+    host.insertAdjacentHTML('beforeend', '<div class="lyr ' + id + '-vp" style="inset:auto;left:' + vp.x + 'px;top:' + vp.y + 'px;width:' + vp.w + 'px;height:' + vp.h + 'px;' + (L.full ? '' : 'border:8px solid ' + INK + ';border-radius:28px;box-shadow:12px 14px 0 rgba(0,0,0,.18);') + 'overflow:hidden;background:#DDD2BC">' + svg + '</div>');
     const root = host.querySelector('.' + id + '-vp'), q = (c) => root.querySelector(c);
     const S = { id, root, vw, vh, cfg, cam: q('.cam'), el: {}, pel: {}, nel: {}, hand: {}, headW: {}, propW: {} };
-    Object.keys(A).forEach((k) => { const g = q('.a-' + k); S.el[k] = { g, fl: g.querySelector('.fl'), lg: [g.querySelector('.lg0'), g.querySelector('.lg1')], am: [g.querySelector('.am0'), g.querySelector('.am1')], ab: [g.querySelector('.ab0'), g.querySelector('.ab1')], hd: [g.querySelector('.hd0'), g.querySelector('.hd1')], eye: g.querySelector('.eye'), pu: g.querySelector('.pu') }; });
+    Object.keys(A).forEach((k) => { const g = q('.a-' + k); S.el[k] = { g, fl: g.querySelector('.fl'), l: [g.querySelector('.l0'), g.querySelector('.l1')], ar: [g.querySelector('.ar0'), g.querySelector('.ar1')], f: [g.querySelector('.f0'), g.querySelector('.f1')], hd: g.querySelector('.hd'), p: [g.querySelector('.p0'), g.querySelector('.p1')], m: g.querySelector('.m'), b: [g.querySelector('.b0'), g.querySelector('.b1')], mouth: 'smile' }; });
     Object.keys(P).forEach((k) => { S.pel[k] = { g: q('.p-' + k), pi: q('.p-' + k + ' .pi') }; });
     Object.keys(N).forEach((k) => { S.nel[k] = q('.n-' + k); });
     return S;
@@ -164,32 +203,36 @@
 
   const update = (S, t, camKeys) => {
     const cfg = S.cfg, A = cfg.actors || {}, P = cfg.props || {}, N = cfg.pins || {};
-    // camera
-    const c0 = camAt(t, camKeys || cfg.cam), ZK = cfg.zk || 1.15, c = [c0[0], c0[1] - (cfg.cyoff === undefined ? 40 : cfg.cyoff), c0[2] * ZK], sz = (S.vw * c[2]) / 880;
-    S.cam.setAttribute('transform', 'translate(' + f1(S.vw / 2) + ' ' + f1(S.vh / 2) + ') scale(' + sz.toFixed(4) + ') translate(' + f1(-c[0]) + ' ' + f1(-c[1]) + ')');
+    // camera: scale from the visible world width; the floor sits at a fixed fraction of the frame height
+    const V = S.vh > S.vw, cm = cameraAt(S, t, camKeys), sc0 = S.vw / cm.vis, visH = S.vh / sc0, gf = cfg.gf || (V ? 0.7 : 0.8), cy = FLOOR - (gf - 0.5) * visH + (cm.dy || 0);
+    S.cam.setAttribute('transform', 'translate(' + f1(S.vw / 2) + ' ' + f1(S.vh / 2) + ') scale(' + sc0.toFixed(4) + ') translate(' + f1(-cm.cx) + ' ' + f1(-cy) + ')');
     // actors
     Object.keys(A).forEach((k) => {
-      const a = A[k], e = S.el[k], s = a.kind.s || 0.88, x = a.x.at(t), fc = a.face.at(t);
-      const sp = Math.abs(a.x.at(t + 0.06) - a.x.at(t - 0.06)) / 0.12, m = clamp01(sp / 90), ph = x / 52;
-      const bob = Math.abs(Math.sin(ph * Math.PI)) * 7 * m + Math.sin(t * 2.3 + (a.ph || 0)) * 1.6 * (1 - m);
+      const a = A[k], e = S.el[k], s = (a.kind.s || 0.68), x = a.x.at(t), fc = a.face.at(t);
+      const sp = Math.abs(a.x.at(t + 0.06) - a.x.at(t - 0.06)) / 0.12, m = clamp01(sp / 90), ph = (x / 60) * Math.PI;
+      const bob = Math.abs(Math.sin(ph)) * 7 * m + Math.sin(t * 2.3 + (a.ph || 0)) * 1.6 * (1 - m);
       const y = FLOOR - bob - (a.y ? a.y.at(t) : 0);
       e.g.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(y) + ')');
-      e.fl.setAttribute('transform', 'scale(' + f1(fc * s) + ' ' + f1(s) + ')');
       e.fl.setAttribute('transform', 'scale(' + (fc * s).toFixed(3) + ' ' + s.toFixed(3) + ')');
-      const sw = Math.sin(ph * Math.PI) * 26 * m;
-      [0, 1].forEach((i) => { const sg = i ? -1 : 1, hx = (i ? -14 : 14), fx = hx + sg * sw, fy = -Math.max(0, Math.cos(ph * Math.PI + i * Math.PI)) * 12 * m; e.lg[i].setAttribute('d', 'M' + hx + ' -72 L' + f1(fx) + ' ' + f1(fy)); });
-      // arms: i=0 back arm (left shoulder), i=1 front arm
-      const hands = { L: pv(a.L.at(t)), R: pv(a.R.at(t)) }; const sh = [[-40, -160], [40, -160]];
+      const swing = Math.sin(ph) * 24 * m;
+      e.l[0].setAttribute('transform', 'rotate(' + swing.toFixed(1) + ' -22 -112)'); e.l[1].setAttribute('transform', 'rotate(' + (-swing).toFixed(1) + ' 22 -112)');
+      // arms: i=0 the back arm, i=1 the front arm; poses (written for the old flat rig) are scaled by PF
+      const hands = { L: pv(a.L.at(t)), R: pv(a.R.at(t)) }; S.hand[k] = S.hand[k] || {};
       ['L', 'R'].forEach((h, i) => {
-        const p0 = hands[h], sway = (1 - m) * 2.6, p = [p0[0] + Math.sin(t * 1.7 + (a.ph || 0) + i) * sway, p0[1] + Math.cos(t * 1.3 + (a.ph || 0) * 2 + i) * sway], g = arm(sh[i][0], sh[i][1], p[0], p[1]), d = 'M' + sh[i][0] + ' ' + sh[i][1] + ' L' + f1(g[0]) + ' ' + f1(g[1]) + ' L' + f1(g[2]) + ' ' + f1(g[3]);
-        e.am[i].setAttribute('d', d); e.ab[i].setAttribute('d', d); e.hd[i].setAttribute('cx', f1(g[2])); e.hd[i].setAttribute('cy', f1(g[3]));
-        S.hand[k] = S.hand[k] || {}; S.hand[k][h] = [x + fc * s * g[2], y + s * g[3], fc];
+        const p0 = hands[h], sway = (1 - m) * 3.4, tx = SHO[i][0] + p0[0] * PF + Math.sin(t * 1.7 + (a.ph || 0) + i) * sway, ty = SHO[i][1] + p0[1] * PF + Math.cos(t * 1.3 + (a.ph || 0) * 2 + i) * sway;
+        const hp = reach(e, i, tx, ty, 1);
+        S.hand[k][h] = [x + fc * s * hp[0], y + s * hp[1], fc];
       });
-      S.headW[k] = [x, y - 210 * s];
+      S.headW[k] = [x, y - 318 * s];
+      // face: mouth and brows follow the last expression set for this actor
+      let ex = a.moods[0]; for (const mo of a.moods) if (mo.t <= t) ex = mo; else break;
+      if (ex.mouth !== e.mouth) { e.mouth = ex.mouth; e.m.setAttribute('d', MOUTH[ex.mouth]); e.m.setAttribute('fill', ex.mouth === 'open' ? '#7A2E2E' : 'none'); }
+      const br = ex.brow || 0; e.b[0].setAttribute('d', 'M-30 ' + (-342 + br * 3) + ' H-6'); e.b[1].setAttribute('d', 'M6 ' + (-342 + br * 3) + ' H30');
+      e.b[0].setAttribute('transform', 'rotate(' + (br * -9) + ' -18 -342)'); e.b[1].setAttribute('transform', 'rotate(' + (br * 9) + ' 18 -342)');
       // gaze
-      const lk = a.look.cur ? a.look.cur(t) : [1, 0]; let lx = lk[0], ly = lk[1];
-      if (lk.length > 2) { /* world target */ const tg = lk[2] === 'w' ? [lk[0], lk[1]] : null; if (tg) { const dx = tg[0] - S.headW[k][0], dy = tg[1] - S.headW[k][1], d = Math.hypot(dx, dy) || 1; lx = (dx / d) * fc; ly = dy / d; } }
-      e.eye.setAttribute('transform', 'translate(' + f1(14 + lx * 7) + ' ' + f1(-213 + ly * 8) + ')'); e.pu.setAttribute('cx', f1(lx * 3.4)); e.pu.setAttribute('cy', f1(ly * 3.4));
+      const lk = a.look.cur ? a.look.cur(t) : [1, 0], lx = lk[0], ly = lk[1];
+      e.hd.setAttribute('transform', 'rotate(' + ((ex.tilt || 0) + lx * 2).toFixed(1) + ' 0 -280)');
+      e.p.forEach((pu) => pu.setAttribute('transform', 'translate(' + (lx * 5).toFixed(2) + ' ' + (ly * 5).toFixed(2) + ')'));
     });
     // props
     Object.keys(P).forEach((k) => {
@@ -209,6 +252,24 @@
     });
     if (cfg.update) cfg.update(S, t);
   };
+  // framing: either fixed keyframes (cfg.cam: [t, cx, cy, z]) or a focus list (cfg.focus: [{t, ids:[actor ids or world x], pad, min, max, dy}])
+  const focusTarget = (S, f, t) => {
+    const A = S.cfg.actors || {}, V = S.vh > S.vw; let lo = 1e9, hi = -1e9;
+    (f.ids || []).forEach((id) => { const x = typeof id === 'number' ? id : (typeof id === 'string' && id[0] === '#') ? (S.propW[id.slice(1)] ? S.propW[id.slice(1)][0] : null) : A[id] ? A[id].x.at(t) : null; if (x === null) return; lo = Math.min(lo, x); hi = Math.max(hi, x); });
+    if (lo > hi) { lo = hi = 0; }
+    const mn = f.min || (V ? 440 : 1000), mx = f.max || (V ? 1300 : 1900), vis = Math.min(mx, Math.max(mn, hi - lo + (f.pad === undefined ? (V ? 200 : 420) : f.pad)));
+    return { cx: (lo + hi) / 2 + (f.dx || 0), vis, dy: f.dy || 0 };
+  };
+  const cameraAt = (S, t, camKeys) => {
+    const cfg = S.cfg;
+    if (cfg.focus && !camKeys) {
+      const F = cfg.focus; let i = 0; for (let j = 0; j < F.length; j++) if (F[j].t <= t) i = j;
+      const cur = focusTarget(S, F[i], t);
+      if (i > 0) { const tr = F[i].tr || 0.9, p = eio(seg(t, F[i].t, F[i].t + tr)); if (p < 1) { const pr = focusTarget(S, F[i - 1], t); return { cx: lerp(pr.cx, cur.cx, p), vis: Math.exp(lerp(Math.log(pr.vis), Math.log(cur.vis), p)), dy: lerp(pr.dy, cur.dy, p) }; } }
+      return cur;
+    }
+    const c0 = camAt(t, camKeys || cfg.cam), ZK = cfg.zk || 1.15; return { cx: c0[0], vis: 880 / (c0[2] * ZK), dy: 0 };
+  };
   const camAt = (t, ks) => {
     if (t <= ks[0][0]) return ks[0].slice(1);
     for (let i = 0; i < ks.length - 1; i++) if (t < ks[i + 1][0]) { const p = eio(seg(t, ks[i][0], ks[i + 1][0])), a = ks[i], b = ks[i + 1]; return [lerp(a[1], b[1], p), lerp(a[2], b[2], p), lerp(a[3], b[3], p)]; }
@@ -219,7 +280,7 @@
   // actor(kind, x): chainable. walk(t0,t1,x) pose(hand,t,name,dur) both(t,name,dur) face(t,dir,dur) lookAt(t, spec) y(t0,t1,v)
   const actor = (kindName, x0, o) => {
     o = o || {};
-    const a = { kind: Object.assign({}, KINDS[kindName], o.kind || {}), x: new Ch(x0), face: new Ch(o.face === undefined ? 1 : o.face), L: new Ch(POSE.down), R: new Ch(POSE.down), y: new Ch(0), ph: o.ph || 0 };
+    const a = { kind: Object.assign({}, KINDS[kindName], o.kind || {}), moods: [{ t: -1e9, mouth: 'smile', brow: 0, tilt: 0 }], x: new Ch(x0), face: new Ch(o.face === undefined ? 1 : o.face), L: new Ch(POSE.down), R: new Ch(POSE.down), y: new Ch(0), ph: o.ph || 0 };
     a.looks = [{ t: -1e9, v: [1, 0] }];
     a.look = { cur: (t) => { let v = a.looks[0].v; for (const l of a.looks) if (l.t <= t) v = l.v; else break; return typeof v === 'function' ? v(t, a) : v; } };
     a.walk = (t0, t1, x) => { a.x.to(t0, t1, x); return a; };
@@ -227,6 +288,8 @@
     a.both = (t, name, d) => a.pose('LR', t, name, d);
     a.turn = (t, dir, d) => { a.face.to(t, t + (d === undefined ? 0.3 : d), dir); return a; };
     a.lift = (t0, t1, v) => { a.y.to(t0, t1, v); return a; };
+    // facial expression from time t on: mouth 'smile' | 'flat' | 'worry' | 'open', brow -2..2 (raised +), head tilt in degrees
+    a.expr = (t, mouth, brow, tilt) => { a.moods.push({ t, mouth: mouth || 'smile', brow: brow || 0, tilt: tilt || 0 }); return a; };
     // gaze at a world point [x,y], an actor ('@id'), a prop ('#id') or a fixed local vector
     a.gaze = (t, target) => { a.looks.push({ t, v: target }); return a; };
     return a;
