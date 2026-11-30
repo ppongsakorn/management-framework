@@ -61,7 +61,7 @@
     "lang": "th",
     "desktop": {
       "title": "SWOT: ร้านแรกขายดี เปิดร้านที่สองแล้วจะรวยขึ้นจริงเหรอ?",
-      "durationSec": 226,
+      "durationSec": 77,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -71,7 +71,7 @@
     },
     "mobile": {
       "title": "SWOT: ร้านแรกขายดี เปิดร้านที่สองแล้วจะรวยขึ้นจริงเหรอ?",
-      "durationSec": 226,
+      "durationSec": 77,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -81,7 +81,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "ai": true
     },
     "briefHash": "b42138721ff6"
@@ -496,7 +496,7 @@
     "lang": "th",
     "desktop": {
       "title": "Theory of Constraints: จ้างคนเพิ่ม ทำไมอาหารออกเท่าเดิม?",
-      "durationSec": 129,
+      "durationSec": 76,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -506,7 +506,7 @@
     },
     "mobile": {
       "title": "Theory of Constraints: จ้างคนเพิ่ม ทำไมอาหารออกเท่าเดิม?",
-      "durationSec": 129,
+      "durationSec": 76,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -516,7 +516,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "ai": true
     },
     "briefHash": "4dbc2d29e51e"
@@ -641,7 +641,7 @@
     "lang": "th",
     "desktop": {
       "title": "Feedback Loop: เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?",
-      "durationSec": 167,
+      "durationSec": 77,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -651,7 +651,7 @@
     },
     "mobile": {
       "title": "Feedback Loop: เขาบอกว่าอร่อย แล้วศุกร์หน้าจะสั่งไหม?",
-      "durationSec": 167,
+      "durationSec": 77,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -661,7 +661,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "ai": true
     },
     "briefHash": "419a126e1af8"
