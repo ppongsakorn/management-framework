@@ -1,0 +1,6 @@
+# Remake 90 s, batch B (EP9 Skill/Will, EP10 Situational Leadership, EP11 Kanban, EP12 OKR) — CodeClip.4
+
+Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Sets in `clips/r90/epNN-*/case`. Output for review: `Shared/Remake-90s/output/EPxx/`. Nothing here is registered on the site; no merge or deploy.
+
+## Log
+- 2026-11-30 voice: ElevenLabs Mind (eleven_v4), 1 take per scene, `tts.py --ts` + `align.py` (character timings), mlx-whisper text check (no tag read aloud). Voice totals: EP9 77.2 s, EP10 74.6, EP11 73.4, EP12 70.7. No cuts needed. Flag sent to ContentWriter: EP11 scene 4 "ถ้าคิวกองที่รอตรวจ" looks like a dropped word (recorded as written).
