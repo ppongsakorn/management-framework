@@ -9,7 +9,7 @@
     const ps = cfg.props(V), as = typeof cfg.actors === 'function' ? cfg.actors(V) : cfg.actors;
     let people = ''; for (const k of Object.keys(as)) people += R.personSVG('a_' + k, as[k].style);
     const pr = ps.map((p, i) => '<g class="pp' + i + '">' + p.svg + '</g>').join('');
-    const hd = cfg.head, fs = V ? (hd.fsm || 94) : (hd.fsd || 104);
+    const hd = typeof cfg.head === 'function' ? cfg.head(V) : cfg.head, fs = V ? (hd.fsm || 94) : (hd.fsd || 104);
     stage.innerHTML = '<svg class="w" width="' + W + '" height="' + H + '" style="position:absolute;left:0;top:0">' + bgs[cfg.bg || 'shop'] + people + pr + '</svg>' +
       '<p class="pill" style="font-size:' + (V ? 34 : 34) + 'px;left:50%;top:' + (V ? 70 : 24) + 'px;transform:translateX(-50%)">' + hd.tag + '</p>' +
       '<p class="sticker" style="font-size:' + fs + 'px;line-height:1.12;white-space:normal;text-align:center;width:' + (V ? 920 : 1560) + 'px;left:50%;top:' + (V ? 140 : 76) + 'px;transform:translateX(-50%) rotate(-2deg)">' + hd.l1 + '<br>' + hd.l2 + '</p>';
