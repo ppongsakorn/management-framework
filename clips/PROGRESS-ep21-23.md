@@ -22,3 +22,9 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Sources: EP5 feature/remake-ep5-cc2 0a46d7c (CodeClip.2), EP13 feature/swot-motion-remake-cc1 5d0b41b, EP27 feature/prod-ep27-v2-cc3 20bb002 (CodeClip.3). Slugs: theory-of-constraints 76.1 s, swot 76.6 s, feedback-loop 77.0 s (registered as whole seconds 76, 77, 77). Titles unchanged. ElevenLabs voice only; the ThaiVoice set stays out.
 - Verified on prd: served .webm/.webp byte-identical to the committed files (sha256), page plays the new file at the real length on desktop (1280) and iPhone 13, /clips and /mobile/clips list 27 clips, changelog entry visible. Nobody has listened to the audio.
 - Posters: EP5 frame at 14 s (80 / 60 numbers on the kitchen), EP13 and EP27 covers from their review folders.
+
+## 2026-11-30 — Published to production: episodes 4, 6, 7, 8, 18
+- Owner approved ("deploy ขึ้น prd ได้เลย") only these five: pareto-80-20, eisenhower-matrix, delegation-levels, raci, gap-analysis (both sizes, WebM + WebP). EP4/6/7/8 = batch A v2 (SHA256 matched batch-A-v2-reviewed-files.md), EP18 = review round 1.
+- PR #119 → dev (dcaf463), checked on /dev/; PR #120 release/publish-ep4-6-7-8-18 → main (a3005e1), diff vs main = 23 files, registry change limited to the five slugs.
+- Checked on prd after deploy: 20 files byte-identical to committed; both sizes play, real durations 77.307 / 81.507 / 83.007 / 83.907 / 78.808 s; desktop 1280 and iPhone 13, no horizontal overflow, no bad responses; /clips lists 27 clips; changelog entry visible on /updates.
+- NOT published (still in review/paused by owner): the other 16 episodes. Nothing else started after this.
