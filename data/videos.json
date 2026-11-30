@@ -118,8 +118,8 @@
   "gap-analysis": {
     "lang": "th",
     "desktop": {
-      "title": "Gap Analysis: ลูกค้ามารับเกือบครบ แล้วโต๊ะหกรออะไร?",
-      "durationSec": 136,
+      "title": "Gap Analysis: มารับเกือบครบ แล้วโต๊ะหกรออะไร?",
+      "durationSec": 79,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -139,10 +139,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "ai": true
     },
-    "briefHash": "5927244a730c"
+    "briefHash": "5927244a730c",
+    "note": "ยอดมารับกับเวลารอเป็นคนละเรื่อง ร้านใช้จุดเริ่มและจุดจบเดียวกันวัดปัจจุบันกับเป้าหมาย ก่อนเลือกช่องว่างที่จะทดลองแก้"
   },
   "value-stream-mapping": {
     "lang": "th",
