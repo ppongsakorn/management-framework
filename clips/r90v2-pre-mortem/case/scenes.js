@@ -333,7 +333,7 @@
       put(this.day, 1130, FLOOR - 560, 1, 1, t, C.ask - 0.2);
       put(this.tbl, 1560, FLOOR - 150, 1, 0, t, C.plates - 0.6); op(this.tbl, seg(t, C.plates - 0.6, C.plates - 0.3));
       const g1 = this.g1, gu = sg(t, C.plates - 0.8, C.plates + 0.2), gx = lerp(2000, 1700, gu); g1.place(gx, FLOOR, { flip: -1, bob: gu > 0 && gu < 1 ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 9) }); if (gu > 0 && gu < 1) g1.walk(t * 11, 26); else g1.walk(0, 0);
-      const eat = Math.max(0, Math.sin(t * 2.6)); P(g1, 1, lerp(gx - 80, 1560, 0.85 * eat), FLOOR - lerp(320, 220, eat), 1); P(g1, 0, gx, FLOOR - 320, 1); g1.look(-0.7, 0.5); g1.face('smile', 0, 0);
+      const eat = Math.max(0, Math.sin(t * 2.6)); if (gu < 1) { const sw = Math.sin(t * 11) * 0.5; if (gu > 0) { P(g1, 1, gx + 40 + sw * 40, FLOOR - 290, 1); P(g1, 0, gx - 40 - sw * 40, FLOOR - 290, 1); } else rest(g1, 0); } else { P(g1, 1, lerp(gx - 80, 1560, 0.85 * eat), FLOOR - lerp(320, 220, eat), 1); P(g1, 0, gx, FLOOR - 320, 1); } g1.look(-0.7, 0.5); g1.face('smile', 0, 0);
       put(this.pg, 1560, FLOOR - 196, 0.95, 0, t, C.plates); put(this.ck, 1760, FLOOR - 480, 1.3, 0, t, C.eat - 0.2); put(this.qq, 1500, FLOOR - 470, 1, 0, t, C.eat); op(this.qq, +this.qq.style.opacity * (1 - seg(t, C.nm - 0.9, C.nm - 0.5)));
       // end card
       op(this.endc, ec); const Pp = V ? { h: [80, 700], name: [80, 850], url: [80, 1030], org: [80, 1078], ai: [80, 1122] } : { h: [110, 330], name: [110, 500], url: [110, 680], org: [110, 740], ai: [110, 800] };
