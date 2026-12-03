@@ -28,3 +28,9 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 ## 2026-12-03 EP15 review-character-v1
 - New case `r90v4-ansoff-matrix` (same rig27/shop27/cast-central/lib27; lib27 got coin/ghost/bag/pan/office/house props and a `skipLamp` option for `street`). Final 79.10 s both sizes, ffmpeg decode OK, lint clean (except intended end-card overlay).
 - Output: `Shared/Remake-90s/output/EP15/review-character-v1/` (MP4 ×2, covers, voice-only, 0.25 s sheets, README-review.md). Not listened to, not watched continuously. EP16 next.
+
+## EP16 Weighted Decision Matrix — review-character-v1 (2026-12-03)
+- เรนเดอร์/แพ็กแล้ว: 82.40 วินาที ทั้ง 16:9 และ 9:16, decode จนจบผ่าน, lint ผ่านก่อนการ์ดปิดท้าย; แผ่น 0.25 วินาทีสร้างจาก MP4 สุดท้าย
+- ใช้ owner/lead/chef เท่านั้น; ตัวเลขและเสียงเดิม
+- จุดค้าง: 9:16 ฉาก 4–5 ขอบ/กล้องตัดบางช่วง, ขยับเพียง ≈44% (16:9), นิ่งนานสุด ≈5.1 วินาที; ไม่ได้ฟังเสียง/ดูต่อเนื่อง
+- ที่ค้างจาก EP17: 9:16 diner_a ถูกตัดท้าย, 16:9 ฉาก 4 มือ/การ์ดเล็ก

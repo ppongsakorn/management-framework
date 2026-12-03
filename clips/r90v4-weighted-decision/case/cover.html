@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cover</title>
+<link rel="icon" href="data:,">
+<!-- Weighted Decision Matrix ตอนที่ 16 ร้านอาหาร (ฉบับ 90 วินาที): 90-second remake on clips/_shared/kit.js + _r90/r90kit.js; scenes in scenes.js. -->
+<style>
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; src: url(fonts/ibm-plex-sans-thai-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; src: url(fonts/ibm-plex-sans-thai-thai-500-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url(fonts/ibm-plex-sans-thai-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url(fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+
+  :root { --ground:#F3EEE4; --paper:#FFFFFF; --ink:#1D2430; --ink2:#5A6270; --line:#D9D2C4; --main:#E5402F; --accent:#FFC21A; --card:#FFF4E3;
+          --p:#245FA6; --d:#2B7A4B; --c:#C7791A; --a:#6B3FA0; --font: "IBM Plex Sans Thai", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a0e; }
+  body { font-family: var(--font); color: var(--ink); overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--font); }
+  #stage p { margin: 0; }
+  .scene, .lyr { position: absolute; inset: 0; }
+  .art { position: absolute; left: 0; top: 0; overflow: visible; }
+  .t { position: absolute; left: 0; top: 0; font-weight: 700; white-space: nowrap; line-height: 1.15; transform-origin: 0 50%; color: var(--ink); }
+  .t.red { color: var(--main); }
+  .t.mute { color: var(--ink2); font-weight: 600; }
+  .tape { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; padding: 6px 60px 10px; box-shadow: 0 8px 0 rgba(0,0,0,.18); white-space: nowrap; transform-origin: 0 50%; }
+  .sticker { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; padding: 6px 30px 14px; border: 6px solid var(--ink); border-radius: 18px; box-shadow: 8px 10px 0 var(--ink); white-space: nowrap; transform-origin: 50% 50%; }
+  .stamp { position: absolute; left: 0; top: 0; color: var(--main); border: 12px solid var(--main); border-radius: 24px; padding: 0 34px 14px; font-weight: 700; line-height: 1.1; white-space: nowrap; transform-origin: 50% 50%; background: rgba(255,255,255,.7); }
+  .stamp.green { color: var(--d); border-color: var(--d); }
+  .note { position: absolute; left: 0; top: 0; padding: 22px 26px 26px; font-weight: 700; line-height: 1.25; color: var(--ink); background: #FFE680; box-shadow: 10px 12px 0 rgba(0,0,0,.14); transform-origin: 50% 50%; }
+  .note.green { background: #BFE5CC; } .note.blue { background: #BFD6F2; } .note.pink { background: #F7C6BD; }
+  .card { position: absolute; left: 0; top: 0; background: var(--paper); border: 6px solid var(--ink); border-radius: 22px; box-shadow: 10px 12px 0 rgba(0,0,0,.16); transform-origin: 50% 50%; }
+  .pill { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; font-weight: 700; padding: 4px 22px 9px; border-radius: 999px; white-space: nowrap; transform-origin: 50% 50%; }
+  .cap { position: absolute; left: 0; top: 0; font-weight: 700; white-space: nowrap; transform-origin: 50% 50%; color: var(--ink); }
+
+  /* runtime pieces: captions (this clip has none, like the 5 Whys case file) */
+  #cmc-captions { position: absolute; left: 0; right: 0; bottom: 22%; display: flex; justify-content: center; pointer-events: none; }
+  .cmc-caption { position: absolute; bottom: 0; max-width: 84%; padding: 12px 30px; border-radius: 18px; background: rgb(255 255 255 / 0.9); color: var(--ink); font: 600 44px/1.45 var(--font); text-align: center; }
+
+  body{margin:0} #cv{position:relative;overflow:hidden;background:var(--ground)} #cv div,#cv p{margin:0}
+</style></head><body><div id="cv"></div>
+  body{margin:0} #cv{position:relative;overflow:hidden;background:var(--ground)} #cv text{font-family:var(--font)}
+</style></head><body><div id="cv"></div>
+<script src="cf.js"></script><script src="rig27.js"></script><script src="shop27.js"></script><script src="cast-central.js"></script><script src="lib27.js"></script><script>
+const R = window.RIG, S = window.SHOP, L = window.L27, FLOOR = 820, INK = '#1D2430', W = innerWidth, H = innerHeight, V = H > W, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const INKc = '#1D2430', segs = [['กำไร', 40, '#2B7A4B'], ['ลูกค้าใหม่', 30, '#245FA6'], ['ใช้เงินน้อย', 20, '#C7791A'], ['เบาครัว', 10, '#6B3FA0']];
+const bw = V ? 780 : 1100, k = bw / 100; let cum = 0;
+const bar = '<g class="br"><rect x="-6" y="-56" width="' + (bw + 12) + '" height="112" rx="18" fill="#fff" stroke="' + INKc + '" stroke-width="7"/>' + segs.map(([n, v, c]) => { const x = cum * k + 3; cum += v; return '<g transform="translate(' + (x + v * k / 2 - 3) + ' 0)"><rect x="' + -(v * k / 2 - 3) + '" y="-44" width="' + (v * k - 6) + '" height="88" rx="12" fill="' + c + '" stroke="' + INKc + '" stroke-width="5"/><text y="-6" text-anchor="middle" font-size="' + (V ? 22 : 26) + '" font-weight="700" fill="#fff">' + n + '</text><text y="34" text-anchor="middle" font-size="38" font-weight="700" fill="#fff">' + v + '</text></g>'; }).join('') + '</g>';
+const fills = ['#E3F3EA', '#FFF4E3', '#E3EEFA'], names = ['รับจอง', 'ชุดมื้อด่วน', 'ส่งออฟฟิศ'], tx = V ? 500 : 960;
+const papers = names.map((n, i) => '<g class="pp' + i + '"><rect x="-75" y="-32" width="150" height="64" rx="12" fill="' + fills[i] + '" stroke="' + INKc + '" stroke-width="6"/><text y="8" text-anchor="middle" font-size="22" font-weight="700" fill="' + INKc + '">' + n + '</text></g>').join('');
+const body = S.back({ x0: -600, x1: 3000, windows: [V ? 120 : 330, 1900] }) + '<g transform="translate(' + (V ? 90 : 360) + ' ' + (V ? 700 : 520) + ')">' + bar + '</g>' + R.personSVG('ow', window.CAST.owner) + L.table('tb', 600) + papers + L.emoji('qm', '❓', 150);
+cv.innerHTML = '<svg id="w" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + body + '</svg>';
+const svg = document.getElementById('w'); R.camSet(svg, V, W, H, V ? 560 : 950, V ? 560 : 480, V ? 1.3 : 0.9);
+const put = (sel, x, y, rot, s) => svg.querySelector('.' + sel).setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + (s || 1) + ')');
+put('tb', tx, FLOOR - 150, 0, 1); [0, 1, 2].forEach((i) => put('pp' + i, tx - 160 + i * 160, FLOOR - 150 - 24 - 34, (i - 1) * 3, 1));
+const ow = new R.Person(svg, 'ow'), ox = tx - 130; ow.place(ox, FLOOR, { flip: 1 }); ow.rest(0, 0); ow.reach(1, 120, -190, 1); ow.reach(0, 40, -150, 1); ow.look(0.9, 0.1); ow.face('worry', 1, 0); put('qm', ox + 40, FLOOR - 500, 6, 1);
+const title = V ? '<p style="font-weight:700;font-size:34px;color:var(--main)">Weighted Decision Matrix</p><p style="font-weight:700;font-size:84px;line-height:1.08">เปลี่ยน<br>คะแนนเดียว<br>ผู้ชนะเปลี่ยน</p>' : '<p style="font-weight:700;font-size:36px;color:var(--main)">Weighted Decision Matrix</p><p style="font-weight:700;font-size:82px;line-height:1.08">เปลี่ยนคะแนนเดียว<br>ผู้ชนะเปลี่ยน</p>';
+const tt = document.createElement('div'); tt.innerHTML = '<div class="sticker" style="padding:14px 46px 30px;border-width:8px;border-radius:26px;box-shadow:12px 14px 0 #1D2430;text-align:left;white-space:nowrap">' + title + '</div>'; const e = tt.firstElementChild; cv.appendChild(e); e.style.transform = 'translate(' + (V ? 50 : 60) + 'px,' + (V ? 270 : 26) + 'px) rotate(-2deg)';
+window.__done = true;
+</script></body></html>
