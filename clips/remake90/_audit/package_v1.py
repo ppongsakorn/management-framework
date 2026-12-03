@@ -3,7 +3,7 @@
 import json, os, shutil, subprocess, sys
 slug, ep = sys.argv[1:3]
 base = os.path.realpath(os.path.dirname(os.path.abspath(__file__)) + '/..'); case = f'{base}/{slug}-charv1/case'
-out = f'/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/review-character-v1/{ep}'; os.makedirs(out, exist_ok=True)
+out = f"/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/{os.environ.get('V1DIR','review-character-v1')}/{ep}"; os.makedirs(out, exist_ok=True)
 M = json.load(open(f'/tmp/cc3-chk-{slug}-charv1/metrics.json'))
 for sz, tag in (('desktop', '16x9'), ('mobile', '9x16')):
     shutil.copy(f'{case}/{sz}/out/{M[sz]["file"]}', f'{out}/{ep}-{tag}.mp4')
