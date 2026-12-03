@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "status": "ContentWriter accepted static designs; motion and user visual review unconfirmed",
+  "reference": "EP27-v2 + explicitly documented extensions",
+  "characters": [
+    {
+      "id": "owner",
+      "label": "เจ้าของร้าน",
+      "source": "EP27 exact appearance",
+      "appearance": {
+        "skin": "#F3CFAE",
+        "pants": "#3A4258",
+        "hair": "short",
+        "hairColor": "#2A2A33",
+        "shirt": "#245FA6",
+        "glasses": true
+      }
+    },
+    {
+      "id": "lead",
+      "label": "หัวหน้าร้าน",
+      "source": "EP27 exact appearance",
+      "appearance": {
+        "shirt": "#F4EBDD",
+        "apron": "#2B7A4B",
+        "hair": "bun",
+        "hairColor": "#3B2A22",
+        "skin": "#E9B98F",
+        "pants": "#3A4258"
+      }
+    },
+    {
+      "id": "chef",
+      "label": "หัวหน้าครัว",
+      "source": "EP17 v2 adaptation; newly locked, not present in EP27",
+      "appearance": {
+        "shirt": "#FFFFFF",
+        "apron": "#5A6270",
+        "hat": "chef",
+        "hair": "short",
+        "hairColor": "#4A3426",
+        "skin": "#D9A073",
+        "pants": "#3A4258"
+      }
+    },
+    {
+      "id": "buyer",
+      "label": "ผู้ดูแลจัดซื้อ",
+      "source": "EP17 v2 adaptation; newly locked role",
+      "appearance": {
+        "shirt": "#2A9D8F",
+        "lanyard": true,
+        "hair": "short",
+        "hairColor": "#2A2A33",
+        "skin": "#E9B98F",
+        "pants": "#3A4258"
+      }
+    },
+    {
+      "id": "waiter_a",
+      "label": "พนักงานเสิร์ฟ ก",
+      "source": "EP27 pc exact appearance",
+      "appearance": {
+        "shirt": "#F4EBDD",
+        "apron": "#8CBF9B",
+        "hair": "short",
+        "hairColor": "#5A3A22",
+        "skin": "#D9A073",
+        "pants": "#3A4258"
+      }
+    },
+    {
+      "id": "waiter_b",
+      "label": "พนักงานเสิร์ฟ ข",
+      "source": "New distinguishing variant for two-waiter scenes",
+      "appearance": {
+        "shirt": "#F4EBDD",
+        "apron": "#4E89C4",
+        "hair": "long",
+        "hairColor": "#2A2A33",
+        "skin": "#F3CFAE",
+        "pants": "#3A4258"
+      }
+    },
+    {
+      "id": "receiver",
+      "label": "ผู้ประสานงานรับกล่อง",
+      "source": "EP27 rc exact appearance",
+      "appearance": {
+        "shirt": "#C7791A",
+        "lanyard": true,
+        "hair": "short",
+        "hairColor": "#4A3426",
+        "skin": "#D9A073",
+        "pants": "#3A4258"
+      }
+    },
+    {
+      "id": "organizer",
+      "label": "ผู้จัดประชุม",
+      "source": "EP27 og exact appearance",
+      "appearance": {
+        "shirt": "#6B3FA0",
+        "tie": "#FFC21A",
+        "glasses": true,
+        "hair": "long",
+        "hairColor": "#2A2A33",
+        "skin": "#F3CFAE",
+        "pants": "#3A4258"
+      }
+    },
+    {
+      "id": "customer_a",
+      "label": "ลูกค้า ก",
+      "appearance": {
+        "shirt": "#D8574A",
+        "hat": "cap",
+        "hatColor": "#3A4258",
+        "hair": "short",
+        "hairColor": "#2A2A33",
+        "skin": "#F3CFAE",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.5 EP17 scene3 sample reviewed by ContentWriter 2026-12-03"
+    },
+    {
+      "id": "customer_b",
+      "label": "ลูกค้า ข",
+      "appearance": {
+        "shirt": "#E6B93D",
+        "hair": "long",
+        "hairColor": "#7A4A2A",
+        "skin": "#D9A073",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.5 EP17 scene3 sample reviewed by ContentWriter 2026-12-03"
+    },
+    {
+      "id": "customer_c",
+      "label": "ลูกค้า ค",
+      "appearance": {
+        "shirt": "#E88FB0",
+        "hair": "short",
+        "hairColor": "#8A6A4A",
+        "skin": "#E9B98F",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.5 EP17 scene3 sample reviewed by ContentWriter 2026-12-03"
+    },
+    {
+      "id": "diner_a",
+      "label": "ลูกค้านั่งกิน ก",
+      "appearance": {
+        "shirt": "#B5D99C",
+        "hair": "short",
+        "hairColor": "#3B2A22",
+        "skin": "#E9B98F",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.5 proposal 2026-12-03; ContentWriter accepted from proposal-sheet.png 2026-12-03"
+    },
+    {
+      "id": "diner_b",
+      "label": "ลูกค้านั่งกิน ข",
+      "appearance": {
+        "shirt": "#C9CED6",
+        "hair": "long",
+        "hairColor": "#B58A5A",
+        "skin": "#F3CFAE",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.5 proposal 2026-12-03; ContentWriter accepted from proposal-sheet.png 2026-12-03"
+    },
+    {
+      "id": "supplier_rep",
+      "label": "ผู้ขายวัตถุดิบ",
+      "appearance": {
+        "shirt": "#F4EBDD",
+        "apron": "#8B5E34",
+        "hat": "cap",
+        "hatColor": "#8B5E34",
+        "hair": "short",
+        "hairColor": "#2A2A33",
+        "skin": "#D9A073",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.5 proposal 2026-12-03; carries a crate as a prop, not a costume change; ContentWriter accepted from proposal-sheet.png 2026-12-03"
+    },
+    {
+      "id": "rival_worker",
+      "label": "คนงานร้านคู่แข่ง",
+      "appearance": {
+        "shirt": "#9E2A2B",
+        "hat": "cap",
+        "hatColor": "#9E2A2B",
+        "hair": "short",
+        "hairColor": "#2A2A33",
+        "skin": "#E9B98F",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.5 proposal 2026-12-03; not buyer; ContentWriter accepted from proposal-sheet.png 2026-12-03"
+    },
+    {
+      "id": "cust_t6",
+      "label": "ลูกค้าโต๊ะ 6",
+      "appearance": {
+        "shirt": "#C0527A",
+        "hair": "short",
+        "hairColor": "#2A2A33",
+        "skin": "#E9B98F",
+        "glasses": true,
+        "pants": "#3A4258"
+      },
+      "source": "ContentWriter continuity decision: retain EP18 g3 face, hair, skin and glasses; distinguish shirt from organizer in future revisions; EP18 production untouched"
+    },
+    {
+      "id": "trainee",
+      "label": "พนักงานใหม่ (newbie ใน EP8)",
+      "appearance": {
+        "shirt": "#7BC47F",
+        "hair": "short",
+        "hairColor": "#6A4A2E",
+        "skin": "#F3D2B5",
+        "pants": "#3A4258"
+      },
+      "source": "EP08 look retained; CodeClip.4 proposal viewed by ContentWriter 2026-12-03"
+    },
+    {
+      "id": "experienced_staff",
+      "label": "พนักงานเก่า (vet ใน EP8)",
+      "appearance": {
+        "shirt": "#8A5A2B",
+        "hat": "band",
+        "hatColor": "#E5402F",
+        "glasses": true,
+        "stache": true,
+        "hair": "short",
+        "hairColor": "#8A8D96",
+        "skin": "#C79A72",
+        "pants": "#3A4258"
+      },
+      "note": "band = red headband rect x-47 y-354 w94 h15 r4; stache path M-20 -299 Q-10 -310 0 -302 Q10 -310 20 -299 Q10 -293 0 -297 Q-10 -293 -20 -299 Z filled with hairColor; both are NOT in rig-reference.js and must be added there",
+      "source": "EP08 look retained; CodeClip.4 proposal viewed by ContentWriter 2026-12-03"
+    }
+  ]
+}

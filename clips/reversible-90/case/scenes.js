@@ -18,14 +18,10 @@
   const bob = (t, k) => Math.sin(t * 2.1 + (k || 0)) * 2.5;
   const pulse = (t, a, b) => seg(t, a, a + 0.35) * (1 - seg(t, b - 0.35, b));
   const setOp = (el, v) => { el.style.opacity = clamp(v).toFixed(2); };
-  const cast = {
-    owner: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' },
-    lead: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
-    chef: { shirt: '#FFFFFF', apron: '#1D2430', hat: true, hair: 'short', hairColor: '#2A2A33', skin: '#E2B089' },
-    buyer: { shirt: '#6B3FA0', tie: '#FFC21A', glasses: true, hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
-    recv: { shirt: '#C7791A', lanyard: true, hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
-    guest: { shirt: '#2B7A4B', hair: 'short', hairColor: '#2A2A33', skin: '#E9B98F' },
-  };
+  // central character reference (Shared/Character-Reference-v1, cast-all.json) via cast-central.js; local ids map to central ids
+  const CC = window.CENTRAL_CAST;
+  const cast = { owner: CC.owner, lead: CC.lead, chef: CC.chef, buyer: CC.buyer, recv: CC.customer_a, guest: CC.customer_c };
+
   const P = (k, id) => R.personSVG(k, cast[id]);
   const svgOpen = (W, H, body) => '<svg class="w" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0;overflow:hidden">' + body + '</svg>';
   const sec = (self, W, H, body) => { self.W = W; self.H = H; self.V = H > W; return svgOpen(W, H, body); };
@@ -119,7 +115,7 @@
     },
     render(t) {
       const C = this.C, V = this.V, ld = this.ld, rc = this.rc, g = this.g;
-      camSet(this, t, [[0, 870, 500, 1.25], [C.rev - 0.2, 870, 500, 1.25], [C.rev + 0.8, 990, 540, 1.5]], [[0, 880, 520, 1.5], [C.rev - 0.2, 880, 520, 1.5], [C.rev + 0.8, 1000, 540, 1.7]]);
+      camSet(this, t, [[0, 870, 500, 1.25], [C.rev - 0.2, 870, 500, 1.25], [C.rev + 0.8, 990, 540, 1.5]], [[0, 880, 520, 1.5], [C.rev - 0.2, 880, 520, 1.5], [C.rev + 0.8, 870, 540, 1.6]]);   // 9:16: keep the lead (x 640) and the customer (x 1100) both inside
       ld.place(640, FLOOR, { flip: 1, bob: bob(t, 0) }); rc.place(1100, FLOOR, { flip: -1, bob: bob(t, 1) });
       put(g('crate'), 705, TOPY, 1, 0, 99, 0); put(g('bd'), 870, TOPY, 1, 0, 99, 0);
       const flip = seg(t, C.back - 0.2, C.back + 0.4); setOp(g('h1'), 1 - flip); setOp(g('h2'), flip);
@@ -165,23 +161,24 @@
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, by = this.by, ch = this.ch, g = this.g;
-      camSet(this, t, [[0, 1330, 500, 1.2]], [[0, 1560, 520, 1.5], [C.cost - 0.4, 1560, 520, 1.5], [C.cost + 0.6, 1250, 520, 1.5], [C.ask - 0.3, 1250, 520, 1.5], [C.ask + 0.8, 1660, 520, 1.5]]);
+      // 9:16: follow the carry so the chef's hands and the stove stay in frame (stove ends at x 1720, chef at 1935), then pan to the book with the owner and the buyer for the cost lines
+      camSet(this, t, [[0, 1330, 500, 1.2]], [[0, 1560, 520, 1.5], [C.move - 0.2, 1560, 520, 1.5], [C.move + 0.7, 1640, 520, 1.5], [C.fit + 0.4, 1640, 520, 1.5], [C.cost + 0.0, 1250, 520, 1.5], [C.ask - 0.3, 1250, 520, 1.5], [C.ask + 0.8, 1660, 520, 1.5]]);
       // the stove is carried away from its pad by the buyer (left end) and the chef (right end)
-      const mv = eio(seg(t, C.move - 0.2, C.fit + 0.9)), SX = lerp(1560, 1720, mv), lift = Math.sin(clamp(mv) * Math.PI) * 22;
+      const mv = eio(seg(t, C.move - 0.2, C.fit + 0.3)), SX = lerp(1560, 1720, mv), lift = Math.sin(clamp(mv) * Math.PI) * 22;
       put(g('stv'), SX, FLOOR - 20 - lift, 1, 0, 99, 0); put(g('pad'), 1560, FLOOR + 6, 1, 0, 99, 0);
       const walk = mv > 0 && mv < 1;
       by.place(SX - 215, FLOOR, { flip: 1, bob: bob(t, 0) }); ch.place(SX + 215, FLOOR, { flip: -1, bob: bob(t, 1) });
       if (walk) { by.walk(t * 9, 12); ch.walk(t * 9 + 1, 12); } else { by.walk(0, 0); ch.walk(0, 0); }
-      const carried = t < C.paid - 0.6;
+      const carried = t < C.fit + 0.4;
       if (carried) { hand(by, 1, SX - 130, FLOOR - 80 - lift, 1); hand(by, 0, SX - 130, FLOOR - 70 - lift, -1); hand(ch, 1, SX + 130, FLOOR - 80 - lift, 1); hand(ch, 0, SX + 130, FLOOR - 70 - lift, -1); }
-      else { by.rest(0, 0); by.rest(1, 0); }
+      else { by.rest(0, 0); by.rest(1, 0); ch.rest(0, 0); ch.rest(1, 0); }   // both let go once the stove is down (the chef's clip-sheet hand is set again at 'ask')
       by.look(0.9, 0.3); by.face(carried ? 'flat' : 'smile', 0, 0); ch.look(-0.9, 0.3);
       // the pipe stays where it was, its end left loose
       const loose = seg(t, C.move, C.move + 0.8); g('pipe').setAttribute('d', 'M1690 760 H' + (1640 - 26 * loose) + ' q-24 ' + (30 * loose) + ' -14 ' + (64 * loose));
       // the book: the owner taps the two lines, the stamps stay
       const tapb = pulse(t, C.cost - 0.2, C.paid + 0.5);
       put(g('nb'), 1030, TOPY, 1, 0, 99, 0); setOp(g('p1'), seg(t, C.cost + 0.2, C.cost + 0.5)); setOp(g('p2'), seg(t, C.inst + 0.2, C.inst + 0.5));
-      ow.place(1220, FLOOR, { flip: -1, bob: bob(t, 2) });
+      ow.place(1190, FLOOR, { flip: -1, bob: bob(t, 2) });   // 30 further from the buyer at the start (shoulders touched at 125 apart)
       const keepP = pulse(t, C.keep - 0.1, C.full + 2);
       if (keepP > 0.01) {
         // owner holds the stove price card and the pen stops short of crossing it out
@@ -271,7 +268,7 @@
     render(t) {
       const C = this.C, V = this.V, ld = this.ld, gu = this.gu, g = this.g, host = this.host;
       const zs = V ? 1.3 : 1;
-      camSet(this, t, [[0, 1000, 500, 1.2]], [[0, 930, 600, 2.0], [C.meals - 0.1, 930, 600, 2.0], [C.meals + 0.5, 1100, 560, 1.8], [C.rev + 1.2, 1100, 560, 1.8], [C.goal + 0.3, 960, 520, 1.8], [C.over - 0.8, 960, 520, 1.8], [C.over - 0.1, 900, 600, 1.9]]);
+      camSet(this, t, [[0, 1000, 500, 1.2]], [[0, 930, 600, 2.0], [C.meals - 0.1, 930, 600, 2.0], [C.meals + 0.5, 1040, 560, 1.8], [C.rev + 1.2, 1040, 560, 1.8], [C.goal + 0.3, 960, 520, 1.8], [C.over - 0.8, 960, 520, 1.8], [C.over - 0.1, 900, 600, 1.9]]);
       ld.place(830, FLOOR, { flip: 1, bob: bob(t, 0) }); gu.place(1050, FLOOR, { flip: -1, bob: bob(t, 1) });
       // two round cards: the lead hands one to the volunteer, who raised a hand
       const raise = pulse(t, C.vol - 0.3, C.vol + 1.3), give = seg(t, C.vol + 0.3, C.vol + 1.0);

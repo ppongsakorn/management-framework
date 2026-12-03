@@ -36,18 +36,18 @@
 
  body{margin:0;background:var(--ground)} #cv{position:relative;overflow:hidden}
 </style></head><body><div id="cv"></div>
-<script src="cf.js"></script><script src="rig.js"></script><script>
+<script src="cf.js"></script><script src="rig.js"></script><script src="cast-central.js"></script><script>
 const V = innerHeight > innerWidth, W = innerWidth, H = innerHeight, R = window.RIG, INK = '#1D2430', cv = document.getElementById('cv');
-const cast = { owner: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' }, lead: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' } };
+const CC = window.CENTRAL_CAST; const cast = { owner: CC.owner, lead: CC.lead };
 const card = (cls, w, h, fill, label) => '<g class="' + cls + '"><rect x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + INK + '" stroke-width="5"/><text y="' + h * 0.14 + '" text-anchor="middle" font-size="' + h * 0.34 + '" font-weight="700" fill="' + INK + '">' + label + '</text></g>';
 const qm = (cls) => '<g class="' + cls + '"><circle r="26" fill="#E5402F" stroke="' + INK + '" stroke-width="5"/><text y="13" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">?</text></g>';
 cv.style.width = W + 'px'; cv.style.height = H + 'px';
 cv.innerHTML = '<svg id="s" width="' + W + '" height="' + H + '" style="position:absolute;left:0;top:0">' + R.shopBG(0) + R.personSVG('ow', cast.owner) + R.personSVG('ld', cast.lead) + card('ca', 160, 100, '#BFE5CC', 'แบ่งรอบ') + card('cb', 160, 100, '#FFE680', 'ราคาเตา') + qm('q') + '</svg>' +
   '<div id="title" style="position:absolute;left:0;top:0;font-weight:700;text-align:center;white-space:nowrap;background:var(--accent);padding:12px 54px 28px;border:8px solid #1D2430;border-radius:26px;box-shadow:12px 14px 0 #1D2430;transform-origin:50% 50%;line-height:1.14;font-size:' + (V ? 96 : 104) + 'px">' + (V ? 'ลองแบ่งรอบ<br>หรือซื้อเตาเลย?' : 'ลองแบ่งรอบ หรือซื้อเตาเลย?') + '</div>';
 const svg = document.getElementById('s'), FLOOR = 820, q = (c) => svg.querySelector('.' + c);
-R.camSet(svg, V, W, H, V ? 900 : 880, V ? 600 : 560, V ? 1.7 : 1.45);
+R.camSet(svg, V, W, H, V ? 920 : 880, V ? 600 : 560, V ? 1.42 : 1.45);
 const ow = new R.Person(document, 'ow'), ld = new R.Person(document, 'ld');
-ow.place(V ? 790 : 760, FLOOR, { flip: 1 }); ld.place(V ? 1090 : 1130, FLOOR, { flip: -1 });
+ow.place(V ? 810 : 760, FLOOR, { flip: 1 }); ld.place(V ? 1075 : 1130, FLOOR, { flip: -1 });
 const ha = ow.reach(0, -112, -300, -1), hb = ow.reach(1, 112, -300, 1); ow.look(0, -0.3); ow.face('worry', 1, 0);
 const put = (el, x, y, r) => el.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + r + ')');
 put(q('ca'), ha[0] - 8, ha[1] - 78, -5); put(q('cb'), hb[0] + 8, hb[1] - 78, 5);

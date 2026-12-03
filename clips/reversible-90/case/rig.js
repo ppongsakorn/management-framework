@@ -34,6 +34,7 @@
     if (o.apron) acc += '<path d="M-46 -236 H46 L52 -96 Q0 -76 -52 -96 Z" fill="' + o.apron + '" opacity=".95"/><path d="M-26 -262 L-30 -236 M26 -262 L30 -236" stroke="' + o.apron + '" stroke-width="8"/>';
     if (o.lanyard) acc += '<path d="M-20 -262 L0 -196 L20 -262" stroke="#E5402F" stroke-width="7" fill="none"/><rect x="-14" y="-200" width="28" height="36" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="4"/><rect x="-8" y="-192" width="16" height="6" fill="' + INK + '"/>';
     if (o.tie) acc += '<path d="M0 -262 L-11 -246 L0 -150 L11 -246 Z" fill="' + o.tie + '"/>';
+    const hatSvg = o.hat === 'chef' ? '<path d="M-42 -352 Q-62 -366 -46 -392 Q-32 -420 0 -406 Q32 -420 46 -392 Q62 -366 42 -352 Z" fill="#fff" stroke="' + INK + '" stroke-width="4"/><rect x="-44" y="-358" width="88" height="14" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' : o.hat === 'cap' ? '<path d="M-48 -330 Q-50 -380 0 -380 Q50 -380 48 -330 Z" fill="' + (o.hatColor || '#245FA6') + '"/><path d="M20 -334 H74 Q70 -322 46 -322 H20 Z" fill="' + (o.hatColor || '#245FA6') + '"/>' : '';
     const glasses = o.glasses ? '<circle cx="-17" cy="-318" r="19" fill="none" stroke="' + INK + '" stroke-width="4"/><circle cx="17" cy="-318" r="19" fill="none" stroke="' + INK + '" stroke-width="4"/><path d="M-1 -318 H1" stroke="' + INK + '" stroke-width="4"/>' : '';
     return '<g class="' + k + '">' +
       '<ellipse cx="0" cy="2" rx="86" ry="14" fill="rgba(0,0,0,.14)"/>' +
@@ -47,7 +48,7 @@
       '<ellipse cx="-17" cy="-318" rx="11" ry="13" fill="#fff"/><ellipse cx="17" cy="-318" rx="11" ry="13" fill="#fff"/>' +
       '<circle class="' + k + '-p0" cx="-17" cy="-318" r="6" fill="' + INK + '"/><circle class="' + k + '-p1" cx="17" cy="-318" r="6" fill="' + INK + '"/>' +
       '<path class="' + k + '-b0" d="M-30 -342 H-6" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path class="' + k + '-b1" d="M6 -342 H30" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
-      (o.hat ? '<path d="M-42 -352 Q-62 -392 -34 -408 Q-20 -440 10 -424 Q44 -436 54 -402 Q70 -374 44 -352 Z" fill="#fff" stroke="' + INK + '" stroke-width="4"/><rect x="-44" y="-358" width="88" height="14" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' : '') + glasses + '<path class="' + k + '-m" d="' + MOUTH.smile + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>';
+      hatSvg + glasses + '<path class="' + k + '-m" d="' + MOUTH.smile + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>';
   };
 
   R.Person = class {
