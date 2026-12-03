@@ -66,7 +66,7 @@
       const C = this.C, V = this.V, P = this.P, host = this.host, { ow, hs, wt, cu, cq, c2 } = P;
       const toTbl = C.tbl - 0.5, back = C.t07 - 0.6, toQ = C.t00 - 0.6;
       camSet(this, t, [[0, 960, 540, 1.3], [toTbl - 0.1, 960, 540, 1.3], [toTbl + 0.9, 1620, 540, 1.4], [C.t07 - 0.9, 1620, 540, 1.4], [C.t07 - 0.1, 960, 540, 1.3], [toQ, 960, 540, 1.3], [toQ + 0.8, 600, 540, 1.3]],
-        [[0, 930, 585, 1.7], [toTbl - 0.1, 930, 585, 1.7], [toTbl + 0.9, 1660, 585, 1.7], [C.t07 - 0.9, 1660, 585, 1.7], [C.t07 - 0.1, 930, 585, 1.7], [toQ, 930, 585, 1.7], [toQ + 0.8, 600, 585, 1.7]]);
+        [[0, 985, 585, 1.7], [toTbl - 0.1, 985, 585, 1.7], [toTbl + 0.9, 1660, 585, 1.7], [C.t07 - 0.9, 1660, 585, 1.7], [C.t07 - 0.1, 985, 585, 1.7], [toQ, 985, 585, 1.7], [toQ + 0.8, 600, 585, 1.7]]);
       // the three clocks: queue, screen, table
       put(this.k00, 470, 330, 1, 0, 99, 0); put(this.k07, 880, 370, 1, 0, 99, 0); put(this.k15, 1700, 400, 1, 0, 99, 0);
       const lit = (el, t0) => { const u = seg(t, t0 - 0.1, t0 + 0.3); setOp(el, 0.28 + 0.72 * u); const r = q(el, '[class$="-r"]'); r.setAttribute('opacity', (u > 0 && t < t0 + 1.4 ? 0.9 * Math.abs(Math.sin((t - t0) * 5)) : 0).toFixed(2)); };
@@ -170,7 +170,7 @@
     render(t) {
       const C = this.C, V = this.V, P = this.P, host = this.host, { hs, ch, cu, wt } = P;
       const toT = C.ask - 0.2;
-      camSet(this, t, [[0, 860, 540, 1.3], [toT, 860, 540, 1.3], [toT + 1.0, 1830, 540, 1.3], [C.name - 0.8, 1830, 540, 1.3], [C.name, 1280, 540, 1.15]], [[0, 880, 585, 1.7], [toT, 880, 585, 1.7], [toT + 1.0, 1790, 585, 1.7], [C.name - 0.8, 1790, 585, 1.7], [C.name, 900, 585, 1.7]]);
+      camSet(this, t, [[0, 860, 540, 1.3], [toT, 860, 540, 1.3], [toT + 1.0, 1830, 540, 1.3], [C.name - 0.8, 1830, 540, 1.3], [C.name, 1280, 540, 1.15]], [[0, 910, 585, 1.7], [toT, 910, 585, 1.7], [toT + 1.0, 1790, 585, 1.7], [C.name - 0.8, 1790, 585, 1.7], [C.name, 915, 585, 1.7]]);
       put(this.pos, 880, COUNTER_TOP + 10, 1, 0, 99, 0); this.pos.style.opacity = 1; put(this.tb, 1830, FLOOR, 1, 0, 99, 0); this.tb.style.opacity = 1; put(this.k15, 1830, 470, 1, 0, 99, 0); this.k15.style.opacity = 1;
       put(this.pl, 1810, 696, 1, 0, 99, 0); this.pl.style.opacity = 1;
       // head of shop holds her finger back over the screen for one more minute
@@ -251,7 +251,7 @@
     render(t) {
       const C = this.C, V = this.V, P = this.P, host = this.host, { hs, ow, cu } = P;
       const toG = C.ask - 0.5;
-      camSet(this, t, [[0, 780, 540, 1.3], [toG, 780, 540, 1.3], [toG + 1.0, 1200, 540, 1.3]], [[0, 760, 585, 1.7], [toG, 760, 585, 1.7], [toG + 1.0, 1230, 585, 1.7]]);
+      camSet(this, t, [[0, 780, 540, 1.3], [toG, 780, 540, 1.3], [toG + 1.0, 1200, 540, 1.3]], [[0, 760, 585, 1.7], [toG, 760, 585, 1.7], [toG + 1.0, 1370, 585, 1.7]]);
       put(this.st1, 520, COUNTER_TOP, 1, 0, 99, 0); this.st1.style.opacity = 1; put(this.st2, 700, COUNTER_TOP, 1, 0, 99, 0); this.st2.style.opacity = 1;
       // lead takes tickets from the two stacks (one is the ticket with the nice number), then walks to a guest in a hurry
       const gather = seg(t, C.pick, C.days + 0.9), walk = seg(t, C.days + 0.7, C.ask + 0.4), atS = t < C.days + 0.6;
@@ -292,7 +292,7 @@
       const C = this.C, V = this.V, P = this.P, host = this.host, { ow, ch, wt, hs } = P;
       const fol = C.follow - 0.3, run = seg(t, fol + 0.4, C.next - 0.3), hx = lerp(480, 1560, run);
       // camera: owner and the banner, then it leaves with the lead as she walks one order through the shop
-      camSet(this, t, [[0, 880, 520, 1.3], [fol - 0.2, 880, 520, 1.3], [fol + 0.8, 600, 520, 1.3], [C.next - 0.3, 1340, 520, 1.3]], [[0, 860, 585, 1.7], [fol - 0.2, 860, 585, 1.7], [fol + 0.8, 640, 585, 1.7], [C.next - 0.3, 1330, 585, 1.7]]);
+      camSet(this, t, [[0, 880, 520, 1.3], [fol - 0.2, 880, 520, 1.3], [fol + 0.8, 600, 520, 1.3], [C.next - 0.3, 1340, 520, 1.3]], [[0, 850, 585, 1.7], [fol - 0.2, 850, 585, 1.7], [fol + 0.8, 640, 585, 1.7], [C.next - 0.3, 1330, 585, 1.7]]);
       put(this.pos, 880, COUNTER_TOP + 10, 1, 0, 99, 0); this.pos.style.opacity = 1; put(this.tb, 1700, FLOOR, 1, 0, 99, 0); this.tb.style.opacity = 1;
       // owner lifts the contest banner off the wall and leans it against the counter, then holds table six's ticket up and turns it over
       const lift = seg(t, C.newq - 0.2, C.newq + 1.0), rel = seg(t, C.newq + 1.0, C.newq + 1.5), show = seg(t, C.eat - 0.5, C.eat + 0.2), flip = seg(t, C.where - 0.4, C.where + 0.4);
@@ -306,7 +306,7 @@
       q(host, '.t6f').style.opacity = flip < 0.5 ? 1 : 0; q(host, '.t6b').style.opacity = flip < 0.5 ? 0 : 1; q(host, '.t6b-q').setAttribute('opacity', seg(t, C.where + 0.2, C.where + 0.7).toFixed(2));
       ow.look(t < C.newq + 1.2 ? 0.3 : 0.9, t < C.newq + 1.2 ? -0.7 : -0.1); ow.face('flat', 0, t > C.where ? -4 : 0);
       // chef at the pass, waiter near table six
-      ch.place(1190, FLOOR, { flip: -1, bob: bob(t, 1) }); ch.rest(0); ch.rest(1); ch.look(-0.8, 0.1); ch.face('flat', 0, 0);
+      ch.place(V ? 1280 : 1190, FLOOR, { flip: -1, bob: bob(t, 1) }); ch.rest(0); ch.rest(1); ch.look(-0.8, 0.1); ch.face('flat', 0, 0);
       wt.place(1700, FLOOR, { flip: -1, bob: bob(t, 2) }); wt.rest(0); wt.rest(1); wt.look(-0.8, 0.1); wt.face('flat', 0, 0);
       // the lead walks with one order (ticket in her hand): queue, screen, the pass where it is made, the wait at the pass, the table
       const moving = run > 0 && run < 1; hs.place(hx, FLOOR + 22, { flip: 1, s: 1.04, bob: moving ? 0 : bob(t, 3) }); hs.walk(t * 13, moving ? 24 : 0); hs.show(seg(t, fol - 0.1, fol + 0.2));
