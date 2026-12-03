@@ -184,6 +184,7 @@
     cust_t6: {"shirt": "#C0527A", "hair": "short", "hairColor": "#2A2A33", "skin": "#E9B98F", "glasses": true, "pants": "#3A4258"},
     trainee: {"shirt": "#7BC47F", "hair": "short", "hairColor": "#6A4A2E", "skin": "#F3D2B5", "pants": "#3A4258"},
     experienced_staff: {"shirt": "#8A5A2B", "hat": "band", "hatColor": "#E5402F", "glasses": true, "stache": true, "hair": "short", "hairColor": "#8A8D96", "skin": "#C79A72", "pants": "#3A4258"},
+    office_backup: {"shirt": "#7FA3C0", "lanyard": true, "hair": "short", "hairColor": "#B08A5C", "skin": "#E9B98F", "pants": "#3A4258"},
   };
   // legacy names used by older scene files (same people, central codes)
   R.CAST.senior = R.CAST.lead; R.CAST.newbie = R.CAST.trainee; R.CAST.veteran = R.CAST.experienced_staff;

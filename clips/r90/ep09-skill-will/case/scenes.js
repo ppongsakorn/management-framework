@@ -6,7 +6,7 @@
 (() => {
   const R = window.R90, CF = window.CF, K = CF.K, { seg, lerp, eio } = K, INK = '#1D2430', F = R.FLOOR, kf = R.kf, kl = R.kl, op = R.op;
   const DESK = R.DESK;                        // top surface of the order desk
-  const OWN = R.CAST.owner, NEW = R.CAST.newbie, VET = R.CAST.veteran, SEN = R.CAST.senior, CHEF = R.CAST.chef;
+  const OWN = R.CAST.owner, NEW = R.CAST.trainee, VET = R.CAST.experienced_staff, SEN = R.CAST.lead, CHEF = R.CAST.chef;   // central codes (Character-Reference-v1)
   const tickets = (cls) => R.ticket(cls, { w: 96, h: 120 });
   const lerp2 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
 
@@ -22,7 +22,7 @@
     cues: (T) => ({ nw: T('คนใหม่'), keen: T('ตั้งใจ'), wrong: T('ผิด'), vt: T('คนเก่า'), fast: T('ทำคล่อง'), no: T('ไม่อยากรับงานเพิ่ม'), duty: T('หน้าที่'), why: T('ทำไม'), same: T('วิธีเดียวกัน') }),
     cam: (C, V) => V
       ? [[0, 1490, 620, 1.4], [C.nw - 0.3, 1700, 620, 1.9], [C.vt - 0.3, 1700, 620, 1.9], [C.vt + 0.4, 1490, 620, 1.4], [C.why, 1490, 620, 1.4]]
-      : [[0, 1560, 540, 1.3], [C.nw - 0.3, 1720, 520, 1.6], [C.vt - 0.5, 1720, 520, 1.6], [C.vt + 0.2, 1500, 520, 1.6], [C.no, 1400, 520, 1.45], [C.duty, 1500, 540, 1.3], [C.why, 1500, 540, 1.3]],
+      : [[0, 1540, 540, 1.45], [C.nw - 0.3, 1620, 520, 1.6], [C.vt - 0.5, 1620, 520, 1.6], [C.vt + 0.2, 1500, 520, 1.6], [C.no, 1400, 520, 1.45], [C.duty, 1500, 540, 1.45], [C.why, 1500, 540, 1.45]],
     frame(t, S, C, V) {
       const { nw, vt, ow } = S.p;
       // new hire: smiles, takes the order, writes quickly, then the wrong ticket gets a red cross
@@ -79,7 +79,7 @@
     cues: (T) => ({ name: T('สกิล'), two: T('สองเรื่อง'), can: T('ทำเป็นไหม'), want: T('อยากทำไหม'), real: T('งานจริง'), tell: T('สิ่งที่เขาเล่า'), help: T('ความช่วยเหลือ'), judge: T('ตัดสิน'), kind: T('คนแบบไหน') }),
     cam: (C, V) => V
       ? [[0, 230, 640, 1.55], [C.help - 0.5, 230, 640, 1.55], [C.help + 0.6, 600, 640, 1.5], [C.kind + 1, 600, 640, 1.5]]
-      : [[0, 330, 520, 1.3], [C.can - 0.4, 330, 520, 1.3], [C.can + 0.4, 260, 510, 1.55], [C.help - 0.4, 260, 510, 1.55], [C.help + 0.6, 600, 520, 1.4], [C.kind + 1, 600, 520, 1.4]],
+      : [[0, 330, 520, 1.3], [C.can - 0.4, 330, 520, 1.3], [C.can + 0.4, 330, 510, 1.5], [C.help - 0.4, 330, 510, 1.5], [C.help + 0.6, 600, 520, 1.4], [C.kind + 1, 600, 520, 1.4]],
     frame(t, S, C, V) {
       const { ow, nw, vt } = S.p, over = t >= C.help;                          // owner turns to the veteran at "ความช่วยเหลือ"
       const kx = [[0, 390], [C.help - 0.4, 390], [C.help + 0.5, 520]], ox = kl(t, kx)[0], fl = over ? 1 : -1;
@@ -116,7 +116,7 @@
   });
 
   const held = (S, name, p, i, dx, dy, sc, r) => S.put(name, p.hw[i][0] + p.st.flip * dx, p.hw[i][1] + dy, sc || 1, (r || 0) * p.st.flip);
-  const HP = { shirt: '#6B3FA0', apron: '#3A4258', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' };
+  const HP = R.CAST.waiter_b;                 // the waiter who meets a new task (ContentWriter 2026-12-03)
   const slip = (cls, txt) => '<g class="' + cls + '"><rect x="-40" y="-30" width="80" height="60" rx="5" fill="#FFE680" stroke="' + INK + '" stroke-width="4"/><rect x="-26" y="-14" width="14" height="14" rx="3" fill="#fff" stroke="' + INK + '" stroke-width="3"/><rect x="-6" y="-12" width="36" height="7" rx="3" fill="' + INK + '" opacity=".7"/><rect x="-26" y="8" width="52" height="7" rx="3" fill="#B9AFA2"/></g>';
   const pose = (S, p, name, x, y, sc, r, t0) => S.put(name, x, y, sc, r, t0);
 
@@ -134,7 +134,7 @@
     cues: (T) => ({ want: T('อยากทำแต่'), train: T('ฝึก'), help: T('มีคนช่วย'), skilled: T('ส่วนคนที่ทำเป็น'), tired: T('หมดแรง'), listen: T('ลองฟัง'), heavy: T('งานหนัก'), meaning: T('ไม่เห็นความหมาย'), not: T('ไม่ได้ต้องการ'), train2: T('อบรมเพิ่ม') }),
     cam: (C, V) => V
       ? [[0, 1800, 620, 1.7], [C.skilled - 0.3, 1800, 620, 1.7], [C.skilled + 0.9, 790, 620, 1.5], [C.train2 + 2, 790, 620, 1.5]]
-      : [[0, 1800, 540, 1.45], [C.skilled - 0.3, 1800, 540, 1.45], [C.skilled + 0.9, 790, 540, 1.4], [C.train2 + 2, 790, 540, 1.4]],
+      : [[0, 1660, 540, 1.7], [C.skilled - 0.3, 1660, 540, 1.7], [C.skilled + 0.9, 790, 540, 1.4], [C.train2 + 2, 790, 540, 1.4]],
     frame(t, S, C, V) {
       const { ow, vt, sn, nw } = S.p, tail = 6;
       // --- A: the desk. The senior writes an order, then hands pad and pen to the new hire who repeats it back
@@ -178,8 +178,8 @@
     },
     cues: (T) => ({ neither: T('ถ้ายังทำไม่เป็น'), obst: T('คุยอุปสรรค'), split: T('แบ่งงานเล็ก'), follow: T('นัดติดตาม'), both: T('ส่วนคนที่ทั้ง'), goal: T('เป้าหมายชัด'), auth: T('อำนาจ'), back: T('ไม่ต้องยืนคุม') }),
     cam: (C, V) => V
-      ? [[0, 470, 620, 1.7], [C.both - 0.4, 470, 620, 1.7], [C.both + 0.8, 990, 620, 1.7], [C.back + 3, 990, 620, 1.7]]
-      : [[0, 470, 540, 1.45], [C.both - 0.4, 470, 540, 1.45], [C.both + 0.8, 990, 540, 1.45], [C.back + 3, 990, 540, 1.45]],
+      ? [[0, 470, 620, 1.7], [C.both - 0.4, 470, 620, 1.7], [C.both + 0.8, 1010, 620, 1.7], [C.back + 3, 1010, 620, 1.7]]
+      : [[0, 560, 540, 1.3], [C.both - 0.4, 560, 540, 1.3], [C.both + 0.8, 1100, 540, 1.45], [C.back + 3, 1100, 540, 1.45]],
     frame(t, S, C, V) {
       const { sn, hp, ow, ch } = S.p, TOP = 636;
       // --- A: the prep table. A big task is split into three small slips; the helper takes the first; a follow-up date is circled
@@ -206,6 +206,7 @@
       if (t > C.back + 0.3) { S.put('pan', ch.hw[1][0] + 4, ch.hw[1][1] + 4, 1, 0); const hop = Math.abs(Math.sin(t * 9)); S.e.pan.querySelector('.pn-f').setAttribute('transform', 'translate(0 ' + (-hop * 14).toFixed(1) + ')'); S.put('steam', ch.hw[1][0] - 50, ch.hw[1][1] - 24, 1, 0); S.e.steam.style.opacity = (0.4 + 0.4 * Math.sin(t * 5)).toFixed(2); }
       ow.lookAt(t < C.goal ? 1000 : t < C.back ? 1050 : 1060, F - 330); ow.face('smile', 0, step * 3);
       ch.lookAt(t < C.goal ? 940 : t < C.back + 0.3 ? 1004 : 1000, t < C.back + 0.3 ? 540 : 640); ch.face(t > C.back + 0.5 ? 'grin' : 'flat', 0, 0);
+      const gone = t > C.both + 0.8 ? 0 : 1; sn.show(gone); hp.show(gone);       // A has left the frame after the pan: no half people at the edge
     },
   });
 
@@ -217,7 +218,7 @@
     props: { mach: MACHINE, plate: R.plate('pl-i', '#E5402F'), stps: STEPS, ok: R.mark('ok-i', '✓', 100, '#2B7A4B'), q: R.mark('q-i', '?', 100), nb: NB({ dots: true }) },
     cues: (T) => ({ same: T('คนเดียวกัน'), good1: T('คล่องงานหนึ่ง'), learn: T('ต้องฝึกอีกงาน'), ready: T('ความพร้อมเปลี่ยนได้'), back: T('กลับมาคุย'), result: T('ดูผล'), notuse: T('ไม่ใช้ตาราง'), good: T('เก่ง'), lazy: T('ขี้เกียจ') }),
     cam: (C, V) => V
-      ? [[0, 520, 600, 2.0], [C.learn - 0.2, 520, 600, 2.0], [C.learn + 0.5, 600, 600, 2.0], [C.ready - 0.3, 600, 600, 2.0], [C.ready + 0.5, 1000, 590, 2.0], [C.back - 0.4, 1000, 590, 2.0], [C.back + 0.5, 600, 600, 1.9], [C.result + 1.0, 600, 600, 1.9], [C.result + 1.7, 1000, 590, 2.0], [C.notuse + 0.6, 1000, 590, 2.0], [C.notuse + 1.6, 780, 600, 1.35], [C.notuse + 5, 780, 600, 1.35]]
+      ? [[0, 580, 600, 1.9], [C.learn - 0.2, 580, 600, 1.9], [C.learn + 0.5, 570, 600, 1.9], [C.ready - 0.3, 570, 600, 1.9], [C.ready + 0.5, 1150, 590, 2.0], [C.back - 0.4, 1150, 590, 2.0], [C.back + 0.5, 570, 600, 1.9], [C.result + 1.0, 570, 600, 1.9], [C.result + 1.7, 1150, 590, 2.0], [C.notuse + 0.6, 1150, 590, 2.0], [C.notuse + 1.6, 790, 600, 1.2], [C.notuse + 5, 790, 600, 1.2]]
       : [[0, 600, 540, 1.45], [C.ready - 0.3, 600, 540, 1.45], [C.ready + 0.6, 700, 540, 1.4], [C.notuse + 3, 700, 540, 1.4]],
     frame(t, S, C, V) {
       const { nw, sn, vt, ow } = S.p, TOP = 636, MX = 665;
@@ -228,7 +229,7 @@
       const plating = t < C.learn - 0.3, wig = Math.sin(t * 11) * 10;
       nw.hands(t, { l: [[0.1, 500, TOP - 60], [C.learn - 0.4, 500, TOP - 60]], r: plating ? [[0.1, 480, TOP - 70], [C.same + 0.2, 470 + wig, TOP - 55 - Math.abs(wig) * 0.5], [C.learn - 0.5, 470 + wig, TOP - 55]] : [[C.learn - 0.2, 600, TOP - 120], [C.learn + 0.5, 620, 575], [C.ready + 1.5, 620, 575], [C.back + 1.0, 618, 572], [C.back + 1.4, 625, 560], [C.back + 1.7, 618, 572], [C.result + 1.4, 618, 572], [C.result + 1.8, 580, 650]] });
       S.put('plate', 478, TOP - 8, 0.9, 0);
-      const gather = t > C.notuse + 0.3; nw.lookAt(gather ? 1000 : (plating ? 478 : 665), gather ? F - 200 : (plating ? TOP - 20 : 560)); nw.face(t < C.learn ? 'smile' : (t < C.back + 1.0 ? 'worry' : (t > C.result ? 'grin' : 'smile')), t > C.learn && t < C.back + 1.0 ? 1 : 0, 0);
+      const gather = t > C.notuse + 0.3; nw.lookAt(gather ? 1100 : (plating ? 478 : 665), gather ? F - 200 : (plating ? TOP - 20 : 560)); nw.face(t < C.learn ? 'smile' : (t < C.back + 1.0 ? 'worry' : (t > C.result ? 'grin' : 'smile')), t > C.learn && t < C.back + 1.0 ? 1 : 0, 0);
       S.put('ok', 478, F - 520, 1, 0, C.good1 + 0.1); if (t > C.learn - 0.3) S.e.ok.style.opacity = 0;
       S.put('q', MX, F - 520, 1, 0, C.learn + 0.4); if (t > C.back + 0.4) S.e.q.style.opacity = 0;
       // machine screen: idle, then pressed correctly
@@ -237,22 +238,22 @@
       const sx = kl(t, [[0, 120], [C.back - 0.2, 120], [C.back + 1.0, 430]])[0];
       sn.move(t, [[0, 120], [C.back - 0.2, 120], [C.back + 1.0, 430]], F, 1); sn.show(seg(t, C.back - 0.3, C.back - 0.1) * 1);
       sn.hands(t, { l: null, r: [[C.back + 1.0, 500, 600], [C.back + 1.5, 560, 575], [C.result - 0.2, 560, 575], [C.result + 1.2, 440, 640]] });
-      sn.lookAt(gather ? 1000 : (t < C.back + 1.2 ? 545 : 610), gather ? F - 200 : 560); sn.face('smile', 0, 0);
+      sn.lookAt(gather ? 1100 : (t < C.back + 1.2 ? 545 : 610), gather ? F - 200 : 560); sn.face('smile', 0, 0);
       // vt: shows a steps card for the machine and sticks it on
       vt.move(t, [[0, 775]], F, -1); const stick = seg(t, C.back + 0.3, C.back + 1.2);
       vt.hands(t, { l: null, r: [[C.back - 0.2, 760, 600], [C.back + 0.3, 745, 560], [C.back + 1.0, 705, 565], [C.back + 2.0, 700, 565], [C.back + 2.6, 760, 640]] });
       if (t > C.back - 0.5) { if (t < C.back + 1.1) held(S, 'stps', vt, 1, -10, -30, 0.9, -4); else S.put('stps', 706, 560, 0.7, -3); }
-      vt.lookAt(gather ? 1000 : (t < C.back + 1.2 ? 700 : 620), gather ? F - 200 : 560); vt.face('smile', 0, 0);
+      vt.lookAt(gather ? 1100 : (t < C.back + 1.2 ? 700 : 620), gather ? F - 200 : 560); vt.face('smile', 0, 0);
       // owner: notebook with two dots, one person two tasks; the second dot moves up when it works
-      ow.move(t, [[0, 975]], F, 1);
-      ow.hands(t, { l: [[C.ready - 0.4, 880, F - 170], [C.notuse + 4, 880, F - 170]], r: [[C.ready - 0.4, 1125, F - 170], [C.notuse + 4, 1125, F - 170]] });
-      if (t > C.ready - 0.4) { S.put('nb', 1000, F - 200, 0.9, 0, C.ready - 0.3); const u = eio(seg(t, C.result + 1.5, C.result + 2.5));
+      ow.move(t, [[0, 1075]], F, 1);
+      ow.hands(t, { l: [[C.ready - 0.4, 980, F - 170], [C.notuse + 4, 980, F - 170]], r: [[C.ready - 0.4, 1225, F - 170], [C.notuse + 4, 1225, F - 170]] });
+      if (t > C.ready - 0.4) { S.put('nb', 1100, F - 200, 0.9, 0, C.ready - 0.3); const u = eio(seg(t, C.result + 1.5, C.result + 2.5));
         const d1 = S.e.nb.querySelector('.nb-d1'), d2 = S.e.nb.querySelector('.nb-d2'), lk = S.e.nb.querySelector('.nb-lk'), t1 = S.e.nb.querySelector('.nb-t1'), t2 = S.e.nb.querySelector('.nb-t2');
         ['.nb-ay', '.nb-ax'].forEach((c) => S.e.nb.querySelector(c).setAttribute('stroke-dashoffset', 0)); S.e.nb.querySelector('.nb-hy').style.opacity = 1; S.e.nb.querySelector('.nb-hx').style.opacity = 1; S.e.nb.querySelector('.nb-ly').style.opacity = 1; S.e.nb.querySelector('.nb-lx').style.opacity = 1;
         const y2 = lerp(36, 4, u), a1 = seg(t, C.ready, C.ready + 0.4), a2 = seg(t, C.ready + 0.5, C.ready + 0.9);
         d1.setAttribute('transform', 'translate(18 -26) scale(' + a1.toFixed(2) + ')'); d2.setAttribute('transform', 'translate(18 ' + y2.toFixed(1) + ') scale(' + a2.toFixed(2) + ')'); lk.setAttribute('d', 'M18 -9 V' + (y2 - 17).toFixed(1)); lk.style.opacity = a2;
         [[t1, -20, a1], [t2, y2 + 6, a2]].forEach(([e, y, a]) => { e.setAttribute('x', 42); e.setAttribute('y', y); e.setAttribute('font-size', 19); e.style.opacity = a; }); }
-      const glance = Math.floor(t * 0.9) % 2 && t > C.result; ow.lookAt(t < C.ready - 0.4 ? 700 : (glance ? 620 : 1000), t < C.ready - 0.4 ? 560 : (glance ? 560 : F - 200)); ow.face('smile', 0, 0);
+      const glance = Math.floor(t * 0.9) % 2 && t > C.result; ow.lookAt(t < C.ready - 0.4 ? 700 : (glance ? 620 : 1100), t < C.ready - 0.4 ? 560 : (glance ? 560 : F - 200)); ow.face('smile', 0, 0);
     },
   });
 
@@ -264,8 +265,8 @@
     end: { title: 'ภาวะผู้นำตามสถานการณ์', sub: 'Situational Leadership', org: 'Paul Hersey · Ken Blanchard', next: (C) => C.next, name: (C) => C.nm },
     cues: (T) => ({ ask: T('ลองถาม'), teach: T('การสอน'), listen: T('การรับฟัง'), trust: T('ความไว้ใจ'), help: T('หัวหน้าควรช่วย'), back: T('เมื่อไหร่ควรถอย'), next: T('ตอนหน้า'), nm: T('เข็มทิศ') }),
     cam: (C, V) => V
-      ? [[0, 1540, 620, 1.4], [C.next + 3, 1540, 620, 1.4]]
-      : [[0, 1540, 540, 1.3], [C.back, 1540, 540, 1.3], [C.back + 1.0, 1540, 540, 1.38], [C.next + 3, 1540, 540, 1.38]],
+      ? [[0, 1560, 620, 1.3], [C.next + 3, 1560, 620, 1.3]]
+      : [[0, 1500, 540, 1.4], [C.back, 1500, 540, 1.4], [C.back + 1.0, 1500, 540, 1.45], [C.next + 3, 1500, 540, 1.45]],
     frame(t, S, C, V) {
       const { vt, nw, ow } = S.p;
       // veteran: works on her own the whole time, plates and tickets, never looks up
@@ -281,8 +282,8 @@
       held(S, 'padC', nw, 0, 4, -108, 0.85, -4); held(S, 'pen', nw, 1, 6, 6, 0.8, 55);
       nw.lookAt(own ? 1730 : 1250, own ? DESK - 90 : F - 330); nw.face(own ? 'smile' : 'open', own ? 0 : 1, 0);
       // owner: steps forward with the hand raised to point at each step, hesitates, lowers it, steps back and listens
-      const fwd = seg(t, 0.2, C.teach), x = lerp(1190, 1290, eio(fwd)) - 70 * eio(seg(t, C.back, C.back + 0.8));
-      ow.move(t, [[0, 1190], [C.teach, 1290], [C.back, 1290], [C.back + 0.8, 1220]], F, 1);
+      const fwd = seg(t, 0.2, C.teach), x = lerp(1230, 1290, eio(fwd)) - 40 * eio(seg(t, C.back, C.back + 0.8));
+      ow.move(t, [[0, 1230], [C.teach, 1290], [C.back, 1290], [C.back + 0.8, 1250]], F, 1);
       const ptr = [[C.ask, 1360, 560], [C.teach, 1390, 540], [C.help, 1380 + Math.sin(t * 7) * 14, 548 + Math.cos(t * 7) * 8], [C.back - 0.3, 1385, 548]];
       const ear = [[C.back + 0.5, ow.st.x + 62, 520], [C.back + 4, ow.st.x + 62, 520]];
       ow.hands(t, { l: null, r: t < C.back - 0.2 ? ptr : (t < C.back + 1.0 ? [[C.back - 0.2, 1385, 548], [C.back + 0.7, ow.st.x + 62, 520], [C.back + 4, ow.st.x + 62, 520]] : ear) });

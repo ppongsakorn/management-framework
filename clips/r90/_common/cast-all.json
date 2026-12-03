@@ -241,6 +241,19 @@
       },
       "note": "band = red headband rect x-47 y-354 w94 h15 r4; stache path M-20 -299 Q-10 -310 0 -302 Q10 -310 20 -299 Q10 -293 0 -297 Q-10 -293 -20 -299 Z filled with hairColor; both are NOT in rig-reference.js and must be added there",
       "source": "EP08 look retained; CodeClip.4 proposal viewed by ContentWriter 2026-12-03"
+    },
+    {
+      "id": "office_backup",
+      "label": "ผู้รับแทนฝั่งออฟฟิศ (EP26)",
+      "appearance": {
+        "shirt": "#7FA3C0",
+        "lanyard": true,
+        "hair": "short",
+        "hairColor": "#B08A5C",
+        "skin": "#E9B98F",
+        "pants": "#3A4258"
+      },
+      "source": "CodeClip.3 proposal viewed and approved by ContentWriter 2026-12-03 (EP26-office_backup-proposal.png); stand-in for the office receiver in EP26 scene 3, NOT the buyer"
     }
   ]
 }

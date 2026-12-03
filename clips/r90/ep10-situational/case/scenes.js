@@ -8,7 +8,7 @@
 (() => {
   const R = window.R90, CF = window.CF, K = CF.K, { seg, lerp, eio } = K, INK = '#1D2430', F = R.FLOOR, kf = R.kf, op = R.op;
   const DESK = R.DESK, TOP = F - 184;                 // order desk surface / prep table surface
-  const OWN = R.CAST.owner, NEW = R.CAST.newbie, CHEF = R.CAST.chef, GST = R.CAST.guest;
+  const OWN = R.CAST.owner, NEW = R.CAST.trainee, CHEF = R.CAST.chef;   // central codes (Character-Reference-v1)
   const sw = (a) => ' stroke="' + INK + '" stroke-width="' + a + '"';
   const clamp = K.clamp01;
 
@@ -118,7 +118,7 @@
   });
 
   const deskFront = '<g transform="translate(1630 ' + F + ')"><rect x="-230" y="-150" width="460" height="150" fill="#B98B5E"' + sw(6) + '/><rect x="-250" y="-176" width="500" height="30" fill="#D9AC7A"' + sw(6) + '/><path d="M-150 -130 V-10 M0 -130 V-10 M150 -130 V-10" stroke="' + INK + '" stroke-width="3" opacity=".22"/></g>';
-  const G1 = Object.assign({}, GST, { shirt: '#6B3FA0' }), G2 = Object.assign({}, GST, { shirt: '#B8613C', hair: 'short', hairColor: '#4A3426' }), G3 = Object.assign({}, GST, { shirt: '#4C7A9A', hair: 'bun', hairColor: '#2A2A33', skin: '#E9B98F' });
+  const G1 = R.CAST.customer_a, G2 = R.CAST.customer_b, G3 = R.CAST.customer_c;   // three different customers (central codes), none of them dressed like the cast
   const padX = 1690, padY = DESK - 128;
 
   // =========================================================================================== 3 retry: wrong ticket in the rush → reason, demonstration, encouragement
@@ -128,14 +128,14 @@
     props: { tkA: T('tkA-i', '', { w: 96, h: 120 }), tkB: T('tkB-i', '', { w: 96, h: 120 }), tkC: T('tkC-i', '', { w: 96, h: 120 }), ring: '<ellipse rx="46" ry="12" fill="none" stroke="#E5402F" stroke-width="7"/>', xx: R.mark('xx-i', '✕', 80), ok: R.mark('ok-i', '✓', 100, '#2B7A4B'), pen: R.pen('pen-i'), heart: R.heart('heart-i', 1) },
     cues: (T) => ({ wrong: T('ผิด'), lost: T('เสียความมั่นใจ'), norep: T('อย่าสั่งซ้ำ'), loud: T('ดังขึ้น'), reason: T('ให้เหตุผล'), demo: T('สาธิต'), enc: T('ให้กำลังใจ'), better: T('ทำได้ดีขึ้น'), advice: T('คำแนะนำ'), supp: T('แรงสนับสนุน') }),
     cam: (C, V) => V
-      ? [[0, 1800, 640, 1.5], [C.lost, 1790, 640, 1.6], [C.demo - 0.5, 1770, 640, 1.7], [C.better + 1, 1770, 640, 1.7], [C.advice, 1800, 640, 1.5]]
-      : [[0, 1800, 590, 1.5], [C.lost, 1790, 590, 1.55], [C.demo - 0.5, 1760, 580, 1.65], [C.better + 1, 1760, 580, 1.65], [C.advice, 1800, 590, 1.45]],
+      ? [[0, 1840, 640, 1.4], [C.advice + 4, 1840, 640, 1.4]]
+      : [[0, 1665, 590, 1.7], [C.advice + 4, 1665, 590, 1.7]],
     frame(t, S, C) {
       const { nw, ow, g1, g2, g3 } = S.p;
       // guests wait in a line looking at the desk; one folds arms, one checks the time; the first smiles when the right ticket is done
-      g1.move(t, [[0, 1950]], F, -1); g1.hands(t, { l: null, r: null }); g1.lookAt(padX, DESK - 80); g1.face(t > C.better + 1.9 ? 'smile' : 'flat', 0, 0);
-      g2.move(t, [[0, 2070]], F, -1); g2.hands(t, { l: [[0.2, 2030, 540], [C.advice + 4, 2030, 540]], r: [[0.2, 2100, 560], [C.advice + 4, 2100, 560]] }); g2.lookAt(padX, DESK - 80); g2.face('flat', 0, 0);
-      g3.move(t, [[0, 2190]], F, -1); const chk = Math.max(0, Math.sin(t * 0.9)); g3.hands(t, { l: null, r: [[0.2, 2160, 480], [C.advice + 4, 2160, 480]] }); g3.lookAt(2160, 480 + 20); g3.face('flat', 1, 2);
+      g1.move(t, [[0, 1930]], F, -1); g1.hands(t, { l: null, r: null }); g1.lookAt(padX, DESK - 80); g1.face(t > C.better + 1.9 ? 'smile' : 'flat', 0, 0);
+      g2.move(t, [[0, 2030]], F, -1); g2.hands(t, { l: [[0.2, 1990, 540], [C.advice + 4, 1990, 540]], r: [[0.2, 2060, 560], [C.advice + 4, 2060, 560]] }); g2.lookAt(padX, DESK - 80); g2.face('flat', 0, 0);
+      g3.move(t, [[0, 2130]], F, -1); const chk = Math.max(0, Math.sin(t * 0.9)); g3.hands(t, { l: null, r: [[0.2, 2100, 480], [C.advice + 4, 2100, 480]] }); g3.lookAt(2100, 480 + 20); g3.face('flat', 1, 2);
       // new hire: writes fast and cheerfully, the ticket is wrong, confidence drops, watches, then writes again carefully
       const w1 = t < C.wrong + 0.3, w2 = t > C.better - 0.3 && t < C.better + 2.0, jig = Math.sin(t * 15) * 6;
       nw.move(t, [[0, 1790]], F, -1);
@@ -174,12 +174,12 @@
     cues: (T) => ({ able: T('คนที่ทำได้'), nerve: T('ไม่กล้า'), ask: T('ลองถามว่า'), what: T('ถ้าเป็นเรา'), how: T('จะทำยังไง'), decide: T('ตัดสินใจ'), frame: T('ในกรอบ'), ready: T('คนที่พร้อม'), goal: T('เป้าหมาย'), bound: T('ขอบเขต'), own: T('เลือกวิธี') }),
     cam: (C, V) => V
       ? [[0, 1720, 640, 1.8], [C.ready - 0.4, 1720, 640, 1.8], [C.ready + 1.0, 1130, 640, 1.55], [C.own + 3, 1135, 640, 1.55]]
-      : [[0, 1740, 590, 1.8], [C.ready - 0.4, 1740, 590, 1.8], [C.ready + 1.0, 1130, 590, 1.55], [C.own + 3, 1135, 590, 1.55]],
+      : [[0, 1690, 590, 1.8], [C.ready - 0.4, 1690, 590, 1.8], [C.ready + 1.0, 1130, 590, 1.55], [C.own + 3, 1135, 590, 1.55]],
     frame(t, S, C) {
       const { nw, ow, ch } = S.p;
       S.put('rail', RX, RY, 1, 0); op(S.e.rail, 1); S.put('frame', RX, DESK - 4, 1, 0, C.frame - 0.1); if (t > C.ready - 0.2) op(S.e.frame, 0);
       // new hire: can do the job but hesitates; thinks in the silence; then re-orders the tickets on the rail his way
-      nw.move(t, [[0, 1850]], F, -1);
+      nw.move(t, [[0, 1850]], F, -1); nw.show(1 - seg(t, C.ready + 0.9, C.ready + 1.2));   // left behind after the pan to the kitchen: no half person at the edge
       const hes = t < C.decide - 0.4;
       // ticket k slides along the rail to a new slot, one after another
       [0, 1, 2].forEach((k) => { const u = eio(clamp((t - (C.decide - 0.1 + k * 0.5)) / 0.6)), tx = lerp(tkSlots[k], tkSlots[(k + 1) % 3], u); S.put('k' + k, tx, RY + 6, 1, (k - 1) * 2, 0); op(S.e['k' + k], 1); });
@@ -220,7 +220,7 @@
     props: { tab: tablet, t0: tub(itemCol[0]), t1: tub(itemCol[1]), t2: tub(itemCol[2]), q: R.mark('q-i', '?', 110) },
     cues: (T) => ({ chef: T('หัวหน้าครัว'), news: T('สต็อกใหม่'), cant: T('ไม่เป็น'), teach: T('กลับมาสอน'), pick: T('เราเลือกวิธี'), ready: T('ความพร้อม'), work: T('งานที่กำลังทำ'), pos: T('ตำแหน่ง'), ten: T('อายุงาน') }),
     cam: (C, V) => V
-      ? [[0, 380, 640, 1.6], [C.news - 0.2, 340, 640, 1.6], [C.work + 2, 340, 640, 1.6]]
+      ? [[0, 380, 640, 1.6], [C.news - 0.2, 365, 640, 1.6], [C.work + 2, 365, 640, 1.6]]
       : [[0, 400, 590, 1.55], [C.news - 0.2, 340, 590, 1.6], [C.work + 2, 340, 590, 1.6]],
     frame(t, S, C) {
       const { ch, ow } = S.p;
@@ -242,7 +242,7 @@
       S.put('q', 470, 395, 1, 0, C.cant + 0.2); if (t > C.teach - 0.3) op(S.e.q, 0);
       // owner: watches from a distance with hands down, steps in, taps ONLY the first button, steps back
       const stepIn = C.teach - 0.6, back = C.teach + 1.0;
-      ow.move(t, [[0, 100], [stepIn, 100], [stepIn + 0.7, 175], [back, 175], [back + 0.8, 100]], F, 1);
+      ow.move(t, [[0, 150], [stepIn, 150], [stepIn + 0.7, 185], [back, 185], [back + 0.8, 150]], F, 1);
       ow.hands(t, { l: null, r: [[C.teach + 0.1, 205, 575], [C.teach + 0.5, 262, 552], [C.teach + 0.75, 276, 552], [back - 0.1, 220, 575]] });
       const b0 = t > C.teach + 0.6;
       S.q('.tab-b0').setAttribute('fill', b0 ? '#2B7A4B' : '#BFD6F2'); S.q('.tab-b1').setAttribute('fill', t > tapA ? '#2B7A4B' : '#BFD6F2');
@@ -259,7 +259,7 @@
     end: { title: 'คัมบัง', sub: 'Kanban', org: 'Leadership Studies · Paul Hersey & Ken Blanchard', next: (C) => C.next, name: (C) => C.nm },
     cues: (T) => ({ own: T('ทำเองได้'), adj: T('ปรับ'), shift: T('ความพร้อมเปลี่ยน'), stand: T('ไม่ยืนคุม'), ask: T('เดินถาม'), where: T('งานถึงไหน'), joint: T('เห็นงานร่วมกัน'), how: T('ได้ยังไง'), next: T('ตอนหน้า'), nm: T('เข็มทิศ') }),
     cam: (C, V) => V
-      ? [[0, 40, 640, 1.35], [C.ask - 0.4, 40, 640, 1.35], [C.where + 0.4, -100, 640, 1.4], [C.joint + 0.2, -280, 640, 1.5], [C.how + 3, -280, 640, 1.5]]
+      ? [[0, 40, 640, 1.35], [C.ask - 0.4, 40, 640, 1.35], [C.where + 0.3, 40, 640, 1.35], [C.where + 1.4, -60, 640, 1.2], [C.joint + 0.2, -280, 640, 1.5], [C.how + 3, -280, 640, 1.5]]
       : [[0, 40, 590, 1.35], [C.ask - 0.4, 40, 590, 1.35], [C.where + 0.4, -120, 590, 1.4], [C.joint + 0.2, -280, 590, 1.35], [C.how + 3, -280, 590, 1.35]],
     frame(t, S, C) {
       const { nw, ow, ch } = S.p;
