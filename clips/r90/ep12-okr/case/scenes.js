@@ -47,7 +47,7 @@
     cues: (T) => ({ full: T('เต็มกระดาน', 'กระดาน'), few: T('ลูกค้ากลับมาน้อย', 'ลูกค้ากลับ'), profit: T('กำไร'), lots: T('เราทำได้เยอะ', 'ได้เยอะ'), notyet: T('ยังไม่ได้ทำ'), goal: T('เป้าหมาย') }),
     // 9:16: two static shots joined by hard cuts (board with the team / the empty table with the owner), so nobody is ever cut by the frame edge
     cam: (C, V) => V
-      ? [[0, 1270, 600, 1.05], [C.few + 0.3, 1270, 600, 1.05], [C.few + 0.301, 2740, 600, 1.1], [C.lots - 0.2, 2740, 600, 1.1], [C.lots - 0.199, 1270, 600, 1.05], [C.notyet - 0.4, 1270, 600, 1.05], [C.notyet - 0.399, 2740, 600, 1.1], [99, 2740, 600, 1.1]]
+      ? [[0, 1160, 500, 1.3], [C.few + 0.3, 1160, 500, 1.3], [C.few + 0.301, 2550, 540, 1.7], [C.lots - 0.2, 2550, 540, 1.7], [C.lots - 0.199, 1160, 500, 1.3], [C.notyet - 0.4, 1160, 500, 1.3], [C.notyet - 0.399, 2550, 540, 1.7], [99, 2550, 540, 1.7]]
       : [[0, 1250, 560, 1.35], [C.few - 0.4, 1250, 560, 1.35], [C.few + 1.4, 1950, 560, 0.9], [99, 1950, 560, 0.9]],
     frame(t, S, C, V) {
       const { ch, sn, ow } = S.p, B = S.e.board;
@@ -71,6 +71,7 @@
       // owner: looks at the board, turns to the empty table, walks over, opens the notebook, looks back at the board, then at the table again
       const OWK = V ? [[0, 1620], [C.few + 0.3, 1620], [C.few + 0.301, 2400], [C.few + 3.0, 2560]] : [[0, 1740], [C.few, 1740], [C.few + 3.0, 2760]];   // 9:16: the walk is covered by the cut
       const ox = R.kl(t, OWK)[0];
+      if (V) ow.show(t < C.few + 0.3 ? 0 : t < C.lots - 0.2 ? 1 : t < C.notyet - 0.4 ? 0 : 1);   // 9:16: the owner is background in the board shots, only the table shot shows him
       ow.move(t, OWK, F, [[0, -1], [C.few - 0.1, 1], [C.lots, -1], [C.notyet, 1]]);
       const nbOn = seg(t, C.profit - 0.4, C.profit + 0.2) > 0, fl = ow.st.flip;
       const nbx = ox + fl * 112, nby = 600;
@@ -240,7 +241,7 @@
     cues: (T) => ({ trn: T('อบรมครบ'), same: T('เหมือนเดิม'), reach: T('ถึงเป้า'), way: T('เป็นวิธี'), res: T('ผลที่เกิดกับลูกค้า', 'เกิดกับ'), look: T('ต้องดู'), week: T('ทุกสัปดาห์', 'สัปดาห์'), rev: T('ทบทวน'), adj: T('ปรับวิธี', 'ปรับ') }),
     // 9:16: board shot A and desk shot B, hard cuts between them (the chef is outside shot B, the senior and the guest outside shot A)
     cam: (C, V) => V
-      ? [[0, 1250, 600, 1.15], [C.same - 0.3, 1250, 600, 1.15], [C.same - 0.299, 1760, 590, 1.25], [C.reach - 0.2, 1760, 590, 1.25], [C.reach - 0.199, 1250, 600, 1.15], [C.res - 0.36, 1250, 600, 1.15], [C.res - 0.359, 1760, 590, 1.25], [C.week - 1.0, 1760, 590, 1.25], [C.week - 0.999, 1250, 600, 1.15], [99, 1250, 600, 1.15]]
+      ? [[0, 1290, 500, 1.4], [C.same - 0.3, 1290, 500, 1.4], [C.same - 0.299, 1760, 520, 1.45], [C.reach - 0.2, 1760, 520, 1.45], [C.reach - 0.199, 1290, 500, 1.4], [C.res - 0.37, 1290, 500, 1.4], [C.res - 0.369, 1760, 520, 1.45], [C.week - 1.0, 1760, 520, 1.45], [C.week - 0.999, 1290, 500, 1.4], [99, 1290, 500, 1.4]]
       : [[0, 1380, 560, 1.3], [C.res - 0.4, 1380, 560, 1.3], [C.res + 0.1, 1450, 560, 1.4], [C.look + 0.3, 1450, 560, 1.4], [C.week - 0.1, 1330, 560, 1.4], [99, 1330, 560, 1.4]],
     frame(t, S, C, V) {
       const { ch, sn, gu, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0);
@@ -301,7 +302,7 @@
     overlay: () => '',
     cues: (T) => ({ three: T('ครบสามเดือน', 'สามเดือน'), a1: T('สี่สิบสาม'), a2: T('เก้าสิบหก'), a3: T('สิบห้า'), notall: T('ถึงทุกเป้า', 'ทุกเป้า'), better: T('ดีขึ้น'), next: T('ต้องทำต่อ', 'ทำต่อ') }),
     cam: (C, V) => V
-      ? [[0, 1330, 590, 1.05], [99, 1330, 590, 1.05]]
+      ? [[0, 1345, 480, 1.18], [99, 1345, 480, 1.18]]
       : [[0, 1360, 560, 1.3], [99, 1360, 560, 1.3]],
     frame(t, S, C, V) {
       const BY = BYC, { ch, sn, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0);
@@ -351,7 +352,7 @@
     end: { title: 'สวอต', sub: 'SWOT (ฉบับใหม่)', org: 'Goal Setting · Andy Grove', next: (C) => C.next, name: (C) => C.name },
     cues: (T) => ({ work: T('งานเสร็จ'), see: T('ผลที่อยากเห็น', 'อยากเห็น'), better: T('ร้านดีขึ้น'), grow: T('คิดขยาย'), ready: T('พร้อมจริง'), next: T('ตอนหน้า'), name: T('เข็มทิศ') }),
     cam: (C, V) => V
-      ? [[0, 1640, 590, 1.15], [99, 1640, 590, 1.15]]
+      ? [[0, 1640, 440, 1.2], [99, 1640, 440, 1.2]]
       : [[0, 1600, 560, 1.25], [99, 1600, 560, 1.25]],
     frame(t, S, C, V) {
       const { ch, sn, gu, ow } = S.p;

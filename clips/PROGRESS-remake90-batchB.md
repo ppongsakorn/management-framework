@@ -45,3 +45,7 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 ## 2026-12-03 EP11 round 2 (fork B)
 - 9:16 recomposed: static cameras per shot with hard cuts (hook 2.92/4.34/5.66, scene 4 at 46.61, close at 68.31) instead of pans; closer on whoever works with board/notebook; sn "?" list and owner notebooks moved off faces. Round 1 kept at output/EP11/review-character-v1-round1/; round 2 in review-character-v1/.
 - 81.90/81.90 s, 0 decode errors, edgecheck CUT 0 / safe-zone faces 0 (both sizes); scene 4 audio verified as the approved new take. Still small: hook wide shot, scenes 2/3/5; ~25-30% bare floor; team out of frame after 68.5 s in close. Not watched continuously, not listened.
+
+## 2026-12-03 EP12 round 2 (fork B)
+- 9:16 only: hook board 1.3 / table 1.7 (owner hidden in board shots), method board 1.4 / counter 1.45 (cut at res-0.37 so no frame lands inside the 0.001 s camera blend), result 1.18, close 1.2, content moved lower. 16:9 and voice-only md5 identical to round 1. Round 1 kept at output/EP12/review-character-v1-round1/.
+- 78.80/78.80 s, 0 decode errors, edgecheck CUT 0 / safe-zone faces 0 (both sizes). Still small: result/close people (zoom limited by group width), 30-40% empty wall on top; empty chairs, no seated silhouettes. Not watched continuously, not listened.
