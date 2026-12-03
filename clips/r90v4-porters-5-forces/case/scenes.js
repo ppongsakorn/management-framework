@@ -27,7 +27,7 @@
       this.crowd = ['customer_a', 'customer_b', 'customer_c', 'diner_a', 'diner_b'];
       const plates = [0, 1, 2, 3, 4].map((i) => S.plate('pp' + i)).join('');
       const body = L.street({ x0: -700, x1: 3600 }) + L.shopF('site', 300, '#8A8F99', 'ทำเลนี้', true) + RC.map((c, i) => L.shopF('rs' + i, 230, c)).join('') + RC.map((_, i) => L.saleTag('tg' + i)).join('') +
-        this.crowd.map((k, i) => PERSON('g' + i, cast[k])).join('') + PERSON('ow', cast.owner) + L.book('nb', '') + L.lease('ls', '') + bubbleQ('qm') +
+        [1, 3, 0, 2, 4].map((i) => PERSON('g' + i, cast[this.crowd[i]])).join('') + PERSON('ow', cast.owner) + L.book('nb', '') + L.lease('ls', '') + bubbleQ('qm') +
         '<g class="card"><rect x="-330" y="-110" width="660" height="220" rx="22" fill="#fff" stroke="' + INK + '" stroke-width="6"/><text x="-170" y="-50" text-anchor="middle" font-size="34" font-weight="700" fill="' + INK + '">ขายได้</text>' + plates + '<text x="110" y="30" text-anchor="middle" font-size="84" font-weight="700" fill="' + INK + '">≠</text><text x="210" y="-50" text-anchor="middle" font-size="34" font-weight="700" fill="' + INK + '">กำไร</text>' + COIN('cn') + '</g>';
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body)); this.svg = q(host, 'svg.w'); this.host = host;
       Object.assign(this, { ow: new R.Person(host, 'ow') }); this.gs = this.crowd.map((_, i) => new R.Person(host, 'g' + i));
@@ -45,9 +45,9 @@
       put(this.site, 1480, FLOOR, 1, 0, t, 0.1);
       put(this.qm, ox + 30, FLOOR - 480 + bob(t, 6) * 2, 1, 5, t, C.q - 0.1); this.qm.style.opacity = (+this.qm.style.opacity * (1 - seg(t, C.sign - 0.3, C.sign))).toFixed(2);
       // five different passers cross the street behind the owner (smaller back lane), both directions
-      const base = [-100, 2300, -500, 3000, -1000], spd = [260, 190, 260, 190, 260];
+      const base = [495, 2600, 195, 2900, -105], spd = [270, 330, 270, 330, 270];
       this.gs.forEach((g, i) => { const d = i % 2 ? -1 : 1, x = base[i] + d * spd[i] * t, ph = t * 11 + i * 1.3;
-        g.place(x, FLOOR - 16, { flip: d, s: 0.9, bob: -Math.abs(Math.sin(ph)) * 6 }); g.walk(ph, 22); L.rest(g, 26 * Math.sin(ph)); g.look(0.6 * d, 0); g.face('smile', 0, 0); g.show(seg(t, C.crowd - 0.7 + i * 0.1, C.crowd - 0.4 + i * 0.1)); });
+        const lane = i % 2 ? { y: 124, s: 0.62 } : { y: 64, s: 0.74 }; g.place(x, FLOOR - lane.y, { flip: d, s: lane.s, bob: -Math.abs(Math.sin(ph)) * 6 }); g.walk(ph, 22); L.rest(g, 26 * Math.sin(ph)); g.look(0.6 * d, 0); g.face('smile', 0, 0); g.show(seg(t, C.crowd - 0.7 + i * 0.1, C.crowd - 0.4 + i * 0.1)); });
       this.rs.forEach((e, i) => { put(e, sx[i], FLOOR, 1, 0, t, C.sale - 0.2 + i * 0.28); put(this.tg[i], sx[i], FLOOR - 586, 1, i % 2 ? 4 : -4, t, C.sale + 0.1 + i * 0.28); });
       const cam = camSet(this, t, [[0, 700, 540, 1.0], [tA, 1150, 540, 1.0], [C.sale - 0.2, 1500, 540, 1.0], [slow[1], 2150, 540, 1.0], [slow[1] + 3, 2150, 540, 1.0]], [[0, 520, 627, 1.2], [tA, 1000, 627, 1.2], [C.sale - 0.2, 1500, 627, 1.1], [slow[1], 2100, 627, 1.1], [slow[1] + 3, 2100, 627, 1.1]]);
       // sold a lot (five plates) is not profit left (one coin): the card rides with the camera
@@ -101,7 +101,7 @@
       this.C = { sup: T('ผู้ขายวัตถุดิบ', 'ผู้ขาย'), hard: T('เปลี่ยนเจ้ายาก', 'เปลี่ยนเจ้า'), bargain: T('ต่อรองได้มาก', 'ต่อรอง'), cost: T('ต้นทุนขึ้น', 'ต้นทุน'), price: T('ขึ้นราคาตามไม่ได้', 'ขึ้นราคา'), keep: T('รักษาคุณภาพ', 'คุณภาพ'), alt: T('หาทางเลือก', 'ทางเลือก') };
       const rows = [['เจ้าเดิม', '✔', '#2B7A4B', ''], ['เจ้า B', '✖', '#E5402F', ' ไม่ผ่านตรวจ'], ['เจ้า C', '✖', '#E5402F', ' ไม่ผ่านตรวจ']].map(([n, m, c, x], i) => '<g class="rw' + i + '"><text x="-170" y="' + (-2 + i * 44) + '" font-size="36" font-weight="700" fill="' + INK + '">' + n + ' <tspan fill="' + c + '">' + m + '</tspan><tspan font-size="26" fill="#5A6270">' + x + '</tspan></text></g>').join('');
       const body = backdrop({ door: 150, stock: [330, 640], windows: [900, 1600, 2400], menu: 1950, hatch: undefined }) + PERSON('sp', cast.supplier_rep) + PERSON('ow', cast.owner) + PERSON('ch', cast.chef) + PERSON('cu', cast.customer_c) + L.table('tb', 440) +
-        L.crate('cr', 110, 80) + L.emoji('lens', '🔍', 80) + '<g class="tag"><rect x="-80" y="-34" width="160" height="68" rx="12" fill="#FFE0DA" stroke="' + INK + '" stroke-width="6"/><text y="14" text-anchor="middle" font-size="34" font-weight="700" fill="' + INK + '">ราคาใหม่ ▲</text></g>' + L.book('nb', '') +
+        L.crate('cr', 110, 80) + L.emoji('lens', '🔍', 80) + '<g class="tag"><rect x="-108" y="-34" width="216" height="68" rx="12" fill="#FFE0DA" stroke="' + INK + '" stroke-width="6"/><text y="14" text-anchor="middle" font-size="34" font-weight="700" fill="' + INK + '">ราคาใหม่ ▲</text></g>' + L.book('nb', '') +
         '<g class="lst"><rect x="-210" y="-70" width="420" height="190" rx="16" fill="#fff" stroke="' + INK + '" stroke-width="6"/><text y="-26" text-anchor="middle" font-size="30" font-weight="700" fill="#5A6270">ผู้ขายวัตถุดิบ</text><g transform="translate(0 20)">' + rows + '</g></g>' +
         '<g class="cst"><rect x="-130" y="-52" width="260" height="104" rx="14" fill="#F7C6BD" stroke="' + INK + '" stroke-width="6"/><text y="16" text-anchor="middle" font-size="46" font-weight="700" fill="' + INK + '">ต้นทุน <tspan fill="#E5402F">▲</tspan></text></g>' +
         '<g class="mp"><rect x="-90" y="-36" width="180" height="72" rx="12" fill="#FFE680" stroke="' + INK + '" stroke-width="6"/><text y="14" text-anchor="middle" font-size="40" font-weight="700" fill="' + INK + '">ราคา</text></g>' + R.bubble('x', 'ไม่เอา!', 34, '#FFD9D2', 0) + bubbleQ('qm');
@@ -121,7 +121,7 @@
       else if (offer > 0.02 || t < C.cost + 0.7) { L.rest(sp, 0); sp.reach(1, lerp(100, 150, offer), lerp(-140, -210, offer), 1); } else L.rest(sp, 0);
       sp.look(0.8, 0); sp.face(offer > 0.5 ? 'smile' : 'flat', 0, 0);
       put(this.cr, crPos[0], crPos[1] + (t < arrive + 0.9 ? 0 : 0), 1, 0, 99, 0); this.cr.style.opacity = 1;
-      const th = sp.toW(150, -210); put(this.tag, th[0] + 50, th[1] - 62, 0.9, -3); op(this.tag, offer);
+      const th = sp.toW(150, -210); put(this.tag, th[0] + 30, th[1] - 104, 0.9, -3); op(this.tag, offer);
       // the owner (facing left across the table) turns the notebook's pages and finds only one supplier that passes the check; then walks to the menu board
       const toBoard = sg(t, C.cost + 0.4, C.cost + 1.9), rs = Math.max(C.price - 0.2, C.cost + 2.0), raise = sg(t, rs, rs + 0.6) * (1 - sg(t, rs + 1.8, rs + 2.4)), grab = sg(t, rs - 0.5, rs);
       const ox = lerp(1250, 1830, toBoard), mvO = toBoard > 0 && toBoard < 1;
@@ -135,7 +135,7 @@
       [0, 1, 2].forEach((i) => { this['rw' + i].style.opacity = seg(t, C.hard + 0.3 + i * 0.8, C.hard + 0.5 + i * 0.8).toFixed(2); });
       put(this.cst, 1010, 300, 1.0, -2, t, C.cost - 0.2); this.cst.style.opacity = (+this.cst.style.opacity * (1 - seg(t, rs + 2.0, rs + 2.4))).toFixed(2);
       // the menu price card on the board: the owner raises it, the guest in front of the board turns away
-      const pY = lerp(FLOOR - 250, FLOOR - 300, raise); put(this.mp, 1960, pY, 1.0, 2, t, C.cost + 0.3);
+      const pY = lerp(FLOOR - 250, FLOOR - 300, raise); put(this.mp, 1960, pY, 1.0, 2, t, C.cost + 0.3); if (V) op(this.mp, +this.mp.style.opacity * (1 - seg(t, C.keep - 1.9, C.keep - 1.5)));
       const away = sg(t, rs + 0.5, rs + 2.6), cx = lerp(2120, 3050, away);
       cu.place(cx, FLOOR, { flip: away > 0.05 ? 1 : -1, bob: away > 0 && away < 1 ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 2) }); if (away > 0 && away < 1) { cu.walk(t * 11, 26); L.rest(cu, 28 * Math.sin(t * 11)); } else { cu.walk(0, 0); L.rest(cu, 0); }
       cu.look(away > 0.05 ? 0.8 : -0.9, 0); cu.face(away > 0.05 ? 'worry' : 'flat', away > 0.05 ? 2 : 0, 0); cu.show(seg(t, C.cost + 0.2, C.cost + 0.5) * (1 - seg(t, rs + 2.4, rs + 2.7)));
@@ -146,8 +146,8 @@
       L.rest(ch, 0); const lh = ch.reach(1, lerp(100, 125, look), lerp(-150, -190, look), 1); ch.look(-0.9, 0.5); ch.face('flat', 1, 0);
       put(this.lens, lh[0] + 4 + 8 * Math.sin(t * 2) * look, lh[1] - 6, 0.9, -20, t, C.keep - 0.5);
       put(this.qm, 1150, FLOOR - 500 + bob(t, 7) * 2, 1, 5, t, C.keep + 0.5);
-      camSet(this, t, [[0, 780, 540, 1.0], [C.hard - 0.5, 1000, 540, 1.0], [C.cost + 0.2, 1000, 540, 1.0], [C.cost + 1.4, 1500, 540, 1.0], [rs + 1.8, 1700, 540, 1.0], [C.keep - 1.7, 1700, 540, 1.0], [C.keep - 0.5, 1050, 540, 1.0]],
-        [[0, 700, 627, 1.3], [C.hard - 0.5, 1000, 627, 1.3], [C.cost + 0.2, 1000, 627, 1.3], [C.cost + 1.4, 1550, 627, 1.3], [rs + 1.8, 1960, 627, 1.3], [C.keep - 1.7, 1960, 627, 1.3], [C.keep - 0.5, 1080, 627, 1.3]]);
+      camSet(this, t, [[0, 780, 540, 1.0], [C.hard - 0.5, 1000, 540, 1.0], [C.cost + 0.2, 1000, 540, 1.0], [C.cost + 1.4, 1500, 540, 1.0], [rs + 1.8, 1700, 540, 1.0], [C.keep - 1.7, 1700, 540, 1.0], [C.keep - 0.5, 1200, 540, 1.0]],
+        [[0, 700, 627, 1.3], [C.hard - 0.5, 1000, 627, 1.3], [C.cost + 0.2, 1000, 627, 1.3], [C.cost + 1.0, 1700, 627, 1.3], [rs + 1.8, 1960, 627, 1.3], [C.keep - 1.7, 1960, 627, 1.3], [C.keep - 0.5, 1080, 627, 1.3]]);
     },
   };
 
@@ -239,34 +239,34 @@
       const T = HEARD(api, 'close'), W = api.W, H = api.H;
       this.C = { who: T('ตลาดของคุณ', 'ใครกดดัน'), most: T('กดดันกำไรมากที่สุด', 'มากที่สุด'), know: T('รู้แรงกดดัน'), grow: T('ค่อยเลือกวิธีโต', 'วิธีโต'), nb: T('ไม่จำเป็นต้องเริ่ม', 'ไม่จำเป็น'), br: T('เปิดสาขา'), ep: T('ตอนหน้า'), see: T('ดูวิธี'), nm: T('เข็มทิศ') };
       const paper = (cls, txt) => tagBox(cls, 196, 78, ['p0', 'p1', 'p2'].indexOf(cls) === 0 ? '#E3F3EA' : cls === 'p1' ? '#FFF4E3' : '#E3EEFA', txt, 25);
-      const body = backdrop({ windows: [330, 1900, 2750] }) + PERSON('ow', cast.owner) + L.table('tb', 950) + L.lease('ls', '') + '<g class="st"><rect x="-90" y="-24" width="180" height="48" rx="8" fill="rgba(255,255,255,.7)" stroke="#2B7A4B" stroke-width="7"/><text y="12" text-anchor="middle" font-size="30" font-weight="700" fill="#2B7A4B">ยังไม่เซ็น</text></g>' +
-        paper('p0', '👥 ลูกค้าเดิม') + paper('p1', '📋 เมนูใหม่') + paper('p2', '🏢 สำนักงาน') + L.emoji('fold', '🗂️', 96) + bubbleQ('qm');
+      const body = backdrop({ windows: [330, 1900, 2750] }) + PERSON('ow', cast.owner) + L.table('tb', 1500) + L.lease('ls', '') + '<g class="st"><rect x="-90" y="-24" width="180" height="48" rx="8" fill="rgba(255,255,255,.7)" stroke="#2B7A4B" stroke-width="7"/><text y="12" text-anchor="middle" font-size="30" font-weight="700" fill="#2B7A4B">ยังไม่เซ็น</text></g>' +
+        L.emoji('fold', '🗂️', 96) + paper('p0', '👥 ลูกค้าเดิม') + paper('p1', '📋 เมนูใหม่') + paper('p2', '🏢 สำนักงาน') + bubbleQ('qm');
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body) + '<div class="endc" style="position:absolute;inset:0;background:rgba(243,238,228,.97);opacity:0"></div>' + L.hud('hud', H > W, FORCES) + KIT.nextCard(H > W, 'cl-next', 'Ansoff Matrix', 'โตได้หลายทาง ไม่ต้องเปิดสาขาก่อน') + KIT.siteBlock(H > W, 'Strategic Management · Michael Porter'));
       this.svg = q(host, 'svg.w'); this.host = host; this.ow = new R.Person(host, 'ow'); ['tb', 'ls', 'st', 'p0', 'p1', 'p2', 'fold', 'qm', 'endc'].forEach((c) => (this[c] = q(host, '.' + c)));
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, out = C.ep - 0.5, tw = 950;
-      put(this.tb, 1125, FLOOR - 150, 1, 0, 99, 0); op(this.tb, 1); const cardY = FLOOR - 150 - 24;
+      put(this.tb, 1250, FLOOR - 150, 1, 0, 99, 0); op(this.tb, 1); const cardY = FLOOR - 150 - 24;
       // he lays the unsigned lease on the table, then takes three papers from a folder in his other hand and lays them in a row, stepping before each so that his hand reaches
-      const pt = [C.know + 0.4, C.know + 2.3, C.know + 4.2], spot = [1030, 1235, 1440], oxs = [880, 1085, 1290], leaseX = 760;
-      let ox = 600; for (let i = 0; i < 3; i++) ox = lerp(ox, oxs[i], sg(t, pt[i] - 0.9, pt[i] - 0.3));
-      const mvO = [0, 1, 2].some((i) => moving(t, pt[i] - 0.9, pt[i] - 0.3));
+      const pt = [C.know + 0.4, C.know + 2.3, C.know + 4.2], spot = [1120, 1450, 1780], oxs = [960, 1290, 1620], leaseX = 700;
+      let ox = 600; for (let i = 0; i < 3; i++) ox = lerp(ox, oxs[i], sg(t, pt[i] - 1.0, pt[i] - 0.25));
+      const mvO = [0, 1, 2].some((i) => moving(t, pt[i] - 1.0, pt[i] - 0.25));
       ow.place(ox, FLOOR, { flip: 1, bob: mvO ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, 26);
-      const bk = [50, -130], hbW = ow.reach(0, bk[0], bk[1], 1), fold = [hbW[0] + 6, hbW[1] - 4];
+      const bk = [62, -150], hbW = ow.reach(0, bk[0], bk[1], 1), fold = [hbW[0] + 6, hbW[1] - 4];
       let tgt = null, act = 0; const lay = sg(t, 0.1, 1.0);
       if (t < 2.2) { tgt = [lerp(ox + 70, leaseX, lay), lerp(FLOOR - 380, cardY - 8, lay)]; act = 1 - sg(t, 1.5, 2.1); }
       for (let i = 0; i < 3; i++) { const a = pt[i] - 0.3, g = pt[i] + 0.15, p = pt[i] + 0.9, r = pt[i] + 1.5;
         if (t >= a && t < r) { const u1 = sg(t, a, g), u2 = sg(t, g, p); tgt = u2 > 0 ? [lerp(fold[0], spot[i], u2), lerp(fold[1], cardY - 8, u2) - 40 * Math.sin(u2 * Math.PI)] : [lerp(ox + 70, fold[0], u1), lerp(FLOOR - 330, fold[1], u1)]; act = t < p + 0.1 ? 1 : 1 - sg(t, p + 0.1, r); } }
       let hf; if (tgt && act > 0.02) { const l = ow.toL(tgt[0], tgt[1]); const rl = [lerp(8, l[0], act), lerp(130, l[1], act)]; hf = ow.reach(1, rl[0], rl[1], 1); } else { ow.reach(1, 56, -110, 1); hf = ow.toW(56, -110); }
       put(this.fold, fold[0] + 4, fold[1] - 44, 0.9, -4, t, pt[0] - 0.8);
-      put(this.ls, t < 1.2 ? hf[0] + 6 : leaseX, t < 1.2 ? hf[1] - 10 : cardY - 40, 0.85, t < 1.2 ? 6 : -2); put(this.st, leaseX, cardY - 132, 1, -5, t, 1.8);
-      [this.p0, this.p1, this.p2].forEach((e, i) => { const p = pt[i] + 0.9, inH = t >= pt[i] + 0.15 && t < p + 0.1, x = inH ? hf[0] + 4 : t >= p + 0.1 ? spot[i] : fold[0], y = inH ? hf[1] - 10 : t >= p + 0.1 ? cardY - 40 : fold[1] - 44; put(e, x, y, 0.9, t >= p + 0.1 ? (i - 1) * 3 : 4, t, pt[i] - 0.05); });
+      put(this.ls, t < 1.2 ? hf[0] + 6 : leaseX, t < 1.2 ? hf[1] - 10 : cardY - 40, 0.85, t < 1.2 ? 6 : -2); put(this.st, leaseX + 8, cardY - 62, 0.8, -5, t, 1.8);
+      [this.p0, this.p1, this.p2].forEach((e, i) => { const p = pt[i] + 0.9, inH = t >= pt[i] + 0.15 && t < p + 0.1, x = inH ? hf[0] + 4 : t >= p + 0.1 ? spot[i] : fold[0], y = inH ? hf[1] - 10 : t >= p + 0.1 ? cardY - 40 : fold[1] - 44; put(e, x, y, 0.8, t >= p + 0.1 ? (i - 1) * 3 : 4, t, pt[i] - 0.05); });
       ow.look(0.9, t > C.most ? 0.3 : 0); ow.face(t > C.most ? 'worry' : 'smile', t > C.most ? 1 : 0, 0);
       // the narrator's question: the five tags light one after another
       q(this.host, '.hud').style.opacity = (seg(t, C.who - 0.2, C.who) * (1 - seg(t, C.know - 0.3, C.know))).toFixed(2); hudShow(this.host, 'hud', t, C.who - 0.2);
       const hot = Math.floor(Math.max(0, t - C.who) / 0.55) % 5; L.hudRender(this.host, 'hud', 5, t, { 0: -1, 1: -1, 2: -1, 3: -1, 4: -1 }, t > C.who && t < C.know - 0.3 ? hot : -1);
       put(this.qm, ox + 110, FLOOR - 470 + bob(t, 8) * 2, 1, 6, t, C.most - 0.2); this.qm.style.opacity = (+this.qm.style.opacity * (1 - seg(t, C.know - 0.3, C.know))).toFixed(2);
-      camSet(this, t, [[0, 1000, 600, 1.2], [pt[0] - 0.3, 1050, 600, 1.2], [pt[2], 1150, 600, 1.2], [pt[2] + 3, 1150, 600, 1.2]], [[0, 850, 627, 1.3], [pt[0] - 0.3, 880, 627, 1.3], [pt[1], 1000, 627, 1.3], [pt[2], 1180, 627, 1.3], [pt[2] + 3, 1180, 627, 1.3]]);
+      camSet(this, t, [[0, 1000, 600, 1.2], [pt[0] - 0.3, 1050, 600, 1.2], [pt[2] - 0.2, 1300, 600, 1.2], [pt[2] + 3, 1300, 600, 1.2]], [[0, 800, 627, 1.3], [pt[0] - 0.3, 960, 627, 1.3], [pt[1] - 0.2, 1290, 627, 1.3], [pt[2] - 0.2, 1620, 627, 1.3], [pt[2] + 3, 1620, 627, 1.3]]);
       this.endc.style.opacity = seg(t, out, out + 0.3).toFixed(2);
       KIT.endRender(this.host, t, V, C.ep - 0.1, C.see < 1 ? C.nm - 0.8 : C.see, C.nm);
     },
