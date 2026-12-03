@@ -41,3 +41,7 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 ## 2026-12-03 EP9 round 3
 - help scene: pad (padS) held 30 px above the hand instead of 108 (it covered the mouths of lead and trainee 26.5-30.5 s, ContentWriter 29.75-30.5 s). Rendered both sizes: 82.60/82.60 s, 0 decode errors, edge cut counts unchanged (16:9 3, 9:16 27). Round-2 package kept at output/EP09/review-character-v1-round2/; new = review-character-v1/ (windows-round3 before/after).
 - web: OKR exampleTag + closing note (branch feature/web-okr-sample-label-cc4 in repo/web-okr, 0334a21), web.json 70457e2; static build exits 1 because of the Next.js security gate (not changed).
+
+## 2026-12-03 EP11 round 2 (fork B)
+- 9:16 recomposed: static cameras per shot with hard cuts (hook 2.92/4.34/5.66, scene 4 at 46.61, close at 68.31) instead of pans; closer on whoever works with board/notebook; sn "?" list and owner notebooks moved off faces. Round 1 kept at output/EP11/review-character-v1-round1/; round 2 in review-character-v1/.
+- 81.90/81.90 s, 0 decode errors, edgecheck CUT 0 / safe-zone faces 0 (both sizes); scene 4 audio verified as the approved new take. Still small: hook wide shot, scenes 2/3/5; ~25-30% bare floor; team out of frame after 68.5 s in close. Not watched continuously, not listened.
