@@ -8,28 +8,20 @@
 (() => {
   const CF = window.CF, KIT = window.KIT, K = CF.K, { seg, lerp } = K, R = window.RIG, INK = '#1D2430', at = R.at, kf = R.kf, put = CF.put;
   const HEARD = KIT.HEARD, q = (h, c) => h.querySelector(c), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const FLOOR = 820, FRONT = 900, PASSL = 968, FS = 1.05;                   // staff lane, customer lane (a little bigger), passing lane
+  const FLOOR = 820, FRONT = 900, PASSL = 968, FS = 1.0;                    // every person is drawn at the central scale 1.00 (was 1.05 for the customer lane); lanes differ by depth only
   const ORD = 530, DESK = 680, PADX = 585, STACKX = 790, RAILX = 1140, RAILY = 470, STOVEX = 1405, PASSX = 1700, TABLEX = 2060, BOXX = 1480;
 
   // ------------------------------------------------------------------------------------------------ the cast
-  const HAT = '<g><path d="M-38 -354 Q-66 -392 -34 -412 Q-16 -442 12 -420 Q46 -432 54 -396 Q68 -366 40 -354 Z" fill="#fff" stroke="' + INK + '" stroke-width="4"/><rect x="-40" y="-358" width="80" height="22" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="4"/></g>';
-  const CAST = {
-    ow: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' },
-    hs: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
-    ck: { shirt: '#FFFFFF', apron: '#1D2430', hair: 'short', hairColor: '#3A2A22', skin: '#D9A073', hat: true },
-    wt: { shirt: '#2B8C8C', apron: '#F4EBDD', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
-    cu: { shirt: '#6B3FA0', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
-    ca: { shirt: '#E0A62C', hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
-    cb: { shirt: '#4C9A5F', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
-    pk: { shirt: '#E5402F', lanyard: true, hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
-  };
-  const person = (k) => { let s = R.personSVG(k, CAST[k]); if (CAST[k].hat) s = s.replace(/<\/g><\/g>$/, HAT + '</g></g>'); return s; };
+  // central character reference (Shared/Character-Reference-v1, cast-all.json) via cast-central.js; local ids map to central ids (rig-reference draws the chef's hat)
+  const CC = window.CENTRAL_CAST;
+  const CAST = { ow: CC.owner, hs: CC.lead, ck: CC.chef, wt: CC.waiter_a, cu: CC.cust_t6, ca: CC.customer_b, cb: CC.diner_a, pk: CC.customer_a };
+  const person = (k) => R.personSVG(k, CAST[k]);
   const mkPeople = (host, keys) => { const o = {}; keys.forEach((k) => { o[k] = new R.Person(host, k); }); return o; };
   const hand = (p, i, wx, wy, b) => { const l = p.toL(wx, wy); return p.reach(i, l[0], l[1], b === undefined ? 1 : b); };
   const gaze = (p, tx, ty) => { const s = p.st, dx = (tx - s.x) * s.flip, dy = ty - (s.y - 318 * s.s); p.look(clamp(dx / 260, -1, 1), clamp(dy / 260, -1, 1)); };
   const idle = (p, t, k) => { const w = Math.sin(t * 1.7 + (k || 0)) * 3; p.rest(0, w); p.rest(1, -w); };
   const stand = (p, x, y, flip, t, k) => p.place(x, y, { flip, s: y > FLOOR + 5 ? FS : 1, bob: Math.sin(t * 2.1 + (k || 0)) * 2.5 });
-  const step = (p, x, y, flip, mov, t, big) => { p.place(x, y, { flip, s: big || (y > FLOOR + 5 ? (y > FRONT + 5 ? 1.1 : FS) : 1), bob: mov ? -Math.abs(Math.sin(t * 12)) * 5 : 0 }); p.walk(t * 13, mov ? 26 : 0); };
+  const step = (p, x, y, flip, mov, t, big) => { p.place(x, y, { flip, s: big || (y > FLOOR + 5 ? FS : 1), bob: mov ? -Math.abs(Math.sin(t * 12)) * 5 : 0 }); p.walk(t * 13, mov ? 26 : 0); };
   const ez = K.eio, fall = (x) => 1 - x;
   // arriving or leaving along the camera axis: the person walks toward the camera and fades (k 0 = standing at (x, y0), k 1 = gone), so nobody crosses anybody sideways
   const OUT = 110, PX = BOXX, CPASS = 1985;

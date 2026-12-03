@@ -6,7 +6,7 @@ html, body { margin: 0; background: #F3EEE4; font-family: var(--font); } #cv { p
 .title { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; border: 8px solid var(--ink); border-radius: 26px; box-shadow: 12px 14px 0 var(--ink); text-align: center; line-height: 1.12; white-space: nowrap; }
 .tag { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; font-weight: 700; padding: 4px 24px 10px; border-radius: 999px; white-space: nowrap; }
 </style></head><body><div id="cv"></div>
-<script src="cf.js"></script><script src="kit.js"></script><script src="rig.js"></script><script src="scenes.js"></script>
+<script src="cf.js"></script><script src="kit.js"></script><script src="rig.js"></script><script src="cast-central.js"></script><script src="scenes.js"></script>
 <script>
 const R = window.RIG, X = window.VSM, V = innerHeight > innerWidth, W = innerWidth, H = innerHeight, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
 const body = X.stations() + X.person('wt') + X.person('pk') + X.person('cu') + X.ticketSVG('rtk', { text: '12:11', stroke: '#E5402F', sw: 6 }) + X.plateSVG('pl') + X.boxSVG('bx2');
