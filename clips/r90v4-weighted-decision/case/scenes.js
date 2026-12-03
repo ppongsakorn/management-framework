@@ -81,7 +81,7 @@
       stand(ld, 1380, 1, t, 1); arm(ld, pu(C.n - 0.5, C.n + 1.0), 115, -330); ld.look(0.8, 0.5); ld.face('smile', 0, 0);
       stand(ch, 1850, 1, t, 2); arm(ch, pu(C.k - 0.5, C.k + 1.0), 100, -330); ch.look(0.8, 0.5); ch.face('smile', 0, 0);
       put(this.sm, 1560, 215, 1, 2, t, C.sum - 0.2);
-      put(this.sc, 1100, 130, 1, -1, t, C.scale - 0.2);
+      put(this.sc, 1100, V ? 130 : 165, 1, -1, t, C.scale - 0.2);
       [1, 2, 3, 4, 5].forEach((n, i) => { this['n' + n].setAttribute('fill', t > C.high - 0.3 + i * 0.12 ? ['#F7C6BD', '#F7E1BD', '#F5EDB0', '#CFE8C0', '#9ED7A6'][i] : '#F3EEE4'); });
       camSet(this, t, [[0, 1360, 440, 1.3], [14, 1360, 440, 1.3]], [[0, 1050, 627, 1.2], [C.n - 0.6, 1300, 627, 1.2], [C.m - 0.4, 1650, 627, 1.2], [C.k - 0.6, 1800, 627, 1.2], [C.k + 1.0, 1800, 627, 1.2], [C.sum - 0.5, 1360, 627, 0.88], [C.scale + 0.3, 1360, 627, 0.88], [C.scale + 0.9, 1250, 627, 1.2], [14, 1250, 627, 1.2]]);
     },
@@ -144,9 +144,9 @@
       const C = this.C, V = this.V, ow = this.ow, cf = this.cf, ld = this.ld;
       put(this.ch, 1150, 330, 1, 0, t, 0.05);
       const sh = [seg(t, C.a - 0.3, C.a + 0.9), seg(t, C.b - 0.3, C.b + 0.9), seg(t, C.c - 0.3, C.c + 0.9)].map(eo);
-      chartSet(this.host, 'ch', [3.3, 3.1, 3.0], sh, t > C.c + 1.2 ? 0 : -1);
-      stand(ow, 620, 1, t, 0); arm(ow, sg(t, C.a - 0.4, C.a + 0.2) * (1 - sg(t, C.but - 0.3, C.but + 0.2)), 125, -300); ow.look(0.9, 0.4); ow.face('smile', 0, 0);
-      stand(cf, 1640, t > C.on - 0.3 ? 1 : -1, t, 1); cf.look(t > C.on - 0.3 ? 0.9 : -0.9, 0.2); cf.face('flat', 0, 0);
+      chartSet(this.host, 'ch', [3.3, 3.1, 3.0], sh, t > C.c + 1.2 ? 0 : -1); fade(this.ch, t, C.on + 0.3, C.on + 0.7);
+      stand(ow, 620, 1, t, 0); if (V) ow.show(0); arm(ow, sg(t, C.a - 0.4, C.a + 0.2) * (1 - sg(t, C.but - 0.3, C.but + 0.2)), 125, -300); ow.look(0.9, 0.4); ow.face('smile', 0, 0);
+      stand(cf, 1640, t > C.on - 0.3 ? 1 : -1, t, 1); if (V) cf.show(seg(t, C.on - 0.5, C.on - 0.1)); cf.look(t > C.on - 0.3 ? 0.9 : -0.9, 0.2); cf.face('flat', 0, 0);
       put(this.tb, 2250, FLOOR - 150, 1, 0, 99, 0); op(this.tb, 1); const top = FLOOR - 150 - 24;
       [0, 1, 2].forEach((i) => put(this['sl' + i], 2040 + i * 110, top - 28 - i * 3, 1, (i - 1) * 5, t, C.but - 0.2 + i * 0.1));
       put(this.pk, 2200, 400, 1, -2, t, C.on - 0.2);
@@ -174,7 +174,7 @@
       chartSet(this.host, 'fc', [dn > 0.98 ? 2.9 : v0, 3.1, 3.0], [1, 1, 1], dn > 0.98 ? 1 : 0);
       // the owner holds the profit-cell card and swaps 4 for 3 (only that cell)
       put(this.cell, V ? 1045 : 990, 600, 1, -2, t, C.cut - 0.4); const sw = t > C.to - 0.05; this.num.textContent = sw ? '3' : '4'; this.num.setAttribute('fill', sw ? '#E5402F' : INK);
-      const pop = 1 + 0.14 * Math.exp(-(t - (C.to - 0.05)) * 4) * (t > C.to - 0.05 ? Math.abs(Math.sin((t - (C.to - 0.05)) * 8)) : 0); this.cell.setAttribute('transform', this.cell.getAttribute('transform') + ' scale(' + pop.toFixed(3) + ')');
+      const pop = 1 + 0.14 * Math.exp(-(t - (C.to - 0.05)) * 4) * (t > C.to - 0.05 ? Math.abs(Math.sin((t - (C.to - 0.05)) * 8)) : 0); this.cell.setAttribute('transform', this.cell.getAttribute('transform') + ' scale(' + pop.toFixed(3) + ')'); if (!V) fade(this.cell, t, C.nodec - 1.1, C.nodec - 0.6);
       stand(ow, V ? 835 : 780, 1, t, 0); { const base = ow.toW(56, -110), u = sg(t, C.cut - 0.4, C.cut + 0.2); L.P(ow, 1, lerp(base[0], V ? 930 : 875, u), lerp(base[1], 620, u), 1); } ow.look(0.9 + (t > C.nodec ? 0.5 * Math.sin(t * 2.6) : 0), 0.2); ow.face(sw ? 'worry' : 'flat', sw ? 1 : 0, 0);
       put(this.eq, V ? 1250 : 1500, V ? 85 : 110, 1, 2, t, C.left - 0.2);
       put(this.sp, V ? 1055 : 1000, 500, 1, 8, t, C.to + 0.05); fade(this.sp, t, C.to + 0.7, C.to + 1.0);
