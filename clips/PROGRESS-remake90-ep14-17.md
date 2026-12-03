@@ -49,3 +49,6 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 
 ## EP16 fix2 (2026-12-03)
 - `r90v4-weighted-decision/case/scenes.js`: 16:9 ฉาก 5 การ์ด 4→3 จางก่อนกล้องช็อต B; ฉาก 4 กราฟจางหลังกล้องไปโต๊ะ (ทั้งสองสัดส่วน), 9:16 ฉาก 4 ซ่อนคนที่อยู่นอกเฟรม ไม่เหลือเศษแขน; 16:9 ฉาก 2 การ์ดคะแนน 1–5 ลง 35px ไม่ตัดหัวข้อ. Output `EP16/review-character-v1-fix2/` (fix1 และ v1 เก็บไว้, compare-*.png). 82.40 s ทั้งสองขนาด decode ผ่าน, lint ok. ยังไม่ได้ฟัง/ดูต่อเนื่อง
+
+## EP17 fix2 (2026-12-03)
+- `r90v4-pre-mortem/case/scenes.js`: ฉาก 3 (risks) การ์ด "ราคาเดิม"/"ต้นทุน ▲" แยกกัน ไม่ทับกัน/ไม่คลุมหัวลูกค้า; 16:9 เลิกถอยกล้องไกลช่วง 36.3–38.8 (ซูม 1.3 ที่จัดซื้อ+ท้ายคิว), 9:16 กล้อง x 2300. Output `EP17/review-character-v1-fix2/` (fix1 และ v1 เก็บไว้, compare-s3-*.png). 84.10 s ทั้งสองขนาด decode ผ่าน, lint ok. ยังไม่ได้ฟัง/ดูต่อเนื่อง

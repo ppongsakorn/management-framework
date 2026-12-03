@@ -152,7 +152,7 @@
         PERSON('ld', cast.lead) + PERSON('g1', cast.customer_a) + PERSON('g2', cast.customer_b) + PERSON('ch', cast.chef) + PERSON('sg', cast.customer_c) + PERSON('by', cast.buyer) + frontL() +
         '<g class="shelf"><rect x="-120" y="-24" width="240" height="24" rx="6" fill="#D9AC7A" stroke="' + INK + '" stroke-width="6"/><rect x="-100" y="0" width="14" height="150" fill="' + INK + '"/><rect x="86" y="0" width="14" height="150" fill="' + INK + '"/></g>' +
         box3 + S.cloud('cl') + G('door', '<rect x="-120" y="-260" width="240" height="260" fill="none"/>') + slips + S.clock('ck') + G('tbl', '<rect x="-160" y="-24" width="320" height="24" rx="6" fill="#B98B5E" stroke="' + INK + '" stroke-width="6"/><rect x="-140" y="0" width="14" height="150" fill="' + INK + '"/><rect x="126" y="0" width="14" height="150" fill="' + INK + '"/>') + S.plate('mp') +
-        G('bill', '<rect x="-70" y="-90" width="140" height="180" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="6"/><path d="M-44 -50 H44 M-44 -22 H44 M-44 6 H20" stroke="' + INK + '" stroke-width="4" opacity=".4"/><text x="0" y="62" text-anchor="middle" font-size="46" font-weight="700" fill="#E5402F">ต้นทุน ▲</text>') +
+        G('bill', '<rect x="-110" y="-90" width="220" height="180" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="6"/><path d="M-80 -50 H80 M-80 -22 H80 M-80 6 H40" stroke="' + INK + '" stroke-width="4" opacity=".4"/><text x="0" y="62" text-anchor="middle" font-size="46" font-weight="700" fill="#E5402F">ต้นทุน ▲</text>') +
         G('price', '<rect x="-110" y="-70" width="220" height="140" rx="14" fill="#FFF4E3" stroke="' + INK + '" stroke-width="6"/><text y="-12" text-anchor="middle" font-size="40" font-weight="700" fill="' + INK + '">ราคาเดิม</text><text y="38" text-anchor="middle" font-size="46">🍜</text>') + G('neq', '<text text-anchor="middle" font-size="76" font-weight="700" fill="' + INK + '">≠</text>') +
         S.cloud('rain') + R.bubble('bw', 'ลูกค้าในร้านรอ', H > W ? 30 : 34, '#fff', 0);
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body)); this.svg = q(host, 'svg.w'); this.host = host;
@@ -161,8 +161,8 @@
     },
     render(t) {
       const C = this.C, V = this.V, fa = (e, t0, t1) => { e.style.opacity = sg(t, t0 - 0.3, t0).toFixed(2); };
-      camSet(this, t, [[0, 330, 540, 0.95], [C.k - 0.8, 330, 540, 0.95], [C.k, 1500, 540, 0.9], [C.b - 0.8, 1500, 540, 0.9], [C.b, 2400, 540, 0.95], [C.all - 0.4, 2400, 540, 0.95], [C.all + 0.8, 1250, 540, 0.62], [C.prep + 1.5, 1250, 540, 0.62]],
-        [[0, 330, 627, 1.4], [C.k - 0.8, 330, 627, 1.4], [C.k, 1700, 627, 1.1], [C.b - 0.8, 1700, 627, 1.1], [C.b, 2420, 627, 1.4], [C.all - 0.4, 2420, 627, 1.4], [C.prep + 1.5, 2420, 627, 1.4]]);
+      camSet(this, t, [[0, 330, 540, 0.95], [C.k - 0.8, 330, 540, 0.95], [C.k, 1500, 540, 0.9], [C.b - 0.8, 1500, 540, 0.9], [C.b, 2210, 540, 1.3], [C.all - 0.4, 2210, 540, 1.3], [C.prep + 1.5, 2210, 540, 1.3]],
+        [[0, 330, 627, 1.4], [C.k - 0.8, 330, 627, 1.4], [C.k, 1700, 627, 1.1], [C.b - 0.8, 1700, 627, 1.1], [C.b, 2300, 627, 1.4], [C.all - 0.4, 2300, 627, 1.4], [C.prep + 1.5, 2300, 627, 1.4]]);
       fa(this.f0, C.f); fa(this.f1, C.k); fa(this.f2, C.b);
       // ---- front: the lead puts three boxes on the pickup shelf one by one, looks at the door; rain outside, nobody comes
       const ld = this.ld, sx = 790, tbl = this.shelf; put(tbl, sx, FLOOR - 170, 1, 0, 99, 0); op(tbl, 1);
@@ -188,11 +188,11 @@
       put(q(this.host, '.bw'), 1780, FLOOR - 520, 1, 0, t, C.wait - 0.2);
       // ---- purchasing: buyer holds a higher bill beside the unchanged menu price
       const by = this.by; by.place(2420, FLOOR, { flip: -1, bob: bob(t, 4) }); const ab = sg(t, C.b - 0.2, C.b + 0.6), pt = sg(t, C.old - 0.3, C.old + 0.4);
-      const bp = [2300, FLOOR - 410]; put(this.bill, bp[0], bp[1], 1, -4, t, C.up - 0.2); op(this.bill, +this.bill.style.opacity * 1);
+      const bp = [2300, FLOOR - 445]; put(this.bill, bp[0], bp[1], 1, -4, t, C.up - 0.2); op(this.bill, +this.bill.style.opacity * 1);
       P(by, 1, bp[0] + 100, bp[1] + 40, 1); P(by, 0, lerp(2420, 2250, pt), FLOOR - lerp(330, 380, pt), 1); by.look(-0.7, 0); by.face('worry', 2, 3);
-      put(this.neq, 2230, FLOOR - 420, 1, 0, t, C.old - 0.3); put(this.price, 2180, FLOOR - 300, 1.0, 3, t, C.old - 0.2); this.price.setAttribute('transform', at(2125, FLOOR - 330) + ' rotate(3)');
+      put(this.neq, 2164, FLOOR - 450, 1, 0, t, C.old - 0.3); put(this.price, 2040, FLOOR - 440, 0.9, 3, t, C.old - 0.2); this.price.setAttribute('transform', at(2040, FLOOR - 440) + ' rotate(3) scale(0.9)');
       // bill and price end up side by side
-      put(this.bill, 2300, FLOOR - 410, 1, -4, t, C.up - 0.2); put(this.neq, 2220, FLOOR - 400, 1, 0, t, C.old - 0.3);
+      put(this.bill, 2300, FLOOR - 445, 1, -4, t, C.up - 0.2); put(this.neq, 2164, FLOOR - 450, 1, 0, t, C.old - 0.3);
     },
   };
 
