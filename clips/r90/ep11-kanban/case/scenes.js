@@ -237,9 +237,9 @@
       if (t > C.who + 0.1 && t < call1 + 0.4) { S.put('phone', sn.hw[1][0] + 4, sn.hw[1][1] - 6, 0.8, 8); S.put('ring', sn.hw[1][0] - 14, sn.hw[1][1] - 18, 1, 0); S.e.ring.style.opacity = (t < call0 + 0.4 ? 0.3 + 0.7 * Math.abs(Math.sin(t * 9)) : 0).toFixed(2); }
       sn.lookAt(t < C.who ? -1215 + 40 : -1100, 560); sn.face(t > call1 ? 'smile' : 'worry', t > call1 ? 0 : 1, t > call1 ? 0 : 3);
       // owner next to the stock card: points at it, shakes his head at the pretty chart, takes the tag off after the call
-      ow.move(t, [[0, -1160], [0.5, -1160], [C.stuck + 0.9, -745], [99, -745]], F, [[0, 1]]);
+      ow.move(t, V ? [[0, -745], [99, -745]] : [[0, -1160], [0.5, -1160], [C.stuck + 0.9, -745], [99, -745]], F, [[0, 1]]);   // 9:16: he is already at the board at the cut, so his head never crosses the stock card while the tag appears (ContentWriter 2026-12-03)
       ow.hands(t, { l: [[C.seen - 0.4, -790, 470], [call1 - 0.3, -790, 470], [call1 + 0.1, slot12(0)[0] + 60, slot12(0)[1] - 44], [call1 + 0.8, -800, 540], [call1 + 1.6, -760, 600]], r: null }, [-1, 1]);
-      pointAt(S, t, ow.hw[0], [slot12(0)[0], slot12(0)[1] + 4], t > C.seen - 0.4 && t < call1 - 0.3);
+      pointAt(S, t, ow.hw[0], [slot12(0)[0] + (V ? 52 : 0), slot12(0)[1] + 4], t > C.seen - 0.4 && t < call1 - 0.3);   // 9:16: the stick touches the card's right edge, not its label
       ow.lookAt(t < C.pile ? slot12(0)[0] : -645, 500); ow.face(t > C.pretty && t < call1 ? 'flat' : 'smile', t > C.pretty && t < call1 ? -1 : 0, 0);
       S.put('chart', -600, 262, 1, 0, C.pretty - 0.1); if (t > call1 - 0.2) S.e.chart.style.opacity = (1 - seg(t, call1 - 0.2, call1 + 0.1)).toFixed(2);
       // an "if": cards pile up at the check column (ghosts); the chef goes to the check and clears them
