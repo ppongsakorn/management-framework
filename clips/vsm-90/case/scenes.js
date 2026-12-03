@@ -363,7 +363,7 @@
     render(t) {
       const C = this.C, V = this.V, P = this.P, E = this.E, host = this.host, { ow, hs, ck, wt, cu, ca, cb } = P;
       setClock(host, 'clk', 15);
-      camSet(this, t, [[0, 1080, 660, 0.92], [C.who - 0.6, 1080, 660, 0.92], [C.who + 0.6, 1330, 640, 1.05]], [[0, 1180, 860, 1.0], [C.who - 0.6, 1180, 860, 1.0], [C.who + 0.6, 1430, 860, 1.15]]);
+      camSet(this, t, [[0, 1080, 660, 0.92], [C.who - 0.6, 1080, 660, 0.92], [C.who + 0.6, 1330, 640, 1.05]], [[0, 1180, 860, 1.0], [C.who - 0.6, 1180, 860, 1.0], [C.who + 0.6, 1300, 860, 1.0]]);   // 9:16 last shot keeps the lead (900) in frame with the chef and waiter, owner (680) fully out: no clipboard sliver
       q(host, '.qm').style.opacity = 0; q(host, '.stv-ring').style.opacity = 0; const sb = q(host, '.bkb'); if (sb) sb.style.opacity = 0;
       // the shop after the order: customer at the table with the plate, waiter at the pass, chef at the stove, owner at the desk, the first two customers waiting
       const meet = seg(t, C.who - 0.3, C.who + 0.9);
