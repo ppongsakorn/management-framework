@@ -11,3 +11,6 @@ Tools: clips/_r90/ (mk_ep.py scaffold, r90kit.js parts, snap.py stills, render.s
 | 17 Pre-mortem v2 (EP27-v2 rig) | produced, to be sent; v1 kept in output/EP17/v1-before-rig | 84.10 / 84.10 s | closes on the site name only (the brief's narration has no next-episode name) |
 
 Nothing here is deployed, merged or registered on the site.
+
+## 2026-12-03 character-reference audit
+EP14–16 still the v1 files (md5 identical to v1-before-rig), no v2 conversion started. EP17 v2 matches 5 of the central codes; scenes 3/5/6 use receiver/organizer faces for customers. Sample fix of EP17 scene 3 (customer_a/b/c) in clips/r90v3-sample-pre-mortem (not rendered in full, not replacing EP17). Reports: Shared/Remake-90s/output/audit-character-reference-EP14-17.md.
