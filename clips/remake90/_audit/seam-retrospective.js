@@ -1,8 +1,8 @@
-// proposal only: EP23 scene 1 starts where EP22 scene 6 ends. EP22 end: chef 940, waiters 1270 and 1410 standing, plate on the counter untouched.
-// Order kept (chef left, then waiter A, then waiter B) so nobody crosses; waiters only turn and step a little toward the slip.
+// EP23 scene 1 starts where EP22 scene 6 ends: chef x~940 (stays at 960), waiter_a 1240, waiter_b 1340 standing, plate on the counter untouched.
+// Order kept (chef left, waiter A, waiter B) so nobody crosses; the waiters only turn and step a little toward the slip.
 (() => { const a = STAGE.defs.s1.actors;
   a.ch.x = [[0, 960]]; a.ch.flip = 1;
-  a.wa.x = [[0, 1270], ['chef', 1255], ['look-0.4', 1240], ['who', 1235]]; a.wa.flip = -1;
-  a.wb.x = [[0, 1410], ['chef', 1400], ['look-0.4', 1380], ['who', 1370]];
-  STAGE.defs.s1.props.plate.track = [[0, 1110, 625, 1, 0, 1]]; // plate stays on the counter, nobody holds it, as at the end of EP22
+  a.wa.x = [[0, 1240], ['chef', 1235], ['look-0.4', 1232], ['who', 1230]]; a.wa.flip = -1;
+  a.wb.x = [[0, 1340], ['chef', 1342], ['look-0.4', 1346], ['who', 1350]];
+  STAGE.defs.s1.props.plate.track = [[0, 1095, 625, 1, 0, 1]]; // same x as the plate at the end of EP22
 })();
