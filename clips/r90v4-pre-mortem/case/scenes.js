@@ -216,7 +216,7 @@
       const C = this.C, V = this.V, bx = 600, wy = FLOOR - 420, cx = [bx - 270, bx, bx + 270];
       const tA = [C.pick - 0.2, C.pick + 0.9, C.pick + 1.6], tB = [C.ask - 0.1, C.what - 0.4, C.what + 0.5];
       // the camera goes to each person at the board in turn (their face, hand and card in view), then to the lead's phone and the trays, then the leftovers
-      camSet(this, t, [[0, 700, 540, 1.1], [C.pick - 0.5, 640, 540, 1.15], [tB[2] + 1.0, 640, 540, 1.15], [C.front - 0.5, 450, 540, 1.1], [C.left - 0.6, 600, 540, 1.1], [C.sold + 1.5, 700, 540, 1.1]],
+      camSet(this, t, [[0, 700, 520, 1.4], [C.pick - 0.5, 620, 520, 1.5], [tB[2] + 1.0, 620, 520, 1.5], [C.front - 0.5, 430, 520, 1.45], [C.left - 0.6, 640, 520, 1.4], [C.sold + 1.5, 700, 520, 1.35]],
         [[0, 520, 627, 1.5], [tA[0] - 0.6, 330, 627, 1.55], [tA[1] - 0.8, 330, 627, 1.55], [tA[1] + 0.2, 560, 627, 1.55], [tA[2] - 0.6, 640, 627, 1.55], [tA[2] + 0.3, 820, 627, 1.55], [tB[2] + 1.1, 700, 627, 1.35], [C.front - 0.5, 330, 627, 1.5], [C.split + 1.5, 450, 627, 1.5], [C.left - 0.6, 680, 627, 1.5], [C.sold + 1.5, 700, 627, 1.5]]);
       const ow = this.ow, ld = this.ld, ch = this.ch, by = this.by;
       put(this.wall, bx, wy, 1, 0, 99, 0); op(this.wall, 1); this.wall.setAttribute('transform', at(bx, wy));
@@ -321,7 +321,7 @@
     },
     render(t) {
       const C = this.C, V = this.V, ec = seg(t, C.nm - 0.5, C.nm - 0.1);
-      camSet(this, t, [[0, 1000, 540, 1.0], [C.day1 - 0.4, 1000, 540, 1.0], [C.day1 + 0.4, 1000, 540, 1.05], [C.nm, 1100, 540, 1.0]], [[0, 920, 627, 1.5], [C.this_ - 0.5, 920, 627, 1.5], [C.team, 930, 627, 1.15], [C.day1 - 0.4, 930, 627, 1.15], [C.ask, 1180, 627, 1.05], [C.nm, 1180, 627, 1.05]]);
+      camSet(this, t, [[0, 1000, 540, 1.0], [C.day1 - 0.4, 1000, 540, 1.0], [C.day1 + 0.4, 1000, 540, 1.05], [C.nm, 1100, 540, 1.0]], [[0, 920, 627, 1.5], [C.this_ - 0.5, 920, 627, 1.5], [C.team, 930, 627, 1.15], [C.day1 - 0.4, 930, 627, 1.15], [C.ask, 1330, 627, 1.0], [C.nm, 1330, 627, 1.0]]);
       const ow = this.ow, ox = 900, home = [[this.ld, 'nm0', 640, ox - 280], [this.ch, 'nm1', 1210, ox + 240], [this.by, 'nm2', 2500, ox + 470]];
       // the three walk up behind the owner, each with the name tag on their chest
       home.forEach(([p, nm, h, tx], i) => { const  u = sg(t, C.this_ - 0.6 + i * 0.35, C.team + 0.4 + i * 0.3), x = lerp(h, tx, u), mv = u > 0 && u < 1;
