@@ -162,7 +162,7 @@
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, by = this.by, ch = this.ch, g = this.g;
       // 9:16: follow the carry so the chef's hands and the stove stay in frame (stove ends at x 1720, chef at 1935), then pan to the book with the owner and the buyer for the cost lines
-      camSet(this, t, [[0, 1330, 500, 1.2]], [[0, 1560, 520, 1.5], [C.move - 0.2, 1560, 520, 1.5], [C.move + 0.7, 1640, 520, 1.5], [C.fit + 0.4, 1640, 520, 1.5], [C.cost + 0.0, 1250, 520, 1.5], [C.ask - 0.3, 1250, 520, 1.5], [C.ask + 0.8, 1660, 520, 1.5]]);
+      camSet(this, t, [[0, 1330, 500, 1.2]], [[0, 1485, 520, 1.5], [C.move - 0.2, 1485, 520, 1.5], [C.move + 0.7, 1640, 520, 1.5], [C.fit + 0.4, 1640, 520, 1.5], [C.cost + 0.0, 1250, 520, 1.5], [C.ask - 0.3, 1250, 520, 1.5], [C.ask + 0.8, 1660, 520, 1.5]]);
       // the stove is carried away from its pad by the buyer (left end) and the chef (right end)
       const mv = eio(seg(t, C.move - 0.2, C.fit + 0.3)), SX = lerp(1560, 1720, mv), lift = Math.sin(clamp(mv) * Math.PI) * 22;
       put(g('stv'), SX, FLOOR - 20 - lift, 1, 0, 99, 0); put(g('pad'), 1560, FLOOR + 6, 1, 0, 99, 0);
@@ -178,7 +178,7 @@
       // the book: the owner taps the two lines, the stamps stay
       const tapb = pulse(t, C.cost - 0.2, C.paid + 0.5);
       put(g('nb'), 1030, TOPY, 1, 0, 99, 0); setOp(g('p1'), seg(t, C.cost + 0.2, C.cost + 0.5)); setOp(g('p2'), seg(t, C.inst + 0.2, C.inst + 0.5));
-      ow.place(1190, FLOOR, { flip: -1, bob: bob(t, 2) });   // 30 further from the buyer at the start (shoulders touched at 125 apart)
+      ow.place(V ? 1200 : 1190, FLOOR, { flip: -1, bob: bob(t, 2) });   // 9:16: owner whole in the opening frame (was 42% cut at the left edge 23.6-25.0 s); 30 further from the buyer at the start (shoulders touched at 125 apart)
       const keepP = pulse(t, C.keep - 0.1, C.full + 2);
       if (keepP > 0.01) {
         // owner holds the stove price card and the pen stops short of crossing it out
