@@ -34,3 +34,11 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Report: Shared/Remake-90s/audit-character-reference/audit-character-reference.md (frames from the real MP4s, mapping lineups, proposal for new customer codes, EP19 scene 3 before/after in both ratios + 360 px check, scale measurements).
 - Result: rig identical to EP27 (EP19 differs only in the chef hat); owner and lead exact in all four; chef differs in all four (apron, hair, hat; EP20 has no hat); buyer in EP18/19 uses the organizer look; receiver look used for customers in EP19/20/21; EP20 and EP21 waiters differ from each other and from waiter_a/b; 12 customer codes have no reference; EP21 mixes scale 1.00/1.05; EP19 scene 3 on 9:16 loses the chef about 27.1–32.6 s.
 - Not checked: continuous playback, audio, rules 4–5 (emotion, hand-offs) and side/back views in this round. Sample "after" frames are stills from a /tmp copy, not a delivered video.
+
+## 2026-12-03 · EP19–21 remake with central character set v1 (review only)
+- Output: /Users/pongsakorn/OpenBot/Shared/Remake-90s/review-character-v1/EP19|EP20|EP21 (old output/ untouched; no merge/deploy; no TTS)
+- Branches (local, not pushed): feature/character-v1-ep19-cc1 (112fbad), feature/character-v1-ep20-cc1 (8969d02), feature/character-v1-ep21-cc1 (54d37c0), worktrees repo/remake-ep19|20|21
+- Mapping: EP19 rc→customer_a, gu→customer_c; EP20 wt→waiter_a, cu→cust_t6, cq→customer_a, c2→diner_b; EP21 wt→waiter_a, cu→cust_t6, ca→customer_b, cb→diner_a, pk→customer_a; EP21 base scale 1.00
+- Central cast loader: clips/_shared/no-skill/central-cast.py <case> → cast-central.js + rig.js (= rig-reference.js)
+- Audio: EP19/EP20 decoded audio MD5 identical to old; EP21 mix not byte-identical (−14.6 vs −15.0 LUFS, 5 ms lag, envelope corr 0.94), voice words/clip.json identical, cause unproven
+- Not checked: continuous playback, listening
