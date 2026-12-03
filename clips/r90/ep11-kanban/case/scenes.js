@@ -85,12 +85,13 @@
     },
     cues: (T) => ({ stock: T('สต็อก'), train: T('อบรม'), stove: T('ซ่อมเตา'), busy: T('ทุกคนยุ่ง'), none: T('ไม่มีอะไรเสร็จ'), resp: T('มีคนรับผิดชอบ'), cant: T('มองไม่เห็น'), where: T('ค้างตรงไหน') }),
     cam: (C, V) => V
-      ? [[0, 120, 600, 1.5], [C.stock + 0.2, 90, 600, 1.5], [C.train - 0.4, 400, 600, 1.5], [C.train + 0.6, 520, 600, 1.5], [C.stove - 0.4, 760, 600, 1.5], [C.stove + 0.6, 880, 600, 1.5], [C.busy - 0.2, 560, 610, 1.08], [C.none, 400, 600, 1.45], [C.where + 1, 400, 600, 1.45]]
-      : [[0, 100, 560, 1.3], [C.stock + 0.2, 100, 560, 1.3], [C.train - 0.4, 480, 560, 1.3], [C.stove - 0.4, 800, 560, 1.3], [C.busy - 0.2, 560, 560, 1.1], [C.none, 400, 560, 1.4], [C.where + 1, 400, 560, 1.4]],
+      ? [[0, 470, 600, 1.0], [99, 470, 600, 1.0]]
+      : [[0, 520, 560, 1.3], [99, 520, 560, 1.3]],
     frame(t, S, C, V) {
-      const { sn, vt, ch, ow } = S.p, SNX = 150, VTX = 600, CHX = 980;
+      const { sn, vt, ch, ow } = S.p, SNX = V ? 170 : 150, VTX = V ? 500 : 600, CHX = V ? 880 : 980;   // 9:16: the three stand closer so nobody is cut by the narrow frame
       // owner walks from the fridge to the shelf, the prep table, the stove, then back to the empty "done" tray
-      const wp = [[0, -90], [C.stock - 0.4, 5], [C.train - 0.5, 5], [C.train + 0.2, 470], [C.stove - 0.6, 470], [C.stove + 0.1, 860], [C.busy - 0.2, 860], [C.none - 0.3, 860], [C.none + 0.9, 420], [99, 420]];
+      const wp = V ? [[0, 40], [C.stock - 0.4, 40], [C.train - 0.5, 40], [C.train + 0.2, 370], [C.stove - 0.6, 370], [C.stove + 0.1, 750], [C.busy - 0.2, 750], [C.none - 0.3, 750], [C.none + 0.9, 420], [99, 420]]
+        : [[0, -90], [C.stock - 0.4, 5], [C.train - 0.5, 5], [C.train + 0.2, 470], [C.stove - 0.6, 470], [C.stove + 0.1, 860], [C.busy - 0.2, 860], [C.none - 0.3, 860], [C.none + 0.9, 420], [99, 420]];
       const o = ow.move(t, wp, F, [[0, 1], [C.none - 0.3, -1]]);
       const ox = (tt) => kl(tt, wp)[0];
       const ask = [[C.stock - 0.3, ox(C.stock - 0.3) + 100, 540], [C.stock + 1.0, ox(C.stock + 1.0) + 100, 540], [C.train - 0.2, ox(C.train - 0.2) + 100, 540], [C.train + 1.1, ox(C.train + 1.1) + 100, 540], [C.stove - 0.1, ox(C.stove - 0.1) + 100, 540], [C.stove + 1.2, ox(C.stove + 1.2) + 100, 540]];
@@ -140,7 +141,7 @@
     order: order(['sn', 'ow'], [], ['r:nb', 'r:pen', 'r:q']),
     overlay: (V) => R.tagHTML('Kanban', V),
     cues: (T) => ({ kb: T('คัมบัง'), todo: T('ยังไม่เริ่ม'), doing: T('กำลังทำ'), rev: T('รอตรวจ'), done: T('และเสร็จ'), each: T('แต่ละใบ'), real: T('วางตามจริง'), twelve: T('สิบสอง', '12'), empty: T('เสร็จยังว่าง', 'ยังว่าง') }),
-    cam: (C, V) => V ? [[0, -1020, 580, 1.32], [C.todo - 0.4, -1020, 580, 1.32], [C.doing - 0.2, -860, 580, 1.32], [C.rev - 0.2, -700, 580, 1.32], [C.done - 0.2, -600, 580, 1.32], [C.each - 0.2, -840, 580, 1.32], [C.twelve, -830, 580, 1.32], [C.empty - 0.5, -640, 580, 1.32], [C.empty + 1.5, -600, 580, 1.32]] : [[0, -740, 565, 1.24], [C.twelve, -740, 565, 1.3], [C.empty + 1, -700, 565, 1.34]],
+    cam: (C, V) => V ? [[0, -720, 580, 0.95], [99, -720, 580, 0.95]] : [[0, -740, 565, 1.24], [C.twelve, -740, 565, 1.3], [C.empty + 1, -700, 565, 1.34]],
     frame(t, S, C, V) {
       const { sn, ow } = S.p; showBoard(S, t, C.kb - 0.15); R.tagRender(S, t, C.kb);
       [C.todo, C.doing, C.rev, C.done].forEach((t0, i) => hdrFlash(S, t, i, t0));
@@ -175,7 +176,7 @@
     props: boardProps({}),
     order: order(['ow', 'sn', 'ch'], [], []),
     cues: (T) => ({ agree: T('ทีมตกลง'), three: T('ไม่เกินสามงาน', 'สามงาน'), full: T('เต็มแล้ว'), close: T('ปิดงานเดิม'), room: T('มีที่ว่าง'), pull: T('ดึงงานสำคัญ'), more: T('เริ่มมากขึ้น'), nodone: T('ไม่ได้แปลว่า') }),
-    cam: (C, V) => V ? [[0, -940, 580, 1.3], [C.full, -940, 580, 1.3], [C.close + 0.6, -740, 580, 1.3], [C.nodone - 0.4, -700, 580, 1.3]] : [[0, -740, 565, 1.3], [C.close, -700, 565, 1.3], [C.nodone, -760, 565, 1.3]],
+    cam: (C, V) => V ? [[0, -790, 580, 1.1], [99, -790, 580, 1.1]] : [[0, -740, 565, 1.3], [C.close, -700, 565, 1.3], [C.nodone, -760, 565, 1.3]],
     frame(t, S, C, V) {
       const { ow, sn, ch } = S.p; showBoard(S, t);
       const QX = {}; [4, 5, 6, 7, 8, 9, 10, 11, 3].forEach((k, j) => { QX[k] = slotQ(j); });
@@ -195,12 +196,12 @@
       [0, 1].forEach((k) => showCard(S, k, t, [[0, slot12(k)[0], slot12(k)[1], 0]]));
       // the card for the stove: the chef carries it to "เสร็จ"
       const tc0 = C.close + 0.7, tc1 = C.close + 2.0;
-      ch.move(t, [[0, -250], [C.full - 0.3, -250], [tc0 - 0.1, -800], [tc0 + 0.15, -800], [tc1 - 0.2, -565], [99, -565]], F, [[0, -1], [tc0 + 0.1, 1]]);
+      const CW0 = V ? -420 : -250; ch.move(t, [[0, CW0], [C.full - 0.3, CW0], [tc0 - 0.1, -800], [tc0 + 0.15, -800], [tc1 - 0.2, -565], [99, -565]], F, [[0, -1], [tc0 + 0.1, 1]]);
       ch.hands(t, { l: [[tc0 - 0.3, -840, 560], [tc0, slot12(2)[0], slot12(2)[1]], [tc1, slotD(0)[0], slotD(0)[1]]], r: [[C.nodone - 0.3, -565 + 50, 600], [C.nodone + 0.2, -470, 570], [C.nodone + 2, -470, 570]] }, [-1, -1]);
       showCard(S, 2, t, [[0, slot12(2)[0], slot12(2)[1], 0], [tc0, slot12(2)[0], slot12(2)[1], 'ch', 0], [tc1, slotD(0)[0], slotD(0)[1], 0]]);
       ch.lookAt(t < tc1 ? slot12(2)[0] : -455, 520); ch.face('smile', 0, 0);
       // owner on the left: the agreement (badge "WIP 3"), the pointer to the three places, then to the pile that waits
-      ow.move(t, [[0, -330], [0.3, -330], [C.agree + 0.9, -1165], [99, -1165]], F, [[0, -1], [C.agree + 1, 1]]);
+      ow.move(t, [[0, V ? -440 : -330], [0.3, V ? -440 : -330], [C.agree + 0.9, -1165], [99, -1165]], F, [[0, -1], [C.agree + 1, 1]]);
       const aim = t < C.full - 0.3 ? slot12(1) : t < C.more ? [B.col[1], 520] : [B.col[0], 470];
       ow.hands(t, { l: null, r: [[C.three - 0.4, -1062, 500], [C.more - 0.3, -1062, 500], [C.more, -1075, 470], [C.more + 1.6, -1075, 470]] });
       ow.lookAt(B.col[1], 480); ow.face(t > C.more ? 'worry' : 'smile', t > C.more ? 1 : 0, 0);
@@ -217,7 +218,7 @@
     props: boardProps({ list: '<g><rect x="-44" y="-58" width="88" height="116" rx="7" fill="#FFF4E3" stroke="' + INK + '" stroke-width="5"/><rect x="-28" y="-38" width="56" height="7" rx="3" fill="#B9AFA2"/><rect x="-28" y="-20" width="40" height="7" rx="3" fill="#B9AFA2"/><text y="38" text-anchor="middle" font-size="46" font-weight="700" fill="#E5402F">?</text></g>', phone: phoneG(), ring: ringG(), chart: '<g><rect x="-70" y="-62" width="140" height="124" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="5"/><rect x="-48" y="-6" width="22" height="48" fill="#2B7A4B"/><rect x="-14" y="-28" width="22" height="70" fill="#2B7A4B"/><rect x="20" y="-48" width="22" height="90" fill="#2B7A4B"/><path d="M-56 -50 L58 52 M58 -50 L-56 52" stroke="#E5402F" stroke-width="10" stroke-linecap="round"/></g>', ifTag: '<g><rect x="-34" y="-20" width="68" height="40" rx="20" fill="#fff" stroke="' + INK + '" stroke-width="4" stroke-dasharray="8 6"/><text y="9" text-anchor="middle" font-size="26" font-weight="700" fill="' + INK + '">ถ้า…</text></g>', ck0: ckG(), ck1: ckG(), ck2: ckG(), ck3: ckG() }),
     order: order(['sn', 'ow', 'ch'], [], ['r:list', 'r:phone', 'r:ring', 'r:chart', 'r:ifTag', 'r:ck0', 'r:ck1', 'r:ck2', 'r:ck3']),
     cues: (T) => ({ stuck: T('งานที่ติด'), supp: T('ข้อมูลผู้ขาย'), seen: T('ยังเห็น'), wait: T('รออะไร'), who: T('ใครช่วยได้'), nomove: T('ไม่ย้าย'), pretty: T('ตัวเลขสวย'), pile: T('ถ้างานกอง'), rev: T('ช่องรอตรวจ'), fix: T('ปรับขั้นตอน') }),
-    cam: (C, V) => V ? [[0, -1010, 580, 1.28], [C.seen, -950, 580, 1.28], [C.pile - 0.6, -820, 580, 1.28], [C.pile, -650, 580, 1.28], [C.fix + 1.4, -650, 580, 1.28]] : [[0, -800, 565, 1.3], [C.pile - 0.3, -740, 565, 1.3], [C.fix, -700, 565, 1.3]],
+    cam: (C, V) => V ? [[0, -770, 580, 1.0], [99, -770, 580, 1.0]] : [[0, -800, 565, 1.3], [C.pile - 0.3, -740, 565, 1.3], [C.fix, -700, 565, 1.3]],
     frame(t, S, C, V) {
       const { sn, ow, ch } = S.p; showBoard(S, t);
       const heroPlace = [[0, 0], [1, 1], [3, 2]]; heroPlace.forEach(([k, s]) => showCard(S, k, t, [[0, slot12(s)[0], slot12(s)[1], 0]]));
@@ -242,7 +243,7 @@
       ow.lookAt(t < C.pile ? slot12(0)[0] : -645, 500); ow.face(t > C.pretty && t < call1 ? 'flat' : 'smile', t > C.pretty && t < call1 ? -1 : 0, 0);
       S.put('chart', -600, 262, 1, 0, C.pretty - 0.1); if (t > call1 - 0.2) S.e.chart.style.opacity = (1 - seg(t, call1 - 0.2, call1 + 0.1)).toFixed(2);
       // an "if": cards pile up at the check column (ghosts); the chef goes to the check and clears them
-      ch.move(t, [[0, -300], [C.fix - 0.8, -300], [C.fix, -560], [99, -560]], F, [[0, -1]]);
+      const CB = V ? -390 : -300; ch.move(t, [[0, CB], [C.fix - 0.8, CB], [C.fix, -560], [99, -560]], F, [[0, -1]]);
       const gk = [[C.pile, 0], [C.pile + 0.3, 1], [C.pile + 0.6, 2], [C.pile + 0.9, 3]];
       gk.forEach(([t0, i]) => { const tv = C.fix + 0.35 + i * 0.28; if (t > t0 && t < tv) S.put('g' + i, slotR(i)[0], slotR(i)[1], 1, 0, t0); if (t > tv - 0.05 && t < tv + 0.4) { S.put('ck' + i, slotR(i)[0], slotR(i)[1] + 6, 1, 0, tv - 0.05); } });
       if (t > C.pile && t < C.fix + 1.8) S.put('ifTag', B.col[2], 438, 1, 0, C.pile);
@@ -257,7 +258,7 @@
     props: boardProps({ ord: R.ticket('', { w: 88, h: 112 }), xx: R.mark('', '✕', 80), vv: R.mark('', '✓', 80, '#2B7A4B'), tally: badge('', '2', 60, '#2B7A4B'), clk: '<g><circle r="40" fill="#fff" stroke="' + INK + '" stroke-width="7"/><line class="hand" x1="0" y1="0" x2="0" y2="-26" stroke="#E5402F" stroke-width="7" stroke-linecap="round"/><circle r="5" fill="' + INK + '"/></g>', hg: '<g><path d="M-26 -34 H26 L4 0 L26 34 H-26 L-4 0 Z" fill="#FFE680" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/><path d="M-14 26 H14 L0 10 Z" fill="' + INK + '"/></g>' }),
     order: order(['vt', 'sn', 'nw'], [], ['r:ord', 'r:xx', 'r:vv', 'r:tally', 'r:clk', 'r:hg']),
     cues: (T) => ({ end: T('อบรมจบ'), isit: T('เสร็จหรือยัง'), agree: T('ทีมตกลง'), right: T('รับออร์เดอร์ได้ถูก'), close: T('ปิดงาน'), follow: T('ติดตาม'), count: T('จำนวนงานเสร็จ'), time: T('เวลาที่ใช้'), wait: T('จุดที่งานต้องรอ') }),
-    cam: (C, V) => V ? [[0, -520, 580, 1.3], [C.follow - 0.3, -500, 580, 1.3], [C.wait + 0.5, -560, 580, 1.3]] : [[0, -560, 565, 1.3], [C.agree, -480, 565, 1.3], [C.follow, -540, 565, 1.3]],
+    cam: (C, V) => V ? [[0, -480, 580, 1.25], [99, -480, 580, 1.25]] : [[0, -560, 565, 1.3], [C.agree, -480, 565, 1.3], [C.follow, -540, 565, 1.3]],
     frame(t, S, C, V) {
       const { vt, sn, nw } = S.p; showBoard(S, t);
       showCard(S, 0, t, [[0, slot12(0)[0], slot12(0)[1], 0]]); showCard(S, 3, t, [[0, slot12(2)[0], slot12(2)[1], 0]]); showCard(S, 2, t, [[0, slotD(0)[0], slotD(0)[1], 0]]);
@@ -292,9 +293,9 @@
     order: order(['sn', 'vt', 'ch', 'ow'], [], ['r:nbC', 'r:nbP', 'r:q']),
     end: { title: 'โอเคอาร์', sub: 'OKR', org: 'Lean · Kanban Method', next: (C) => C.next, name: (C) => C.cmp },
     cues: (T) => ({ flow: T('งานเริ่มไหล'), open: T('เปิดยอด'), ask: T('ถาม'), why: T('ทำไมลูกค้า'), board: T('กระดานบอก'), notsay: T('ไม่ได้บอก'), next: T('ตอนหน้า'), okr: T('โอเคอาร์'), cmp: T('เข็มทิศ') }),
-    cam: (C, V) => V ? [[0, -760, 580, 1.3], [C.flow + 2.4, -760, 580, 1.3], [C.open - 0.2, -625, 580, 1.1], [C.why + 3, -625, 580, 1.1]] : [[0, -640, 565, 1.25], [C.open, -600, 565, 1.25], [C.why, -560, 565, 1.28]],
+    cam: (C, V) => V ? [[0, -665, 580, 1.1], [99, -665, 580, 1.1]] : [[0, -640, 565, 1.25], [C.open, -600, 565, 1.25], [C.why, -560, 565, 1.28]],
     frame(t, S, C, V) {
-      const { vt, ch, sn, ow } = S.p; showBoard(S, t);
+      const { vt, ch, sn, ow } = S.p, dx = V ? -50 : 0; showBoard(S, t);
       S.put('slots3', B.cx, B.cy, 1, 0); S.put('wip', B.col[1], 330, 1, 0); S.put('full', B.col[1] + 118, 330, 1, 0);
       const f0 = C.flow - 0.2, a0 = f0, a1 = f0 + 0.7, b0 = f0 + 0.9, b1 = f0 + 1.5, c0 = f0 + 1.7, c1 = f0 + 2.3;
       // training, stove and the stock card are done already; the two starred and queue cards move on during "งานเริ่มไหล"
@@ -306,16 +307,16 @@
       vt.hands(t, { l: [[a0 - 0.2, -840, 540], [a0, slot12(2)[0], slot12(2)[1]], [a1, slotR(0)[0], slotR(0)[1]], [b0 - 0.1, -840, 540], [b0, slot12(0)[0], slot12(0)[1]], [b1, slotR(0)[0], slotR(0)[1]], [b1 + 0.3, -700, 600]], r: null }, [-1, 1]);
       ch.hands(t, { l: [[b0 - 0.3, -640, 560], [b0, slotR(0)[0], slotR(0)[1]], [b1, slotD(2)[0], slotD(2)[1]], [c0 - 0.2, -640, 540], [c0, slotR(0)[0], slotR(0)[1]], [c1, slotD(3)[0], slotD(3)[1]], [c1 + 0.3, -600, 600]], r: null }, [-1, 1]);
       // after the notebooks are open: the owner lifts them while talking about the board, shakes them at "ไม่ได้บอก"; the team looks at the board, then at the notebooks, and nods
-      const look = (p, x, k) => { p.lookAt(t < C.open ? x : t < C.board ? -280 : t < C.notsay ? -640 : -280, 520); p.face(t > C.why ? 'flat' : 'smile', 0, t > C.board ? Math.sin(t * 2.6 + k) * 4 : 0); };
+      const look = (p, x, k) => { p.lookAt(t < C.open ? x : t < C.board ? -280 + dx : t < C.notsay ? -640 : -280 + dx, 520); p.face(t > C.why ? 'flat' : 'smile', 0, t > C.board ? Math.sin(t * 2.6 + k) * 4 : 0); };
       look(vt, slot12(2)[0], 0); look(ch, -640, 1.3); look(sn, -880, 2.1);
-      ow.move(t, [[0, -280]], F, [[0, 1]]);
-      const lk = [[C.open - 0.2, -355, 620]], rk = [[C.open - 0.1, -205, 620]];
-      for (let tt = C.board - 0.2, i = 0; tt < C.notsay + 2.6; tt += 0.45, i++) { lk.push([tt, -355 + (i % 2 ? -6 : 6), i % 2 ? 590 : 625]); rk.push([tt + 0.2, -205 + (i % 2 ? 6 : -6), i % 2 ? 625 : 590]); }
+      ow.move(t, [[0, -280 + dx]], F, [[0, 1]]);
+      const lk = [[C.open - 0.2, -355 + dx, 620]], rk = [[C.open - 0.1, -205 + dx, 620]];
+      for (let tt = C.board - 0.2, i = 0; tt < C.notsay + 2.6; tt += 0.45, i++) { lk.push([tt, -355 + dx + (i % 2 ? -6 : 6), i % 2 ? 590 : 625]); rk.push([tt + 0.2, -205 + dx + (i % 2 ? 6 : -6), i % 2 ? 625 : 590]); }
       ow.hands(t, { l: lk, r: rk }, [-1, 1]);
       const shake = seg(t, C.notsay - 0.1, C.notsay + 0.2) * (1 - seg(t, C.notsay + 1.2, C.notsay + 1.6)) * Math.sin(t * 16) * 8;
       S.put('nbC', ow.hw[0][0] - 6, ow.hw[0][1] - 44, 1, -4 + shake, C.open - 0.1); S.put('nbP', ow.hw[1][0] + 6, ow.hw[1][1] - 44, 1, 4 - shake, C.open);
       ow.lookAt(t < C.board ? -900 : t < C.notsay ? -520 : -900, t < C.notsay ? 480 : 520); ow.face(t > C.why ? 'worry' : 'smile', t > C.why ? 2 : 0, t > C.why ? -4 + Math.sin(t * 3) * 2 : 0);
-      S.put('q', -280, 330, 1, 0, C.why + 0.1);
+      S.put('q', -280 + dx, 330, 1, 0, C.why + 0.1);
     },
   });
   R.mount();

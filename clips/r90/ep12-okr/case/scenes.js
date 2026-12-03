@@ -7,8 +7,8 @@
    Cues are spoken words from the recorded voice (Thai number words are in the aligned text; Whisper digit forms are listed as alternatives). */
 (() => {
   const R = window.R90, CF = window.CF, K = CF.K, { seg, lerp, eio } = K, INK = '#1D2430', F = R.FLOOR, DESK = R.DESK, op = R.op, kf = R.kf;
-  const CH = R.CAST.chef, SN = R.CAST.senior, OW = R.CAST.owner, NW = R.CAST.newbie, GU = R.CAST.guest;
-  const BX = 1190, BY = 570;                                  // easel board centre in world coordinates
+  const CH = R.CAST.chef, SN = R.CAST.senior, OW = R.CAST.owner, NW = R.CAST.newbie, GU = R.CAST.customer_b;
+  const BX = 1190, BY = 570, BYC = 525;                                  // easel board centre in world coordinates
   const hold = (x, y) => [[-99, x, y], [999, x, y]];          // a hand target that is always on
   const ease = (t, a, b) => eio(seg(t, a, b));
   const clampv = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -24,6 +24,10 @@
     '<g transform="translate(0 -180)"><rect x="-120" y="-14" width="240" height="22" rx="8" fill="#B98B5E"' + st(6) + '/><rect x="-100" y="8" width="16" height="100" fill="#8F623B"/><rect x="84" y="8" width="16" height="100" fill="#8F623B"/>' +
     '<rect x="-70" y="-44" width="34" height="30" rx="6" fill="#fff"' + st(4) + '/><rect x="36" y="-44" width="34" height="30" rx="6" fill="#fff"' + st(4) + '/><path d="M-12 -14 L0 -58 L12 -14 Z" fill="#FFF4E3"' + st(3) + '/><path d="M0 -30 c-8 -8 -14 4 0 12 c14 -8 8 -20 0 -12z" fill="#E5402F"/></g></g>';
 
+  // the kit's dining room has two faceless seated silhouettes (x 2280 and 2620); the brief wants no faceless people, so this layer paints the wall back over them and redraws the chairs
+  const CHAIR = (x, flip) => '<g transform="translate(' + x + ' ' + F + ') scale(' + flip + ' 1)"><rect x="-6" y="-190" width="14" height="190" rx="5" fill="#7A5A3A"/><rect x="-44" y="-112" width="86" height="16" rx="6" fill="#8F623B"' + st(4) + '/><rect x="-44" y="-96" width="12" height="96" fill="#7A5A3A"/><rect x="30" y="-96" width="12" height="96" fill="#7A5A3A"/></g>';
+  const NOSIL = [2280, 2620].map((x) => '<rect x="' + (x - 46) + '" y="' + (F - 340) + '" width="92" height="80" fill="#EFE6D6"/><rect x="' + (x - 46) + '" y="' + (F - 260) + '" width="92" height="164" fill="#E6D9C2"/>').join('') + CHAIR(2270, -1) + CHAIR(2280, 1) + CHAIR(2620, -1);
+
   // ----------------------------------------------------------------------------------------------- props
   const card = (cls, fill, label) => '<g class="' + cls + '"><rect x="-42" y="-28" width="84" height="56" rx="6" fill="' + fill + '"' + st(4) + '/>' + (label ? txt(0, 7, label, 22) : '<rect x="-26" y="-12" width="40" height="7" rx="3" fill="' + INK + '" opacity=".7"/><rect x="-26" y="2" width="28" height="7" rx="3" fill="' + INK + '" opacity=".35"/>') + '</g>';
   const COLORS = ['#FFE680', '#BFD6F2', '#BFE5CC', '#F7C6BD'];
@@ -38,12 +42,13 @@
   // =========================================================================================== 1 hook: board full of finished cards, empty regular table, results notebook
   R.scene('hook', {
     people: { ch: CH, sn: SN, ow: OW },
-    order: ['r:board', 'p:ch', 'p:sn', 'front', 'h:' + REG_EMPTY, 'p:ow', 'r:nb', 'r:c1', 'r:c2', 'r:q'],
+    order: ['h:' + NOSIL, 'r:board', 'p:ch', 'p:sn', 'front', 'h:' + REG_EMPTY, 'p:ow', 'r:nb', 'r:c1', 'r:c2', 'r:q'],
     props: { board: boardDone(), nb: notebook('nbk', 112, 140), c1: card('c1i', COLORS[2], ''), c2: card('c2i', COLORS[1], ''), q: R.mark('qq', '?', 120) },
     cues: (T) => ({ full: T('เต็มกระดาน', 'กระดาน'), few: T('ลูกค้ากลับมาน้อย', 'ลูกค้ากลับ'), profit: T('กำไร'), lots: T('เราทำได้เยอะ', 'ได้เยอะ'), notyet: T('ยังไม่ได้ทำ'), goal: T('เป้าหมาย') }),
+    // 9:16: two static shots joined by hard cuts (board with the team / the empty table with the owner), so nobody is ever cut by the frame edge
     cam: (C, V) => V
-      ? [[0, 1230, 600, 1.55], [C.few - 0.2, 1230, 600, 1.55], [C.few + 3.0, 2700, 600, 1.55], [C.lots - 0.5, 2700, 600, 1.55], [C.lots - 0.1, 1230, 600, 1.55], [C.notyet - 0.4, 1230, 600, 1.55], [C.notyet + 0.3, 2700, 600, 1.55], [99, 2700, 600, 1.55]]
-      : [[0, 1250, 560, 1.35], [C.few - 0.2, 1250, 560, 1.35], [C.few + 3.0, 2500, 560, 1.15], [C.lots - 0.4, 2500, 560, 1.15], [C.lots, 2050, 560, 0.85], [C.notyet - 0.2, 2050, 560, 0.85], [C.notyet + 0.6, 2560, 560, 1.15], [99, 2560, 560, 1.15]],
+      ? [[0, 1270, 600, 1.05], [C.few + 0.3, 1270, 600, 1.05], [C.few + 0.301, 2740, 600, 1.1], [C.lots - 0.2, 2740, 600, 1.1], [C.lots - 0.199, 1270, 600, 1.05], [C.notyet - 0.4, 1270, 600, 1.05], [C.notyet - 0.399, 2740, 600, 1.1], [99, 2740, 600, 1.1]]
+      : [[0, 1250, 560, 1.35], [C.few - 0.4, 1250, 560, 1.35], [C.few + 1.4, 1950, 560, 0.9], [99, 1950, 560, 0.9]],
     frame(t, S, C, V) {
       const { ch, sn, ow } = S.p, B = S.e.board;
       S.put('board', BX, BY, 1, 0);
@@ -59,13 +64,14 @@
       if (!done1) { S.put('c1', ch.hw[1][0] + 6, ch.hw[1][1] - 6, 0.85, -5); }
       ch.lookAt(t < 1.6 ? BX + s10[0] : 1560, t < 1.6 ? BY + s10[1] : 640); ch.face(t < C.few ? 'smile' : 'flat', 0, 0);
       // senior: comes from the right with a card in her hand and sticks it in slot 11
-      sn.move(t, [[0, 1500], [0.3, 1500], [1.15, 1350]], F, -1);
-      sn.hands(t, { l: null, r: [[0.0, 1450, 640], [1.2, BX + s11[0] + 30, BY + s11[1] + 20], [1.75, BX + s11[0], BY + s11[1]], [2.05, 1360, 640]] }, [1, 1]);
+      const SX0 = V ? 1440 : 1500; sn.move(t, [[0, SX0], [0.3, SX0], [1.15, 1350]], F, -1);
+      sn.hands(t, { l: null, r: [[0.0, SX0 - 50, 640], [1.2, BX + s11[0] + 30, BY + s11[1] + 20], [1.75, BX + s11[0], BY + s11[1]], [2.05, 1360, 640]] }, [1, 1]);
       if (t < sTick[11]) { S.put('c2', sn.hw[1][0] - 4, sn.hw[1][1] - 6, 0.85, 5); }
       sn.lookAt(BX + s11[0], BY + s11[1]); sn.face(t < C.few ? 'smile' : 'flat', 0, 0);
       // owner: looks at the board, turns to the empty table, walks over, opens the notebook, looks back at the board, then at the table again
-      const ox = R.kl(t, [[0, 1740], [C.few, 1740], [C.few + 3.0, 2760]])[0];
-      ow.move(t, [[0, 1740], [C.few, 1740], [C.few + 3.0, 2760]], F, [[0, -1], [C.few - 0.1, 1], [C.lots, -1], [C.notyet, 1]]);
+      const OWK = V ? [[0, 1620], [C.few + 0.3, 1620], [C.few + 0.301, 2400], [C.few + 3.0, 2560]] : [[0, 1740], [C.few, 1740], [C.few + 3.0, 2760]];   // 9:16: the walk is covered by the cut
+      const ox = R.kl(t, OWK)[0];
+      ow.move(t, OWK, F, [[0, -1], [C.few - 0.1, 1], [C.lots, -1], [C.notyet, 1]]);
       const nbOn = seg(t, C.profit - 0.4, C.profit + 0.2) > 0, fl = ow.st.flip;
       const nbx = ox + fl * 112, nby = 600;
       ow.hands(t, { l: nbOn ? hold(ox - fl * 45, 612 + Math.sin(t * 5) * 3) : null, r: nbOn ? hold(nbx, nby) : (t > C.lots && t < C.notyet ? [[C.lots - 0.2, ox - 70, 560], [C.lots + 0.3, ox - 125, 520], [C.notyet - 0.2, ox - 125, 520]] : null) }, [-1, 1]);
@@ -101,12 +107,12 @@
   const gnote = () => '<g><rect x="-72" y="-40" width="144" height="80" rx="6" fill="#FFE680"' + st(4) + '/>' + txt(0, -4, 'ลูกค้ากลับมา', 24) + txt(0, 26, '+ มีกำไร', 24) + '</g>';
   R.scene('name', {
     people: { ch: CH, sn: SN, ow: OW },
-    order: ['r:board', 'p:ch', 'p:sn', 'front', 'p:ow', 'r:pen', 'r:note'],
+    order: ['h:' + NOSIL, 'r:board', 'p:ch', 'p:sn', 'front', 'p:ow', 'r:pen', 'r:note'],
     props: { board: board2(), pen: R.pen('penI'), note: gnote() },
     overlay: (V) => R.tagHTML('OKR', V),
     cues: (T) => ({ okr: T('โอเคอาร์'), goal: T('เป้าหมาย'), cust: T('ลูกค้าอยากกลับมา'), grow: T('เติบโตอย่างมีกำไร', 'เติบโต'), result: T('ผลลัพธ์'), near: T('เราเข้าใกล้', 'เข้าใกล้'), how: T('แค่ไหน') }),
     cam: (C, V) => V
-      ? [[0, 1250, 600, 1.45], [C.cust - 0.3, 1220, 590, 1.5], [C.grow - 0.2, 1230, 600, 1.5], [C.grow + 0.3, 1330, 600, 1.5], [C.result - 0.3, 1330, 600, 1.5], [C.result + 0.3, 1250, 600, 1.5]]
+      ? [[0, 1190, 600, 1.1], [99, 1190, 600, 1.1]]
       : [[0, 1240, 560, 1.5], [C.cust - 0.3, 1230, 560, 1.6], [C.grow - 0.2, 1240, 560, 1.6], [C.grow + 0.3, 1320, 560, 1.6], [C.result - 0.3, 1320, 560, 1.6], [C.result + 0.3, 1250, 560, 1.6]],
     frame(t, S, C, V) {
       const { ch, sn, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0); R.tagRender(S, t, C.okr - 0.1);
@@ -131,7 +137,8 @@
       for (let i = 0; i < pts.length; i++) { const p = pts[i]; if (t >= p.a && t <= p.b) { pen = p.f((t - p.a) / (p.b - p.a)); down = true; break; } const nx = pts[i + 1]; if (t > p.b && nx && t < nx.a) { const u = ease(t, p.b, nx.a), q0 = p.f(1), q1 = nx.f(0); pen = [lerp(q0[0], q1[0], u), lerp(q0[1], q1[1], u) - 22 * Math.sin(Math.PI * u)]; break; } }
       const first = pts[0], lastp = pts[pts.length - 1];
       // owner position: team chat, left drawing, coins, note, bar
-      const OXK = [[0, 1380], [T0 - 0.5, 1380], [T0 - 0.1, 1150], [cA - 0.5, 1150], [cA - 0.2, 1400], [cB - 0.2, 1400], [cB + 0.1, 1490], [C.result - 0.7, 1490], [C.result - 0.2, 1190], [C.result + 0.8, 1190], [C.near + 0.2, 1100], [C.how + 0.9, 1290]];
+      const RX = V ? 1450 : 1490;
+      const OXK = [[0, 1380], [T0 - 0.5, 1380], [T0 - 0.1, 1150], [cA - 0.5, 1150], [cA - 0.2, 1400], [cB - 0.2, 1400], [cB + 0.1, RX], [C.result - 0.7, RX], [C.result - 0.2, 1190], [C.result + 0.8, 1190], [C.near + 0.2, 1100], [C.how + 0.9, 1290]];
       const ox = R.kl(t, OXK)[0];
       ow.move(t, OXK, F, [[0, 1], [T0 - 0.6, -1]]);
       const talk = t < T0 - 0.5, noteT = C.result - 0.05, nUp = seg(t, noteT, noteT + 0.7), nHold = t >= noteT - 0.5 && t < noteT + 0.7;
@@ -142,14 +149,14 @@
       else { const pp = pen || (t < first.a ? first.f(0) : lastp.f(1)); ow.hands(t, { l: null, r: hold(pp[0], pp[1]) }, [-1, 1]); if (pen) { S.put('pen', pen[0], pen[1], 0.9, 24); S.e.pen.style.opacity = 1; } }
       ow.lookAt(talk ? (t < T0 - 1.6 ? 880 : 1720) : (pen ? pen[0] : BX), talk ? 520 : (pen ? pen[1] : 540)); ow.face('smile', 0, 0);
       // team: watches the board, nods on the beats
-      ch.move(t, [[0, 860]], F, 1); ch.hands(t, { l: null, r: null }); ch.lookAt(talk ? ox : BX, talk ? 540 : 560); ch.face('smile', 0, Math.sin(Math.max(0, t - C.cust) * 3.4) * 2.2);
-      sn.move(t, [[0, 1720]], F, -1); sn.hands(t, { l: null, r: null }); sn.lookAt(talk ? ox : BX + 100, 560); sn.face('smile', 0, Math.sin(Math.max(0, t - C.grow) * 3.4) * 2.2);
+      ch.move(t, [[0, V ? 880 : 860]], F, 1); ch.hands(t, { l: null, r: null }); ch.lookAt(talk ? ox : BX, talk ? 540 : 560); ch.face('smile', 0, Math.sin(Math.max(0, t - C.cust) * 3.4) * 2.2);
+      sn.move(t, [[0, V ? 1560 : 1720]], F, -1); sn.hands(t, { l: null, r: null }); sn.lookAt(talk ? ox : BX + 100, 560); sn.face('smile', 0, Math.sin(Math.max(0, t - C.grow) * 3.4) * 2.2);
     },
   });
 
   // =========================================================================================== 3 numbers: customer / time sign / profit book appear, then three rows are written on the spoken numbers
   const ROWS = [{ y: -50, label: 'ซื้อซ้ำ', icon: 'cust', b: '30%', t: '45%', a: '43%' }, { y: 25, label: 'ทันใน 15 นาที', icon: 'time', b: '80%', t: '95%', a: '96%' }, { y: 100, label: 'กำไร', icon: 'coin', b: '12%', t: '16%', a: '15%' }];
-  const COLX = { b: 5, t: 112, a: 212 };
+  const COLX = { b: -14, t: 88, a: 190 };   // the three value columns; 'a' sits left of the tick circle (cx 252) so the tick never covers the %
   const ICON = {
     cust: '<circle cy="-8" r="11" fill="#F3CFAE"' + st(4) + '/><path d="M-17 16 Q0 -6 17 16 Z" fill="#6B3FA0"' + st(4) + '/><path d="M16 -20 c-12 -10 -20 6 0 16 c20 -10 12 -26 0 -16z" fill="#E5402F"' + st(2) + '/>',
     time: '<circle r="17" fill="#fff"' + st(5) + '/><path d="M0 0 V-11 M0 0 L8 5" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>',
@@ -169,27 +176,28 @@
       s += '<text x="' + ((COLX.b + COLX.t) / 2) + '" y="' + (r.y + 12) + '" text-anchor="middle" font-size="26" font-weight="700" fill="#5A6270" class="arw arw' + i + '" style="opacity:0">→</text>';
     });
     if (showA) s += '<g class="ok1" style="opacity:0"><circle cx="252" cy="' + (ROWS[1].y - 4) + '" r="15" fill="#2B7A4B"' + st(3) + '/><path d="M244 ' + (ROWS[1].y - 4) + ' l6 7 l11 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    if (showA) ROWS.forEach((r, i) => { s += '<rect class="hl hl' + i + '" x="-264" y="' + (r.y - 28) + '" width="528" height="62" rx="10" fill="none"' + st(4) + ' stroke-dasharray="14 9" style="opacity:0"/>'; });   // neutral outline that marks the row being talked about (no pen on the digits)
     return s; };
   const reveal = (B, k, i, p) => B.querySelector('.cr-' + k + i).setAttribute('width', (92 * clampv(p, 0, 1)).toFixed(1));
   const signProp = () => '<g><rect x="-52" y="-62" width="104" height="124" rx="10" fill="#FFF4E3"' + st(5) + '/><circle cy="-22" r="26" fill="#fff"' + st(5) + '/><path d="M0 -22 V-40 M0 -22 L12 -14" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' + txt(0, 30, '15', 40, '#E5402F') + txt(0, 54, 'นาที', 20) + '</g>';
   const ledgerProp = () => '<g><rect x="-50" y="-62" width="100" height="124" rx="8" fill="#245FA6"' + st(5) + '/><rect x="-50" y="-62" width="14" height="124" fill="' + INK + '"/><ellipse cx="6" cy="-18" rx="24" ry="9" fill="#FFC21A"' + st(3) + '/><ellipse cx="6" cy="-28" rx="24" ry="9" fill="#FFC21A"' + st(3) + '/>' + txt(6, 28, 'กำไร', 28, '#fff') + '</g>';
   R.scene('numbers', {
     people: { sn: SN, gu: GU, ow: OW },
-    order: ['r:board', 'p:sn', 'front', 'p:gu', 'p:ow', 'r:pen', 'r:sign', 'r:ledger', 'r:heart'],
+    order: ['h:' + NOSIL, 'r:board', 'p:sn', 'front', 'p:gu', 'p:ow', 'r:pen', 'r:sign', 'r:ledger', 'r:heart'],
     props: { board: chart('s3-', 'เป้า 3 เดือน', false), pen: R.pen('penI'), sign: signProp(), ledger: ledgerProp(), heart: R.heart('hrtI', 1.3) },
     cues: (T) => ({ three: T('สามเดือน', 'ภายใน'), r1: T('ซื้อซ้ำ'), b1: T('สามสิบ'), t1: T('สี่สิบห้า'), r2: T('ได้อาหารใน', 'อาหารในสิบ'), b2: T('แปดสิบ'), t2: T('เก้าสิบห้า'), r3: T('อัตรากำไร', 'อัตรา'), b3: T('สิบสอง'), t3: T('สิบหก') }),
     cam: (C, V) => V
-      ? [[0, 1380, 600, 1.25], [99, 1380, 600, 1.25]]
+      ? [[0, 1420, 600, 1.0], [99, 1420, 600, 1.0]]
       : [[0, 1310, 560, 1.35], [C.r1, 1340, 560, 1.4], [C.r2, 1340, 560, 1.4], [C.r3, 1340, 560, 1.4], [C.t3 + 1.5, 1330, 560, 1.4]],
     frame(t, S, C, V) {
-      const { sn, gu, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0);
+      const BY = BYC, { sn, gu, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0);   // the chart stands 45 higher than the other scenes so the order desk in front never hides the bottom row
       const rows = [[C.r1, C.b1, C.t1], [C.r2, C.b2, C.t2], [C.r3, C.b3, C.t3]];
       rows.forEach(([r, b, tt], i) => {
         B.querySelector('.rw' + i).style.opacity = seg(t, r, r + 0.3).toFixed(2); B.querySelector('.arw' + i).style.opacity = seg(t, tt - 0.1, tt + 0.2).toFixed(2);
         reveal(B, 'b', i, seg(t, b, b + 0.6)); reveal(B, 't', i, seg(t, tt, tt + 0.6));
       });
       // owner writes: stands to the right of the cell (his body covers only what is not written yet)
-      const wr = []; rows.forEach(([r, b, tt], i) => { wr.push({ a: b, b: b + 0.6, x0: COLX.b - 36, x1: COLX.b + 36, y: ROWS[i].y, ox: BX + COLX.b + 136 }); wr.push({ a: tt, b: tt + 0.6, x0: COLX.t - 36, x1: COLX.t + 36, y: ROWS[i].y, ox: BX + COLX.t + 136 }); });
+      const wr = []; rows.forEach(([r, b, tt], i) => { wr.push({ a: b, b: b + 0.6, x0: COLX.b - 36, x1: COLX.b + 36, y: ROWS[i].y, ox: BX + COLX.b + 158 }); wr.push({ a: tt, b: tt + 0.6, x0: COLX.t - 36, x1: COLX.t + 36, y: ROWS[i].y, ox: BX + COLX.t + 150 }); });
       const AWAY = BX + 262, OX = [[0, AWAY + 330], [0.7, AWAY]];
       wr.forEach((w, i) => { const pv = wr[i - 1], gap = pv ? w.a - pv.b : 99; if (pv && gap > 0.9) OX.push([pv.b + 0.1, pv.ox], [pv.b + 0.6, AWAY]); if (!pv || gap > 0.9) OX.push([w.a - 0.7, AWAY]); OX.push([w.a - 0.1, w.ox]); });
       const lw = wr[wr.length - 1]; OX.push([lw.b + 0.2, lw.ox], [lw.b + 0.8, AWAY], [99, AWAY]);
@@ -200,13 +208,14 @@
       S.put('pen', ow.hw[1][0], ow.hw[1][1], 0.9, 24); op(S.e.pen, 1);
       const gz = writing ? pen : (t >= C.r2 - 0.4 ? [1590, 540] : [BX + 100, BY]); ow.lookAt(gz[0], gz[1] - 10); ow.face('smile', 0, 0);
       // guest (the regular): walks to the desk on "ซื้อซ้ำ", a heart above him
-      const gx = R.kl(t, [[0, 2160], [C.r1 - 0.5, 2160], [C.r1 + 0.7, 1810]])[0];
-      gu.move(t, [[0, 2160], [C.r1 - 0.5, 2160], [C.r1 + 0.7, 1810]], F, -1); gu.show(seg(t, C.r1 - 0.6, C.r1 - 0.3)); gu.hands(t, { l: null, r: null }); gu.lookAt(1700, 520); gu.face(t > C.r1 + 0.6 ? 'grin' : 'smile', 0, 0);
+      const GK = [[0, V ? 1810 : 1930], [C.r1 - 0.5, V ? 1810 : 1930], [C.r1 + 0.7, V ? 1760 : 1810]];   // starts inside the frame and fades in, so nobody walks through the edge
+      const gx = R.kl(t, GK)[0];
+      gu.move(t, GK, F, -1); gu.show(seg(t, C.r1 - 0.6, C.r1 - 0.3)); gu.hands(t, { l: null, r: null }); gu.lookAt(1700, 520); gu.face(t > C.r1 + 0.6 ? 'grin' : 'smile', 0, 0);
       S.put('heart', gx + 6, 360, 1, 0, C.r1 + 0.65);
       // senior behind the desk: holds up the time sign on row two, the profit book on row three
-      sn.move(t, [[0, 1680]], F, -1);
+      const SNX = V ? 1640 : 1680, SHX = SNX - 90; sn.move(t, [[0, SNX]], F, -1);
       const showS = t >= C.r2 - 0.5 && t < C.r3 - 0.4, showL = t >= C.r3 - 0.5;
-      sn.hands(t, { l: null, r: (showS || showL) ? [[showS ? C.r2 - 0.5 : C.r3 - 0.5, 1590, 600], [showS ? C.r2 - 0.1 : C.r3 - 0.1, 1590, 570], [999, 1590, 570]] : null }, [1, 1]);
+      sn.hands(t, { l: null, r: (showS || showL) ? [[showS ? C.r2 - 0.5 : C.r3 - 0.5, SHX, 600], [showS ? C.r2 - 0.1 : C.r3 - 0.1, SHX, 570], [999, SHX, 570]] : null }, [1, 1]);
       if (showS) { S.put('sign', sn.hw[1][0] + 4, sn.hw[1][1] - 52, 0.85, 3, C.r2 - 0.4); }
       if (showL) { S.put('ledger', sn.hw[1][0] + 4, sn.hw[1][1] - 52, 0.85, -3, C.r3 - 0.4); }
       sn.lookAt(showS || showL ? ox : 1500, 540); sn.face('smile', 0, 0);
@@ -221,16 +230,17 @@
     s += '<g class="wkr" style="opacity:0">' + txt(-232, 122, 'ทุกสัปดาห์', 20, '#5A6270').replace('text-anchor="middle"', 'text-anchor="start"') + '</g>';
     for (let i = 0; i < 4; i++) s += '<g class="wk wk' + i + '" style="opacity:0"><rect x="' + (WKX(i) - 30 + 38) + '" y="104" width="60" height="42" rx="8" fill="#fff"' + st(4) + '/><path class="tk tk' + i + '" pathLength="100" d="M' + (WKX(i) + 12) + ' 126 l10 12 l22 -26" fill="none" stroke="#2B7A4B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100 100" stroke-dashoffset="100"/></g>';
     return s; };
-  const spoonCard = () => '<g><rect x="-42" y="-30" width="84" height="60" rx="6" fill="#FFE680"' + st(4) + '/><ellipse cx="-8" cy="-8" rx="13" ry="10" fill="#fff"' + st(4) + '/><path d="M2 -2 L26 22" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>' + txt(0, 25, 'ชิม', 18) + '</g>';
-  const bubbleCard = () => '<g><rect x="-42" y="-30" width="84" height="60" rx="6" fill="#F7C6BD"' + st(4) + '/><path d="M-24 -16 H24 Q30 -16 30 -10 V8 Q30 14 24 14 H6 L-8 26 L-8 14 H-24 Q-30 14 -30 8 V-10 Q-30 -16 -24 -16Z" fill="#fff"' + st(4) + '/>' + txt(0, 6, 'ทวน', 18) + '</g>';
+  const spoonCard = () => '<g><rect x="-42" y="-30" width="84" height="60" rx="6" fill="#FFE680"' + st(4) + '/><ellipse cx="-8" cy="-8" rx="13" ry="10" fill="#fff"' + st(4) + '/><path d="M2 -2 L26 22" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>' + '</g>';
+  const bubbleCard = () => '<g><rect x="-42" y="-30" width="84" height="60" rx="6" fill="#F7C6BD"' + st(4) + '/><path d="M-24 -16 H24 Q30 -16 30 -10 V8 Q30 14 24 14 H6 L-8 26 L-8 14 H-24 Q-30 14 -30 8 V-10 Q-30 -16 -24 -16Z" fill="#fff"' + st(4) + '/>' + '</g>';
   const PLATE_PROP = R.plate('plI');
   R.scene('method', {
     people: { ch: CH, sn: SN, gu: GU, ow: OW },
-    order: ['r:board', 'p:ch', 'p:sn', 'front', 'r:plate', 'p:gu', 'p:ow', 'r:tr', 'r:n1', 'r:n2', 'r:nb', 'r:pen', 'r:q'],
+    order: ['h:' + NOSIL, 'r:board', 'p:ch', 'p:sn', 'front', 'r:plate', 'p:gu', 'p:ow', 'r:tr', 'r:n1', 'r:n2', 'r:nb', 'r:pen', 'r:q'],
     props: { pen: R.pen('penI'), board: board4(), plate: PLATE_PROP, tr: card('trI', '#BFE5CC', 'อบรม'), n1: spoonCard(), n2: bubbleCard(), nb: notebook('nbk', 112, 140), q: R.mark('qq', '?', 110) },
     cues: (T) => ({ trn: T('อบรมครบ'), same: T('เหมือนเดิม'), reach: T('ถึงเป้า'), way: T('เป็นวิธี'), res: T('ผลที่เกิดกับลูกค้า', 'เกิดกับ'), look: T('ต้องดู'), week: T('ทุกสัปดาห์', 'สัปดาห์'), rev: T('ทบทวน'), adj: T('ปรับวิธี', 'ปรับ') }),
+    // 9:16: board shot A and desk shot B, hard cuts between them (the chef is outside shot B, the senior and the guest outside shot A)
     cam: (C, V) => V
-      ? [[0, 1260, 600, 1.45], [C.res - 0.4, 1260, 600, 1.45], [C.res + 0.1, 1590, 590, 1.3], [C.look + 0.3, 1590, 590, 1.3], [C.week - 0.1, 1260, 600, 1.45], [99, 1260, 600, 1.45]]
+      ? [[0, 1250, 600, 1.15], [C.same - 0.3, 1250, 600, 1.15], [C.same - 0.299, 1760, 590, 1.25], [C.reach - 0.2, 1760, 590, 1.25], [C.reach - 0.199, 1250, 600, 1.15], [C.res - 0.36, 1250, 600, 1.15], [C.res - 0.359, 1760, 590, 1.25], [C.week - 1.0, 1760, 590, 1.25], [C.week - 0.999, 1250, 600, 1.15], [99, 1250, 600, 1.15]]
       : [[0, 1380, 560, 1.3], [C.res - 0.4, 1380, 560, 1.3], [C.res + 0.1, 1450, 560, 1.4], [C.look + 0.3, 1450, 560, 1.4], [C.week - 0.1, 1330, 560, 1.4], [99, 1330, 560, 1.4]],
     frame(t, S, C, V) {
       const { ch, sn, gu, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0);
@@ -250,17 +260,18 @@
       ch.lookAt(t < C.res ? (stuck ? BX + SLOTM[0] : BX + SLOTR[0]) : BX, BY + 20); ch.face(t < C.reach ? 'smile' : (t < C.way ? 'worry' : 'smile'), t < C.reach ? 0 : (t < C.way ? 1 : 0), 0);
       // --- service at the desk: the same plate handed over twice, the guest stays neutral
       const cyc = (t - 0.3) / 2.5, ph = cyc - Math.floor(cyc), serving = t > 0.3 && t < C.week;
-      sn.move(t, [[0, 1700], [C.week - 0.2, 1700], [C.week + 0.6, 1625], [99, 1625]], F, [[0, 1], [C.week, -1]]);
-      gu.move(t, [[0, 1860]], F, -1); gu.show(1);
-      const px0 = 1745, py0 = DESK - 6, gx = 1815, gy = DESK - 40;
+      const SNM = V ? 1840 : 1700, SNW = V ? 1840 : 1625, GUM = V ? 1980 : 1860;
+      sn.move(t, [[0, SNM], [C.week - 0.2, SNM], [C.week + 0.6, SNW], [99, SNW]], F, [[0, 1], [C.week, -1]]);
+      gu.move(t, [[0, GUM]], F, -1); gu.show(1);
+      const px0 = SNM + 45, py0 = DESK - 6, gx = GUM - 45, gy = DESK - 40;
       if (serving && t < C.res + 0.6) {
         const u = ease(ph, 0.1, 0.5), v = ease(ph, 0.55, 0.8);
         sn.hands(t, { l: null, r: [[0, px0 + 6, py0 - 10]].concat([[t - 0.001, lerp(px0, gx, u), lerp(py0, gy, u) - 8]]) }, [1, 1]);
         const px = lerp(px0, gx, u), py = lerp(py0, gy, u) - 8 - 14 * Math.sin(Math.PI * u); S.put('plate', px, py - 6 + 22 * v, 0.9, 0); S.e.plate.style.opacity = (ph < 0.8 ? 1 : 0);
         gu.hands(t, { l: null, r: [[t - 5, gx + 4 - 20 * (1 - u), gy + 14], [t + 5, gx + 4 - 20 * (1 - u), gy + 14]] }, [-1, 1]);
       } else { sn.hands(t, { l: null, r: null }); gu.hands(t, { l: null, r: null }); }
-      gu.lookAt(t < C.res + 0.3 ? 1790 : 1500, 560); gu.face('flat', 0, 0);
-      sn.lookAt(t < C.week ? 1800 : 1560, 600); sn.face('smile', 0, 0);
+      gu.lookAt(t < C.res + 0.3 ? GUM - 70 : 1500, 560); gu.face('flat', 0, 0);
+      sn.lookAt(t < C.week ? GUM - 60 : 1560, 600); sn.face('smile', 0, 0);
       // --- owner: raises a hand to stop the card, points at the guest, then writes the weekly ticks and reads the notebook
       const wkT = (i) => C.week + 0.1 + i * 0.4;
       const oxk = [[0, 1530], [C.week - 0.8, 1530], [C.week - 0.2, BX + WKX(0) + 138], [wkT(3) + 0.3, BX + WKX(3) + 138], [C.rev, BX + WKX(3) + 138 + 40], [99, BX + WKX(3) + 138 + 40]];
@@ -274,7 +285,7 @@
       for (let i = 0; i < 4; i++) { B.querySelector('.wk' + i).style.opacity = seg(t, C.week - 0.3, C.week + 0.1).toFixed(2); setDash(B.querySelector('.tk' + i), seg(t, wkT(i) + 0.05, wkT(i) + 0.35)); }
       B.querySelector('.wkr').style.opacity = seg(t, C.week - 0.3, C.week + 0.1).toFixed(2);
       const nbOn = t >= C.rev - 0.1; if (nbOn) S.put('nb', ox, 600, 0.95, -3, C.rev - 0.1);
-      ow.lookAt(t < C.res - 0.3 ? 1235 : (t < C.look + 0.4 ? 1850 : (nbOn ? ox : BX + WKX(0))), t < C.res - 0.3 ? 540 : 540); ow.face(t < C.reach ? 'smile' : 'flat', 0, 0);
+      ow.lookAt(t < C.res - 0.3 ? 1235 : (t < C.look + 0.4 ? GUM - 10 : (nbOn ? ox : BX + WKX(0))), t < C.res - 0.3 ? 540 : 540); ow.face(t < C.reach ? 'smile' : 'flat', 0, 0);
       S.put('q', 1235, 330, 1, 0, C.reach + 0.05); if (t > C.way - 0.1) S.e.q.style.opacity = 0;
     },
   });
@@ -285,15 +296,15 @@
     '<g class="pgB">' + txt(0, 44, '2', 92) + '</g><g class="pgA"><rect x="-70" y="-46" width="140" height="136" fill="#fff"/>' + txt(0, 44, '1', 92) + '</g><circle cx="-40" cy="-100" r="6" fill="' + INK + '"/><circle cx="40" cy="-100" r="6" fill="' + INK + '"/></g>';
   R.scene('result', {
     people: { ch: CH, sn: SN, ow: OW },
-    order: ['r:board', 'p:ch', 'r:cal', 'p:sn', 'front', 'p:ow', 'r:pen'],
+    order: ['h:' + NOSIL, 'r:board', 'p:ch', 'r:cal', 'p:sn', 'front', 'p:ow', 'r:pen'],
     props: { board: chart('s5-', 'ครบ 3 เดือน', true), cal: calendar(), pen: R.pen('penI') },
     overlay: () => '',
     cues: (T) => ({ three: T('ครบสามเดือน', 'สามเดือน'), a1: T('สี่สิบสาม'), a2: T('เก้าสิบหก'), a3: T('สิบห้า'), notall: T('ถึงทุกเป้า', 'ทุกเป้า'), better: T('ดีขึ้น'), next: T('ต้องทำต่อ', 'ทำต่อ') }),
     cam: (C, V) => V
-      ? [[0, 1370, 590, 1.2], [99, 1370, 590, 1.2]]
+      ? [[0, 1330, 590, 1.05], [99, 1330, 590, 1.05]]
       : [[0, 1360, 560, 1.3], [99, 1360, 560, 1.3]],
     frame(t, S, C, V) {
-      const { ch, sn, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0);
+      const BY = BYC, { ch, sn, ow } = S.p, B = S.e.board; S.put('board', BX, BY, 1, 0);
       ROWS.forEach((r, i) => { B.querySelector('.rw' + i).style.opacity = 1; B.querySelector('.arw' + i).style.opacity = 1; reveal(B, 'b', i, 1); reveal(B, 't', i, 1); });
       B.querySelector('.ahd').style.opacity = seg(t, C.a1 - 0.5, C.a1 - 0.1).toFixed(2);
       const wr = [{ a: C.a1, i: 0 }, { a: C.a2, i: 1 }, { a: C.a3, i: 2 }];
@@ -307,7 +318,7 @@
       pgA.setAttribute('transform', 'translate(0 -46) scale(1 ' + Math.max(0.02, 1 - (flipping ? eio(fp) : (t >= f2 + 0.35 ? 0 : 0))).toFixed(3) + ') translate(0 46)');
       pgA.style.opacity = (t >= f2 + 0.35) ? 1 : 1; if (t >= f2 + 0.35) { pgA.setAttribute('transform', ''); pgA.querySelectorAll('text')[0].textContent = '3'; }
       if (t >= f1 + 0.35 && t < f2) pgA.setAttribute('transform', '');
-      sn.move(t, [[0, 1710]], F, -1);
+      sn.move(t, [[0, V ? 1690 : 1710]], F, -1);
       sn.hands(t, { l: null, r: [[f1 - 0.45, 1640, 600], [f1 - 0.15, 1632, 470], [f1 + 0.3, 1626, 480], [f1 + 0.5, 1650, 560], [f2 - 0.3, 1640, 520], [f2 - 0.1, 1632, 470], [f2 + 0.3, 1626, 480], [f2 + 0.6, 1660, 590], [f2 + 0.9, 1690, 620]] }, [1, 1]);
       sn.lookAt(1625, 440); sn.face('smile', 0, 0);
       // owner writes the actual column, standing in front of the desk right of the board (his body covers nothing that is written)
@@ -315,15 +326,15 @@
       let pen = null, writing = false;
       for (const w of wr) if (t >= w.a - 0.1 && t <= w.a + 0.65) { const p = clampv((t - w.a) / 0.55, 0, 1); pen = [BX + COLX.a + lerp(-36, 36, p), BY + ROWS[w.i].y + 14 - 3 * Math.sin(p * 20)]; writing = true; }
       const tapA = C.better - 0.1, tapB = C.next - 0.1;
-      if (!writing && t > C.notall) {
-        const pts = [[tapA - 0.4, BX + COLX.a + 40, BY + ROWS[1].y + 40], [tapA, BX + COLX.a + 20, BY + ROWS[1].y + 16], [tapA + 0.7, BX + COLX.a + 20, BY + ROWS[1].y + 16], [tapB, BX + COLX.a + 20, BY + ROWS[0].y + 16], [tapB + 0.7, BX + COLX.a + 20, BY + ROWS[0].y + 16], [tapB + 1.1, BX + COLX.a + 20, BY + ROWS[2].y + 16], [tapB + 1.9, BX + COLX.a + 20, BY + ROWS[2].y + 16]];
-        const hop = [[C.notall - 0.1, BX + COLX.t + 20, BY + ROWS[0].y + 16], [C.notall + 0.35, BX + COLX.a - 20, BY + ROWS[0].y + 16], [C.notall + 0.8, BX + COLX.t + 20, BY + ROWS[2].y + 16], [C.notall + 1.25, BX + COLX.a - 20, BY + ROWS[2].y + 16]];
-        pen = kf(t, hop.concat(pts)); writing = true;
-      }
+      // rows talked about get an outline instead of a pen on the digits: the two rows below target on "ไม่ถึงทุกเป้า", the on-time row on "ดีขึ้น", the first and last row again on "ต้องทำต่อ"
+      const pulse = 0.55 + 0.45 * Math.abs(Math.sin(t * 3.2));
+      const hlv = [seg(t, C.notall, C.notall + 0.3) * (1 - seg(t, C.better - 0.2, C.better)), seg(t, C.better - 0.1, C.better + 0.2) * (1 - seg(t, C.next - 0.3, C.next - 0.1)), 0];
+      hlv[0] = Math.max(hlv[0], seg(t, C.next - 0.1, C.next + 0.2)); hlv[2] = Math.max(seg(t, C.notall + 0.3, C.notall + 0.6) * (1 - seg(t, C.better - 0.2, C.better)), seg(t, C.next - 0.1, C.next + 0.2));
+      hlv.forEach((v, k) => { B.querySelector('.hl' + k).style.opacity = (v * pulse).toFixed(2); });
       ow.hands(t, { l: null, r: writing && pen ? hold(pen[0], pen[1]) : null }, [-1, 1]); S.put('pen', ow.hw[1][0], ow.hw[1][1], 0.9, 24); op(S.e.pen, 1);
       const g = pen && writing ? pen : (t < C.three + 1.4 ? [1625, 440] : [BX + COLX.a, BY]); ow.lookAt(g[0], g[1]); ow.face(t > C.notall ? 'flat' : 'smile', 0, 0);
       // chef: watches the chart, nods on the good row
-      ch.move(t, [[0, 860]], F, 1); ch.hands(t, { l: null, r: null }); ch.lookAt(BX + 60, BY); ch.face(t > C.notall ? 'flat' : 'smile', 0, t > C.better ? Math.sin((t - C.better) * 3.4) * 2 : 0);
+      ch.move(t, [[0, V ? 720 : 860]], F, 1); ch.hands(t, { l: null, r: null }); ch.lookAt(BX + 60, BY); ch.face(t > C.notall ? 'flat' : 'smile', 0, t > C.better ? Math.sin((t - C.better) * 3.4) * 2 : 0);
     },
   });
 
@@ -335,19 +346,19 @@
     [0, 1, 2, 3].map((i) => '<rect x="-30" y="' + (-18 + i * 24) + '" width="14" height="14" rx="3" fill="#fff"' + st(3) + '/><path d="M-27 ' + (-10 + i * 24) + ' l4 5 l8 -11" fill="none" stroke="#2B7A4B" stroke-width="3.5" stroke-linecap="round"/><rect x="-6" y="' + (-14 + i * 24) + '" width="' + (34 - i * 4) + '" height="6" rx="3" fill="#B9AFA2"/>').join('') + '</g>';
   R.scene('close', {
     people: { ch: CH, sn: SN, gu: GU, ow: OW },
-    order: ['p:ch', 'p:sn', 'front', 'p:gu', 'p:ow', 'r:plate', 'r:done', 'r:nb', 'r:photo', 'r:env', 'r:clip', 'r:heart', 'r:q'],
+    order: ['h:' + NOSIL, 'p:ch', 'p:sn', 'front', 'p:gu', 'p:ow', 'r:plate', 'r:done', 'r:nb', 'r:photo', 'r:env', 'r:clip', 'r:heart', 'r:q'],
     props: { plate: R.plate('plI'), done: doneCard(), nb: notebook('nbk', 112, 140), photo: photoProp(), env: envProp(), clip: clipProp(), heart: R.heart('hrtI', 1.3), q: R.mark('qq', '?', 120) },
     end: { title: 'สวอต', sub: 'SWOT (ฉบับใหม่)', org: 'Goal Setting · Andy Grove', next: (C) => C.next, name: (C) => C.name },
     cues: (T) => ({ work: T('งานเสร็จ'), see: T('ผลที่อยากเห็น', 'อยากเห็น'), better: T('ร้านดีขึ้น'), grow: T('คิดขยาย'), ready: T('พร้อมจริง'), next: T('ตอนหน้า'), name: T('เข็มทิศ') }),
     cam: (C, V) => V
-      ? [[0, 1740, 590, 1.45], [C.better - 0.3, 1740, 590, 1.45], [C.better + 0.3, 1520, 590, 1.45], [C.grow + 0.3, 1520, 590, 1.45], [C.grow + 1.2, 1740, 590, 1.45], [99, 1740, 590, 1.45]]
+      ? [[0, 1640, 590, 1.15], [99, 1640, 590, 1.15]]
       : [[0, 1600, 560, 1.25], [99, 1600, 560, 1.25]],
     frame(t, S, C, V) {
       const { ch, sn, gu, ow } = S.p;
       // the plate: chef passes it to the senior, who turns and hands it to the guest (the regular), who smiles with a heart
       const p0 = C.better - 0.5, pChef = [1385, 572], pHand = [1530, DESK - 38];
       const a = seg(t, p0, p0 + 0.45), b = seg(t, p0 + 0.45, p0 + 0.7), c = seg(t, p0 + 0.7, p0 + 1.3);
-      ch.move(t, [[0, 1290], [C.better + 1.2, 1290], [C.ready - 0.5, 1290], [C.ready + 0.4, 1715], [99, 1715]], F, [[0, 1], [C.ready - 0.4, 1]]);
+      ch.move(t, [[0, V ? 1300 : 1290], [C.better + 1.2, V ? 1300 : 1290], [C.ready - 0.5, V ? 1300 : 1290], [C.ready + 0.4, 1715], [99, 1715]], F, [[0, 1], [C.ready - 0.4, 1]]);
       sn.move(t, [[0, 1450]], F, [[0, -1], [p0 + 0.7, 1]]);
       gu.move(t, [[0, 1610]], F, -1);
       const idle = Math.sin(t * 4.3);

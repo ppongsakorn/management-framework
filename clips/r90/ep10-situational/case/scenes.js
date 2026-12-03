@@ -37,7 +37,7 @@
     props: { tk0: T('tk0-i', '', { w: 88, h: 110 }), t0: tub(itemCol[0]), t1: tub(itemCol[1]), t2: tub(itemCol[2]), ok: R.mark('ok-i', '✓', 100, '#2B7A4B'), ex: R.mark('ex-i', '!', 120), q: R.mark('q-i', '?', 120) },
     cues: (T) => ({ done: T('เสร็จ'), go: T('เจ้าของก็ไป'), chef: T('หัวหน้าครัว'), bro: T('พี่ครับ'), long: T('มานาน'), help: T('ตั้งใจช่วย'), why: T('ทำไม'), block: T('ขวาง') }),
     cam: (C, V) => V
-      ? [[0, 350, 640, 1.62], [C.go + 1.0, 350, 640, 1.62], [C.bro - 0.5, 470, 640, 1.9], [C.help - 0.2, 470, 640, 1.9], [C.why - 0.3, 350, 640, 1.62]]
+      ? [[0, 330, 640, 1.6], [C.go + 1.0, 330, 640, 1.6], [C.bro - 0.5, 470, 640, 1.9], [C.help - 0.2, 470, 640, 1.9], [C.why - 0.3, 350, 640, 1.62]]
       : [[0, 240, 590, 1.55], [C.go - 0.2, 240, 590, 1.55], [C.go + 1.4, 400, 590, 1.55], [C.bro - 0.5, 470, 580, 1.8], [C.help - 0.2, 470, 580, 1.8], [C.why - 0.3, 360, 590, 1.4]],
     frame(t, S, C) {
       const { nw, ch, ow } = S.p;
@@ -264,7 +264,7 @@
     frame(t, S, C) {
       const { nw, ow, ch } = S.p;
       // newbie (far left, in front of the empty wall) fills in his training sheet on his own; chef taps his stock tablet on his own
-      nw.move(t, [[0, -280], [C.joint - 0.6, -280], [C.joint + 0.4, -480]], F, [[0, 1], [C.joint + 0.4, -1]]);
+      nw.move(t, [[0, -280], [C.joint - 1.5, -280], [C.joint - 0.4, -500]], F, [[0, 1], [C.joint - 0.4, -1]]);
       const wob = Math.sin(t * 12) * 5, nx = nw.st.x;
       nw.hands(t, { l: [[0.2, nx + 40, 560], [C.how + 4, nx + 40, 560]], r: t < C.joint + 0.3 ? [[0.2, nx + 30, 555], [C.stand, nx + 40 + wob, 560 + Math.abs(wob)], [C.where + 1, nx + 35, 560], [C.joint + 0.3, nx + 35, 560]] : [[C.joint + 0.5, nx - 140, 400], [C.joint + 1.0, nx - 240, 380], [C.how + 4, nx - 240, 380]] });
       S.put('clip', nw.hw[0][0] + 12, nw.hw[0][1] + 34, 0.9, 4); op(S.e.clip, 1);

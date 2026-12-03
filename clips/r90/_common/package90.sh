@@ -35,7 +35,7 @@ tar -chzf "$O/$EP-source.tar.gz" -C "$(dirname "$C")" --exclude='out' --exclude=
 python3 - "$C" "$O/$EP-narration-as-recorded.txt" "$O/$EP-scene-timings.json" <<'PY'
 import json, re, sys
 c, n, t = sys.argv[1:]; clip = json.load(open(f'{c}/desktop/clip.json')); tl = json.load(open(f'{c}/desktop/timeline.json')); tm = json.load(open(f'{c}/mobile/timeline.json'))
-open(n, 'w').write('\n'.join(f"{i}. {s['id']}\n   sent to TTS: {s['say']}\n   spoken text:  {re.sub(chr(91) + '[^]]*]', '', s['say']).strip()}" for i, s in enumerate(clip['scenes'], 1)) + '\n')
+open(n, 'w').write('\n'.join(f"{i}. {s['id']}\n   sent to TTS: {s['say']}\n   spoken text:  {re.sub(chr(92) + chr(91) + '[^' + chr(92) + chr(93) + ']*' + chr(92) + chr(93), '', s['say']).strip()}" for i, s in enumerate(clip['scenes'], 1)) + '\n')
 json.dump({'desktop_duration': tl['duration'], 'mobile_duration': tm['duration'], 'scenes': [{k: s[k] for k in ('id', 'start', 'end')} | {'voice_at': s['voice']['at'], 'voice_dur': s['voice']['dur']} for s in tl['scenes']]}, open(t, 'w'), indent=1)
 PY
 python3 "$HERE/qc90.py" "$C" "$O/qc"

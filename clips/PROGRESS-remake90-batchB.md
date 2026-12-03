@@ -23,3 +23,11 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - ผล: owner/lead ตรง; chef ต้องแก้ทุกตอน; newbie/veteran/ลูกค้า/HP ไม่มีในชุด (veteran ชน receiver, guest ชน organizer)
 - ไม่เรนเดอร์จริง ไม่แก้ซอร์ส; ตัวอย่างแก้ทำจากสำเนาซอร์สที่ส่งแล้วนอก repo
 - รอ ContentWriter ตัดสินรหัสใหม่/บทบาทก่อนเรนเดอร์จริง
+
+## 2026-12-03 fork B — EP11 central cast re-render done: review-character-v1/ (81.9 s both, 0 decode errors, edge-cut 0/0, covers 400/180, README). Next: EP12.
+
+## 2026-12-03 · fork A · EP9 + EP10 รอบตัวละครกลาง (review-character-v1)
+- EP9: render ใหม่ 82.60 วินาที ทั้ง 16:9/9:16, ถอดรหัส 0 ข้อผิดพลาด, edgecheck 0.25 วินาที: 16:9 ถูกตัด 3 เฟรม, 9:16 24 เฟรม (เฟรมเดี่ยวตอนกล้องแพน) → `output/EP09/review-character-v1/` พร้อม README-EP09.md
+- EP10: render ใหม่ 81.90 วินาที ทั้งสองขนาด, ถอดรหัส 0 ข้อผิดพลาด, edgecheck: 16:9 4 เฟรม, 9:16 10 เฟรม (ไม่เกิน 0.75 วินาทีต่อครั้ง) แก้กล้องฉาก 6 แนวตั้งแล้ว (เชฟเคยถูกตัด 70.75–72.5) → `output/EP10/review-character-v1/` พร้อม README-EP10.md
+- ตรวจพิกเซล MP4 เทียบเฟรมเรนเดอร์ 10 เฟรมต่อตอน: ตรงกัน (ต่าง ≤ 1.35/255 เมื่อจัดเฟรมให้ตรง) ยังไม่มีใครดูต่อเนื่อง/ฟังด้วยหู ไม่ได้ commit
+- 2026-12-03 fork B — EP12 central cast re-render done (review-character-v1/): customer_b guest, kit silhouettes painted over, 9:16 static/hard-cut cameras, chart raised 45 so the desk no longer hides 15%, outlines instead of pen on digits, icon-only method cards. 78.80 s both sizes, 0 decode errors, edge-cut 0/0, safe-zone faces 0. NOT watched/listened. check_cast.mjs currently throws a TypeError (cast-all.json now 19 codes) — parent to look.

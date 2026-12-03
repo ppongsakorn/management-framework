@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# make_cover.sh: EP12 covers with a larger title than the shared cover90.mjs (the 180 px preview of the first try was unreadable)
+# make_cover.sh [t desktop] [t mobile] [output dir]: EP12 covers with a larger title than the shared cover90.mjs (the 180 px preview of the first try was unreadable)
 set -euo pipefail
 export PLAYWRIGHT_MJS=${PLAYWRIGHT_MJS:-/Users/pongsakorn/OpenBot/Agents/agent-f45f52be-eb3a-4805-9735-6f98beaf826d/tools/node-tools/node_modules/playwright/index.mjs}
-C=$(cd "$(dirname "$0")" && pwd); O=/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/EP12; P=$O/cover-previews; mkdir -p "$P"
+C=$(cd "$(dirname "$0")" && pwd); O=${3:-/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/EP12/review-character-v1}; P=$O/cover-previews; mkdir -p "$P"
 node "$C/cover12.mjs" "$C" desktop "${1:-6.6}" "$P/d.png" "งานเสร็จเต็มกระดาน" "ลูกค้ากลับมาหรือยัง?" top
 node "$C/cover12.mjs" "$C" mobile "${2:-4.6}" "$P/m.png" "งานเสร็จ<br>เต็มกระดาน" "ลูกค้ากลับมาหรือยัง?" top
 python3 - "$O" <<'PY'

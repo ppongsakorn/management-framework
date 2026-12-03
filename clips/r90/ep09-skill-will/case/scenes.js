@@ -235,19 +235,19 @@
       // machine screen: idle, then pressed correctly
       const scr = S.e.mach.querySelector('.mc-scr'), mok = S.e.mach.querySelector('.mc-ok'); const pass = t > C.result + 0.2; scr.setAttribute('fill', pass ? '#2B7A4B' : '#245FA6'); mok.style.opacity = pass ? 1 : 0;
       // sn: walks in from the left and guides the hand
-      const sx = kl(t, [[0, 120], [C.back - 0.2, 120], [C.back + 1.0, 430]])[0];
-      sn.move(t, [[0, 120], [C.back - 0.2, 120], [C.back + 1.0, 430]], F, 1); sn.show(seg(t, C.back - 0.3, C.back - 0.1) * 1);
+      const sx = kl(t, [[0, 200], [C.back - 0.2, 200], [C.back + 1.0, 430]])[0];
+      sn.move(t, [[0, 200], [C.back - 0.2, 200], [C.back + 1.0, 430]], F, 1); sn.show(seg(t, C.back - 0.3, C.back - 0.1) * 1);
       sn.hands(t, { l: null, r: [[C.back + 1.0, 500, 600], [C.back + 1.5, 560, 575], [C.result - 0.2, 560, 575], [C.result + 1.2, 440, 640]] });
       sn.lookAt(gather ? 1100 : (t < C.back + 1.2 ? 545 : 610), gather ? F - 200 : 560); sn.face('smile', 0, 0);
       // vt: shows a steps card for the machine and sticks it on
       vt.move(t, [[0, 775]], F, -1); const stick = seg(t, C.back + 0.3, C.back + 1.2);
-      vt.hands(t, { l: null, r: [[C.back - 0.2, 760, 600], [C.back + 0.3, 745, 560], [C.back + 1.0, 705, 565], [C.back + 2.0, 700, 565], [C.back + 2.6, 760, 640]] });
+      vt.hands(t, { l: null, r: [[C.back - 0.2, 760, 640], [C.back + 0.3, 740, 620], [C.back + 1.0, 705, 590], [C.back + 2.0, 700, 580], [C.back + 2.6, 760, 640]] });
       if (t > C.back - 0.5) { if (t < C.back + 1.1) held(S, 'stps', vt, 1, -10, -30, 0.9, -4); else S.put('stps', 706, 560, 0.7, -3); }
       vt.lookAt(gather ? 1100 : (t < C.back + 1.2 ? 700 : 620), gather ? F - 200 : 560); vt.face('smile', 0, 0);
       // owner: notebook with two dots, one person two tasks; the second dot moves up when it works
       ow.move(t, [[0, 1075]], F, 1);
-      ow.hands(t, { l: [[C.ready - 0.4, 980, F - 170], [C.notuse + 4, 980, F - 170]], r: [[C.ready - 0.4, 1225, F - 170], [C.notuse + 4, 1225, F - 170]] });
-      if (t > C.ready - 0.4) { S.put('nb', 1100, F - 200, 0.9, 0, C.ready - 0.3); const u = eio(seg(t, C.result + 1.5, C.result + 2.5));
+      ow.hands(t, { l: [[C.ready - 0.4, 980, F - 120], [C.notuse + 4, 980, F - 120]], r: [[C.ready - 0.4, 1225, F - 120], [C.notuse + 4, 1225, F - 120]] });
+      if (t > C.ready - 0.4) { S.put('nb', 1100, F - 150, 0.9, 0, C.ready - 0.3); const u = eio(seg(t, C.result + 1.5, C.result + 2.5));
         const d1 = S.e.nb.querySelector('.nb-d1'), d2 = S.e.nb.querySelector('.nb-d2'), lk = S.e.nb.querySelector('.nb-lk'), t1 = S.e.nb.querySelector('.nb-t1'), t2 = S.e.nb.querySelector('.nb-t2');
         ['.nb-ay', '.nb-ax'].forEach((c) => S.e.nb.querySelector(c).setAttribute('stroke-dashoffset', 0)); S.e.nb.querySelector('.nb-hy').style.opacity = 1; S.e.nb.querySelector('.nb-hx').style.opacity = 1; S.e.nb.querySelector('.nb-ly').style.opacity = 1; S.e.nb.querySelector('.nb-lx').style.opacity = 1;
         const y2 = lerp(36, 4, u), a1 = seg(t, C.ready, C.ready + 0.4), a2 = seg(t, C.ready + 0.5, C.ready + 0.9);
