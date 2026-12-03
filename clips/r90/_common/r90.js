@@ -51,10 +51,13 @@
     bun: (c) => '<circle cx="0" cy="-388" r="22" fill="' + c + '"/><path d="M-47 -322 Q-52 -376 0 -376 Q52 -376 47 -322 Q30 -348 0 -348 Q-30 -348 -47 -322 Z" fill="' + c + '"/>',
     none: () => '',
   };
+  // hats follow rig-reference.js (chef, cap); 'band' is the EP8 red headband (experienced_staff)
   const hats = {
-    chef: '<path d="M-40 -352 V-392 Q-62 -402 -52 -432 Q-34 -462 0 -446 Q34 -462 52 -432 Q62 -402 40 -392 V-352 Z" fill="#fff" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/><rect x="-42" y="-366" width="84" height="14" rx="4" fill="#E9E0CC" stroke="' + INK + '" stroke-width="4"/>',
-    cap: '<path d="M-48 -330 Q-50 -384 0 -384 Q50 -384 48 -330 Z" fill="#FFC21A" stroke="' + INK + '" stroke-width="4"/><path d="M-8 -334 Q40 -340 74 -326 L70 -318 Q36 -326 -8 -322 Z" fill="#E0A410" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>',
+    chef: '<path d="M-42 -352 Q-62 -366 -46 -392 Q-32 -420 0 -406 Q32 -420 46 -392 Q62 -366 42 -352 Z" fill="#fff" stroke="' + INK + '" stroke-width="4"/><rect x="-44" y="-358" width="88" height="14" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="4"/>',
+    band: '<rect x="-47" y="-354" width="94" height="15" rx="4" fill="#E5402F"/>',
   };
+  const hatOf = (o) => o.hat === 'cap' ? '<path d="M-48 -330 Q-50 -380 0 -380 Q50 -380 48 -330 Z" fill="' + (o.hatColor || '#245FA6') + '"/><path d="M20 -334 H74 Q70 -322 46 -322 H20 Z" fill="' + (o.hatColor || '#245FA6') + '"/>' : (o.hat ? hats[o.hat] : '');
+
   const MOUTH = { smile: 'M-13 -298 Q0 -284 13 -298', flat: 'M-10 -295 H10', worry: 'M-13 -291 Q0 -303 13 -291', open: 'M-11 -297 Q0 -276 11 -297 Z', grin: 'M-16 -300 Q0 -274 16 -300 Z' };
 
   R.personSVG = (k, o) => {
@@ -75,11 +78,11 @@
       '<g class="' + k + '-ar0" transform="translate(' + SHO[0][0] + ' ' + SHO[0][1] + ')">' + arm(0) + '</g>' +
       '<g class="' + k + '-ar1" transform="translate(' + SHO[1][0] + ' ' + SHO[1][1] + ')">' + arm(1) + '</g>' +
       '<rect x="-15" y="-286" width="30" height="30" fill="' + sk + '"/>' +
-      '<g class="' + k + '-hd"><circle cy="-318" r="45" fill="' + sk + '"/>' + (hair[o.hair || 'short'](o.hairColor || '#2A2A33')) + (o.hat ? hats[o.hat] : '') +
+      '<g class="' + k + '-hd"><circle cy="-318" r="45" fill="' + sk + '"/>' + (hair[o.hair || 'short'](o.hairColor || '#2A2A33')) + hatOf(o) +
       '<ellipse class="' + k + '-e0" cx="-17" cy="-318" rx="11" ry="13" fill="#fff"/><ellipse class="' + k + '-e1" cx="17" cy="-318" rx="11" ry="13" fill="#fff"/>' +
       '<circle class="' + k + '-p0" cx="-17" cy="-318" r="6" fill="' + INK + '"/><circle class="' + k + '-p1" cx="17" cy="-318" r="6" fill="' + INK + '"/>' +
       '<path class="' + k + '-b0" d="M-30 -342 H-6" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path class="' + k + '-b1" d="M6 -342 H30" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
-      glasses + '<path class="' + k + '-m" d="' + MOUTH.smile + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>';
+      glasses + (o.stache ? '<path d="M-20 -299 Q-10 -310 0 -302 Q10 -310 20 -299 Q10 -293 0 -297 Q-10 -293 -20 -299 Z" fill="' + (o.hairColor || '#2A2A33') + '"/>' : '') + '<path class="' + k + '-m" d="' + MOUTH.smile + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>';
   };
 
   R.Person = class {
@@ -162,13 +165,26 @@
 
   /** the series cast, same look in every scene: R.CAST.owner etc. as the options of a person */
   R.CAST = {
-    owner: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' },                                              // เจ้าของร้าน
-    newbie: { shirt: '#2B7A4B', apron: '#FFF4E3', hat: 'cap', hair: 'none', skin: '#F3CFAE' },                                   // คนใหม่ (หมวกเหลือง)
-    veteran: { shirt: '#C7791A', apron: '#3A4258', hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },                       // คนเก่า
-    senior: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },                           // รุ่นพี่ / หัวหน้าร้าน
-    chef: { shirt: '#F4EBDD', apron: '#245FA6', hat: 'chef', hair: 'none', skin: '#E9B98F', buttons: true },                     // หัวหน้าครัว
-    guest: { shirt: '#6B3FA0', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },                                             // ลูกค้า
+    // --- Character-Reference-v1 (cast.json + extras-cast.json), values copied unchanged ---
+    owner: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33', skin: '#F3CFAE' },
+    lead: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
+    chef: { shirt: '#FFFFFF', apron: '#5A6270', hat: 'chef', hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
+    buyer: { shirt: '#2A9D8F', lanyard: true, hair: 'short', hairColor: '#2A2A33', skin: '#E9B98F' },
+    waiter_a: { shirt: '#F4EBDD', apron: '#8CBF9B', hair: 'short', hairColor: '#5A3A22', skin: '#D9A073' },
+    waiter_b: { shirt: '#F4EBDD', apron: '#4E89C4', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
+    receiver: { shirt: '#C7791A', lanyard: true, hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
+    organizer: { shirt: '#6B3FA0', tie: '#FFC21A', glasses: true, hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
+    customer_a: { shirt: '#D8574A', hat: 'cap', hatColor: '#3A4258', hair: 'short', hairColor: '#2A2A33', skin: '#F3CFAE' },
+    customer_b: { shirt: '#E6B93D', hair: 'long', hairColor: '#7A4A2A', skin: '#D9A073' },
+    customer_c: { shirt: '#E88FB0', hair: 'short', hairColor: '#8A6A4A', skin: '#E9B98F' },
+    // --- proposed (CodeClip.4, awaiting ContentWriter merge): the EP8 published look, normal size (no scale 0.62) ---
+    trainee: { shirt: '#7BC47F', hair: 'short', hairColor: '#6A4A2E', skin: '#F3D2B5' },                                              // newbie in EP8
+    experienced_staff: { shirt: '#8A5A2B', hat: 'band', glasses: true, stache: true, hair: 'short', hairColor: '#8A8D96', skin: '#C79A72' }, // vet in EP8
   };
+  // legacy names used by the EP9-12 scene files (same people, central codes)
+  R.CAST.senior = R.CAST.lead; R.CAST.newbie = R.CAST.trainee; R.CAST.veteran = R.CAST.experienced_staff;
+  R.CAST.guest = { shirt: '#6B3FA0', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' };  // LEGACY purple guest: do not use, replace by customer_a/b/c
+
 
   // ---------------------------------------------------------------------------------------------- the restaurant world
   const rect = (x, y, w, h, f, ex) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (ex || '') + '/>';
