@@ -31,3 +31,13 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - EP10: render ใหม่ 81.90 วินาที ทั้งสองขนาด, ถอดรหัส 0 ข้อผิดพลาด, edgecheck: 16:9 4 เฟรม, 9:16 10 เฟรม (ไม่เกิน 0.75 วินาทีต่อครั้ง) แก้กล้องฉาก 6 แนวตั้งแล้ว (เชฟเคยถูกตัด 70.75–72.5) → `output/EP10/review-character-v1/` พร้อม README-EP10.md
 - ตรวจพิกเซล MP4 เทียบเฟรมเรนเดอร์ 10 เฟรมต่อตอน: ตรงกัน (ต่าง ≤ 1.35/255 เมื่อจัดเฟรมให้ตรง) ยังไม่มีใครดูต่อเนื่อง/ฟังด้วยหู ไม่ได้ commit
 - 2026-12-03 fork B — EP12 central cast re-render done (review-character-v1/): customer_b guest, kit silhouettes painted over, 9:16 static/hard-cut cameras, chart raised 45 so the desk no longer hides 15%, outlines instead of pen on digits, icon-only method cards. 78.80 s both sizes, 0 decode errors, edge-cut 0/0, safe-zone faces 0. NOT watched/listened. check_cast.mjs currently throws a TypeError (cast-all.json now 19 codes) — parent to look.
+
+## 2026-12-03 · fork A · รอบ 2 EP9/EP10 (เกณฑ์ใหม่: คน/มือ/ของที่บทพูดถึงต้องชัด ไม่มีหน้าถูกบัง)
+- สำรองรอบ 1 ไว้ที่ `output/EP09|EP10/review-character-v1-round1/` แล้ว render ใหม่จากซอร์สที่ผู้ประสานงานแก้ (EP9 ฉาก 5; EP10 ฉาก 1 แนวตั้ง, ฉาก 6)
+- EP9 82.60 วินาที, EP10 81.90 วินาที ทั้งสองขนาด, ถอดรหัส 0 ข้อผิดพลาด; edgecheck 0.25 วินาที EP9: 3 / 27 เฟรม, EP10: 4 / 23 เฟรม (16:9 / 9:16)
+- EP10 ฉาก 6 แนวตั้งผมเลื่อนกล้องท้ายฉาก −280→−310 (แขนคนใหม่ถูกขอบตัด 87% ค้าง 4 วินาที หลังคนใหม่ถอยไป x=−500)
+- README ทั้งสองตอนมีหัวข้อ "ตรวจตามบทรายช่วง (รอบ 2)" และใช้ 19 รหัสกลาง ยังไม่มีใครดูต่อเนื่อง/ฟังด้วยหู ไม่ได้ commit
+
+## 2026-12-03 EP9 round 3
+- help scene: pad (padS) held 30 px above the hand instead of 108 (it covered the mouths of lead and trainee 26.5-30.5 s, ContentWriter 29.75-30.5 s). Rendered both sizes: 82.60/82.60 s, 0 decode errors, edge cut counts unchanged (16:9 3, 9:16 27). Round-2 package kept at output/EP09/review-character-v1-round2/; new = review-character-v1/ (windows-round3 before/after).
+- web: OKR exampleTag + closing note (branch feature/web-okr-sample-label-cc4 in repo/web-okr, 0334a21), web.json 70457e2; static build exits 1 because of the Next.js security gate (not changed).
