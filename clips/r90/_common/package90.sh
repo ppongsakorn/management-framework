@@ -5,7 +5,7 @@
 set -euo pipefail
 export PLAYWRIGHT_MJS=${PLAYWRIGHT_MJS:-/Users/pongsakorn/OpenBot/Agents/agent-f45f52be-eb3a-4805-9735-6f98beaf826d/tools/node-tools/node_modules/playwright/index.mjs}
 C=$(cd "$1" && pwd); EP=$2; TD=$3; TM=$4; L1=$5; L2=${6:-}; PD=${7:-top}; PM=${8:-top}; HERE=$(cd "$(dirname "$0")" && pwd)
-O=/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/$EP; mkdir -p "$O"
+O=/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/$EP${OUT_SUB:+/$OUT_SUB}; mkdir -p "$O"   # OUT_SUB=review-character-v1 writes into a sub folder, leaving the earlier delivery untouched
 slug() { python3 -c "import json;print(json.load(open('$C/$1/clip.json'))['slug'])"; }
 cp "$C/desktop/out/$(slug desktop)-final.mp4" "$O/$EP-16x9.mp4"; cp "$C/mobile/out/$(slug mobile)-final.mp4" "$O/$EP-9x16.mp4"
 # voice only: the chosen takes at their timeline positions, no music, no effects
