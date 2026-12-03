@@ -110,7 +110,7 @@
       const T = HEARD(api, 'silent'), W = api.W, H = api.H;
       this.C = { team: T('ทีมให้แต่ละคน', 'แต่ละคน'), quiet: T('เขียนเงียบ'), before: T('ก่อนคุย'), front: T('หน้าร้าน'), kit: T('ครัว'), buy: T('จัดซื้อ'), angle: T('คนละมุม'), ifo: T('ถ้าเจ้าของตอบก่อน', 'เจ้าของตอบก่อน'), hear: T('ได้ยินแต่คำตอบ', 'ได้ยินแต่'), want: T('อยากฟัง') };
       const pads = ['ow', 'ld', 'ch', 'by'].map((k) => S.pad('pad_' + k) + S.pencil('pen_' + k)).join('');
-      const body = backdrop() + PERSON('ow', cast.owner) + PERSON('ld', cast.lead) + PERSON('ch', cast.chef) + PERSON('by', cast.buyer) + '<g class="gh" style="opacity:0">' + PERSON('gh', Object.assign({}, cast.owner, { shirt: '#9AA6B3' })) + '</g>' + frontL() + pads +
+      const body = backdrop() + PERSON('ow', cast.owner) + PERSON('ld', cast.lead) + PERSON('ch', cast.chef) + PERSON('by', cast.buyer) + '<g class="gh" style="opacity:0">' + PERSON('gh', cast.owner) + '</g>' + frontL() + pads +
         [['ld', 'หน้าร้าน', '#BFD6F2'], ['ch', 'ครัว', '#F7C6BD'], ['by', 'จัดซื้อ', '#E3F3EA']].map(([k, n, c]) => R.bubble('sg_' + k, n, H > W ? 34 : 38, c, 0)).join('') +
         [0, 1, 2, 3].map((i) => S.sticky('sa' + i, ['#FFE680', '#BFE5CC', '#F7C6BD', '#BFD6F2'][i])).join('') + '<g class="bw"><rect x="-210" y="-110" width="420" height="220" rx="16" fill="#FFFDF6" stroke="' + INK + '" stroke-width="7"/><text y="-50" text-anchor="middle" font-size="28" font-weight="700" fill="#5A6270">เหตุที่แผนพัง</text><text y="30" text-anchor="middle" font-size="42" font-weight="700" fill="' + INK + '">ตามที่เจ้าของว่า</text></g>' + S.frame('fr', 0, 0, 760, 760, 'ถ้าเจ้าของตอบก่อน');
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body)); this.svg = q(host, 'svg.w'); this.host = host;
@@ -138,7 +138,7 @@
       [['ld', C.front], ['ch', C.kit], ['by', C.buy]].forEach(([k, tt], i) => { const x = [360, 1210, 2500][i]; put(this['sg_' + k], x + 10, FLOOR - 520, 1, 0, t, tt - 0.3); op(this['sg_' + k], +this['sg_' + k].style.opacity * (1 - seg(t, C.ifo - 0.5, C.ifo - 0.2))); });
       // imagined owner (grey, in a dashed frame) steps to the middle with a big answer card
       const ga = sg(t, C.ifo - 0.3, C.ifo + 0.4), gx = lerp(780, 1080, sg(t, C.ifo - 0.2, C.ifo + 0.9));
-      this.ghg.style.opacity = (0.6 * ga).toFixed(2); this.gh.place(gx, FLOOR, { flip: 1, bob: bob(t, 6) }); P(this.gh, 1, gx + 90, FLOOR - 560, 1); rest(this.gh, 0); this.gh.look(0.3, -0.1); this.gh.face('smile', 0, 0);
+      this.ghg.style.opacity = (0.6 * ga).toFixed(2); this.gh.place(gx, FLOOR, { flip: 1, bob: bob(t, 6) }); P(this.gh, 1, gx + 90, FLOOR - 560, 1); rest(this.gh, 0); this.gh.look(0.3, -0.1); this.gh.face('smile', 1, 3);
       this.fr.style.opacity = ga.toFixed(2); this.fr.setAttribute('transform', at(700, 130));
       put(this.bw, 1080, FLOOR - 620, 1, -1.5, t, C.hear - 0.3); op(this.bw, +this.bw.style.opacity * ga);
     },

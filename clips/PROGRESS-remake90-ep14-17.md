@@ -14,3 +14,6 @@ Nothing here is deployed, merged or registered on the site.
 
 ## 2026-12-03 character-reference audit
 EP14–16 still the v1 files (md5 identical to v1-before-rig), no v2 conversion started. EP17 v2 matches 5 of the central codes; scenes 3/5/6 use receiver/organizer faces for customers. Sample fix of EP17 scene 3 (customer_a/b/c) in clips/r90v3-sample-pre-mortem (not rendered in full, not replacing EP17). Reports: Shared/Remake-90s/output/audit-character-reference-EP14-17.md.
+
+## 2026-12-03 round 2 after ContentWriter decisions
+Central cast extras accepted (customer_a/b/c). Proposed diner_a/b, supplier_rep, rival_worker (sheet in Shared/Remake-90s/output/character-proposals-cc5). EP17 scene 2 imagined-owner sample (same owner at 60% opacity). clips/_r90/gen_cast_central.py + cast-central.js ready; EP14-16 mapping written; nothing rendered, no scenes converted yet.
