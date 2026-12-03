@@ -45,14 +45,16 @@
       else { const pt = sg(t, C.team - 0.3, C.team + 0.3); ld.reach(1, lerp(56, 125, pt), lerp(-110, -300, pt), 1); }
       ld.look(t > C.team - 0.3 ? 0.9 : -0.9, 0.1); ld.face('smile', 0, 0);
       // rent meter (the rent has started), three dashed would-be guests
-      put(this.mtr, 900, 300, 0.9, -2, t, C.sign - 0.2); fade(this.mtr, t, C.team + 0.4, C.team + 0.8);
-      [0, 1, 2].forEach((i) => { put(this['gh' + i], 1380 + i * 140, FLOOR - 6, 1, (i - 1) * 2, t, C.nobody + i * 0.35 - 0.3); fade(this['gh' + i], t, C.existing + 0.2, C.existing + 0.7); });
+      if (!V) { put(this.mtr, 900, 300, 0.9, -2, t, C.sign - 0.2); fade(this.mtr, t, C.team + 0.4, C.team + 0.8); }
+      [0, 1, 2].forEach((i) => { put(this['gh' + i], 1380 + i * 150, FLOOR - 6, 1, (i - 1) * 2, t, C.nobody + i * 0.35 - 0.3); fade(this['gh' + i], t, C.existing + 0.2, C.existing + 0.7); });
       // a regular guest hurries toward the door with a bag and a clock
       const g0 = C.team - 0.4, g1 = g0 + 3.3, gx = mvp(ga, 2, 1950, 2420, t, g0, g1, 1); ga.show(seg(t, g0 - 0.3, g0));
       const hg = ga.reach(1, 72, -150, 1); ga.look(0.9, 0); ga.face('smile', 0, 0);
       put(this.bag, hg[0] + 6, hg[1] + 12, 0.9, 4); this.bag.style.opacity = seg(t, g0 - 0.3, g0).toFixed(2); put(this.clk, gx + 10, FLOOR - 440 + bob(t, 3) * 2, 1.2, 0, t, g0 - 0.1);
-      camSet(this, t, [[0, 760, 540, 1.0], [3.0, 1000, 540, 1.0], [6.0, 1220, 540, 1.0], [C.team - 0.2, 1650, 540, 1.0], [11, 1900, 540, 1.0]],
-        [[0, 620, 627, 1.2], [3.0, 900, 627, 1.2], [5.3, 950, 627, 1.2], [6.1, 1250, 627, 1.2], [C.team - 0.4, 1300, 627, 1.2], [9.5, 1700, 627, 1.2], [11, 2000, 627, 1.2]]);
+      const cam = camSet(this, t, [[0, 760, 540, 1.0], [3.0, 1000, 540, 1.0], [6.0, 1220, 540, 1.0], [C.team - 0.2, 1650, 540, 1.0], [11, 1900, 540, 1.0]],
+        [[0, 620, 627, 1.2], [3.0, 900, 627, 1.2], [5.3, 950, 627, 1.2], [6.1, 1300, 627, 1.2], [C.team - 0.4, 1350, 627, 1.2], [9.5, 1700, 627, 1.2], [11, 2000, 627, 1.2]]);
+      // the rent meter rides with the vertical camera so that it is read whole while the narration builds the pressure
+      if (V) { put(this.mtr, cam[0] + 70, 300, 0.9, -2, t, C.sign - 0.2); fade(this.mtr, t, C.team + 0.4, C.team + 0.8); }
     },
   };
 
@@ -191,9 +193,9 @@
       const C = this.C, V = this.V, ow = this.ow, ch = this.ch;
       put(this.bd, 1150, 575, 1, 0, t, C.ask - 0.2);
       put(this.ta, 1150, 270, 1, 0, t, C.what - 0.2); put(this.ch0, 990, 340, 1, 0, t, C.what - 0.1); put(this.ch1, 1310, 340, 1, 0, t, C.what + 0.1);
-      put(this.tb, 735, 395, 1, 0, t, C.who - 0.2); put(this.rh0, 740, 480, 1, 0, t, C.who - 0.1); put(this.rh1, 740, 670, 1, 0, t, C.who + 0.1);
+      put(this.tb, 700, 395, 1, 0, t, C.who - 0.2); put(this.rh0, 705, 480, 1, 0, t, C.who - 0.1); put(this.rh1, 705, 670, 1, 0, t, C.who + 0.1);
       // the owner puts four tokens on the board: left column first, then he steps to the right column
-      const step = sg(t, 5.2, 6.0), aside = sg(t, 7.5, 9.2), ox = t < 1.4 ? lerp(560, 870, sg(t, 0.4, 1.3)) : lerp(lerp(870, 1190, step), 610, aside), mvO = (t > 0.4 && t < 1.3) || (step > 0 && step < 1) || (aside > 0 && aside < 1);
+      const step = sg(t, 5.2, 6.0), aside = sg(t, 7.5, 9.2), ox = t < 1.4 ? lerp(560, 870, sg(t, 0.4, 1.3)) : lerp(lerp(870, 1190, step), 500, aside), mvO = (t > 0.4 && t < 1.3) || (step > 0 && step < 1) || (aside > 0 && aside < 1);
       ow.place(ox, FLOOR, { flip: aside > 0 && aside < 1 ? -1 : 1, bob: mvO ? hop(t, 0) : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, mvO ? 26 : 0); L.swing(ow, t, 0, mvO); ow.reach(0, 30, -120, 1);
       const cells = [[990, 480], [990, 670], [1310, 480], [1310, 670]], ts = [4.3, 4.95, 6.4, 7.05]; let hand = null; const handBase = [70, -190];
       const kpos = cells.map(([cx, cy], i) => { const a = ts[i] - 0.35, u = sg(t, ts[i] - 0.1, ts[i] + 0.35); if (t < a) return null; const h0 = ow.toW(handBase[0], handBase[1]); const x = lerp(h0[0], cx, u), y = lerp(h0[1], cy, u); if (t < ts[i] + 0.35) hand = [x, y]; return [x, y, u]; });
@@ -211,7 +213,7 @@
       [[0, 5.9], [1, 6.15], [2, 6.8], [3, 7.5]].forEach(([i, a]) => put(this['n' + i], cells[i][0], cells[i][1] + 62, 0.95, i % 2 ? 2 : -2, t, a));
       put(this.tray, 1740, 650, 1, 0, t, C.park - 0.4);
       put(this.p0, 1625, 320, 1, -2, t, C.rec - 0.1); put(this.p1, 1740, 320, 1, 2, t, C.pack - 0.1); put(this.p2, 1865, 320, 1, -2, t, C.buy - 0.1);
-      camSet(this, t, [[0, 1100, 540, 1.0], [7.8, 1250, 540, 1.0], [9.4, 1400, 540, 1.0], [14, 1400, 540, 1.0]], [[0, 1040, 627, 1.1], [7.4, 1040, 627, 1.1], [9.0, 1380, 627, 1.1], [14, 1450, 627, 1.1]]);
+      camSet(this, t, [[0, 1100, 540, 1.0], [7.8, 1250, 540, 1.0], [9.4, 1330, 540, 1.0], [14, 1330, 540, 1.0]], [[0, 1040, 627, 1.1], [7.4, 1040, 627, 1.1], [9.0, 1380, 627, 1.1], [14, 1450, 627, 1.1]]);
     },
   };
 
