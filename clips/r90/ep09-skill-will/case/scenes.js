@@ -144,7 +144,7 @@
       sn.hands(t, { l: [[0.1, 1726, DESK - 70], [C.train - 0.3, 1740, DESK - 70], [C.train + 0.5, 1760, DESK - 70], [C.train + 0.9, 1672, DESK - 120]], r: [[0.1, 1740, DESK - 96], [C.want + 0.4, 1744 + wig, DESK - 96 + wig / 2], [C.train - 0.3, 1744 + wig, DESK - 96], [C.train + 0.3, 1770, DESK - 70], [C.train + 0.8, 1672, DESK - 150], [C.help + 2.2, 1650, DESK - 160], [C.skilled - 0.4, 1650, DESK - 160]] });
       nw.hands(t, { l: [[C.train - 0.3, 1810, DESK - 70], [C.train + 0.6, 1780, DESK - 70], [C.skilled, 1780, DESK - 70]], r: [[C.train + 0.5, 1790, DESK - 100], [C.train + 1.0, 1778 + wig, DESK - 100 + wig / 2], [C.skilled - 0.2, 1778 + wig, DESK - 100], [C.skilled, 1800, DESK - 80]] });
       const hasPad = t < C.train + 0.6 ? sn : nw, hi = t < C.train + 0.6 ? 0 : 0;
-      held(S, 'padS', hasPad, 0, 6, -108, 0.85, -4);
+      held(S, 'padS', hasPad, 0, 6, -30, 0.85, -4);   // pad held low (was 108 px above the hand and covered the mouths of both people, 26.5–30.5 s): faces stay visible (ContentWriter 2026-12-03)
       held(S, 'pen', t < C.train + 0.5 ? sn : nw, 1, 8, 6, 0.8, 60);
       sn.lookAt(t < C.train ? 1744 : 1790, DESK - 90); sn.face('smile', 0, 0);
       nw.lookAt(t < C.train ? 1744 : 1778, DESK - 90); nw.face(t > C.train + 0.5 && t < C.skilled ? 'open' : 'smile', 0, 0);
