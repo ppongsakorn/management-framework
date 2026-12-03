@@ -83,7 +83,7 @@
       put(this.sm, 1560, 215, 1, 2, t, C.sum - 0.2);
       put(this.sc, 1100, 130, 1, -1, t, C.scale - 0.2);
       [1, 2, 3, 4, 5].forEach((n, i) => { this['n' + n].setAttribute('fill', t > C.high - 0.3 + i * 0.12 ? ['#F7C6BD', '#F7E1BD', '#F5EDB0', '#CFE8C0', '#9ED7A6'][i] : '#F3EEE4'); });
-      camSet(this, t, [[0, 1400, 480, 1.15], [14, 1400, 480, 1.15]], [[0, 1050, 627, 1.2], [C.n - 0.6, 1300, 627, 1.2], [C.m - 0.4, 1650, 627, 1.2], [C.k - 0.6, 1800, 627, 1.2], [C.sum - 0.2, 1550, 627, 1.2], [C.scale - 0.5, 1250, 627, 1.2], [14, 1250, 627, 1.2]]);
+      camSet(this, t, [[0, 1360, 440, 1.3], [14, 1360, 440, 1.3]], [[0, 1050, 627, 1.2], [C.n - 0.6, 1300, 627, 1.2], [C.m - 0.4, 1650, 627, 1.2], [C.k - 0.6, 1800, 627, 1.2], [C.k + 1.0, 1800, 627, 1.2], [C.sum - 0.5, 1360, 627, 0.88], [C.scale + 0.3, 1360, 627, 0.88], [C.scale + 0.9, 1250, 627, 1.2], [14, 1250, 627, 1.2]]);
     },
   };
 
@@ -95,12 +95,12 @@
       const hdr = [['กำไร', '40%'], ['ลูกค้าใหม่', '30%'], ['ใช้เงินน้อย', '20%'], ['เบาครัว', '10%'], ['รวม', '']], cx = [-225, -75, 75, 225, 375];
       const board = '<g class="bd"><rect x="-450" y="-100" width="900" height="250" rx="20" fill="#fff" stroke="' + INK + '" stroke-width="6"/><path d="M-300 -100 V150 M-450 -20 H450" stroke="' + INK + '" stroke-width="3" opacity=".35"/>' +
         hdr.map(([n, p], i) => '<text x="' + cx[i] + '" y="' + (p ? -62 : -42) + '" text-anchor="middle" font-size="25" font-weight="700" fill="' + INK + '">' + n + '</text>' + (p ? '<text x="' + cx[i] + '" y="-34" text-anchor="middle" font-size="25" font-weight="700" fill="#5A6270">' + p + '</text>' : '')).join('') +
-        '<text x="-375" y="70" text-anchor="middle" font-size="28" font-weight="700" fill="' + INK + '">รับจอง</text><text class="c4" x="-190" y="62" text-anchor="middle" font-size="62" font-weight="700" fill="' + INK + '" opacity="0">4</text>' +
-        '<text class="cx" x="-195" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#E5402F" opacity="0">×0.40</text><text class="ce" x="-195" y="130" text-anchor="middle" font-size="24" font-weight="700" fill="#E5402F" opacity="0" dx="0">= 1.6</text>' +
+        '<text x="-375" y="70" text-anchor="middle" font-size="28" font-weight="700" fill="' + INK + '">รับจอง</text><text class="c4" x="-190" y="40" text-anchor="middle" font-size="58" font-weight="700" fill="' + INK + '" opacity="0">4</text>' +
+        '<text class="cx" x="-188" y="92" text-anchor="middle" font-size="31" font-weight="700" fill="#E5402F" opacity="0">×0.40</text><text class="ce" x="-188" y="137" text-anchor="middle" font-size="36" font-weight="700" fill="#E5402F" opacity="0" dx="0">= 1.6</text>' +
         [75 - 150, 75, 225].map((x, i) => '<text class="d' + i + '" x="' + x + '" y="72" text-anchor="middle" font-size="48" font-weight="700" fill="#B9AFA2">…</text>').join('') + '<text class="tot" x="375" y="75" text-anchor="middle" font-size="62" font-weight="700" fill="#B9AFA2">?</text></g>';
-      const body = shopBack({ windows: [330, 1500, 2300] }) + PERSON('ch', cast.chef) + PERSON('ld', cast.lead) + board + PERSON('ow', cast.owner) + [0, 1, 2].map((i) => S.sticky('nt' + i, '#FFE680')).join('') + '<g class="bx">' + R.box(120, 80, '#D9A86C') + '</g>' + tagBox('bl', 130, 46, '#fff', 'เฉลี่ย', 28) + tagBox('av', 240, 70, '#E3F3EA', 'กำไร = 4', 38) + tagBox('wn', 560, 62, '#FFE680', 'Weighted Decision Matrix', 30);
+      const body = shopBack({ windows: [330, 1500, 2300] }) + PERSON('ch', cast.chef) + PERSON('ld', cast.lead) + board + PERSON('ow', cast.owner) + [0, 1, 2].map((i) => S.sticky('nt' + i, '#FFE680')).join('') + '<g class="bx">' + R.box(120, 80, '#D9A86C') + '</g>' + tagBox('bl', 130, 46, '#fff', 'เฉลี่ย', 28) + tagBox('av', 240, 70, '#E3F3EA', 'กำไร = 4', 38) + tagBox('wn', 560, 62, '#FFE680', 'Weighted Decision Matrix', 30) + tagBox('rl', 200, 50, '#E3F3EA', 'ทางรับจอง', 30);
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body)); this.svg = q(host, 'svg.w'); this.host = host;
-      ['ch', 'ld', 'ow'].forEach((k) => (this[k] = new R.Person(host, k))); ['nt0', 'nt1', 'nt2', 'bx', 'bl', 'av', 'bd', 'c4', 'cx', 'ce', 'd0', 'd1', 'd2', 'tot', 'wn'].forEach((c) => (this[c] = q(host, '.' + c)));
+      ['ch', 'ld', 'ow'].forEach((k) => (this[k] = new R.Person(host, k))); ['nt0', 'nt1', 'nt2', 'bx', 'bl', 'av', 'bd', 'c4', 'cx', 'ce', 'd0', 'd1', 'd2', 'tot', 'wn', 'rl'].forEach((c) => (this[c] = q(host, '.' + c)));
     },
     render(t) {
       const C = this.C, V = this.V, BX = 1130, bxY = FLOOR - 4, px = [750, 1010];
@@ -114,7 +114,7 @@
         const writing = t < C.avg - 0.1 + i * 0.15 || false;
         let hand;
         if (t < C.avg + 0.8 + i * 0.15) { hand = p.reach(1, 62 + (writing ? 8 * wr : 0), -170 - (writing ? 6 * wr : 0), 1); }
-        else if (x === null && t >= C.res - 0.4) { const cell = [1740, 560], pt = sg(t, C.res - 0.3, C.res + 0.3); const base = p.toW(56, -110); L.P(p, 1, lerp(base[0], cell[0], pt), lerp(base[1], cell[1], pt), 1); }
+        else if (x === null && t >= C.res - 0.4) { const cell = [1695, 585], pt = sg(t, C.res - 0.3, C.res + 0.3); const base = p.toW(56, -110); L.P(p, 1, lerp(base[0], cell[0], pt), lerp(base[1], cell[1], pt), 1); }
         else p.reach(1, 56, -110, 1);
         const nt = this['nt' + i], hh = p.toW(62, -170), nx = lerp(hh[0] + 18, BX, drop), ny = lerp(hh[1] - 22, bxY - 90, drop) - 110 * Math.sin(drop * Math.PI);
         put(nt, nx, ny, 0.8, (i - 1) * 8 * (1 - drop), t, C.alone - 0.4 + i * 0.15); if (drop >= 1) nt.style.opacity = 0;
@@ -126,8 +126,8 @@
       this.ce.setAttribute('opacity', seg(t, C.one6 - 0.1, C.one6 + 0.2).toFixed(2));
       const fin = t > C.others + 0.5; this.tot.setAttribute('fill', fin ? '#E5402F' : '#B9AFA2'); this.tot.textContent = fin ? '3.3' : '?';
       [this.d0, this.d1, this.d2].forEach((e, i) => e.setAttribute('fill', t > C.others + i * 0.15 ? '#5A6270' : '#B9AFA2'));
-      put(this.wn, BXc, 340, 1, -1, t, C.name - 0.2);
-      camSet(this, t, [[0, 1520, 540, 1.0], [14, 1520, 540, 1.0]], [[0, 760, 627, 1.1], [C.avg - 0.2, 930, 627, 1.1], [C.res - 0.5, 1300, 627, 1.1], [C.four - 0.4, 1950, 627, 1.1], [14, 1950, 627, 1.1]]);
+      put(this.wn, BXc, 322, 1, -1, t, C.name - 0.2); put(this.rl, BXc - 190, 394, 1, -2, t, C.res - 0.3);
+      camSet(this, t, [[0, 1520, 540, 1.0], [C.res - 0.3, 1520, 540, 1.0], [C.four - 0.4, 1980, 560, 1.7], [14, 1980, 560, 1.7]], [[0, 760, 627, 1.1], [C.avg - 0.2, 930, 627, 1.1], [C.res - 0.5, 1300, 627, 1.1], [C.four - 0.4, 1950, 627, 1.1], [14, 1950, 627, 1.1]]);
     },
   };
 
@@ -153,7 +153,7 @@
       const tap = sg(t, C.know - 0.3, C.know + 0.3) * (1 - sg(t, C.come + 0.9, C.come + 1.4)), pulse = t > C.know ? 12 * Math.abs(Math.sin(t * 7)) : 0, base = ld.toW(56, -110);
       stand(ld, 1940, 1, t, 2); L.P(ld, 1, lerp(base[0], 2045, tap), lerp(base[1], top - 8 - pulse * tap, tap), 1); ld.look(0.9, 0.3); ld.face('smile', 0, 0);
       put(this.qm, 2150, 300 + bob(t, 6) * 2, 1, 6, t, C.know + 0.2);
-      camSet(this, t, [[0, 1400, 540, 1.0], [14, 1400, 540, 1.0]], [[0, 1130, 627, 0.9], [C.but - 0.3, 1180, 627, 0.9], [C.on - 0.6, 1800, 627, 0.9], [14, 1850, 627, 0.9]]);
+      camSet(this, t, [[0, 1150, 520, 1.45], [C.on - 0.6, 1150, 520, 1.45], [C.on + 0.3, 2300, 540, 1.25], [14, 2300, 540, 1.25]], [[0, 1150, 627, 1.25], [C.on - 0.6, 1150, 627, 1.25], [C.on + 0.3, 2050, 627, 1.1], [14, 2050, 627, 1.1]]);
     },
   };
 
@@ -169,19 +169,19 @@
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, ld = this.ld;
-      put(this.fc, 1500, 330, 1, 0, t, 0.05);
+      put(this.fc, V ? 1250 : 1500, V ? 300 : 330, 1, 0, t, 0.05);
       const dn = K.eio(seg(t, C.left - 0.2, C.nine + 0.2)), v0 = lerp(3.3, 2.9, dn);
       chartSet(this.host, 'fc', [dn > 0.98 ? 2.9 : v0, 3.1, 3.0], [1, 1, 1], dn > 0.98 ? 1 : 0);
       // the owner holds the profit-cell card and swaps 4 for 3 (only that cell)
-      put(this.cell, 990, 600, 1, -2, t, C.cut - 0.4); const sw = t > C.to - 0.05; this.num.textContent = sw ? '3' : '4'; this.num.setAttribute('fill', sw ? '#E5402F' : INK);
+      put(this.cell, V ? 1045 : 990, 600, 1, -2, t, C.cut - 0.4); const sw = t > C.to - 0.05; this.num.textContent = sw ? '3' : '4'; this.num.setAttribute('fill', sw ? '#E5402F' : INK);
       const pop = 1 + 0.14 * Math.exp(-(t - (C.to - 0.05)) * 4) * (t > C.to - 0.05 ? Math.abs(Math.sin((t - (C.to - 0.05)) * 8)) : 0); this.cell.setAttribute('transform', this.cell.getAttribute('transform') + ' scale(' + pop.toFixed(3) + ')');
-      stand(ow, 780, 1, t, 0); { const base = ow.toW(56, -110), u = sg(t, C.cut - 0.4, C.cut + 0.2); L.P(ow, 1, lerp(base[0], 875, u), lerp(base[1], 620, u), 1); } ow.look(0.9 + (t > C.nodec ? 0.5 * Math.sin(t * 2.6) : 0), 0.2); ow.face(sw ? 'worry' : 'flat', sw ? 1 : 0, 0);
-      put(this.eq, 1500, 110, 1, 2, t, C.left - 0.2);
-      put(this.sp, 1000, 500, 1, 8, t, C.to + 0.05); fade(this.sp, t, C.to + 0.7, C.to + 1.0);
+      stand(ow, V ? 835 : 780, 1, t, 0); { const base = ow.toW(56, -110), u = sg(t, C.cut - 0.4, C.cut + 0.2); L.P(ow, 1, lerp(base[0], V ? 930 : 875, u), lerp(base[1], 620, u), 1); } ow.look(0.9 + (t > C.nodec ? 0.5 * Math.sin(t * 2.6) : 0), 0.2); ow.face(sw ? 'worry' : 'flat', sw ? 1 : 0, 0);
+      put(this.eq, V ? 1250 : 1500, V ? 85 : 110, 1, 2, t, C.left - 0.2);
+      put(this.sp, V ? 1055 : 1000, 500, 1, 8, t, C.to + 0.05); fade(this.sp, t, C.to + 0.7, C.to + 1.0);
       // the lead looks at the new order; the hypothesis tag; a question mark
-      stand(ld, 2020, -1, t, 1); { const g = sg(t, C.nodec - 0.2, C.nodec + 0.4) * (1 - sg(t, C.point - 0.2, C.point + 0.3)), wv = Math.sin(t * 4.5); arm(ld, g, 105 + 12 * wv, -200 - 25 * wv); } ld.look(-0.9 + 0.25 * Math.sin(t * 2.2), 0.3); ld.face('flat', 1, 0);
-      put(this.hy, 2100, 250 + 6 * Math.sin(t * 3), 1, -2 + 1.5 * Math.sin(t * 2), t, C.point - 0.2); put(this.qm, 2020, 360 + bob(t, 6) * 2, 0.9, 5, t, C.which - 0.1);
-      camSet(this, t, [[0, 1530, 500, 1.15], [14, 1530, 500, 1.15]], [[0, 1320, 627, 0.9], [2.6, 1320, 627, 0.9], [3.3, 1580, 627, 0.9], [14, 1600, 627, 0.9]]);
+      stand(ld, V ? 1745 : 2020, -1, t, 1); { const g = sg(t, C.nodec - 0.2, C.nodec + 0.4) * (1 - sg(t, C.point - 0.2, C.point + 0.3)), wv = Math.sin(t * 4.5); arm(ld, g, 105 + 12 * wv, -200 - 25 * wv); } ld.look(-0.9 + 0.25 * Math.sin(t * 2.2), 0.3); ld.face('flat', 1, 0);
+      put(this.hy, V ? 1400 : 2100, (V ? 570 : 250) + 6 * Math.sin(t * 3), 1, -2 + 1.5 * Math.sin(t * 2), t, C.point - 0.2); put(this.qm, V ? 1745 : 2020, 360 + bob(t, 6) * 2, 0.9, 5, t, C.which - 0.1);
+      camSet(this, t, [[0, 1330, 450, 1.4], [C.nodec - 1.0, 1330, 450, 1.4], [C.nodec - 0.2, 1700, 450, 1.4], [14, 1700, 450, 1.4]], [[0, 1300, 627, 1.0], [14, 1300, 627, 1.0]]);
     },
   };
 
@@ -211,7 +211,7 @@
       put(this.stop, 1700, 350 + bob(t, 4) * 2, 1, -6, t, C.chef + 0.1); fade(this.stop, t, C.ep - 0.6, C.ep - 0.3);
       this.btn.setAttribute('fill', t > C.chef ? '#8A8F99' : '#2B7A4B');
       put(this.qm, 1400, FLOOR - 470 + bob(t, 6) * 2, 1, 5, t, C.fail + 0.2); fade(this.qm, t, C.ep - 0.6, C.ep - 0.3);
-      camSet(this, t, [[0, 1400, 560, 1.3], [14, 1400, 560, 1.3]], [[0, 1450, 627, 1.2], [14, 1450, 627, 1.2]]);
+      camSet(this, t, [[0, 1400, 560, 1.3], [14, 1400, 560, 1.3]], [[0, 1360, 627, 1.1], [14, 1360, 627, 1.1]]);
       this.endc.style.opacity = seg(t, out, out + 0.3).toFixed(2);
       KIT.endRender(this.host, t, V, C.ep - 0.1, C.see < 1 ? C.nm - 0.8 : C.see, C.nm);
     },
