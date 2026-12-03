@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""gen_cast_central.py: write cast-central.js (window.CAST) from Shared/Character-Reference-v1/cast.json + extras-cast.json (+ proposed-extras-cast.json when present).
+"""gen_cast_central.py: write cast-central.js (window.CAST) from Shared/Character-Reference-v1/cast-all.json (the locked 18 codes).
    Never edit the values by hand: change the JSON and run this again. Usage in a scene file: PERSON('ow', CAST.owner), PERSON('c1', CAST.customer_a)."""
 import json, os
 R = '/Users/pongsakorn/OpenBot/Shared/Character-Reference-v1/'
 P = '/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/character-proposals-cc5/proposed-extras-cast.json'
 out, src = {}, {}
-for f in (R + 'cast.json', R + 'extras-cast.json', P):
+for f in (R + 'cast-all.json',):
     if not os.path.exists(f): continue
     for c in json.load(open(f))['characters']:
         a = {k: v for k, v in c['appearance'].items() if k != 'pants'}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """package.py <case dir> <EPxx> : sfx -> final mp4 for both sizes, voice-only, cover, motion numbers, timing table and source folder into Shared/Remake-90s/output/<EPxx>/ (README-review.md is written by hand afterwards)."""
 import json, os, shutil, subprocess, sys
-case, ep = os.path.abspath(sys.argv[1]), sys.argv[2]; here = os.path.dirname(os.path.abspath(__file__)); out = f'/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/{ep}'
+case, ep = os.path.abspath(sys.argv[1]), sys.argv[2]; sub = sys.argv[3] if len(sys.argv) > 3 else ''; here = os.path.dirname(os.path.abspath(__file__)); out = f'/Users/pongsakorn/OpenBot/Shared/Remake-90s/output/{ep}' + ('/' + sub if sub else '')
 os.makedirs(out + '/source', exist_ok=True)
 d = json.load(open(case + '/desktop/clip.json')); m = json.load(open(case + '/mobile/clip.json'))
 procs = []
@@ -16,7 +16,7 @@ for n in ('16x9', '9x16'):
     shutil.copy(f'{out}/_cov/cover-{n}.webp', f'{out}/{ep}-cover-{n}.webp'); shutil.copy(f'{out}/_cov/cover-{n}-full.png', f'{out}/{ep}-cover-{n}.png')
 shutil.rmtree(out + '/_cov')
 for f in ('scenes.js', 'cf.js', 'sfx.py', 'trimmed.txt', 'cover.html', 'index.html'): shutil.copy(f'{case}/{f}', f'{out}/source/{f}')
-shutil.copy(here + '/r90kit.js', out + '/source/r90kit.js'); shutil.copy(here + '/../_shared/kit.js', out + '/source/kit.js'); shutil.copy(case + '/desktop/clip.json', out + '/source/clip-desktop.json'); shutil.copy(case + '/mobile/clip.json', out + '/source/clip-mobile.json'); shutil.copy(case + '/voice/words.json', out + '/source/voice-words.json')
+shutil.copy(here + '/rig27.js', out + '/source/rig27.js'); shutil.copy(here + '/shop27.js', out + '/source/shop27.js'); shutil.copy(here + '/cast-central.js', out + '/source/cast-central.js'); shutil.copy(here + '/r90kit.js', out + '/source/r90kit.js'); shutil.copy(here + '/../_shared/kit.js', out + '/source/kit.js'); shutil.copy(case + '/desktop/clip.json', out + '/source/clip-desktop.json'); shutil.copy(case + '/mobile/clip.json', out + '/source/clip-mobile.json'); shutil.copy(case + '/voice/words.json', out + '/source/voice-words.json')
 for f in ('mk_ep.py', 'mk_sfx.py', 'snap.py', 'motion.py', 'transcribe.py', 'voice_only.py', 'package.py', 'cover.mjs', 'render.sh'): shutil.copy(f'{here}/{f}', f'{out}/source/tools-{f}')
 shutil.copytree(case + '/voice', out + '/source/voice', ignore=shutil.ignore_patterns('raw'), dirs_exist_ok=True)
 # timing table

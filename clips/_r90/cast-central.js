@@ -106,6 +106,29 @@
   "hair": "short",
   "hairColor": "#2A2A33",
   "skin": "#E9B98F"
+ },
+ "cust_t6": {
+  "shirt": "#C0527A",
+  "hair": "short",
+  "hairColor": "#2A2A33",
+  "skin": "#E9B98F",
+  "glasses": true
+ },
+ "trainee": {
+  "shirt": "#7BC47F",
+  "hair": "short",
+  "hairColor": "#6A4A2E",
+  "skin": "#F3D2B5"
+ },
+ "experienced_staff": {
+  "shirt": "#8A5A2B",
+  "hat": "band",
+  "hatColor": "#E5402F",
+  "glasses": true,
+  "stache": true,
+  "hair": "short",
+  "hairColor": "#8A8D96",
+  "skin": "#C79A72"
  }
 });
-window.CAST_SRC = {"owner": "cast.json", "lead": "cast.json", "chef": "cast.json", "buyer": "cast.json", "waiter_a": "cast.json", "waiter_b": "cast.json", "receiver": "cast.json", "organizer": "cast.json", "customer_a": "extras-cast.json", "customer_b": "extras-cast.json", "customer_c": "extras-cast.json", "diner_a": "proposed-extras-cast.json (PROPOSED, not approved)", "diner_b": "proposed-extras-cast.json (PROPOSED, not approved)", "supplier_rep": "proposed-extras-cast.json (PROPOSED, not approved)", "rival_worker": "proposed-extras-cast.json (PROPOSED, not approved)"};
+window.CAST_SRC = {"owner": "cast-all.json", "lead": "cast-all.json", "chef": "cast-all.json", "buyer": "cast-all.json", "waiter_a": "cast-all.json", "waiter_b": "cast-all.json", "receiver": "cast-all.json", "organizer": "cast-all.json", "customer_a": "cast-all.json", "customer_b": "cast-all.json", "customer_c": "cast-all.json", "diner_a": "cast-all.json", "diner_b": "cast-all.json", "supplier_rep": "cast-all.json", "rival_worker": "cast-all.json", "cust_t6": "cast-all.json", "trainee": "cast-all.json", "experienced_staff": "cast-all.json"};

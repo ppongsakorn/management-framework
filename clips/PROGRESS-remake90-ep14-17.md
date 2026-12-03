@@ -17,3 +17,6 @@ EP14–16 still the v1 files (md5 identical to v1-before-rig), no v2 conversion 
 
 ## 2026-12-03 round 2 after ContentWriter decisions
 Central cast extras accepted (customer_a/b/c). Proposed diner_a/b, supplier_rep, rival_worker (sheet in Shared/Remake-90s/output/character-proposals-cc5). EP17 scene 2 imagined-owner sample (same owner at 60% opacity). clips/_r90/gen_cast_central.py + cast-central.js ready; EP14-16 mapping written; nothing rendered, no scenes converted yet.
+
+## 2026-12-03 EP17 character-v1
+Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/review-character-v1/ (not replacing earlier files). 84.10 s both sizes, decoded to the end. EP14-16 not started yet (next, one at a time).
