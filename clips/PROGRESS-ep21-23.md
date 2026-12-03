@@ -28,3 +28,9 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - PR #119 → dev (dcaf463), checked on /dev/; PR #120 release/publish-ep4-6-7-8-18 → main (a3005e1), diff vs main = 23 files, registry change limited to the five slugs.
 - Checked on prd after deploy: 20 files byte-identical to committed; both sizes play, real durations 77.307 / 81.507 / 83.007 / 83.907 / 78.808 s; desktop 1280 and iPhone 13, no horizontal overflow, no bad responses; /clips lists 27 clips; changelog entry visible on /updates.
 - NOT published (still in review/paused by owner): the other 16 episodes. Nothing else started after this.
+
+## 2026-12-03 — Character-reference audit (read-only): EP19–21 current files + EP18 (production, note only)
+- ContentWriter locked Shared/Character-Reference-v1; asked for a per-scene mapping and a one-scene sample before any real render. No full render, no script/voice change, no TTS, no merge/deploy; delivered files and production untouched.
+- Report: Shared/Remake-90s/audit-character-reference/audit-character-reference.md (frames from the real MP4s, mapping lineups, proposal for new customer codes, EP19 scene 3 before/after in both ratios + 360 px check, scale measurements).
+- Result: rig identical to EP27 (EP19 differs only in the chef hat); owner and lead exact in all four; chef differs in all four (apron, hair, hat; EP20 has no hat); buyer in EP18/19 uses the organizer look; receiver look used for customers in EP19/20/21; EP20 and EP21 waiters differ from each other and from waiter_a/b; 12 customer codes have no reference; EP21 mixes scale 1.00/1.05; EP19 scene 3 on 9:16 loses the chef about 27.1–32.6 s.
+- Not checked: continuous playback, audio, rules 4–5 (emotion, hand-offs) and side/back views in this round. Sample "after" frames are stills from a /tmp copy, not a delivered video.
