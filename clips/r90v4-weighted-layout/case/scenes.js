@@ -183,25 +183,26 @@
       this.C = { a: T('รับจองได้สามจุดสาม', 'รับจองได้'), b: T('ชุดมื้อด่วนสามจุดหนึ่ง', 'ชุดมื้อด่วน'), c: T('ส่งออฟฟิศสามจุดศูนย์', 'ส่งออฟฟิศ'), but: T('แต่คะแนนกำไร', 'แต่คะแนน'), on: T('ตั้งอยู่บนอะไร', 'บนอะไร'), know: T('เรารู้หรือยัง', 'รู้หรือยัง'), come: T('จะมารับครบ', 'มารับครบ') };
       const body = (V ? GT('ttl', 'คะแนนรวม', 96, INK) : '') + NAMES.map((n, i) => rowSVG('r' + i, n, V ? 64 : 62, V ? 150 : 150, V ? 340 : 480, BARCOL[i])).join('') +
         GT('q1', V ? 'กำไร 4 ตั้งอยู่' : 'กำไร 4 ของรับจอง', V ? 100 : 78, COL.p) + GT('q2', V ? 'บนอะไร?' : 'ตั้งอยู่บนอะไร?', V ? 120 : 110, INK) + GT('q3', 'คนจองจะ', V ? 120 : 112, INK) + GT('q4', 'มารับครบ?', V ? 120 : 112, INK) +
-        shadow('sh', 100) + PERSON('ld', cast.lead) + GT('qm', '?', 150, GREY);
-      mount(this, host, W, H, body); this.ld = person(host, 'ld'); grab(this, host, ['ttl', 'r0', 'r1', 'r2', 'q1', 'q2', 'q3', 'q4', 'sh', 'qm']);
+        shadow('sh', 100) + PERSON('ld', cast.lead) + GT('qm', '?', 150, GREY) + (V ? '' : GT('bv', '3.3', 380, INK));
+      mount(this, host, W, H, body); this.ld = person(host, 'ld'); grab(this, host, ['ttl', 'r0', 'r1', 'r2', 'q1', 'q2', 'q3', 'q4', 'sh', 'qm', 'bv']);
     },
     render(t) {
-      const C = this.C, V = this.V, cues = [C.a, C.b, C.c], vals = [3.3, 3.1, 3.0], ai = cues.filter((c) => t >= c - 0.15).length - 1, ques = seg(t, C.but - 0.3, C.but + 0.1), comp = sg(t, C.but - 0.4, C.but + 0.25);
-      const mx = V ? 400 : lerp(1000, 480, comp), bx = V ? 340 : lerp(480, 330, comp);
-      const ys = V ? [520, 820, 1120] : [lerp(280, 330, comp), lerp(540, 580, comp), lerp(800, 830, comp)], rx = V ? 80 : lerp(130, 100, comp);
+      const C = this.C, V = this.V, cues = [C.a, C.b, C.c], vals = [3.3, 3.1, 3.0], ai = cues.filter((c) => t >= c - 0.15).length - 1, ques = seg(t, C.but - 0.3, C.but + 0.1);
+      const mx = V ? 400 : 480, bx = V ? 340 : 330;
+      const ys = V ? [520, 820, 1120] : [330, 580, 830], rx = V ? 80 : 100;
       if (V) pop(this.ttl, 540, 200, 1, 0, t, 0.1);
       [0, 1, 2].forEach((i) => { const r = this['r' + i], u = sg(t, cues[i] - 0.15, cues[i] + 0.55); pop(r, rx, ys[i], 1, 0, t, cues[i] - 0.25);
         rowSet(this.host, 'r' + i, bx, vals[i] / 3.5 * mx * u, '', 0, u > 0.75 ? vals[i].toFixed(1) : ''); q(r, '.r' + i + 'v').setAttribute('fill', i === 0 && ques > 0 ? RED : INK);
         dim(r, ques > 0 ? (i === 0 ? 1 : lerp(1, 0.3, ques)) : (ai < 0 ? 1 : lerp(0.55, 1, i === ai ? 1 : 0))); if (ques === 0 && t > C.c + 0.8) vis(r, 0.9); });
-      const know = seg(t, C.know - 0.3, C.know + 0.05), qx = V ? 540 : 1480;
+      const qx = V ? 540 : 1480, tQ1 = C.but - 0.1, tQ2 = C.come - 0.9;
       if (V) {
-        pop(this.q1, qx, 1500, 1, 0, t, C.but - 0.2); pop(this.q2, qx, 1650, 1, 0, t, C.on - 0.3); out(this.q1, t, C.know - 0.3, C.know); out(this.q2, t, C.know - 0.3, C.know);
-        pop(this.q3, qx, 1500, 1, 0, t, C.know - 0.1); pop(this.q4, qx, 1650, 1, 0, t, C.come - 0.3);
+        pop(this.q1, qx, 1500, 1, 0, t, tQ1); pop(this.q2, qx, 1650, 1, 0, t, tQ1 + 0.1); out(this.q1, t, tQ2 - 0.3, tQ2); out(this.q2, t, tQ2 - 0.3, tQ2);
+        pop(this.q3, qx, 1500, 1, 0, t, tQ2); pop(this.q4, qx, 1650, 1, 0, t, tQ2 + 0.1);
         [this.sh, this.qm].forEach((e) => (e.style.opacity = 0)); this.ld.show(0);
       } else {
-        pop(this.q1, qx, 260, 1, 0, t, C.but + 0.2); pop(this.q2, qx, 430, 1, 0, t, C.on - 0.3); out(this.q1, t, C.know - 0.3, C.know); out(this.q2, t, C.know - 0.3, C.know);
-        pop(this.q3, qx, 330, 1, 0, t, C.know - 0.1); pop(this.q4, qx, 480, 1, 0, t, C.come - 0.3);
+        pop(this.q1, qx, 260, 1, 0, t, tQ1); pop(this.q2, qx, 430, 1, 0, t, tQ1 + 0.1); out(this.q1, t, tQ2 - 0.3, tQ2); out(this.q2, t, tQ2 - 0.3, tQ2);
+        pop(this.q3, qx, 330, 1, 0, t, tQ2); pop(this.q4, qx, 480, 1, 0, t, tQ2 + 0.1);
+        if (ai >= 0 && ques === 0) { setTxt(this.bv, vals[ai].toFixed(1)); const tt = cues[ai]; pop(this.bv, 1450, 540, 0.85 + 0.15 * eob(seg(t, tt - 0.1, tt + 0.3), 1.8), 0, 99, 0); out(this.bv, t, C.but - 0.35, C.but - 0.05); } else vis(this.bv, 0);
         const lv = seg(t, C.but - 0.1, C.but + 0.3); standP(this.ld, 1560, 1030, 0.95, -1, t, 3, lv); this.ld.look(-0.8, 0.1); this.ld.face('curious' === 'x' ? 'smile' : 'flat', 1, 0); this.sh.setAttribute('transform', 'translate(1560 1036)'); vis(this.sh, lv);
         pop(this.qm, 1420, 700, 1, 6, t, C.but + 0.1);
       }
@@ -212,12 +213,12 @@
   CF.scenes.flip = {
     init(host, api) {
       const T = HEARD(api, 'flip'), W = api.W, H = api.H, V = H > W;
-      this.C = { cut: T('ลองลดคะแนนกำไร', 'ลดคะแนนกำไร'), from: T('จากสี่'), to: T('เป็นสาม'), left: T('ยอดรับจองเหลือ', 'เหลือสอง'), nine: T('สองจุดเก้า', 'จุดเก้า'), lead: T('ชุดมื้อด่วนขึ้นนำ', 'ขึ้นนำ'), nodec: T('ไม่ได้ฟันธง'), point: T('ต้องไปพิสูจน์', 'พิสูจน์'), which: T('สมมติฐานไหน', 'สมมติฐาน') };
+      this.C = { lunch: T('ชุดมื้อด่วนขึ้นนำ', 'ชุดมื้อด่วน'), cut: T('ลองลดคะแนนกำไร', 'ลดคะแนนกำไร'), from: T('จากสี่'), to: T('เป็นสาม'), left: T('ยอดรับจองเหลือ', 'เหลือสอง'), nine: T('สองจุดเก้า', 'จุดเก้า'), lead: T('ชุดมื้อด่วนขึ้นนำ', 'ขึ้นนำ'), nodec: T('ไม่ได้ฟันธง'), point: T('ต้องไปพิสูจน์', 'พิสูจน์'), which: T('สมมติฐานไหน', 'สมมติฐาน') };
       const body = (V ? GT('ttl', 'ลองลดคะแนนกำไร', 92, INK) : '') + GT('lab', V ? 'คะแนนกำไร · รับจอง' : 'คะแนนกำไร ของรับจอง', V ? 66 : 64, COL.p) + GT('o4', '4', V ? 560 : 380, INK) + GT('ar', '→', V ? 200 : 200, MUTE) + GT('o3', '3', V ? 560 : 380, COL.p) +
         GT('s4', '', 1, INK) + '<path class="sk" d="M-60 40 L60 -40" stroke="' + RED + '" stroke-width="16" stroke-linecap="round" style="opacity:0"/>' +
         GT('fa', '3.3 − 0.4', V ? 200 : 170, INK) + GT('fb', '= 2.9', V ? 380 : 300, RED) + NAMES.map((n, i) => rowSVG('r' + i, n, V ? 60 : 58, V ? 130 : 150, V ? 340 : 330, BARCOL[i])).join('') + crown('cw') +
-        GT('cmp', '2.9 < 3.1', V ? 200 : 165, RED) + G('hy', (V ? RC(900, 600, '#fff', INK, 7, 28) : '') + TX('สมมติฐาน', 64, MUTE).replace('y="22.4"', 'y="' + (V ? -190 : -150) + '"') + TX('คนจองจะ', V ? 128 : 116, INK).replace('y="' + ((V ? 128 : 116) * 0.35).toFixed(1) + '"', 'y="' + (V ? -40 : -20) + '"') + TX('มารับครบ?', V ? 128 : 116, INK).replace('y="' + ((V ? 128 : 116) * 0.35).toFixed(1) + '"', 'y="' + (V ? 120 : 130) + '"')) + (V ? GT('ttl2', 'ต้องพิสูจน์อะไร?', 92, INK) : '');
-      mount(this, host, W, H, body); grab(this, host, ['ttl', 'ttl2', 'lab', 'o4', 'ar', 'o3', 'sk', 'fa', 'fb', 'r0', 'r1', 'r2', 'cw', 'cmp', 'hy']);
+        crown('cw2') + GT('cmp', '2.9 < 3.1', V ? 200 : 165, RED) + G('hy', (V ? RC(900, 600, '#fff', INK, 7, 28) : '') + TX('สมมติฐาน', 64, MUTE).replace('y="22.4"', 'y="' + (V ? -190 : -150) + '"') + TX('คนจองจะ', V ? 128 : 116, INK).replace('y="' + ((V ? 128 : 116) * 0.35).toFixed(1) + '"', 'y="' + (V ? -40 : -20) + '"') + TX('มารับครบ?', V ? 128 : 116, INK).replace('y="' + ((V ? 128 : 116) * 0.35).toFixed(1) + '"', 'y="' + (V ? 120 : 130) + '"')) + (V ? GT('ttl2', 'ต้องพิสูจน์อะไร?', 92, INK) : '');
+      mount(this, host, W, H, body); grab(this, host, ['ttl', 'ttl2', 'lab', 'o4', 'ar', 'o3', 'sk', 'fa', 'fb', 'r0', 'r1', 'r2', 'cw', 'cw2', 'cmp', 'hy']);
     },
     render(t) {
       const C = this.C, V = this.V, vals = [3.3, 3.1, 3.0], shrink = sg(t, C.left - 0.2, C.nine + 0.2), vb = lerp(3.3, 2.9, shrink), tF1 = C.left - 0.5, tCmp = C.lead - 0.3, tHyp = C.point - 0.5;
@@ -233,7 +234,8 @@
       const ys = V ? [560, 820, 1080] : [330, 580, 830], mx = V ? 400 : 480, bx = V ? 340 : 330, rx = V ? 80 : 100, vShow = V ? R2 : 1, leadU = sg(t, C.lead - 0.3, C.lead + 0.2);
       [0, 1, 2].forEach((i) => { const r = this['r' + i], v = i === 0 ? vb : vals[i]; pop(r, rx, ys[i], 1, 0, t, 0.15 + i * 0.1); rowSet(this.host, 'r' + i, bx, v / 3.5 * mx, '', 0, v.toFixed(1)); q(r, '.r' + i + 'v').setAttribute('fill', i === 0 && shrink > 0.5 ? RED : INK);
         if (V) { vis(r, vShow * seg(t, 0, 1)); out(r, t, tHyp - 0.3, tHyp - 0.05); } else { dim(r, i === 1 ? 1 : lerp(1, 0.5, leadU * 1)); if (t > tHyp) dim(r, 0.6); } });
-      const crI = t < C.lead - 0.3 ? 0 : 1; pop(this.cw, rx + bx + 44, ys[crI] - 92, 1.1, -6, t, crI === 0 ? 1.0 : C.lead - 0.2); if (crI === 0) { out(this.cw, t, C.lead - 0.35, C.lead - 0.15); if (V) vis(this.cw, 0); }
+      pop(this.cw, rx + bx + 44, ys[0] - 92, 1.1, -6, t, 1.0); dim(this.cw, (1 - seg(shrink, 0.2, 0.5)) * (V ? 0 : 1));
+      pop(this.cw2, rx + bx + 44, ys[1] - 92, 1.1, -6, t, C.lunch - 0.15); if (V) { dim(this.cw2, vShow); out(this.cw2, t, tHyp - 0.3, tHyp - 0.05); } else if (t > tHyp) dim(this.cw2, 0.6);
       // ---- step 3: the comparison; step 4: the hypothesis to prove
       pop(this.cmp, V ? 540 : 1480, V ? 1500 : 560, 1, 0, t, tCmp); dim(this.cmp, R2);
       pop(this.hy, V ? 540 : 1500, V ? 1000 : 560, 1, 0, t, tHyp); dim(this.hy, HY);
@@ -247,21 +249,26 @@
       const T = HEARD(api, 'close'), W = api.W, H = api.H, V = H > W;
       this.C = { trial: T('ลองรับจองวงเล็ก', 'วงเล็ก'), got: T('มารับ'), left: T('ของเหลือ'), prof: T('และกำไร', 'กำไร'), again: T('กลับมาให้คะแนนใหม่', 'ให้คะแนนใหม่'), before: T('ก่อนกดเปิด', 'กดเปิด'), chef: T('หัวหน้าครัวขอคิด', 'ขอคิด'), fail: T('วันที่แผนพัง', 'แผนพัง'), ep: T('ตอนหน้า'), see: T('ดูวิธี'), nm: T('เข็มทิศ') };
       const rows = ['มารับจริง', 'ของเหลือ', 'กำไร'], fs = V ? 100 : 80;
-      const body = GT('ttl', V ? 'ลองรับจองวงเล็ก' : 'ลองรับจองวงเล็ก', V ? 96 : 100, INK, V ? 'middle' : 'start') + rows.map((n, i) => G('k' + i, '<rect x="' + (V ? -380 : -300) + '" y="-44" width="88" height="88" rx="16" fill="#fff" stroke="' + INK + '" stroke-width="7"/><path class="tk' + i + '" d="M' + (V ? -362 : -282) + ' 0 L' + (V ? -338 : -258) + ' 26 L' + (V ? -304 : -224) + ' -26" fill="none" stroke="#2B7A4B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/>' + TX(n, fs, INK, 'start').replace('<text ', '<text x="' + (V ? -250 : -170) + '" '))).join('') +
-        GT('ag', '↻ กลับมาให้คะแนนใหม่', V ? 70 : 64, MUTE) + G('btn', RC(V ? 800 : 560, V ? 240 : 170, '#2B7A4B', INK, 7, 28, 'bf') + TX('เปิดรับจอง', V ? 92 : 78, '#fff')) + GT('fl', 'ขอคิดวันที่แผนพัง', V ? 104 : 90, INK) + shadow('sh0', 90) + shadow('sh1', 90) + PERSON('ow', cast.owner) + PERSON('ch', cast.chef);
+      const ICON = [
+        [-14, 10, 0].map((r, i) => '<rect x="' + (-34 + i * 10) + '" y="' + (-40 + i * 6) + '" width="62" height="78" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="5" transform="rotate(' + (r === 10 ? 6 : r === -14 ? -10 : 0) + ')"/>').join('') + '<path d="M-14 -4 H26 M-14 12 H14" stroke="' + INK + '" stroke-width="4" opacity=".5"/>',
+        '<g transform="translate(0 40)">' + R.box(110, 70, '#D9A86C') + '</g><circle cx="-24" cy="-22" r="14" fill="#E5402F" stroke="' + INK + '" stroke-width="4"/><circle cx="20" cy="-30" r="14" fill="#E5402F" stroke="' + INK + '" stroke-width="4"/>',
+        '<circle r="42" fill="#FFC21A" stroke="' + INK + '" stroke-width="6"/><text y="14" text-anchor="middle" font-size="46" font-weight="700" fill="' + INK + '">฿</text>'];
+
+      const body = GT('ttl', V ? 'ลองรับจองวงเล็ก' : 'ลองรับจองวงเล็ก', V ? 96 : 100, INK, V ? 'middle' : 'start') + rows.map((n, i) => G('k' + i, '<rect x="' + (V ? -380 : -300) + '" y="-44" width="88" height="88" rx="16" fill="#fff" stroke="' + INK + '" stroke-width="7"/><path class="tk' + i + '" d="M' + (V ? -362 : -282) + ' 0 L' + (V ? -338 : -258) + ' 26 L' + (V ? -304 : -224) + ' -26" fill="none" stroke="#2B7A4B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/>' + TX(n, fs, INK, 'start').replace('<text ', '<text x="' + (V ? -250 : -170) + '" ') + G('ic' + i, ICON[i]).replace('style="opacity:0"', 'transform="translate(' + (V ? 330 : 270) + ' 0)" style="opacity:0"'))).join('') +
+        GT('ag', '↻ กลับมาให้คะแนนใหม่', V ? 70 : 64, MUTE) + G('hq', RC(V ? 520 : 420, V ? 120 : 100, '#fff', COL.p, 7, 30) + TX('กำไร 4 → ?', V ? 70 : 60, COL.p)) + G('btn', RC(V ? 800 : 560, V ? 240 : 170, '#2B7A4B', INK, 7, 28, 'bf') + TX('เปิดรับจอง', V ? 92 : 78, '#fff')) + GT('fl', 'ขอคิดวันที่แผนพัง', V ? 104 : 90, INK) + shadow('sh0', 90) + shadow('sh1', 90) + PERSON('ow', cast.owner) + PERSON('ch', cast.chef);
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body) + '<div class="endc" style="position:absolute;inset:0;background:rgba(243,238,228,.97);opacity:0"></div>' + KIT.nextCard(V, 'cl-next', 'Pre-mortem', 'คิดย้อนจากวันที่มัน “ไปไม่รอด” ก่อนเริ่มจริง') + KIT.siteBlock(V, 'Decision Analysis'));
-      this.svg = q(host, 'svg.w'); this.host = host; this.ow = person(host, 'ow'); this.ch = person(host, 'ch'); grab(this, host, ['ttl', 'k0', 'k1', 'k2', 'ag', 'btn', 'fl', 'sh0', 'sh1', 'endc', 'bf']);
+      this.svg = q(host, 'svg.w'); this.host = host; this.ow = person(host, 'ow'); this.ch = person(host, 'ch'); grab(this, host, ['ttl', 'k0', 'k1', 'k2', 'ag', 'hq', 'btn', 'fl', 'sh0', 'sh1', 'endc', 'bf']);
     },
     render(t) {
-      const C = this.C, V = this.V, out0 = C.ep - 0.5, cues = [C.got, C.left, C.prof], mode2 = V ? seg(t, C.before - 1.1, C.before - 0.7) : seg(t, C.before - 0.8, C.before - 0.4), mode3 = V ? seg(t, C.before - 0.6, C.before - 0.3) : mode2;
-      const ky = V ? [580, 800, 1020] : [380, 570, 760], kx = V ? 540 : 460;
+      const C = this.C, V = this.V, out0 = C.ep - 0.5, cues = [C.got, C.left, C.prof], mode2 = V ? seg(t, C.before - 0.6, C.before - 0.25) : seg(t, C.before - 0.8, C.before - 0.4), mode3 = V ? seg(t, C.before - 0.35, C.before - 0.05) : mode2;
+      const ky = V ? [560, 790, 1020] : [340, 510, 680], kx = V ? 540 : 460;
       if (V) { setTxt(this.ttl, t < C.before - 0.6 ? 'ลองรับจองวงเล็ก' : 'ก่อนกดเปิด'); pop(this.ttl, 540, 200, 1, 0, t, 0.1); }
       else { pop(this.ttl, 130, 190, 1, 0, t, C.trial - 0.4); dim(this.ttl, 1 - 0.6 * mode2); }
-      [0, 1, 2].forEach((i) => { const k = this['k' + i]; pop(k, kx, ky[i], 1, 0, t, cues[i] - 0.25); q(k, '.tk' + i).style.opacity = seg(t, cues[i] + 0.2, cues[i] + 0.4); dim(k, V ? 1 - mode2 : 1 - 0.65 * mode2); });
-      pop(this.ag, V ? 540 : 460, V ? 1330 : 940, 1, 0, t, C.again - 0.3); dim(this.ag, V ? 1 - mode2 : 1 - 0.65 * mode2);
+      [0, 1, 2].forEach((i) => { const k = this['k' + i]; pop(k, kx, ky[i], 1, 0, t, cues[i] - 0.25); q(k, '.tk' + i).style.opacity = seg(t, cues[i] + 0.2, cues[i] + 0.4); { const ic = q(k, '.ic' + i); pop(ic, V ? 330 : 270, 0, 1, 0, t, cues[i] + 0.1); } dim(k, V ? 1 - mode2 : 1 - 0.65 * mode2); });
+      pop(this.ag, V ? 540 : 460, V ? 1250 : 830, 1, 0, t, C.again - 0.3); dim(this.ag, V ? 1 - mode2 : 1 - 0.65 * mode2); pop(this.hq, V ? 540 : 460, V ? 1400 : 950, 1, 0, t, C.again + 0.2); dim(this.hq, V ? 1 - mode2 : 1 - 0.65 * mode2);
       // ---- the open button; the owner reaches toward it, the chef raises a hand to stop him
       const bx = V ? 540 : 1500, by = V ? 820 : 450, ox = V ? 250 : 1280, oy = V ? 1740 : 990, cx2 = V ? 830 : 1740, s = V ? 1.0 : 0.95, vv = mode3 * (1 - seg(t, out0 - 0.3, out0));
-      pop(this.btn, bx, by, 1, 0, t, V ? C.before - 0.6 : C.before - 0.8); this.bf.setAttribute('fill', t > C.chef ? '#8A8F99' : '#2B7A4B');
+      pop(this.btn, bx, by, 1, 0, t, V ? C.before - 0.35 : C.before - 0.8); this.bf.setAttribute('fill', t > C.chef ? '#8A8F99' : '#2B7A4B');
       const reach = sg(t, C.before - 0.4, C.before + 0.6) * (1 - sg(t, C.chef + 0.6, C.chef + 1.1)), stopH = sg(t, C.chef - 0.3, C.chef + 0.4);
       [0, 1].forEach((i) => { const sh = this['sh' + i]; sh.setAttribute('transform', 'translate(' + (i ? cx2 : ox) + ' ' + ((V ? 1746 : 996)) + ')'); vis(sh, vv); });
       standP(this.ow, ox, oy, s, 1, t, 0, vv); arm(this.ow, reach, 90, -320); this.ow.look(0.9, t > C.chef ? 0.3 : 0.1); this.ow.face(t > C.fail ? 'worry' : 'smile', t > C.fail ? 1 : 0, 0);
