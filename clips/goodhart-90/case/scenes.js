@@ -27,15 +27,10 @@
   P0.face = function (m, b, tl) { return f0.call(this, m, b, (tl || 0) + Math.sin(NOW * 1.5 + this.k.charCodeAt(0)) * 2.4); };
   P0.rest = function (i, sw) { return r0.call(this, i, (sw || 0) + Math.sin(NOW * 1.9 + i * 2 + this.k.charCodeAt(1)) * 7); };
   P0.look = function (x, y) { return l0.call(this, x + Math.sin(NOW * 0.9 + this.k.charCodeAt(0)) * 0.18, y + Math.sin(NOW * 1.3 + this.k.charCodeAt(1)) * 0.12); };
-  const cast = {
-    ow: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' },
-    hs: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
-    ch: { shirt: '#F7F4EE', apron: '#1D2430', hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
-    wt: { shirt: '#2B7A4B', hair: 'short', hairColor: '#2A2A33', skin: '#F3CFAE' },
-    cu: { shirt: '#6B3FA0', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
-    cq: { shirt: '#C7791A', lanyard: true, hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
-    c2: { shirt: '#7F8CA0', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
-  };
+  // central character reference (Shared/Character-Reference-v1, cast-all.json) via cast-central.js; local ids map to central ids
+  const CC = window.CENTRAL_CAST;
+  const cast = { ow: CC.owner, hs: CC.lead, ch: CC.chef, wt: CC.waiter_a, cu: CC.cust_t6, cq: CC.customer_a, c2: CC.diner_b };
+
   const people = (ks) => ks.map((k) => R.personSVG(k, cast[k])).join('');
   const mkP = (host, ks) => Object.fromEntries(ks.map((k) => [k, new R.Person(host, k)]));
   const hand = (p, i, wx, wy, bend) => { const l = p.toL(wx, wy); return p.reach(i, l[0], l[1], bend === undefined ? 1 : bend); };
@@ -86,9 +81,9 @@
       if (step < 0.05) hand(ow, 1, 880 + 60, 560, 1); else ow.rest(1); ow.rest(0); ow.look(t < C.scr ? -0.3 : -1, 0.1); ow.face(t < C.gone ? 'smile' : 'worry', t < C.gone ? 0 : 1, 0);
       // lead: beside the owner, walks to the table, then back along the shop to the queue, pointing at each clock in turn
       const goT = seg(t, C.tbl - 0.4, C.w15 + 0.6), goB = seg(t, C.t15 + 0.6, C.t07 - 0.1), goQ = seg(t, C.t07 + 0.5, C.t00 - 0.1);
-      let hx = lerp(1120, 1440, goT); hx = lerp(hx, 960, goB); hx = lerp(hx, 700, goQ);
+      let hx = lerp(1190, 1440, goT); hx = lerp(hx, 960, goB); hx = lerp(hx, 770, goQ);   // stops 170 from the queue (was 700: shoulders overlapped the customer)
       const face = (t < C.tbl ? 1 : -1) * 1; const moving = (goT > 0 && goT < 1) || (goB > 0 && goB < 1) || (goQ > 0 && goQ < 1);
-      hs.place(hx, FLOOR, { flip: (t < C.tbl ? -1 : (goT < 1 ? 1 : -1)), bob: moving ? 0 : bob(t, 1) }); hs.walk(t * 13, moving ? 24 : 0);
+      hs.place(hx, FLOOR + 22, { flip: (t < C.tbl ? -1 : (goT < 1 ? 1 : -1)), bob: moving ? 0 : bob(t, 1) });   // lead stands/walks one step nearer the camera, so passing the owner/waiter reads as in front hs.walk(t * 13, moving ? 24 : 0);
       if (t > C.t15 - 0.2 && t < C.t07 - 0.2) hand(hs, 1, 1700 - 10, 480, 1); else if (t > C.t07 - 0.2 && t < C.t00 - 0.2) hand(hs, 1, 880 + 20, 470, 1); else if (t >= C.t00 - 0.2) hand(hs, 1, 470 + 10, 430, 1); else hs.rest(1);
       hs.rest(0); hs.look(t < C.tbl ? -1 : (goT < 1 ? 1 : (t < C.t07 ? 1 : -1)), 0); hs.face(t > C.seven - 0.2 && t < C.t15 ? 'worry' : 'flat', t > C.seven ? 1 : 0, t > C.seven && t < C.t15 ? -3 : 0);
       // waiter has just put the plate on the table and walks off
@@ -104,7 +99,7 @@
       // table guest looks at a watch
       cu.place(1830, FLOOR, { flip: -1, bob: bob(t, 2) }); cu.rest(0); const wr = hand(cu, 1, 1830 - 82, 640, 1); cu.look(-0.6, 0.5); cu.face('worry', 1, 3);
       // queue
-      cq.place(560, FLOOR, { flip: 1, bob: bob(t, 3) }); c2.place(440, FLOOR, { flip: 1, bob: bob(t, 4) }); cq.rest(0); cq.rest(1); c2.rest(0); c2.rest(1); cq.look(0.7, 0); c2.look(0.7, 0); cq.face('flat', 0, 0); c2.face('flat', 0, 0);
+      cq.place(600, FLOOR, { flip: 1, bob: bob(t, 3) }); c2.place(430, FLOOR, { flip: 1, bob: bob(t, 4) }); cq.rest(0); cq.rest(1); c2.rest(0); c2.rest(1); cq.look(0.7, 0); c2.look(0.7, 0); cq.face('flat', 0, 0); c2.face('flat', 0, 0);
       // chips: 15 beside the guest, 7 over the gap between queue and screen
       put(this.c15, 1760, 300, 1, -3, t, C.w15 - 0.3); setOp(this.c15, +this.c15.style.opacity * (1 - seg(t, C.t15 - 0.5, C.t15 - 0.2)));
       put(this.c07, 690, 280, 1, 3, t, C.seven - 0.3); setOp(this.c07, +this.c07.style.opacity * (1 - seg(t, C.t07 + 0.8, C.t07 + 1.2)));
@@ -122,20 +117,20 @@
       const body = R.shopBG(0) + '<g class="bn"><rect x="-220" y="-56" width="440" height="112" rx="16" fill="#FFE680" stroke="' + INK + '" stroke-width="6"/><text text-anchor="middle" y="16" font-size="54" font-weight="700" fill="#E5402F">🏆 แข่งเวลาบนจอ</text><path d="M-150 56 V90 M150 56 V90" stroke="' + INK + '" stroke-width="6"/></g>' +
         '<g class="pos0">' + posProp('pos') + '</g><g class="pl0">' + plateProp('pl') + '</g>' +
         people(['ch', 'hs', 'cq', 'c2']) +
-        '<g class="dots" opacity="0"><circle cx="560" cy="395" r="12" fill="#E5402F" stroke="' + INK + '" stroke-width="4"/><circle cx="900" cy="395" r="12" fill="#2B7A4B" stroke="' + INK + '" stroke-width="4"/></g><g class="tape"><path class="tape-d" d="M0 0 H0" stroke="#E5402F" stroke-width="9" stroke-dasharray="16 12" fill="none" stroke-linecap="round"/><path class="tape-s" d="M0 0 H0" stroke="#2B7A4B" stroke-width="9" fill="none" stroke-linecap="round"/><text class="tape-t" text-anchor="middle" font-size="34" font-weight="700" fill="#E5402F" opacity="0">นอกตัววัด</text></g>' + pointer('pt');
+        '<g class="dots" opacity="0"><circle cx="600" cy="395" r="12" fill="#E5402F" stroke="' + INK + '" stroke-width="4"/><circle cx="900" cy="395" r="12" fill="#2B7A4B" stroke="' + INK + '" stroke-width="4"/></g><g class="tape"><path class="tape-d" d="M0 0 H0" stroke="#E5402F" stroke-width="9" stroke-dasharray="16 12" fill="none" stroke-linecap="round"/><path class="tape-s" d="M0 0 H0" stroke="#2B7A4B" stroke-width="9" fill="none" stroke-linecap="round"/><text class="tape-t" text-anchor="middle" font-size="34" font-weight="700" fill="#E5402F" opacity="0">นอกตัววัด</text></g>' + pointer('pt');
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body)); this.svg = q(host, 'svg.w'); this.P = mkP(host, ['ch', 'hs', 'cq', 'c2']);
       Object.assign(this, { host, bn: q(host, '.bn'), pos: q(host, '.pos'), pl: q(host, '.pl'), dots: q(host, '.dots'), tapeD: q(host, '.tape-d'), tapeS: q(host, '.tape-s'), tapeT: q(host, '.tape-t') });
     },
     render(t) {
       const C = this.C, V = this.V, P = this.P, host = this.host, { ch, hs, cq, c2 } = P;
-      camSet(this, t, [[0, 840, 540, 1.35]], [[0, 850, 585, 1.4]]);
-      put(this.bn, 1250, 300, 1, -1, t, 0.1); this.bn.style.opacity = 1;
+      camSet(this, t, [[0, 840, 540, 1.35]], [[0, 810, 585, 1.2]]);   // 9:16: wide enough for the queue (left) and the chef at the pass (right) without cutting anyone
+      put(this.bn, V ? 810 : 1250, V ? 215 : 300, 1, -1, t, 0.1); this.bn.style.opacity = 1;
       put(this.pos, 900, COUNTER_TOP + 10, 1, 0, 99, 0); this.pos.style.opacity = 1;
       // chef at the pass (right of the screen): slides the plate toward the head of shop once the kitchen is ready
-      ch.place(1190, FLOOR, { flip: -1, bob: bob(t, 0) });
+      ch.place(V ? 1150 : 1190, FLOOR, { flip: -1, bob: bob(t, 0) });
       const slide = seg(t, C.ready + 0.2, C.ready + 1.1);
       ch.look(-0.8, 0.2); ch.face('flat', 0, 0);
-      const plx = lerp(1130, 1020, slide);
+      const plx = lerp(V ? 1090 : 1130, 1020, slide);
       hand(ch, 1, plx + 70, COUNTER_TOP - 6, 1); ch.rest(0);
       put(this.pl, plx, COUNTER_TOP - 10, 1, 0, 99, 0); setOp(this.pl, seg(t, C.ready, C.ready + 0.25));
       // head of shop: finger over the screen, eyes on the kitchen, taps once the plate is out
@@ -148,10 +143,10 @@
       q(host, '.pos-bar').setAttribute('width', (140 * run).toFixed(1));
       const pr = q(host, '.pos-rg'); pr.setAttribute('opacity', (t > C.nice - 0.1 && t < C.nice + 1.2 ? 0.9 * Math.abs(Math.sin((t - C.nice) * 5)) : 0).toFixed(2));
       // the customers in the queue stand and wait, facing the counter
-      cq.place(560, FLOOR, { flip: 1, bob: bob(t, 2) }); c2.place(440, FLOOR, { flip: 1, bob: bob(t, 3) });
+      cq.place(600, FLOOR, { flip: 1, bob: bob(t, 2) }); c2.place(430, FLOOR, { flip: 1, bob: bob(t, 3) });   // 170 apart (was 120: shoulders touched)
       cq.rest(0); cq.rest(1); c2.rest(0); c2.rest(1); cq.look(0.8, 0.2); c2.look(0.8, 0.2); cq.face(t < tapT ? 'worry' : 'flat', t < tapT ? 1 : 0, 0); c2.face('flat', 0, 0);
       // the strip above their heads: dashed from the queue to the tap (outside the measure), solid after the tap
-      const sx = 560, x1 = 900, d = seg(t, C.stand - 0.2, C.stand + 1.2), s2 = seg(t, C.nice - 0.2, C.nice + 0.8), ty = 395;
+      const sx = 600, x1 = 900, d = seg(t, C.stand - 0.2, C.stand + 1.2), s2 = seg(t, C.nice - 0.2, C.nice + 0.8), ty = 395;
       this.tapeD.setAttribute('d', 'M' + sx + ' ' + ty + ' H' + (sx + (x1 - sx) * d).toFixed(1));
       this.tapeS.setAttribute('d', 'M' + x1 + ' ' + ty + ' H' + (x1 + 330 * s2).toFixed(1));
       this.tapeT.setAttribute('x', ((sx + x1) / 2).toFixed(1)); this.tapeT.setAttribute('y', ty - 24); this.tapeT.style.opacity = seg(t, C.out - 0.3, C.out + 0.1).toFixed(2);
