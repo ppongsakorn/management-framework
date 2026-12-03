@@ -42,3 +42,4 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Central cast loader: clips/_shared/no-skill/central-cast.py <case> → cast-central.js + rig.js (= rig-reference.js)
 - Audio: EP19/EP20 decoded audio MD5 identical to old; EP21 mix not byte-identical (−14.6 vs −15.0 LUFS, 5 ms lag, envelope corr 0.94), voice words/clip.json identical, cause unproven
 - Not checked: continuous playback, listening
+- EP19 9:16 edge fix (ContentWriter follow-up): owner was 42% cut by the left edge 23.6–25.0 s (unintended) → camera 1560→1485 before the carry, owner x 1200 on 9:16 only (aa8b62c on feature/character-v1-ep19-cc1); owner pan-outs 25.1–25.5/26.8/32.9–33, chef pan 26.8/32.9–33, guest reveal 68.6–68.8 judged intentional. Previous 9:16 kept in review-character-v1/EP19/previous-before-owner-edge-fix/. Audio MD5 unchanged. Not checked: continuous playback, listening.
