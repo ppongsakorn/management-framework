@@ -20,3 +20,7 @@ Central cast extras accepted (customer_a/b/c). Proposed diner_a/b, supplier_rep,
 
 ## 2026-12-03 EP17 character-v1
 Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/review-character-v1/ (not replacing earlier files). 84.10 s both sizes, decoded to the end. EP14-16 not started yet (next, one at a time).
+
+## 2026-12-03 EP14 review-character-v1
+- New case `r90v4-porters-5-forces` (rig27 + shop27 + cast-central (19 codes) + `_r90/lib27.js` street/props helpers; `_r90/mk_v4.py` scaffolds a locked-cast case from a v1 case; voice and sfx cues shared with v1). Final 81.30 s both sizes, ffmpeg decode OK, lint clean (except intended end-card overlay).
+- Output: `Shared/Remake-90s/output/EP14/review-character-v1/` (MP4 ×2, covers, voice-only, 0.25 s sheets, README-review.md). Not listened to, not watched continuously. EP15, EP16 next.

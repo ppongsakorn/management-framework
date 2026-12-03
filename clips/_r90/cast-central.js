@@ -129,6 +129,13 @@
   "hair": "short",
   "hairColor": "#8A8D96",
   "skin": "#C79A72"
+ },
+ "office_backup": {
+  "shirt": "#7FA3C0",
+  "lanyard": true,
+  "hair": "short",
+  "hairColor": "#B08A5C",
+  "skin": "#E9B98F"
  }
 });
-window.CAST_SRC = {"owner": "cast-all.json", "lead": "cast-all.json", "chef": "cast-all.json", "buyer": "cast-all.json", "waiter_a": "cast-all.json", "waiter_b": "cast-all.json", "receiver": "cast-all.json", "organizer": "cast-all.json", "customer_a": "cast-all.json", "customer_b": "cast-all.json", "customer_c": "cast-all.json", "diner_a": "cast-all.json", "diner_b": "cast-all.json", "supplier_rep": "cast-all.json", "rival_worker": "cast-all.json", "cust_t6": "cast-all.json", "trainee": "cast-all.json", "experienced_staff": "cast-all.json"};
+window.CAST_SRC = {"owner": "cast-all.json", "lead": "cast-all.json", "chef": "cast-all.json", "buyer": "cast-all.json", "waiter_a": "cast-all.json", "waiter_b": "cast-all.json", "receiver": "cast-all.json", "organizer": "cast-all.json", "customer_a": "cast-all.json", "customer_b": "cast-all.json", "customer_c": "cast-all.json", "diner_a": "cast-all.json", "diner_b": "cast-all.json", "supplier_rep": "cast-all.json", "rival_worker": "cast-all.json", "cust_t6": "cast-all.json", "trainee": "cast-all.json", "experienced_staff": "cast-all.json", "office_backup": "cast-all.json"};

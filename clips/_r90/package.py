@@ -16,7 +16,7 @@ for n in ('16x9', '9x16'):
     shutil.copy(f'{out}/_cov/cover-{n}.webp', f'{out}/{ep}-cover-{n}.webp'); shutil.copy(f'{out}/_cov/cover-{n}-full.png', f'{out}/{ep}-cover-{n}.png')
 shutil.rmtree(out + '/_cov')
 for f in ('scenes.js', 'cf.js', 'sfx.py', 'trimmed.txt', 'cover.html', 'index.html'): shutil.copy(f'{case}/{f}', f'{out}/source/{f}')
-shutil.copy(here + '/rig27.js', out + '/source/rig27.js'); shutil.copy(here + '/shop27.js', out + '/source/shop27.js'); shutil.copy(here + '/cast-central.js', out + '/source/cast-central.js'); shutil.copy(here + '/r90kit.js', out + '/source/r90kit.js'); shutil.copy(here + '/../_shared/kit.js', out + '/source/kit.js'); shutil.copy(case + '/desktop/clip.json', out + '/source/clip-desktop.json'); shutil.copy(case + '/mobile/clip.json', out + '/source/clip-mobile.json'); shutil.copy(case + '/voice/words.json', out + '/source/voice-words.json')
+shutil.copy(here + '/rig27.js', out + '/source/rig27.js'); shutil.copy(here + '/shop27.js', out + '/source/shop27.js'); shutil.copy(here + '/cast-central.js', out + '/source/cast-central.js'); shutil.copy(here + '/lib27.js', out + '/source/lib27.js'); shutil.copy(here + '/../_shared/kit.js', out + '/source/kit.js'); shutil.copy(case + '/desktop/clip.json', out + '/source/clip-desktop.json'); shutil.copy(case + '/mobile/clip.json', out + '/source/clip-mobile.json'); shutil.copy(case + '/voice/words.json', out + '/source/voice-words.json')
 for f in ('mk_ep.py', 'mk_sfx.py', 'snap.py', 'motion.py', 'transcribe.py', 'voice_only.py', 'package.py', 'cover.mjs', 'render.sh'): shutil.copy(f'{here}/{f}', f'{out}/source/tools-{f}')
 shutil.copytree(case + '/voice', out + '/source/voice', ignore=shutil.ignore_patterns('raw'), dirs_exist_ok=True)
 # timing table
