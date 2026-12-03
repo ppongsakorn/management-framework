@@ -24,3 +24,7 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 ## 2026-12-03 EP14 review-character-v1
 - New case `r90v4-porters-5-forces` (rig27 + shop27 + cast-central (19 codes) + `_r90/lib27.js` street/props helpers; `_r90/mk_v4.py` scaffolds a locked-cast case from a v1 case; voice and sfx cues shared with v1). Final 81.30 s both sizes, ffmpeg decode OK, lint clean (except intended end-card overlay).
 - Output: `Shared/Remake-90s/output/EP14/review-character-v1/` (MP4 ×2, covers, voice-only, 0.25 s sheets, README-review.md). Not listened to, not watched continuously. EP15, EP16 next.
+
+## 2026-12-03 EP15 review-character-v1
+- New case `r90v4-ansoff-matrix` (same rig27/shop27/cast-central/lib27; lib27 got coin/ghost/bag/pan/office/house props and a `skipLamp` option for `street`). Final 79.10 s both sizes, ffmpeg decode OK, lint clean (except intended end-card overlay).
+- Output: `Shared/Remake-90s/output/EP15/review-character-v1/` (MP4 ×2, covers, voice-only, 0.25 s sheets, README-review.md). Not listened to, not watched continuously. EP16 next.
