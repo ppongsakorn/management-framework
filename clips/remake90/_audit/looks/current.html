@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#F7F3EA;font:700 22px sans-serif"><div id=s style="position:relative"></div><script src="cf.js"></script><script src="rig-cur.js"></script><script>const R=window.RIG;const CUR={OW: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' },
+HS: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
+CH: { shirt: '#FFFFFF', apron: '#E7E1D4', hat: 'chef', hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
+WA: { shirt: '#2A9D8F', apron: '#26302F', hair: 'short', hairColor: '#2A2A33', skin: '#E9B98F' },
+WB: { shirt: '#B5485D', apron: '#26302F', hair: 'long', hairColor: '#3B2A22', skin: '#D9A073' },
+RC: { shirt: '#C7791A', lanyard: true, hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
+OG: { shirt: '#6B3FA0', tie: '#FFC21A', glasses: true, hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
+RB: { shirt: '#2A9D8F', lanyard: true, hair: 'short', hairColor: '#2A2A33', skin: '#E9B98F' },
+CU: { shirt: '#7B8696', lanyard: true, hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
+CU2: { shirt: '#6B7B3A', hair: 'short', hairColor: '#3B2A22', skin: '#E9B98F', lanyard: true },
+CU3: { shirt: '#8E5A7B', hair: 'bun', hairColor: '#2A2A33', skin: '#D9A073' }};const ROWS=[{title:"ที่ใช้ในคลิปปัจจุบัน EP22–26",items:[["OW",CUR.OW],["HS",CUR.HS],["CH",CUR.CH],["WA",CUR.WA],["WB",CUR.WB],["RC",CUR.RC],["OG",CUR.OG],["RB",CUR.RB],["CU",CUR.CU],["CU2",CUR.CU2],["CU3",CUR.CU3]]}];
+const N=Math.max(...ROWS.map(r=>r.items.length));let svg='';ROWS.forEach((r,ri)=>r.items.forEach(([n,o],i)=>{svg+=R.personSVG('p'+ri+'_'+i,o)}));
+const el=document.getElementById('s');el.innerHTML='<svg width="'+(200*N)+'" height="'+(ROWS.length*500)+'">'+svg+ROWS.map((r,ri)=>r.items.map(([n],i)=>'<text x="'+(100+i*200)+'" y="'+(ri*500+495)+'" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="700" fill="#1D2430">'+n+'</text>').join('')).join('')+ROWS.map((r,ri)=>'<text x="8" y="'+(ri*500+24)+'" font-size="22" font-family="sans-serif" font-weight="700" fill="#E5402F">'+r.title+'</text>').join('')+'</svg>';
+ROWS.forEach((r,ri)=>r.items.forEach(([n,o],i)=>{const P=new R.Person(el,'p'+ri+'_'+i);P.place(100+i*200,ri*500+470,{flip:1,s:0.95});P.rest(0);P.rest(1);P.face('smile',0,0);}));
+window.__ready=true;</script>
