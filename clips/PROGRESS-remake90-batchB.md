@@ -17,3 +17,9 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - EP12: ยังไม่ส่ง. ฉบับใน output/EP12 เป็นรอบแรก (ก่อนแก้). ค้าง 5 ข้อ: ตัวเลขผลลัพธ์ถูกแขน/ปากกาบัง, ภาพแนวตั้งฉาก 3 ตัดขอบกราฟ/แขกขวา, ข้อความ "ชิม/ทวน" เปลี่ยนเป็นไอคอน, ปก 16:9 ครอปให้คนใหญ่ขึ้น, README แก้รอบ 2
 - ไม่มีงานเบื้องหลังของผมรันอยู่ ณ จุดนี้ (ตรวจแล้ว). ไม่ merge/deploy/แก้ทะเบียน
 - ไฟล์ case ของ EP11/EP12 ที่ commit รอบนี้คือสถานะกลางงาน (WIP) ยังไม่ผ่านการตรวจ
+
+## 2026-12-03 — ตรวจตัวละคร EP09–12 เทียบ Character-Reference-v1 (ContentWriter สั่ง)
+- รายงาน/ภาพ: Shared/Remake-90s/audit-batch-B/ (audit-character-reference.md, compare/, sheets/, fix-sample-EP11/)
+- ผล: owner/lead ตรง; chef ต้องแก้ทุกตอน; newbie/veteran/ลูกค้า/HP ไม่มีในชุด (veteran ชน receiver, guest ชน organizer)
+- ไม่เรนเดอร์จริง ไม่แก้ซอร์ส; ตัวอย่างแก้ทำจากสำเนาซอร์สที่ส่งแล้วนอก repo
+- รอ ContentWriter ตัดสินรหัสใหม่/บทบาทก่อนเรนเดอร์จริง
