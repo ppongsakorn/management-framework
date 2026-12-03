@@ -19,7 +19,7 @@ for n in os.listdir(src):
     if n in SKIP or n.startswith('.'): continue
     link(f'{src}/{n}', f'{dst}/{n}')
 cast = {c['id']: c['appearance'] for c in json.load(open(f'{REF}/cast-all.json'))['characters']}
-mp = {'OW': 'owner', 'HS': 'lead', 'CH': 'chef', 'WA': 'waiter_a', 'WB': 'waiter_b', 'RC': 'receiver', 'OG': 'organizer'}
+mp = {'RB': 'office_backup', 'OW': 'owner', 'HS': 'lead', 'CH': 'chef', 'WA': 'waiter_a', 'WB': 'waiter_b', 'RC': 'receiver', 'OG': 'organizer'}
 open(f'{dst}/cast-ref.js', 'w', encoding='utf8').write('window.CAST = ' + json.dumps(cast) + ';\n(() => { const MAP = ' + json.dumps(mp) + ';\n  for (const [k, id] of Object.entries(MAP)) { const o = STAGE.S[k]; for (const key of Object.keys(o)) delete o[key]; Object.assign(o, window.CAST[id]); }\n})();\n')
 idx = open(f'{src}/index.html', encoding='utf8').read()
 idx = idx.replace('<script src="scenes.js"></script>', '<script src="cast-ref.js"></script>\n<script src="scenes.js"></script>\n<script src="seam-patch.js"></script>')
@@ -32,6 +32,9 @@ if slug in CUST:
         if m and m.group(1) in CUST[slug]: p = re.sub(r'style: CU\b', "style: window.CAST." + CUST[slug][m.group(1)], p)
         outp.append(p)
     sc = ''.join(outp)
+CUSTV = {'scenario-planning': {'CU': 'customer_a', 'CU2': 'customer_b', 'CU3': 'customer_c'}}  # whole-file var -> central code (same person keeps same code across scenes)
+for v, code in CUSTV.get(slug, {}).items():
+    sc, n = re.subn(r'style: ' + v + r'\b', 'style: window.CAST.' + code, sc); assert n >= 1, ('customer var not used', v)
 INLINE = {'second-order-thinking': [(r"style: \{ shirt: '#6B7B3A'[^}]*\}", 'style: window.CAST.diner_b')]}  # s1 second queue customer (inline look, not a named const)
 for pat, rep in INLINE.get(slug, []):
     sc, n = re.subn(pat, rep, sc); assert n == 1, ('inline customer not found', pat)
