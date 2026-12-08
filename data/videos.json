@@ -363,8 +363,8 @@
       "poster": "videos/okr.webp"
     },
     "mobile": {
-      "title": "OKR: งานเสร็จเต็มกระดาน แล้วทำไมธุรกิจไม่โต?",
-      "durationSec": 233,
+      "title": "OKR: งานเสร็จเต็มกระดาน แล้วลูกค้ากลับมาหรือยัง?",
+      "durationSec": 79,
       "aspect": "9:16",
       "source": {
         "kind": "file",
