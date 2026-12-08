@@ -65,7 +65,6 @@
   const flipTK = (el, f) => { const c = Math.cos(Math.PI * Math.max(0, Math.min(1, f))); q(el, '.tki').setAttribute('transform', 'scale(' + Math.max(0.03, Math.abs(c)).toFixed(3) + ' 1)');
     vis(q(el, '.tkf'), c >= 0 ? 1 : 0); vis(q(el, '.tkb'), c < 0 ? 1 : 0); };
   const RINGTK = '<rect x="-122" y="-22" width="244" height="224" rx="20" fill="none" stroke="' + RED + '" stroke-width="8" stroke-dasharray="22 12"/>';
-  const ZIP = R.ticket('zt', { w: 150, h: 160 }) + '<path d="M-100 40 H-230 M-100 80 H-280 M-100 120 H-210" stroke="' + GREY + '" stroke-width="8" stroke-linecap="round"/><rect x="-14" y="-12" width="28" height="22" rx="5" fill="' + INK + '"/>';
   /** a desk seen from the front, origin at the top centre; the panel hides the legs of the people seated behind it */
   const deskSVG = (w) => '<rect x="' + -w / 2 + '" y="0" width="' + w + '" height="190" fill="#D9AC7A" stroke="' + INK + '" stroke-width="6"/>' + RC(w + 24, 26, '#E6BC8C', INK, 6, 8, 0, 0);
   /** the "real times" sheet: two columns, no numbers (marks only); the stuck row is highlighted */
@@ -122,45 +121,46 @@
         (V ? G('tA', TX(TSP('a1', 'บัตรไปเร็วขึ้น'), 70)) + G('tA2', TX(TSP('a2', 'อาหารถึงโต๊ะเร็วขึ้นไหม?', RED), 62))
            : G('tA', TX(TSP('a1', 'บัตรไปเร็วขึ้น ') + TSP('a2', 'แล้วอาหารถึงโต๊ะเร็วขึ้นไหม?', RED), 58))) +
         G('tB', TX('วางปุ๊บ ทุกคนเห็น', V ? 74 : 66)) + G('tC', TX(TSP('c1', 'เห็นทั้งคู่ ') + TSP('c2', 'แล้วใครรับ?', RED), V ? 76 : 66)) +
-        PS('ch', 'chef') + G('pass', passSVG(V ? 600 : 760, 'จุดส่งอาหาร', V ? -110 : -170)) + G('zip', ZIP) + G('plate', R.plate('pp')) + G('tk', TKSVG()) + G('ring', RINGTK) +
+        PS('ch', 'chef') + G('pass', passSVG(V ? 600 : 760, 'จุดส่งอาหาร', V ? -110 : -170)) + G('zip', TAG('รางใหม่', V ? 44 : 38, FILG)) + G('plate', R.plate('pp')) + G('tk', TKSVG()) + G('ring', RINGTK) +
         G('wait', TAG('จานยังรอ', V ? 46 : 42, YEL)) + G('sl', LN('a') + LN('b')) + PS('wa', 'waiter_a') + PS('wb', 'waiter_b') +
         G('qa', TX('?', 84, RED)) + G('qb', TX('?', 84, RED)) };
     },
     render(t, E, C, V, S) {
-      const { ch, wa, wb } = S.p, P = V ? { x: 540, y: 880, s: 1.25 } : { x: 820, y: 760, s: 1 }, ts = P.s, top = P.y + TKTOP * ts, TKX = V ? 450 : 720, PX = V ? 800 : 1060;
+      // opens exactly where EP22 ends: chef -> ticket "โต๊ะ 4" (already hung) -> plate -> waiter_a -> waiter_b, the same left-to-right order in both ratios.
+      // nobody fades in or out and the ticket is not hung again; the voice re-tells the situation over the standing picture.
+      const { ch, wa, wb } = S.p, P = V ? { x: 540, y: 880, s: 1.25 } : { x: 820, y: 760, s: 1 }, ts = P.s, top = P.y + TKTOP * ts, TKX = V ? 370 : 720, PX = V ? 720 : 1060;
       pl(E.pass, P.x, P.y, P.s); vis(E.pass, 1);
       const tB0 = C.put - 0.35, tC0 = C.both - 0.15;
       // titles: one idea at a time, whole phrases fade in
       if (V) { win(E.tA, 540, 300, 1, t, 0.1, tB0 - 0.3); fadeIn(E.tA, '.a1', t, C.fast - 0.1); win(E.tA2, 540, 395, 1, t, C.food - 0.15, tB0 - 0.3); fadeIn(E.tA2, '.a2', t, C.food - 0.1); }
       else { win(E.tA, 960, 110, 1, t, 0.1, tB0 - 0.3); fadeIn(E.tA, '.a1', t, C.fast - 0.1); fadeIn(E.tA, '.a2', t, C.food - 0.1); }
       win(E.tB, V ? 540 : 960, V ? 330 : 110, 1, t, tB0, tC0 - 0.3); win(E.tC, V ? 540 : 960, V ? 330 : 110, 1, t, tC0); fadeIn(E.tC, '.c1', t, tC0); fadeIn(E.tC, '.c2', t, C.who - 0.15);
-      // A: tickets travel the rail fast now
-      const zx = lerp(P.x - (V ? 200 : 300) * ts, P.x + (V ? 180 : 300) * ts, sg(t, C.fast, C.fast + 0.7));
-      pop(E.zip, zx, top, ts * 0.9, t, C.fast - 0.1); mul(E.zip, 1 - seg(t, C.fast + 0.8, C.fast + 1.1));
-      pop(E.plate, PX, P.y - 12 * ts, 1.5 * ts, t, 0.05);
-      // B: the chef hangs the ticket (hand on its left edge while it goes up)
-      const CX = V ? 185 : 470, CY = V ? 1050 : 900, CS = V ? 1.15 : 1.05;
-      stand(ch, CX, CY, CS, 1, t, seg(t, C.chef - 0.5, C.chef - 0.1));
-      const hp = sg(t, C.put - 0.55, C.put), tkx = lerp(TKX - 30 * ts, TKX, hp), tky = lerp(top + 46 * ts, top, hp);
-      const u = sg(t, C.put - 0.95, C.put - 0.55) * (1 - sg(t, C.put + 0.35, C.put + 0.75));
-      arm(ch, 1, u, tkx - 90 * ts, tky + 92 * ts); ch.rest(0, 0);
-      pop(E.tk, tkx, tky, ts, t, C.put - 0.58); flipTK(E.tk, 0);
-      ch.lookAt(t < C.who ? TKX : PX, t < C.who ? top + 90 * ts : P.y); ch.face(t > C.who ? 'worry' : 'flat', t > C.who ? 1 : 0, 0);
+      // A: the new rail (the tag EP22 showed) on "บัตรไปเร็วขึ้น"; the plate is on the pass from the first frame
+      pop(E.zip, V ? P.x + 190 : P.x + 180, top - (V ? 62 : 60), 1, t, C.fast - 0.1); mul(E.zip, 1 - seg(t, C.chef - 0.4, C.chef - 0.1));
+      pop(E.plate, PX, P.y - 12 * ts, 1.5 * ts);
+      pl(E.tk, TKX, top, ts); vis(E.tk, 1); flipTK(E.tk, 0);
+      // B: the chef (already there) points at the hung ticket on "หัวหน้าครัวบอกว่า วางปุ๊บ"
+      const CX = V ? 165 : 470, CY = V ? 1050 : 900, CS = V ? 1.15 : 1.05;
+      stand(ch, CX, CY, CS, 1, t, 1);
+      const u = sg(t, C.chef - 0.1, C.chef + 0.35) * (1 - sg(t, C.all + 0.2, C.all + 0.6));
+      arm(ch, 1, u, TKX - 112 * ts, top + 120 * ts); ch.rest(0, 0);
+      const chT = t >= C.fast - 0.1 && t < C.who;
+      ch.lookAt(chT ? TKX : PX, chT ? top + 90 * ts : P.y); ch.face(chT ? 'flat' : 'worry', chT ? 0 : 1, 0);
       // C: both waiters see the same ticket, look at each other, nobody takes it
-      const WA = V ? [270, 1560, 1.2] : [1300, 1050, 1.15], WB = V ? [810, 1560, 1.2] : [1580, 930, 1.05];
-      const CV = window.__cover, vW = seg(t, C.all - 0.6, C.all - 0.2), lk = CV ? true : t >= C.look - 0.1 && t < C.both - 0.1;   // __cover: cover still only (both waiters look at each other, plate + ticket ringed); never set in the video
-      stand(wa, WA[0], WA[1], WA[2], V ? 1 : (lk ? 1 : -1), t, vW); stand(wb, WB[0], WB[1], WB[2], -1, t, vW); rest(wa); rest(wb);
-      const tc = [TKX, top + 90 * ts];
-      if (lk) { wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); } else { wa.lookAt(...tc); wb.lookAt(...tc); }
-      const fW = t > C.who ? 'worry' : (lk ? 'flat' : 'smile'); wa.face(fW, lk || t > C.who ? 1 : 0, 0); wb.face(fW, lk || t > C.who ? 1 : 0, 0);
-      setL(E.sl, 'a', head(wa, V ? 20 : -20), tc); setL(E.sl, 'b', head(wb, -20), tc);
-      vis(E.sl, vW * (t < C.look - 0.1 ? seg(t, C.all, C.all + 0.3) : seg(t, C.both, C.both + 0.3)) * 0.9);
+      const WA = V ? [720, 1590, 1.2] : [1300, 1050, 1.15], WB = V ? [935, 1500, 1.1] : [1580, 930, 1.05];
+      const CV = window.__cover, lk = CV ? true : t >= C.look - 0.1 && t < C.both - 0.1;   // __cover: cover still only (both waiters look at each other, plate + ticket ringed); never set in the video
+      stand(wa, WA[0], WA[1], WA[2], lk ? 1 : -1, t, 1); stand(wb, WB[0], WB[1], WB[2], -1, t, 1); rest(wa); rest(wb);
+      const tc = [TKX, top + 90 * ts], start = t < C.fast - 0.1, onPlate = start || (t >= C.food - 0.1 && t < C.chef - 0.1) || t >= C.who;
+      if (lk) { wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); } else if (onPlate) { wa.lookAt(PX, P.y); wb.lookAt(PX, P.y); } else { wa.lookAt(...tc); wb.lookAt(...tc); }
+      const fW = start || t > C.who ? 'worry' : (lk ? 'flat' : 'smile'), fb = start || lk || t > C.who ? 1 : 0; wa.face(fW, fb, 0); wb.face(fW, fb, 0);
+      setL(E.sl, 'a', head(wa, -20), tc); setL(E.sl, 'b', head(wb, -20), tc);
+      vis(E.sl, (t < C.look - 0.1 ? seg(t, C.all, C.all + 0.3) : seg(t, C.both, C.both + 0.3)) * 0.9);
       const ha = head(wa), hb = head(wb);
       pop(E.qa, ha[0], ha[1] - 120 * WA[2], 1, t, C.look); mul(E.qa, 1 - seg(t, C.both - 0.1, C.both + 0.1));
       pop(E.qb, hb[0], hb[1] - 120 * WB[2], 1, t, C.look + 0.15); mul(E.qb, 1 - seg(t, C.both - 0.1, C.both + 0.1));
       // the cause (ticket seen by both) and the effect (the plate waits)
       pop(E.ring, TKX, top, ts, t, C.who - 0.1); pop(E.wait, V ? PX : PX + 20, V ? P.y - 150 : P.y + 100, 1, t, C.who + 0.2);
-      if (CV) { ['tA', 'tA2', 'tB', 'tC', 'sl', 'qa', 'qb'].forEach((k) => E[k] && vis(E[k], 0)); ch.show(0); stand(wa, WA[0], WA[1], WA[2], 1, t, 1); stand(wb, WB[0], WB[1], WB[2], -1, t, 1); rest(wa); rest(wb); wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); wa.face('worry', 1, 7); wb.face('worry', 1, 7); }
+      if (CV) { ['tA', 'tA2', 'tB', 'tC', 'sl', 'qa', 'qb', 'zip'].forEach((k) => E[k] && vis(E[k], 0)); ch.show(0); stand(wa, WA[0], WA[1], WA[2], 1, t, 1); stand(wb, WB[0], WB[1], WB[2], -1, t, 1); rest(wa); rest(wb); wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); wa.face('worry', 1, 7); wb.face('worry', 1, 7); }
     },
   });
 
@@ -255,7 +255,7 @@
       } else {
         // 9:16  A: person 1 with a customer, the pass above, person 2 small far behind; B: person 2 close; C: both and the ticket
         const P = { x: 540, y: 700, s: 0.8 }, top = P.y + TKTOP * P.s, TKX = 470, tc = [TKX, top + 72];
-        pl(E.pass, P.x, P.y, P.s); vis(E.pass, 1); pop(E.plate, 720, P.y - 10, 1.25, t, 0.05); pop(E.tk, TKX, top, P.s, t, 0.05); flipTK(E.tk, 0);
+        pl(E.pass, P.x, P.y, P.s); vis(E.pass, 1); pop(E.plate, 675, P.y - 10, 1.25, t, 0.05); pop(E.tk, TKX, top, P.s, t, 0.05); flipTK(E.tk, 0);
         const vA = 1 - seg(t, tB0 - 0.3, tB0), vB = seg(t, tB0, tB0 + 0.3) * (1 - seg(t, tC0 - 0.3, tC0)), vC = seg(t, tC0, tC0 + 0.3);
         win(E.m1, 540, 380, 1, t, C.one - 0.2, tB0 - 0.3); win(E.m2, 540, 380, 1, t, tB0, tC0 - 0.3); win(E.tC, 540, 330, 1, t, tC0);
         stand(cu, 260, 1560, 1.2, 1, t, vA); rest(cu); cu.lookAt(700, 1180); cu.face('smile', 0, 0);
@@ -273,11 +273,11 @@
           wb.lookAt(t > C.watch - 0.3 ? tc[0] : 1080, t > C.watch - 0.3 ? tc[1] : 1200); wb.face('smile', 0, 0);
         } else {
           vis(E.box, 0); vis(E.pad, 0);
-          stand(wa, 250, 1560, 1.15, 1, t, vC); stand(wb, 830, 1560, 1.15, -1, t, vC); rest(wa); rest(wb);
+          stand(wb, 250, 1560, 1.15, 1, t, vC); stand(wa, 830, 1560, 1.15, -1, t, vC); rest(wa); rest(wb);   // waiter_a on the plate's side, as in s1
           wa.lookAt(...tc); wb.lookAt(...tc); const f = t > C.none ? 'worry' : 'flat'; wa.face(f, 1, 0); wb.face(f, 1, 0);
         }
         win(E.th1, 640, 1030, 1, t, C.think - 0.1, tB0 - 0.3); win(E.th2, 580, 1060, 1, t, C.watch - 0.1, tC0 - 0.3);
-        setL(E.sl, 'a', head(wa, 20), tc); setL(E.sl, 'b', head(wb, -20), tc); vis(E.sl, vC * seg(t, C.both, C.both + 0.3) * 0.9);
+        setL(E.sl, 'a', head(wa, -20), tc); setL(E.sl, 'b', head(wb, 20), tc); vis(E.sl, vC * seg(t, C.both, C.both + 0.3) * 0.9);
         pop(E.ring, TKX, top, P.s, t, C.none - 0.1); pop(E.whose, 540, 960, 1, t, C.whose - 0.2);
       }
     },
