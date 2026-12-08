@@ -238,7 +238,7 @@
     "lang": "th",
     "desktop": {
       "title": "Weighted Decision Matrix: ลูกค้าใหม่หรือกำไร ใครเป็นคนตัดสิน?",
-      "durationSec": 137,
+      "durationSec": 82,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -248,7 +248,7 @@
     },
     "mobile": {
       "title": "Weighted Decision Matrix: ลูกค้าใหม่หรือกำไร ใครเป็นคนตัดสิน?",
-      "durationSec": 137,
+      "durationSec": 82,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -258,7 +258,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-08",
       "ai": true
     },
     "briefHash": "561a203a66e6"
