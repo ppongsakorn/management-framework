@@ -54,3 +54,7 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - New case `clips/r90/ep12-okr-layout/` (EP16 layout-focus approach): 6 flat scenes, one focus at a time, people working with objects; 16:9 side by side (base/target, target/result), 9:16 one metric at a time. Hypothetical numbers labelled "ตัวอย่างสมมติ": 30/80/12 → 45/95/16 → 43/96/15, row 2 "สัดส่วนได้อาหารภายใน 15 นาที", only on-time meets target; no branch opening. Cover mode via `window.__cover` (cover.mjs) only.
 - Voice reused from `ep12-okr/case/voice` (no new TTS). 78.80/78.80 s, 2364 frames, 0 decode errors; decoded PCM md5 identical to review-character-v1 both sizes; edgecheck CUT 0 / safe-zone faces 0.
 - Package: Shared/Remake-90s/output/EP12/layout-focus-v1/ (README-layout-focus.md). review-character-v1 untouched. Not watched continuously, not listened. Not pushed.
+
+## 2026-12-08 EP12 OKR layout-focus v2 (ContentWriter's 6 keyframe notes)
+- Summary wording "ถึงเป้า / ยังไม่ถึงเป้า"; result items hold full until the next one (hard swap), summary from ~55.8 s (~6 s); quality clipboard beside the chef at chest height; goal text written phrase by phrase; 16:9 table without the tiny status, bigger target/result; plate hand-over with hands meeting (method and 16:9 close), waiting clock.
+- 78.80/78.80 s, 2364 frames, 0 decode errors, PCM md5 identical; edgecheck CUT 0 / safe-zone faces 0. Package output/EP12/layout-focus-v2/ (v1 kept). Not watched continuously, not listened. Not pushed.

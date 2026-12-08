@@ -31,6 +31,7 @@
   const pop = (el, x, y, s, t, t0, r) => R.put(el, x, y, s === undefined ? 1 : s, r || 0, t, t0);
   const mul = (el, f) => { el.style.opacity = Math.max(0, Math.min(1, +el.style.opacity * f)).toFixed(3); };
   const win = (el, x, y, s, t, t0, t1, r) => { pop(el, x, y, s, t, t0, r); if (t1 !== undefined) mul(el, 1 - seg(t, t1, t1 + 0.3)); };
+  const hold = (el, x, y, s, t, t0, tEnd) => { pop(el, x, y, s, t, t0); mul(el, 1 - seg(t, tEnd - 0.08, tEnd + 0.06)); };
   const vis = (el, v) => { el.style.opacity = Math.max(0, Math.min(1, v)).toFixed(3); };
   const PS = (k, c) => R.personSVG(k, R.CAST[c]);
   const stand = (p, x, y, s, flip, t, v) => { p.place(x, y, { s, flip, bob: R.bob(t, p.seed) }); p.walk(0, 0); p.show(v === undefined ? 1 : v); p.blink(t); return p; };
@@ -177,7 +178,8 @@
     body(V) {
       const cw = V ? 940 : 820, ch = V ? 380 : 360, fs = V ? 76 : 68;
       const card = RC(cw, ch, PAPER, INK, 7, 28) + RC(V ? 250 : 230, V ? 76 : 70, INK, INK, 0, 38, 0, -ch / 2 + 6) + TX('เป้าหมาย', V ? 44 : 40, '#fff', 'middle', 0, -ch / 2 + 6) +
-        '<g class="gl1" style="opacity:0">' + TX('ลูกค้าอยากกลับมา', fs, INK, 'middle', 0, -20) + '</g><g class="gl2" style="opacity:0">' + TX('เติบโตอย่างมีกำไร', fs, GREEN, 'middle', 0, ch * 0.29) + '</g>';
+        '<clipPath id="okw1"><rect class="w1" x="0" y="' + (-ch / 2) + '" width="0" height="' + ch + '"/></clipPath><clipPath id="okw2"><rect class="w2" x="0" y="' + (-ch / 2) + '" width="0" height="' + ch + '"/></clipPath>' +
+        '<g class="gl1" clip-path="url(#okw1)">' + TX('ลูกค้าอยากกลับมา', fs, INK, 'middle', 0, -20) + '</g><g class="gl2" clip-path="url(#okw2)">' + TX('เติบโตอย่างมีกำไร', fs, GREEN, 'middle', 0, ch * 0.29) + '</g>';
       const bars = (V ? '' : '') + TX('รายรับ', 44, INK, 'start', 0, 0) + '<rect class="b1" x="190" y="-28" width="0" height="56" rx="10" fill="#BFE5CC" stroke="' + INK + '" stroke-width="5"/>' +
         TX('ต้นทุน', 44, INK, 'start', 0, 86) + '<rect class="b2" x="190" y="58" width="0" height="56" rx="10" fill="' + FILO + '" stroke="' + INK + '" stroke-width="5"/>';
       return { svg:
@@ -192,9 +194,13 @@
       if (V) { pop(E.okr, 540, 190, 1, t, C.okr - 0.2); pop(E.tr, 540, 300, 1, t, C.okr + 0.4); }
       else { pop(E.okr, 110, 160, 1, t, C.okr - 0.2); pop(E.tr, 116, 280, 1, t, C.okr + 0.4); }
       // goal card (mobile: moves up and shrinks when the key results come in)
-      if (V) { pop(E.card, 540, 640, 1, t, C.goal - 0.25); if (mv > 0) pl(E.card, 540, lerp(640, 545, mv), lerp(1, 0.8, mv)); }
-      else pop(E.card, 1400, 440, 1, t, C.goal - 0.25);
-      vis(q(E.card, '.gl1'), seg(t, C.cust - 0.15, C.cust + 0.15)); vis(q(E.card, '.gl2'), seg(t, C.grow - 0.15, C.grow + 0.15));
+      if (V) { pop(E.card, 540, 640, 1, t, C.goal - 0.1); if (mv > 0) pl(E.card, 540, lerp(640, 545, mv), lerp(1, 0.8, mv)); }
+      else pop(E.card, 1400, 440, 1, t, C.goal - 0.1);
+      // the goal is written in phrase by phrase while it is spoken (no empty card waiting for the words)
+      [['.gl1', '.w1', C.goal + 0.35, C.cust + 1.2], ['.gl2', '.w2', C.grow - 0.2, C.grow + 0.9]].forEach(([g, w, a, b]) => {
+        const bb = q(E.card, g + ' text').getBBox(), u = seg(t, a, b), r = q(E.card, w);
+        r.setAttribute('x', (bb.x - 10).toFixed(1)); r.setAttribute('width', (u * (bb.width + 20)).toFixed(1));
+      });
       // a customer comes back through the door to the table, the plate arrives, a heart; then income above cost
       const dx = V ? 150 : 230, tx = V ? 720 : 700, fy = V ? 1490 : 1000, cs = V ? 1.0 : 1.1, ex = V ? 470 : 500;
       pop(E.door, dx, fy, V ? 0.9 : 1, t, C.cust - 0.8); mul(E.door, fV);
@@ -296,6 +302,7 @@
         G('div', '<path d="M0 -330 V330" stroke="' + GREY + '" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>') +
         G('card', card) + G('way', RC(V ? 300 : 280, 76, '#EDEAE3', MUTE, 5, 38) + TX('เป็นวิธี', V ? 44 : 40, MUTE)) +
         PS('ld', 'lead') + PS('ch', 'chef') + PS('cu', 'customer_b') + PS('ow', 'owner') + G('plate', R.plate('plx')) +
+        G('clk', '<g transform="scale(1.3)">' + ICON.time.replace('M0 0 V-22 M0 0 L16 8', 'M0 0 V-22') + '<path class="hand" d="M0 0 L16 8" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/></g>') +
         G('bub', R.bubble('bbx', 'เหมือนเดิม…', V ? 46 : 42, '#fff', -1)) +
         G('link', ARR(0, 0, V ? 0 : 230, V ? 120 : 0, INK, 9)) + G('qq', TX('ถึงเป้าหรือยัง?', V ? 66 : 54, RED)) +
         G('hl', RC(V ? 980 : 760, V ? 600 : 640, 'none', GREEN, 10, 30, 0, 0, ' stroke-dasharray="26 16"')) + G('look', TX('ต้องดูตรงนี้', V ? 54 : 46, GREEN)) +
@@ -314,9 +321,11 @@
         // the customer row
         const fy = 1580, vS = seg(t, C.trn + 0.6, C.trn + 0.9) * fA;
         stand(ch, 290, fy, 1.1, 1, t, vS); stand(cu, 800, fy, 1.1, -1, t, vS);
-        const hc = arm(ch, 1, sg(t, P0 - 0.3, P0) * (1 - sg(t, P1 + 0.2, P1 + 0.6)), 520, 1180); ch.rest(0, 0);
-        const hu = arm(cu, 1, sg(t, P1 - 0.4, P1), 580, 1190); cu.rest(0, 0);
-        if (t < P1) pop(E.plate, hc[0] + 30, hc[1] - 14, 1.2, t, P0 - 0.3); else pop(E.plate, hu[0] - 30, hu[1] - 14, 1.2);
+        // hand-over: both hands meet at the plate, the chef lets go only after the customer holds it, the customer takes it to the chest
+        const hc = arm(ch, 1, sg(t, P0 - 0.3, P0) * (1 - sg(t, P1 + 0.15, P1 + 0.5)), 520, 1185); ch.rest(0, 0);
+        const tk = sg(t, P1 + 0.35, P1 + 0.85), hu = arm(cu, 1, sg(t, P1 - 0.5, P1), lerp(570, 720, tk), lerp(1185, 1250, tk)); cu.rest(0, 0);
+        if (t < P1) pop(E.plate, hc[0] + 25, hc[1] - 14, 1.2, t, P0 - 0.3); else pop(E.plate, hu[0] - 25, hu[1] - 14, 1.2);
+        pop(E.clk, 930, 1120, 1, t, C.trn + 0.8); mul(E.clk, vS * (1 - seg(t, P1, P1 + 0.3))); q(E.clk, '.hand').setAttribute('transform', 'rotate(' + ((t - C.trn) * 240).toFixed(1) + ')');
         mul(E.plate, vS * (1 - seg(t, C.res + 2.0, C.res + 2.3) * 0));
         ch.lookAt(800, 1200); ch.face('smile', 0, 0); cu.lookAt(560, 1180); cu.face(t > C.same - 0.2 ? 'flat' : 'smile', 0, 0);
         pop(E.bub, 790, 1040, 1, t, C.same - 0.2); mul(E.bub, fA * (1 - 0.4 * seg(t, tB, tB + 0.3)));
@@ -341,9 +350,10 @@
         pop(E.way, cX, cY + 170, 1, t, C.way - 0.2); mul(E.way, fA * fB);
         const fy = 1000, vS = seg(t, C.trn + 0.3, C.trn + 0.6) * fA;
         stand(ch, 1180, fy, 1.1, 1, t, vS); stand(cu, 1690, fy, 1.1, -1, t, vS);
-        const hc = arm(ch, 1, sg(t, P0 - 0.3, P0) * (1 - sg(t, P1 + 0.2, P1 + 0.6)), 1400, 640); ch.rest(0, 0);
-        const hu = arm(cu, 1, sg(t, P1 - 0.4, P1), 1470, 650); cu.rest(0, 0);
-        if (t < P1) pop(E.plate, hc[0] + 30, hc[1] - 14, 1.2, t, P0 - 0.3); else pop(E.plate, hu[0] - 30, hu[1] - 14, 1.2);
+        const hc = arm(ch, 1, sg(t, P0 - 0.3, P0) * (1 - sg(t, P1 + 0.15, P1 + 0.5)), 1415, 645); ch.rest(0, 0);
+        const tk = sg(t, P1 + 0.35, P1 + 0.85), hu = arm(cu, 1, sg(t, P1 - 0.5, P1), lerp(1465, 1610, tk), lerp(645, 705, tk)); cu.rest(0, 0);
+        if (t < P1) pop(E.plate, hc[0] + 25, hc[1] - 14, 1.2, t, P0 - 0.3); else pop(E.plate, hu[0] - 25, hu[1] - 14, 1.2);
+        pop(E.clk, 1830, 560, 1, t, C.trn + 0.5); mul(E.clk, vS * (1 - seg(t, P1, P1 + 0.3))); q(E.clk, '.hand').setAttribute('transform', 'rotate(' + ((t - C.trn) * 240).toFixed(1) + ')');
         mul(E.plate, vS);
         ch.lookAt(1690, 620); ch.face('smile', 0, 0); cu.lookAt(1440, 640); cu.face(t > C.same - 0.2 ? 'flat' : 'smile', 0, 0);
         pop(E.bub, 1700, 450, 1, t, C.same - 0.2); mul(E.bub, fA);
@@ -377,34 +387,34 @@
           s += G('sr' + i, RC(960, 200, '#fff', INK, 5, 22) + '<rect class="ol" x="-484" y="-104" width="968" height="208" rx="26" fill="none" stroke="' + (m.ok ? GREEN : ORANGE) + '" stroke-width="12" style="opacity:0"/>' +
             TX(m.name, 44, INK, 'start', -440, -46) + TX('เป้า ' + m.g + '%', 54, MUTE, 'start', -440, 40) + TX('ผล ' + m.a + '%', 54, m.ok ? GREEN : DORANGE, 'start', -150, 40) + '<g transform="translate(300 40)">' + STAT(m.ok, 270, 80, 40) + '</g>');
         });
-        s += G('nb', TX('ดีขึ้น: อาหารทันเวลา', 52, GREEN)) + G('nx', TX('ทำต่อ: ซื้อซ้ำ · กำไร', 52, DORANGE));
+        s += G('nb', TX('ถึงเป้า: อาหารทันเวลา', 52, GREEN)) + G('nx', TX('ยังไม่ถึงเป้า: ซื้อซ้ำ · กำไร', 52, DORANGE));
       } else {
-        s += G('hd', TX('ตัวชี้วัด', 34, MUTE, 'start', 130, 0, 600) + TX('เป้า', 34, MUTE, 'middle', 860, 0, 600) + TX('ผล', 34, MUTE, 'middle', 1010, 0, 600) + TX('สถานะ', 34, MUTE, 'middle', 1170, 0, 600));
+        s += G('hd', TX('ตัวชี้วัด', 34, MUTE, 'start', 130, 0, 600) + TX('เป้า', 34, MUTE, 'middle', 900, 0, 600) + TX('ผล', 34, MUTE, 'middle', 1110, 0, 600));
         M.forEach((m, i) => {
-          s += G('row' + i, RC(1170, 128, '#fff', INK, 5, 20, 675, 0) + '<rect class="ol" x="84" y="-70" width="1182" height="140" rx="26" fill="none" stroke="' + (m.ok ? GREEN : ORANGE) + '" stroke-width="10" style="opacity:0"/>' +
-            '<g transform="translate(150 0) scale(.85)">' + ICON[m.k] + '</g>' + TX(m.name, 40, INK, 'start', 205, 0) + TX(m.g + '%', 54, INK, 'middle', 860, 0) +
-            '<g class="ra" style="opacity:0">' + RC(150, 92, PAPER, INK, 5, 14, 1010, 0) + TX(m.a + '%', 54, m.ok ? GREEN : DORANGE, 'middle', 1010, 0) + '</g><g class="rs" style="opacity:0" transform="translate(1175 0)">' + STAT(m.ok, 170, 66, 26) + '</g>');
+          s += G('row' + i, RC(1140, 128, '#fff', INK, 5, 20, 660, 0) + '<rect class="ol" x="84" y="-70" width="1152" height="140" rx="26" fill="none" stroke="' + (m.ok ? GREEN : ORANGE) + '" stroke-width="10" style="opacity:0"/>' +
+            '<g transform="translate(150 0) scale(.85)">' + ICON[m.k] + '</g>' + TX(m.name, 40, INK, 'start', 205, 0) + TX(m.g + '%', 72, INK, 'middle', 900, 0) +
+            '<g class="ra" style="opacity:0">' + RC(190, 110, PAPER, INK, 5, 16, 1110, 0) + TX(m.a + '%', 72, m.ok ? GREEN : DORANGE, 'middle', 1110, 0) + '</g>');
           s += G('nm' + i, '<g transform="translate(0 ' + (m.l.length > 1 ? -150 : -110) + ') scale(1.25)">' + ICON[m.k] + '</g>' + m.l.map((l, j) => TX(l, 52, INK, 'middle', 0, (m.l.length > 1 ? -40 : 0) + j * 66)).join(''));
           s += G('gv' + i, RC(230, 200, '#fff', INK, 7, 24) + TX('เป้า', 36, MUTE, 'middle', 0, -60, 600) + TX(m.g + '%', 88, INK, 'middle', 0, 22));
           s += G('av' + i, RC(230, 200, PAPER, INK, 9, 24) + TX('ผลจริง', 36, MUTE, 'middle', 0, -60, 600) + TX(m.a + '%', 88, m.ok ? GREEN : DORANGE, 'middle', 0, 22));
           s += G('st' + i, STAT(m.ok, 320, 90, 44));
         });
-        s += G('na', TX('ยังไม่ถึงทุกเป้า', 60, INK)) + G('nb', RC(520, 104, FILG, GREEN, 6, 52) + TX('ดีขึ้น: อาหารทันเวลา', 44, GREEN)) + G('nx', RC(520, 104, FILO, ORANGE, 6, 52) + TX('ทำต่อ: ซื้อซ้ำ · กำไร', 44, DORANGE));
+        s += G('na', TX('ยังไม่ถึงทุกเป้า', 60, INK)) + G('nb', RC(620, 104, FILG, GREEN, 6, 52) + TX('ถึงเป้า: อาหารทันเวลา', 44, GREEN)) + G('nx', RC(620, 104, FILO, ORANGE, 6, 52) + TX('ยังไม่ถึงเป้า: ซื้อซ้ำ · กำไร', 44, DORANGE));
       }
       return { svg: s + PS('ow', 'owner') + G('book', bookSVG(200, 140, 'bars', 'ผล')) };
     },
     render(t, E, C, V, S) {
-      const { ow } = S.p, tS = V ? C.notall + 0.45 : C.notall - 0.35, sm = sg(t, tS, tS + 0.35), n = C.r.filter((x) => t >= x - 0.3).length - 1;
+      const { ow } = S.p, tS = C.notall - 0.1, sm = sg(t, tS, tS + 0.35), n = C.r.filter((x) => t >= x - 0.3).length - 1;
       const cur = n >= 0 && t < tS ? M[n] : null, shown = cur && t > C.a[n] + 0.3;
       if (V) {
         pop(E.ttl, 540, 200, 1, t, 0.05); pop(E.ex, 540, 295, 1, t, 0.35);
         M.forEach((m, i) => {
           const t0 = C.r[i] - 0.05, t1 = i < 2 ? C.r[i + 1] - 0.05 : tS;
-          win(E['nm' + i], 540, 590, 1, t, t0, t1 - 0.3); win(E['gv' + i], 290, 840, 1, t, t0 + 0.1, t1 - 0.3); win(E['av' + i], 790, 840, 1, t, C.a[i] - 0.3, t1 - 0.3); win(E['st' + i], 540, 1060, 1, t, C.a[i], t1 - 0.3);
+          hold(E['nm' + i], 540, 590, 1, t, t0, t1); hold(E['gv' + i], 290, 840, 1, t, t0 + 0.1, t1); hold(E['av' + i], 790, 840, 1, t, C.a[i] - 0.3, t1); hold(E['st' + i], 540, 1060, 1, t, C.a[i], t1);
           const y = [480, 720, 960][i]; pop(E['sr' + i], 540, y, 1, t, tS + 0.1 + i * 0.15);
           vis(q(E['sr' + i], '.ol'), i === 1 ? seg(t, C.better - 0.3, C.better) : seg(t, C.next - 0.3, C.next));
         });
-        pop(E.nb, 540, 1120, 1, t, C.better - 0.25); pop(E.nx, 540, 1200, 1, t, C.next - 0.25);
+        pop(E.nb, 540, 1120, 1, t, tS + 0.55); pop(E.nx, 540, 1200, 1, t, tS + 0.7);
         const fy = 1700, os = 1.1;
         stand(ow, 540, fy, os, 1, t, seg(t, 0.1, 0.4)); arm(ow, 0, 1, 450, fy - 170); arm(ow, 1, 1, 630, fy - 170);
         pop(E.book, 540, fy - 175, 1.1, t, 0.3);
@@ -414,12 +424,12 @@
         const ys = [380, 540, 700];
         M.forEach((m, i) => {
           const r = E['row' + i], t0 = C.r[i] - 0.3, t1 = i < 2 ? C.r[i + 1] - 0.3 : tS;
-          pop(r, 0, ys[i], 1, t, t0); vis(q(r, '.ra'), seg(t, C.a[i] - 0.3, C.a[i])); vis(q(r, '.rs'), seg(t, C.a[i] + 0.3, C.a[i] + 0.5));
+          pop(r, 0, ys[i], 1, t, t0); vis(q(r, '.ra'), seg(t, C.a[i] - 0.3, C.a[i]));
           if (t > t1) mul(r, lerp(0.55, 1, Math.max(sm, 1 - seg(t, t1, t1 + 0.3))));
           vis(q(r, '.ol'), i === 1 ? seg(t, C.better - 0.3, C.better) : seg(t, C.next - 0.3, C.next));
-          win(E['nm' + i], 1500, 300, 1, t, t0, t1 - 0.3); win(E['gv' + i], 1375, 610, 1, t, t0 + 0.15, t1 - 0.3); win(E['av' + i], 1625, 610, 1, t, C.a[i] - 0.3, t1 - 0.3); win(E['st' + i], 1500, 780, 0.94, t, C.a[i], t1 - 0.3);
+          hold(E['nm' + i], 1500, 300, 1, t, t0, t1); hold(E['gv' + i], 1375, 610, 1, t, t0 + 0.15, t1); hold(E['av' + i], 1625, 610, 1, t, C.a[i] - 0.3, t1); hold(E['st' + i], 1500, 780, 0.94, t, C.a[i], t1);
         });
-        pop(E.na, 1580, 320, 1, t, C.notall - 0.2); pop(E.nb, 1580, 470, 1, t, C.better - 0.25); pop(E.nx, 1580, 610, 1, t, C.next - 0.25);
+        pop(E.na, 1580, 320, 1, t, C.notall - 0.2); pop(E.nb, 1580, 470, 1, t, tS + 0.2); pop(E.nx, 1580, 610, 1, t, tS + 0.35);
         const fy = 1065;
         stand(ow, 1800, fy, 1.1, -1, t, seg(t, 0.1, 0.4)); const hw = arm(ow, 1, 1, 1750, fy - 175); ow.rest(0, 0);
         pop(E.book, hw[0] - 10, hw[1] - 10, 1, t, 0.3);
@@ -455,7 +465,7 @@
         const vB = seg(t, tB, tB + 0.3) * (1 - seg(t, tG - 0.3, tG)), p0 = C.better - 0.1;
         stand(ld, 330, 1300, 1.15, 1, t, vB); stand(cu, 760, 1300, 1.15, -1, t, vB);
         const hl = arm(ld, 1, sg(t, p0, p0 + 0.4) * (1 - sg(t, p0 + 1.2, p0 + 1.5)), 520, 900); ld.rest(0, 0); const hu = arm(cu, 1, sg(t, p0 + 0.5, p0 + 0.9), 570, 905); cu.rest(0, 0);
-        if (t < p0 + 0.9) pop(E.plate, hl[0] + 30, hl[1] - 14, 1.3, t, p0); else pop(E.plate, hu[0] - 30, hu[1] - 14, 1.3); mul(E.plate, vB);
+        if (t < p0 + 0.9) pop(E.plate, hl[0] + 25, hl[1] - 14, 1.3, t, p0); else pop(E.plate, hu[0] - 25, hu[1] - 14, 1.3); mul(E.plate, vB);
         ld.lookAt(760, 900); cu.lookAt(520, 900); ld.face('smile', 0, 0); cu.face(t > p0 + 1.0 ? 'grin' : 'smile', 0, 0);
         pop(E.hrt, 860, 800, 1, t, p0 + 1.1); mul(E.hrt, vB);
         // owner: A in the middle with both objects, from grow on at the left with the photo, from ready on he puts it down and turns to the chef with the quality notes
@@ -472,8 +482,8 @@
           const hp = arm(ow, 1, 1, lerp(530, 470, down), lerp(1070, 1330, down));
           ow.rest(0, 0); pop(E.photo, hp[0] + 40 * (1 - down), hp[1] - 60 * (1 - down), lerp(2.0, 1.1, down), t, tG + 0.1, lerp(-4, -16, down)); mul(E.photo, fE * lerp(1, 0.55, down));
           ow.lookAt(down < 0.5 ? 560 : 800, down < 0.5 ? 960 : 1000); ow.face(t < tR ? 'smile' : 'worry', t < tR ? 0 : 1, 0);
-          stand(ch, 820, 1560, 1.2, -1, t, seg(t, tR, tR + 0.3) * fE); const hc = arm(ch, 1, sg(t, tR + 0.1, tR + 0.5), 690, 1110); ch.rest(0, 0); ch.lookAt(400, 1000); ch.face('flat', 0, 0);
-          pop(E.clip, hc[0] - 10, hc[1] - 60, 1.6, t, tR + 0.2, -4); mul(E.clip, fE);
+          stand(ch, 840, 1560, 1.2, -1, t, seg(t, tR, tR + 0.3) * fE); const hc = arm(ch, 1, sg(t, tR + 0.1, tR + 0.5), 720, 1300); ch.rest(0, 0); ch.lookAt(400, 1000); ch.face('flat', 0, 0);
+          pop(E.clip, hc[0] - 70, hc[1] - 20, 1.25, t, tR + 0.2, -4); mul(E.clip, fE);
         }
       } else {
         win(E.qa, 700, 400, 1, t, C.work - 0.3, tB - 0.3); win(E.qb, 1220, 400, 1, t, C.see - 0.3, tB - 0.3);
@@ -482,15 +492,16 @@
         // the team (main picture): chef -> lead -> regular customer, heart
         const vB = seg(t, tB, tB + 0.3) * fE, p0 = C.better - 0.2, fy = 1010;
         stand(ch, 260, fy, 1.1, 1, t, vB); stand(ld, 600, fy, 1.1, 1, t, vB); stand(cu, 940, fy, 1.1, -1, t, vB);
-        const a1 = sg(t, p0, p0 + 0.35) * (1 - sg(t, p0 + 0.7, p0 + 1.0)), hc = arm(ch, 1, a1, 430, 650);
-        const hl = arm(ld, 1, sg(t, p0 + 0.45, p0 + 0.75) * (1 - sg(t, p0 + 1.6, p0 + 1.9)), 770, 650); const hu = arm(cu, 1, sg(t, p0 + 1.0, p0 + 1.4), 800, 655);
+        // the plate passes hand to hand: chef -> lead (hands meet), the lead carries it over, lead -> regular (hands meet), the regular takes it in
+        const a1 = sg(t, p0, p0 + 0.35) * (1 - sg(t, p0 + 0.75, p0 + 1.0)), hc = arm(ch, 1, a1, 425, 650);
+        const hl = arm(ld, 1, sg(t, p0 + 0.3, p0 + 0.6) * (1 - sg(t, p0 + 1.75, p0 + 2.05)), lerp(475, 765, sg(t, p0 + 0.8, p0 + 1.3)), 650);
+        const ti = sg(t, p0 + 1.9, p0 + 2.4), hu = arm(cu, 1, sg(t, p0 + 1.1, p0 + 1.5), lerp(815, 880, ti), lerp(655, 700, ti));
         ld.rest(0, 0); cu.rest(0, 0);
-        if (t < p0 + 0.7) pop(E.plate, hc[0] + 30, hc[1] - 14, 1.2, t, p0); else if (t < p0 + 1.4) pop(E.plate, hl[0] + 30, hl[1] - 14, 1.2); else pop(E.plate, hu[0] - 30, hu[1] - 14, 1.2);
+        if (t < p0 + 0.7) pop(E.plate, hc[0] + 25, hc[1] - 14, 1.2, t, p0); else if (t < p0 + 1.55) pop(E.plate, hl[0] + 25, hl[1] - 14, 1.2); else pop(E.plate, hu[0] - 25, hu[1] - 14, 1.2);
         mul(E.plate, vB);
         // after ready: the chef lifts the quality notes, the lead looks at them
-        const qn = sg(t, tR + 0.1, tR + 0.5); if (qn > 0) arm(ch, 0, qn, 360, 640, -1); else ch.rest(0, 0);
-        if (qn > 0) arm(ch, 1, qn, 380, 650);
-        pop(E.clip, 370, 560, 1.5, t, tR + 0.2, 4); mul(E.clip, fE);
+        const qn = sg(t, tR + 0.1, tR + 0.5); ch.rest(0, 0); const hq = qn > 0 ? arm(ch, 1, qn, 360, 740) : [360, 740];
+        pop(E.clip, hq[0] + 70, hq[1] - 20, 1.2, t, tR + 0.2, 4); mul(E.clip, fE);
         ch.lookAt(t > tR ? 380 : 600, 600); ld.lookAt(t > tR ? 380 : 900, 600); cu.lookAt(t > tR ? 600 : 700, 620);
         ch.face(t > tR ? 'flat' : 'smile', 0, 0); ld.face(t > tR ? 'flat' : 'smile', 0, 0); cu.face(t > p0 + 1.5 ? 'grin' : 'smile', 0, 0);
         pop(E.hrt, 1020, 560, 1, t, p0 + 1.5); mul(E.hrt, vB * (1 - seg(t, tR, tR + 0.3)));
