@@ -69,10 +69,10 @@
   /** a desk seen from the front, origin at the top centre; the panel hides the legs of the people seated behind it */
   const deskSVG = (w) => '<rect x="' + -w / 2 + '" y="0" width="' + w + '" height="190" fill="#D9AC7A" stroke="' + INK + '" stroke-width="6"/>' + RC(w + 24, 26, '#E6BC8C', INK, 6, 8, 0, 0);
   /** the "real times" sheet: two columns, no numbers (marks only); the stuck row is highlighted */
-  const sheetSVG = (w, h) => { const top = -h / 2, rows = 4, rh = (h - 190) / rows, cx = [-w / 4, w / 4];
-    let s = RC(w, h, '#fff', INK, 7, 18) + '<rect x="' + (-w / 2 + 4) + '" y="' + (top + 4) + '" width="' + (w - 8) + '" height="76" rx="14" fill="' + FILB + '"/>' + TX('เวลาจริง', 44, INK, 'middle', 0, top + 42) +
-      TX('อาหารพร้อม', 36, INK, 'middle', cx[0], top + 120) + TX('ถึงมือ', 36, INK, 'middle', cx[1], top + 120) + '<path d="M0 ' + (top + 92) + ' V' + (h / 2 - 20) + '" stroke="' + GREY + '" stroke-width="4"/>';
-    for (let i = 0; i < rows; i++) { const y = top + 170 + i * rh + rh / 2;
+  const sheetSVG = (w, h, fs) => { const top = -h / 2, rows = 4, hd = fs * 1.6, lb = fs * 3.05, rh = (h - lb - 20) / rows, cx = [-w / 4, w / 4];
+    let s = RC(w, h, '#fff', INK, 7, 18) + '<rect x="' + (-w / 2 + 4) + '" y="' + (top + 4) + '" width="' + (w - 8) + '" height="' + (hd - 4) + '" rx="14" fill="' + FILB + '"/>' + TX('เวลาจริง', fs, INK, 'middle', 0, top + hd / 2) +
+      TX('อาหารพร้อม', fs, INK, 'middle', cx[0], top + hd + fs * 0.72) + TX('ถึงมือ', fs, INK, 'middle', cx[1], top + hd + fs * 0.72) + '<path d="M0 ' + (top + hd + 10) + ' V' + (h / 2 - 20) + '" stroke="' + GREY + '" stroke-width="4"/>';
+    for (let i = 0; i < rows; i++) { const y = top + lb + i * rh + rh / 2;
       if (i === 2) s += '<rect class="hl" x="' + (-w / 2 + 14) + '" y="' + (y - rh / 2 + 6) + '" width="' + (w - 28) + '" height="' + (rh - 12) + '" rx="10" fill="' + FILO + '" stroke="' + ORANGE + '" stroke-width="5" style="opacity:0"/>';
       s += cx.map((x) => '<path d="M' + (x - 70) + ' ' + y + ' q 18 -16 36 0 t 36 0 t 36 0" fill="none" stroke="' + MUTE + '" stroke-width="6" stroke-linecap="round"/>').join('');
       s += '<path d="M' + (cx[0] + 90) + ' ' + y + ' H' + (cx[1] - 90) + '" stroke="' + (i === 2 ? ORANGE : '#CFC7B8') + '" stroke-width="' + (i === 2 ? 8 : 5) + '" stroke-dasharray="' + (i === 2 ? '4 14' : '0') + '" stroke-linecap="round"/>'; }
@@ -168,13 +168,13 @@
     people: { wa: 'waiter_a', wb: 'waiter_b', ow: 'owner' },
     cues: (T) => ({ after: T('หลังมื้อ'), better: T('อะไรดีขึ้น', 'ดีขึ้น'), stuck: T('อะไรยังติด', 'ยังติด'), wonder: T('สงสัยอะไร', 'สงสัย'), write: T('ทุกคนเขียนก่อนคุย', 'เขียนก่อนคุย'), owner: T('เจ้าของเขียนด้วย'), first: T('ถ้าพูดคนแรก'), self: T('เสียงตัวเอง') }),
     body(V) {
-      const bw = V ? 960 : 820, bh = V ? 400 : 560, hw = (bw - 60) / 3, fs = V ? 50 : 46;
+      const bw = V ? 960 : 820, bh = V ? 400 : 560, hw = (bw - 60) / 3, fs = V ? 56 : 62;
       return { svg:
         G('tA', TX('หลังมื้อ ทีมมาทบทวน', V ? 70 : 60)) + G('tB', TX('ทุกคนเขียนก่อนคุย', V ? 74 : 62)) + G('tC', TX('ถ้าเจ้าของพูดก่อน…', V ? 70 : 60, RED)) + G('tD', TX('ได้ยินแต่เสียงตัวเอง', V ? 70 : 60, RED)) +
         G('board', boardSVG(bw, bh)) + [0, 1, 2].map((i) => G('h' + i, HEADSVG(i, hw, fs))).join('') +
-        PS('wa', 'waiter_a') + PS('wb', 'waiter_b') + (V ? '' : PS('ow', 'owner')) + G('desk', deskSVG(V ? 660 : 860)) + (V ? PS('ow', 'owner') : '') +
+        PS('wa', 'waiter_a') + PS('wb', 'waiter_b') + PS('ow', 'owner') + G('desk', deskSVG(V ? 960 : 860)) +
         ['na', 'nb', 'no'].map((k, i) => G(k, SCRIB(V ? 130 : 120, V ? 100 : 92, [YEL, FILB, PINK][i]))).join('') + ['pa', 'pb', 'po'].map((k) => G(k, R.pen(k + 'x'))).join('') +
-        G('own', PILL('เจ้าของเขียนด้วย', V ? 44 : 40, INK, '#fff')) + G('bub', R.bubble('bx', 'ผมว่า…', V ? 56 : 50, '#fff', -1)) + G('echo', '<path d="M60 -40 Q120 40 30 90" fill="none" stroke="' + RED + '" stroke-width="8" stroke-linecap="round"/>' + ARR(60, 70, 30, 90, RED, 8)) };
+        G('bub', R.bubble('bx', 'ผมว่า…', V ? 56 : 50, '#fff', -1)) + G('echo', '<path d="M0 0 Q90 70 -60 130" fill="none" stroke="' + RED + '" stroke-width="8" stroke-linecap="round"/>' + ARR(-30, 122, -60, 130, RED, 8)) };
     },
     render(t, E, C, V, S) {
       const { wa, wb, ow } = S.p, bw = V ? 960 : 820, bh = V ? 400 : 560, hw = (bw - 60) / 3;
@@ -184,32 +184,35 @@
       // the board with three columns (each header comes with its word)
       const B = V ? [540, 720] : [470, 590];
       pop(E.board, B[0], B[1], 1, t, C.after + 0.3); mul(E.board, 1 - 0.55 * seg(t, tC0, tC0 + 0.3));
-      [C.better, C.stuck, C.wonder].forEach((a, i) => { pop(E['h' + i], B[0] + (i - 1) * (hw + 20), B[1] - bh / 2 + 64, 1, t, a - 0.1); mul(E['h' + i], 1 - 0.55 * seg(t, tC0, tC0 + 0.3)); });
+      [C.better, C.stuck, C.wonder].forEach((a, i) => { pop(E['h' + i], B[0] + (i - 1) * (hw + 20), B[1] - bh / 2 + (V ? 70 : 80), 1, t, a - 0.1); mul(E['h' + i], 1 - 0.55 * seg(t, tC0, tC0 + 0.3)); });
       // the people at one level, each writes a note before talking
-      const DK = V ? [400, 1330] : [1330, 830], dkTop = DK[1];
+      const DK = V ? [540, 1330] : [1330, 830], dkTop = DK[1];
       pop(E.desk, DK[0], DK[1], 1, t, C.after); vis(E.desk, seg(t, C.after - 0.1, C.after + 0.2));
-      const L = V ? [[wa, 210, 1, 'na', 'pa'], [wb, 530, 1, 'nb', 'pb'], [ow, 860, -1, 'no', 'po']] : [[wa, 1060, 1, 'na', 'pa'], [wb, 1330, 1, 'nb', 'pb'], [ow, 1600, -1, 'no', 'po']];
+      const L = V ? [[wa, 235, 1, 'na', 'pa'], [wb, 540, 1, 'nb', 'pb'], [ow, 845, -1, 'no', 'po']] : [[wa, 1060, 1, 'na', 'pa'], [wb, 1330, 1, 'nb', 'pb'], [ow, 1600, -1, 'no', 'po']];
       const vP = seg(t, C.after, C.after + 0.3);
       L.forEach(([p, x, f, nk, pk], i) => {
-        const own = p === ow, standO = V && own, s = standO ? 1.2 : (V ? 1.25 : 1.3), fy = standO ? 1640 : dkTop + (V ? 225 : 235);
+        const own = p === ow, s = V ? 1.25 : 1.3, fy = dkTop + (V ? 225 : 235);
         stand(p, x, fy, s, f, t, vP);
+        if (E[nk].parentNode !== p.root) p.root.insertBefore(E[nk], p.ar[0]);
         const w0 = C.write - 0.1 + i * 0.25 + (own ? 0.9 : 0), w1 = own ? C.first - 0.2 : C.first + 0.1;   // the owner starts last, on "เจ้าของเขียนด้วย"
         const u = sg(t, w0 - 0.4, w0) * (own ? 1 : (1 - sg(t, w1, w1 + 0.4)));
-        const ny = standO ? fy - 230 * s : dkTop - 58, nx = standO ? x - 70 : x + f * 8;
+        const ny = dkTop - 58, nx = x + f * 8;
         const scrib = Math.sin(t * 17 + i) * 14 * (t > w0 && t < w1 ? 1 : 0);
-        const h0 = arm(p, 0, u, nx - f * 50, ny + 30), h1 = arm(p, 1, u, nx + f * 12 + scrib, ny - 6);
+        const h0 = arm(p, 0, u, nx - f * 50, ny + 30), h1 = arm(p, 1, u, nx + f * 22 + scrib, ny + 16);
         if (own && t > C.first - 0.2) { p.reachW(0, nx - f * 50, ny + 30, -1); }
-        pop(E[nk], nx, ny, 1, t, w0 - 0.3); mul(E[nk], vP * (own ? 1 : 1 - 0.6 * seg(t, w1, w1 + 0.3)));
-        pop(E[pk], h1[0], h1[1], 1.1, t, w0 - 0.3, f > 0 ? 0 : 20); mul(E[pk], u > 0.5 ? 1 : 0);
+        // the note lives inside the person (between the body and the arms): local frame, unflipped, world size
+        const nl = p.toL(nx, ny), ns = p.st.s, na = seg(t, w0 - 0.3, w0), nz = 0.7 + 0.3 * na;
+        E[nk].setAttribute('transform', 'translate(' + nl[0].toFixed(1) + ' ' + nl[1].toFixed(1) + ') scale(' + (p.st.flip / ns * nz).toFixed(3) + ' ' + (nz / ns).toFixed(3) + ')');
+        vis(E[nk], na);
+        pop(E[pk], h1[0] - f * 6, h1[1] + 14, 1.1, t, w0 - 0.3, f > 0 ? 60 : -60); mul(E[pk], u > 0.5 ? 1 : 0);
         p.lookAt(t > C.first && !own ? head(ow)[0] : nx, t > C.first && !own ? head(ow)[1] : ny);
         p.face(own && t > C.first ? 'open' : (t > C.self && !own ? 'flat' : 'smile'), 0, 0);
         void h0;
       });
       // the owner writes too; the "what if he spoke first" beat is marked as a condition
       const ho = head(ow);
-      win(E.own, ho[0] - (V ? 110 : 0), ho[1] - (V ? 250 : 140), 1, t, C.owner - 0.1, tC0 - 0.3);
-      pop(E.bub, ho[0] - (V ? 110 : 190), ho[1] - (V ? 250 : 150), 1, t, C.first);
-      pop(E.echo, ho[0] + 60, ho[1] - 170, 1, t, C.self - 0.2);
+      pop(E.bub, ho[0] + 30, ho[1] - (V ? 165 : 150), 1, t, C.first);
+      pop(E.echo, ho[0] + 150, ho[1] - 150, 1, t, C.self - 0.2);
     },
   });
 
@@ -287,7 +290,7 @@
       const nw = V ? 300 : 270, nh = V ? 170 : 150, nf = V ? 40 : 36;
       return { svg:
         G('tA', TX('ทีมดูเวลาจริง', V ? 74 : 62)) + G('tB', TX('รวมเรื่องที่คล้ายกัน', V ? 72 : 62)) + G('tC', TX(TSP('c1', 'คำถามเล็ก ') + TSP('c2', 'ลองได้ในมื้อเดียว', GREEN), V ? 64 : 62)) +
-        G('sheet', sheetSVG(V ? 760 : 640, V ? 600 : 540)) + G('stk', TAG('ค้างที่จุดส่ง', V ? 48 : 42, FILO)) + PS('ld', 'lead') +
+        G('sheet', sheetSVG(V ? 900 : 840, V ? 640 : 600, V ? 62 : 60)) + G('stk', TAG('ค้างที่จุดส่ง', V ? 48 : 42, FILO)) + PS('ld', 'lead') +
         G('n0', NOTE(['จานรอ', 'ที่จุดส่ง'], FILO, nw, nh, nf)) + G('n1', NOTE(['นึกว่า', 'เพื่อนรับ'], YEL, nw, nh, nf)) + G('n2', NOTE(['ไม่รู้', 'ใครรับ'], FILB, nw, nh, nf)) + G('n3', NOTE(['บัตรเห็น', 'ง่ายขึ้น'], FILG, nw, nh, nf)) +
         G('mg', NOTE(['เห็นแล้ว', 'แต่ไม่รู้ใครรับ'], '#fff', V ? 620 : 520, V ? 260 : 220, V ? 64 : 54)) + G('mring', RC(V ? 680 : 576, V ? 320 : 276, 'none', RED, 9, 30)) +
         G('one', PILL('เลือกแก้เรื่องเดียว', V ? 46 : 40, RED, '#fff')) + PS('wb', 'waiter_b') };
@@ -295,17 +298,17 @@
     render(t, E, C, V, S) {
       const { ld, wb } = S.p, tB0 = C.merge - 0.35, tC0 = C.now - 0.2, TP = V ? [540, 310] : [960, 100];
       win(E.tA, TP[0], TP[1], 1, t, C.real - 0.2, tB0 - 0.3); win(E.tB, TP[0], TP[1], 1, t, tB0, tC0 - 0.3); win(E.tC, TP[0], TP[1], 1, t, tC0); fadeIn(E.tC, '.c1', t, C.small - 0.2); fadeIn(E.tC, '.c2', t, C.one - 0.2);
-      const SH = V ? [540, 800] : [500, 590], shH = V ? 600 : 540, rowY = SH[1] - shH / 2 + 170 + 2.5 * ((shH - 190) / 4);
+      const SH = V ? [540, 750] : [520, 600], shH = V ? 640 : 600, lb = (V ? 62 : 60) * 3.05, rowY = SH[1] - shH / 2 + lb + 2.5 * ((shH - lb - 20) / 4);
       const vSh = V ? 1 - seg(t, tB0 - 0.3, tB0) : 1 - 0.5 * seg(t, tB0, tB0 + 0.3);
       pop(E.sheet, SH[0], SH[1], 1, t, C.real - 0.1); mul(E.sheet, vSh); vis(q(E.sheet, '.hl'), seg(t, C.stuck - 0.3, C.stuck));
-      pop(E.stk, V ? 540 : SH[0], V ? rowY + 175 : rowY + 160, 1, t, C.stuck - 0.1); mul(E.stk, vSh);
+      pop(E.stk, V ? 540 : SH[0], V ? SH[1] + shH / 2 + 60 : rowY + 160, 1, t, C.stuck - 0.1); mul(E.stk, vSh);
       // the lead points at the stuck row
-      const LD = V ? [850, 1560, 1.2, -1] : [960, 1010, 1.15, -1];
+      const LD = V ? [850, 1640, 1.2, -1] : [1030, 1010, 1.15, -1];
       stand(ld, LD[0], LD[1], LD[2], LD[3], t, seg(t, C.real - 0.3, C.real) * (V ? vSh : 1));
-      const pu = sg(t, C.some - 0.3, C.some + 0.1) * (1 - sg(t, tB0, tB0 + 0.4)); arm(ld, 1, pu, SH[0] + (V ? 240 : 260), rowY + (V ? 40 : 0)); ld.rest(0, 0);
+      const pu = sg(t, C.some - 0.3, C.some + 0.1) * (1 - sg(t, tB0, tB0 + 0.4)); arm(ld, 1, pu, SH[0] + (V ? 260 : 330), rowY + (V ? 40 : 0)); ld.rest(0, 0);
       ld.lookAt(t < tB0 ? SH[0] + 200 : (V ? 540 : 1450), t < tB0 ? rowY : 560); ld.face('flat', 0, 0);
       // the notes come together; the similar ones merge into one question
-      const NC = V ? [540, 820] : [1390, 560], sp = V ? [[-250, -170], [250, -170], [-250, 150], [250, 150]] : [[-170, -150], [170, -150], [0, 120], [-220, 290]];
+      const NC = V ? [540, 820] : [1390, 560], sp = V ? [[-250, -170], [250, -170], [-250, 150], [250, 150]] : [[-170, -150], [170, -150], [0, 120], [-110, 300]];
       const mv = sg(t, C.merge + 0.45, C.merge + 1.35), vN = V ? seg(t, tB0, tB0 + 0.3) : seg(t, C.some, C.some + 0.3);
       [0, 1, 2, 3].forEach((i) => { const st = sp[i], k = i < 3 ? mv : 0, x = NC[0] + lerp(st[0], (i - 1) * 16, k), y = NC[1] + lerp(st[1], (i - 1) * 12, k);
         const ix = i === 3 ? NC[0] + st[0] : x, iy = i === 3 ? NC[1] + (V ? lerp(st[1], 330, mv) : st[1]) : y;
@@ -328,9 +331,9 @@
     cues: (T) => ({ tom: T('พรุ่งนี้'), whoserve: T('ใครรับไปเสิร์ฟ'), flip: T('คนนั้นพลิกบัตร', 'พลิกบัตร'), keep: T('คงรางเดิม'), one: T('เปลี่ยนอย่างเดียว'), note: T('จดเวลาอาหารพร้อม', 'จดเวลา'), hand: T('กับถึงมือ', 'ถึงมือ'), same: T('เหมือนเดิม'), lunch: T('หลังมื้อเที่ยง'), back: T('ค่อยกลับมาดู', 'กลับมาดู'), shorter: T('รอสั้นลงจริงไหม', 'สั้นลงจริงไหม') }),
     body(V) {
       return { svg:
-        (V ? G('tA', TX('พรุ่งนี้ลอง', 70)) + G('tA2', TX('คนยกจาน พลิกบัตรก่อน', 64, RED)) : G('tA', TX(TSP('a1', 'พรุ่งนี้ลอง: ') + TSP('a2', 'คนยกจาน พลิกบัตรก่อน', RED), 60))) +
+        (V ? G('tA', TX('พรุ่งนี้ลอง', 70)) + G('tA2', TX('ใครรับ คนนั้นพลิกบัตร', 64, RED)) : G('tA', TX(TSP('a1', 'พรุ่งนี้ลอง: ') + TSP('a2', 'ใครรับ คนนั้นพลิกบัตร', RED), 60))) +
         G('tB', TX('คงรางเดิม เปลี่ยนอย่างเดียว', V ? 64 : 60)) + G('tC', TX('จดเวลา: อาหารพร้อม → ถึงมือ', V ? 58 : 60)) +
-        G('pass', passSVG(640, 'จุดส่งอาหาร', -150)) + (V ? G('tk', TKSVG()) + PS('wa', 'waiter_a') : '') + G('pass2', RC(640, 30, '#C9A27A', INK, 6, 8, 0, 15)) +
+        G('pass', passSVG(V ? 640 : 760, 'จุดส่งอาหาร', V ? -150 : -200)) + (V ? G('tk', TKSVG()) + PS('wa', 'waiter_a') : '') + G('pass2', RC(640, 30, '#C9A27A', INK, 6, 8, 0, 15)) +
         G('plate', R.plate('pp')) + (V ? '' : G('tk', TKSVG())) + G('call', TAG('รับแล้ว · ก', V ? 66 : 54, YEL)) + G('cl', '<path d="M0 0 L0 0" stroke="' + INK + '" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>') +
         (V ? '' : PS('wa', 'waiter_a')) + PS('wb', 'waiter_b') + G('box', R.box(110, 80, '#D9A86C')) + PS('cu', 'customer_a') + PS('ld', 'lead') + G('pad', padSVG()) + G('pen', R.pen('px')) +
         G('apt', RC(V ? 820 : 760, V ? 300 : 250, '#fff', INK, 7, 26) + RC(V ? 300 : 260, V ? 70 : 62, BLUE, INK, 0, 35, 0, -(V ? 150 : 125)) + TX('นัดดูผล', V ? 44 : 38, '#fff', 'middle', 0, -(V ? 150 : 125)) +
@@ -338,32 +341,32 @@
     },
     render(t, E, C, V, S) {
       const { wa, wb, ld, cu } = S.p;
-      const F0 = C.flip + 0.35, F1 = F0 + 0.55, L0 = C.keep - 0.15, tC0 = C.note - 0.3, tD0 = C.lunch - 0.3;
+      const F0 = C.flip + 0.35, F1 = F0 + 0.55, A0 = F1 + 0.15, LA = A0 + 0.35, LB = LA + 0.4, tC0 = C.note - 0.3, tD0 = C.lunch - 0.3;
       if (V) { win(E.tA, 540, 300, 1, t, C.tom - 0.2, C.keep - 0.5); win(E.tA2, 540, 392, 1, t, C.whoserve, C.keep - 0.5); }
       else { win(E.tA, 960, 100, 1, t, C.tom - 0.2, C.keep - 0.5); fadeIn(E.tA, '.a1', t, C.tom - 0.2); fadeIn(E.tA, '.a2', t, C.whoserve); }
       win(E.tB, V ? 540 : 960, V ? 330 : 100, 1, t, C.keep - 0.2, tC0 - 0.3); win(E.tC, V ? 540 : 960, V ? 330 : 100, 1, t, tC0, tD0 - 0.3);
       const fl = sg(t, F0, F1);
       if (!V) {
         // 16:9  left = the pass where the flip happens; right = the hand-over and the two times
-        const P = { x: 520, y: 760, s: 1 }, top = P.y + TKTOP, TKX = 500, PX = 780;
+        const P = { x: 620, y: 760, s: 1 }, top = P.y + TKTOP, TKX = 540, PX = 920, WX = 720;
         pl(E.pass, P.x, P.y, 1); vis(E.pass, 1); vis(E.pass2, 0);
         pop(E.tk, TKX, top, 1, t, 0.05); flipTK(E.tk, fl);
         // waiter_a: right hand pinches the ticket at its bottom centre and turns it, then the left hand lifts the plate
-        const ax = wa.move(t, [[0, 690], [L0 + 0.6, 690], [L0 + 1.8, 1180]], 1010, -1, { s: 1.15 }).x; wa.show(seg(t, 0, 0.3)); wa.blink(t);
-        if (t > L0 + 0.6) wa.place(ax, 1010 - Math.abs(Math.sin(t * 13)) * (t < L0 + 1.8 ? 9 : 0), { s: 1.15, flip: 1 });
+        const ax = wa.move(t, [[0, WX], [LB + 0.1, WX], [LB + 1.3, 1180]], 1010, -1, { s: 1.15 }).x; wa.show(seg(t, 0, 0.3)); wa.blink(t);
+        if (t > LB + 0.1) wa.place(ax, 1010 - Math.abs(Math.sin(t * 13)) * (t < LB + 1.3 ? 9 : 0), { s: 1.15, flip: 1 });
         const pinch = [TKX, top + 168], uF = sg(t, F0 - 0.5, F0 - 0.05) * (1 - sg(t, F1 + 0.15, F1 + 0.5));
         arm(wa, 1, uF, pinch[0], pinch[1]);
-        const uP = sg(t, L0 - 0.3, L0 + 0.1), lift = sg(t, L0 + 0.1, L0 + 0.5);
+        const uP = sg(t, A0, LA), lift = sg(t, LA, LB);
         let hp;
-        if (t < L0 + 0.6) hp = arm(wa, 0, uP, PX - 10, P.y - 14 - 60 * lift);
+        if (t < LB + 0.1) hp = arm(wa, 0, uP, PX - 36, P.y - 14 - 60 * lift);
         else { const give = sg(t, C.hand - 0.6, C.hand - 0.2); hp = wa.reachW(0, lerp(ax + 80, 1290, give), lerp(820, 790, give), -1); }
         const handed = t > C.hand - 0.1;
         // customer_a takes the plate hand to hand
-        stand(cu, 1450, 1010, 1.1, -1, t, seg(t, L0 + 0.8, L0 + 1.2)); const hc = arm(cu, 1, sg(t, C.hand - 0.7, C.hand - 0.25), 1340, 790); cu.rest(0, 0);
-        if (handed) { wa.rest(0, 0); pop(E.plate, hc[0] - 40, hc[1] - 14, 1.5); } else pop(E.plate, t < L0 - 0.05 ? PX : hp[0] + 36, t < L0 - 0.05 ? P.y - 12 : hp[1] - 14, 1.5, t, 0.05);
-        if (t > L0 + 0.6 && !handed) { /* hand carries */ } else if (t > L0 + 0.6) wa.rest(0, 0);
+        stand(cu, 1450, 1010, 1.1, -1, t, seg(t, LB + 0.3, LB + 0.7)); const hc = arm(cu, 1, sg(t, C.hand - 0.7, C.hand - 0.25), 1340, 790); cu.rest(0, 0);
+        if (handed) { wa.rest(0, 0); pop(E.plate, hc[0] - 40, hc[1] - 14, 1.5); } else pop(E.plate, t < LA ? PX : hp[0] + 36, t < LA ? P.y - 12 : hp[1] - 14, 1.5, t, 0.05);
+        if (t > LB + 0.1 && handed) wa.rest(0, 0);
         cu.lookAt(1290, 780); cu.face(handed ? 'grin' : 'smile', 0, 0);
-        wa.lookAt(t < L0 ? TKX : (t < L0 + 0.6 ? PX : 1400), t < L0 ? top + 90 : 700); wa.face('smile', 0, 0);
+        wa.lookAt(t < A0 ? TKX : (t < LB + 0.1 ? PX : 1400), t < A0 ? top + 90 : 700); wa.face('smile', 0, 0);
         // the status is readable: a callout repeats the back of the ticket
         pop(E.call, TKX, top - 110, 1, t, F1); mul(E.call, 1 - seg(t, tD0 - 0.3, tD0)); q(E.cl, 'path').setAttribute('d', 'M' + (TKX - 100) + ' ' + (top + 90) + ' L' + 350 + ' ' + (top + 90)); vis(E.cl, 0);
         // waiter_b sees the status and turns to another job (left)
@@ -389,9 +392,9 @@
           stand(wa, WX, WY, WS, -1, t, seg(t, 0, 0.3) * vA);
           const pinch = [TKX, top + 168 * P.s], uF = sg(t, F0 - 0.5, F0 - 0.05) * (1 - sg(t, F1 + 0.15, F1 + 0.5));
           arm(wa, 1, uF, pinch[0], pinch[1]);
-          const hp = arm(wa, 0, sg(t, L0 - 0.3, L0 + 0.1), PX - 10, P.y - 16 - 90 * sg(t, L0 + 0.1, L0 + 0.6));
-          pop(E.plate, t < L0 - 0.05 ? PX : hp[0] + 40, t < L0 - 0.05 ? P.y - 14 : hp[1] - 16, 1.7, t, 0.05); mul(E.plate, vA);
-          wa.lookAt(t < L0 ? TKX : PX, t < L0 ? top + 100 : P.y - 60); wa.face('smile', 0, 0);
+          const hp = arm(wa, 0, sg(t, A0, LA), PX - 40, P.y - 16 - 90 * sg(t, LA, LB));
+          pop(E.plate, t < LA ? PX : hp[0] + 40, t < LA ? P.y - 14 : hp[1] - 16, 1.7, t, 0.05); mul(E.plate, vA);
+          wa.lookAt(t < A0 ? TKX : PX, t < A0 ? top + 100 : P.y - 60); wa.face('smile', 0, 0);
         } else {
           // C: the hand-over in the open; customer_a receives with her own hand
           stand(wa, 440, 1560, 1.2, 1, t, vC); stand(cu, 860, 1560, 1.15, -1, t, vC);
@@ -465,8 +468,10 @@
         pop(E.ring, ox + 80, 1255, 1, t, C.sudden); mul(E.ring, 1 - seg(t, C.office, C.office + 0.4));
         pop(E.msg, 540, 720, 1, t, C.fri - 0.4);
         ow.lookAt(t < tB0 ? hb[0] : ox + 80, t < tB0 ? hb[1] : 1250); ow.face(t < C.sudden ? 'smile' : (t < C.twenty ? 'open' : 'worry'), t > C.twenty ? 1 : 0, 0);
-        vis(E.pass, 0); vis(E.plate, 0); vis(E.tk, 0);
-        stand(ch, 830, 1500, 1.0, -1, t, seg(t, C.fri - 0.2, C.fri + 0.2) * (1 - seg(t, tE, tE + 0.3))); rest(ch); ch.lookAt(ox + 80, 1250); ch.face(t > C.twenty ? 'worry' : 'flat', t > C.twenty ? 1 : 0, 0);
+        const vK = seg(t, C.fri - 0.2, C.fri + 0.2) * (1 - seg(t, tE, tE + 0.3)), PS6 = { x: 870, y: 1330, s: 0.9 };
+        pl(E.pass, PS6.x, PS6.y, PS6.s); vis(E.pass, vK); pop(E.plate, 960, PS6.y - 10, 1.2, t, C.fri - 0.1); mul(E.plate, vK / Math.max(0.001, vK) * (vK > 0 ? 1 : 0)); vis(E.plate, Math.min(+E.plate.style.opacity, vK));
+        pop(E.tk, 790, PS6.y + TKTOP * PS6.s, 0.75, t, C.fri - 0.1); vis(E.tk, Math.min(+E.tk.style.opacity, vK)); flipTK(E.tk, 0);
+        stand(ch, 620, 1500, 1.0, 1, t, vK); rest(ch); ch.lookAt(t < C.twenty ? 960 : 790, t < C.twenty ? PS6.y - 10 : PS6.y - 150); ch.face(t > C.twenty ? 'worry' : 'flat', t > C.twenty ? 1 : 0, 0);
       }
       fadeIn(E.msg, '.m1', t, C.fri - 0.15); fadeIn(E.msg, '.m2', t, C.twenty - 0.15); fadeIn(E.msg, '.m3', t, C.ok - 0.15);
       // end: veil, next episode, site block
