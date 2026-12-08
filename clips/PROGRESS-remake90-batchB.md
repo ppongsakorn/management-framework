@@ -49,3 +49,8 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 ## 2026-12-03 EP12 round 2 (fork B)
 - 9:16 only: hook board 1.3 / table 1.7 (owner hidden in board shots), method board 1.4 / counter 1.45 (cut at res-0.37 so no frame lands inside the 0.001 s camera blend), result 1.18, close 1.2, content moved lower. 16:9 and voice-only md5 identical to round 1. Round 1 kept at output/EP12/review-character-v1-round1/.
 - 78.80/78.80 s, 0 decode errors, edgecheck CUT 0 / safe-zone faces 0 (both sizes). Still small: result/close people (zoom limited by group width), 30-40% empty wall on top; empty chairs, no seated silhouettes. Not watched continuously, not listened.
+
+## 2026-12-08 EP12 OKR layout-focus v1
+- New case `clips/r90/ep12-okr-layout/` (EP16 layout-focus approach): 6 flat scenes, one focus at a time, people working with objects; 16:9 side by side (base/target, target/result), 9:16 one metric at a time. Hypothetical numbers labelled "ตัวอย่างสมมติ": 30/80/12 → 45/95/16 → 43/96/15, row 2 "สัดส่วนได้อาหารภายใน 15 นาที", only on-time meets target; no branch opening. Cover mode via `window.__cover` (cover.mjs) only.
+- Voice reused from `ep12-okr/case/voice` (no new TTS). 78.80/78.80 s, 2364 frames, 0 decode errors; decoded PCM md5 identical to review-character-v1 both sizes; edgecheck CUT 0 / safe-zone faces 0.
+- Package: Shared/Remake-90s/output/EP12/layout-focus-v1/ (README-layout-focus.md). review-character-v1 untouched. Not watched continuously, not listened. Not pushed.
