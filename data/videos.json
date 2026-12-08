@@ -353,8 +353,8 @@
   "okr": {
     "lang": "th",
     "desktop": {
-      "title": "OKR: งานเสร็จเต็มกระดาน แล้วทำไมธุรกิจไม่โต?",
-      "durationSec": 233,
+      "title": "OKR: งานเสร็จเต็มกระดาน แล้วลูกค้ากลับมาหรือยัง?",
+      "durationSec": 79,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -374,7 +374,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-08",
       "ai": true
     },
     "briefHash": "11af24ccf446"
