@@ -36,6 +36,12 @@
     return out;
   };
   const NP = 3;
+  /** cameras with the floor line at a fixed frame height: D half panel (floor at y 880), D full frame (y 900), V full frame (y 1470) */
+  const cD = (x, z) => [x, F - 340 / z, z], cF = (x, z) => [x, F - 360 / z, z], cV = (x, z) => [x, F - 510 / z, z];
+  /** story-focus v2: no room. A plain ground and a plain floor; only the people and the things the story talks about */
+  const PLAIN = '<rect x="-4000" y="-3000" width="10000" height="' + (3000 + F) + '" fill="' + GROUND + '"/><rect x="-4000" y="' + F + '" width="10000" height="1500" fill="#E8DFCF"/><rect x="-4000" y="' + (F - 3) + '" width="10000" height="6" fill="#D6CBB6"/>';
+  /** a plain counter (order desk) standing on the floor at x, drawn in front of the people behind it */
+  const COUNTER = (x, w) => { w = w || 500; return '<g transform="translate(' + x + ' ' + F + ')"><rect x="' + (-w / 2 + 20) + '" y="-112" width="' + (w - 40) + '" height="112" fill="#B98B5E"' + sw(6) + '/><rect x="' + (-w / 2) + '" y="-140" width="' + w + '" height="30" rx="4" fill="#D9AC7A"' + sw(6) + '/></g>'; };
   /** R.sceneP(id, spec): like R.scene (r90.js) but filmed by panels. spec.panels(C, V) -> [track, track, track] (null = unused);
       spec.fx(V): svg drawn in frame pixels over the panels; spec.overlay(V): html over everything */
   const sceneP = (id, spec) => {
@@ -43,14 +49,14 @@
       init(host, api) {
         const W = api.W, H = api.H, V = H > W, T = HEARD(api, id); Object.assign(this, { W, H, V, host, id });
         this.C = spec.cues(T, V);
-        let body = R.worldBack() + (spec.back ? spec.back(V) : '');
+        let body = PLAIN + (spec.back ? spec.back(V) : '');
         for (const o of spec.order) {
-          if (o === 'front') body += R.worldFront();
+          if (o[0] === 'd') { const [, x, w] = o.split(':'); body += COUNTER(+x, w ? +w : 0); }
           else if (o[0] === 'p') body += R.personSVG(o.slice(2), spec.people[o.slice(2)]);
           else if (o[0] === 'r') body += '<g class="pr pr-' + o.slice(2) + '" style="opacity:0">' + spec.props[o.slice(2)] + '</g>';
         }
         let pn = '';
-        for (let i = 0; i < NP; i++) pn += '<g class="pn pn' + i + '" style="display:none"><rect class="phl" fill="none" stroke="#FFC21A" stroke-width="16"/><svg class="pv" preserveAspectRatio="none"><rect x="-5000" y="-5000" width="12000" height="12000" fill="' + GROUND + '"/><use href="#wd-' + id + '"/></svg><rect class="pdim" fill="' + GROUND + '"/><rect class="pbd" fill="none" stroke="' + INK + '" stroke-width="6"/></g>';
+        for (let i = 0; i < NP; i++) pn += '<g class="pn pn' + i + '" style="display:none"><rect class="phl" fill="none" stroke="#FFC21A" stroke-width="16"/><svg class="pv" preserveAspectRatio="none"><rect x="-5000" y="-5000" width="12000" height="12000" fill="' + GROUND + '"/><use href="#wd-' + id + '"/></svg><rect class="pdim" fill="' + GROUND + '"/><rect class="pbd" fill="none" stroke="#CFC5B3" stroke-width="4"/></g>';
         host.insertAdjacentHTML('beforeend', '<svg class="w" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0;overflow:hidden"><defs><g id="wd-' + id + '">' + body + '</g></defs>' +
           '<rect width="' + W + '" height="' + H + '" fill="' + GROUND + '"/>' + pn + '<g class="fx">' + (spec.fx ? spec.fx(V) : '') + '</g></svg>' +
           (spec.overlay ? spec.overlay(V) : '') + (spec.end ? '<div class="endc" style="position:absolute;inset:0;background:rgba(243,238,228,.95);opacity:0"></div>' + KIT.nextCard(V, 'cl-next', spec.end.title, spec.end.sub) + KIT.siteBlock(V, spec.end.org) : ''));
@@ -76,7 +82,7 @@
           P.h.setAttribute('x', (x - 5).toFixed(1)); P.h.setAttribute('y', (y - 5).toFixed(1)); P.h.setAttribute('width', (w + 10).toFixed(1)); P.h.setAttribute('height', (h + 10).toFixed(1));
           const vw = w / z, vh = h / z; P.v.setAttribute('viewBox', (cx - vw / 2).toFixed(1) + ' ' + (cy - vh / 2).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
           P.d.style.opacity = (dim * 0.62).toFixed(3); P.b.style.display = full ? 'none' : '';
-          P.h.style.opacity = (!full && vis > 1 ? clamp(1 - dim * 3) : 0).toFixed(2);
+          P.h.style.opacity = 0;   // v2: no yellow highlight frame
         });
         if (spec.end) {
           const E = spec.end, tn = E.next(C), tname = E.name(C), tsee = tname - 0.9; S.q('.endc').style.opacity = clamp((t - (tn - 0.5)) / 0.4).toFixed(2);
@@ -135,26 +141,22 @@
   // ============================================================================================ 1 hook: two people, two different troubles, one question
   sceneP('hook', {
     people: { st: EXP, tr: TRN, cu: CUS, ow: OWN },
-    order: ['r:rail', 'r:nslip', 'p:st', 'r:tray', 'r:ms', 'p:tr', 'p:cu', 'front', 'p:ow', 'r:dish', 'r:slip', 'r:pen', 'r:duty', 'r:xx'],
+    order: ['r:rail', 'r:nslip', 'p:st', 'r:tray', 'r:ms', 'p:tr', 'p:cu', 'd:1730', 'p:ow', 'r:dish', 'r:slip', 'r:pen', 'r:duty', 'r:xx'],
     props: { rail: RAIL, nslip: NEWSLIP, tray: TRAY, ms: smallSlip('#FFF4E3', 0), dish: DISH('dh'), slip: SLIP('sl'), pen: PEN('pn-i'), duty: DUTY, xx: R.mark('xx-i', '✕', 120) },
     overlay: (V) => chip('hq', 'ช่วยเหมือนกันได้ไหม?', V ? 76 : 64, 'q'),
     cues: (T) => ({ nw: T('คนใหม่'), wrong: T('ผิด'), vt: T('คนเก่า'), no: T('ไม่อยากรับงานเพิ่ม'), duty: T('หน้าที่'), why: T('ทำไม') }),
     panels: (C, V) => {
       const cut1 = C.vt - 0.15, cut2 = C.duty - 0.25;
-      if (V) {
-        const f = RECT.V.full, kit = [520, 470, 1.75], desk = [1735, 470, 1.75], own = [1225, 470, 1.9];
-        return [
-          track([0, f, desk], [cut1, f, kit], [cut2, f, own]),
-          track([0, [40, 300, 480, 460], [520, 470, 1.15], 0, 0], [C.duty + 0.55, [40, 300, 480, 460], [520, 470, 1.15], 0, 1, 0.25], [C.why - 0.2, [40, 300, 480, 460], [520, 470, 1.15], 0, 0, 0.3]),
-          track([0, [560, 300, 480, 460], [1745, 470, 1.15], 0, 0], [C.duty + 1.15, [560, 300, 480, 460], [1745, 470, 1.15], 0, 1, 0.25], [C.why - 0.2, [560, 300, 480, 460], [1745, 470, 1.15], 0, 0, 0.3]),
-        ];
+      if (V) {   // one event at a time, centred and close: the wrong dish, the full hands, the owner with the duties
+        const f = RECT.V.full;
+        return [track([0, f, cV(1730, 2.25)], [cut1, f, cV(545, 2.6)], [cut2, f, cV(1235, 2.5)]), null, null];
       }
-      const D = RECT.D, kit = [500, 470, 1.35], desk = [1745, 480, 1.35];
+      // 16:9: the two troubles side by side (trainee | experienced staff), then one wide shot: the owner between them asks
+      const D = RECT.D, kit = cD(510, 1.45), desk = cD(1765, 1.45), wide = cF(1180, 1.12);
       return [
-        track([0, D.L, kit, 0.55], [cut1, D.L, kit, 0, 1, 0.3], [cut2, D.t0, [470, 470, 1.25], 0, 1, 0.5]),
-        track([0, D.c0, [1235, 470, 1.3], 0, 0], [cut2, D.t1, [1235, 470, 1.3], 0, 1, 0.5]),
-        track([0, D.R, desk, 0], [cut1, D.R, desk, 0.55, 1, 0.3], [cut2, D.t2, [1765, 480, 1.25], 0, 1, 0.5]),
-      ];
+        track([0, D.L, kit, 0.55], [cut1, D.L, kit, 0, 1, 0.3], [cut2, D.L, kit, 0], [cut2 + 0.01, D.full, wide, 0, 1, 0.55]),
+        track([0, D.R, desk, 0], [cut1, D.R, desk, 0.55, 1, 0.3], [cut2, D.R, desk, 0.55], [cut2 + 0.01, D.R, desk, 0, 0, 0.3]),
+        null];
     },
     frame(t, S, C, V) {
       const { st, tr, cu, ow } = S.p;
@@ -172,7 +174,7 @@
       tr.lookAt(calls ? 1300 : t > 1.5 && t < C.wrong ? 1770 : t > C.wrong ? 1700 : 1660, calls ? 430 : t > C.wrong ? 440 : 600);
       tr.face(t < 1.5 ? 'grin' : t < C.wrong ? 'smile' : calls ? 'open' : 'worry', t > C.wrong ? 1 : 0, calls ? -6 : 0);
       // the customer: looks at the dish, then at the slip
-      cu.move(t, [[0, 1935]], F, -1);
+      cu.move(t, [[0, V ? 1880 : 1935]], F, -1);
       cu.hands(t, { l: null, r: [[C.wrong - 0.1, 1830, 640], [C.wrong + 0.3, 1800, 640], [C.wrong + 1.2, 1800, 640], [C.wrong + 1.6, 1760, 520], [C.vt + 1.4, 1760, 520]] });
       cu.lookAt(t < C.wrong + 1.2 ? 1770 : 1690, t < C.wrong + 1.2 ? 660 : 450); cu.face(t < C.wrong ? 'smile' : 'flat', t > C.wrong ? 1 : 0, 0);
       // --- the experienced staff in the kitchen: hands full, pending slips on the rail, takes them one after another; a new slip comes; he stops
@@ -192,10 +194,10 @@
       const lookK = t > C.duty + 0.5 && t < C.duty + 1.15, lookD = t >= C.duty + 1.15 && t < C.why - 0.2;
       ow.move(t, [[0, 1235]], F, lookK ? -1 : 1);
       ow.hands(t, { l: t > C.why - 0.1 ? [[C.why - 0.1, ow.st.x + ow.st.flip * 40, 560], [12, ow.st.x + ow.st.flip * 40, 560]] : null, r: [[C.duty - 0.4, ow.st.x + ow.st.flip * 66, 650], [C.duty + 0.1, ow.st.x + ow.st.flip * 70, 630], [C.why - 0.3, ow.st.x + ow.st.flip * 70, 630], [C.why + 0.3, ow.st.x + ow.st.flip * 62, 645], [12, ow.st.x + ow.st.flip * 62, 645]] });
-      if (t > C.duty - 0.45) hold(S, 'duty', ow, 1, 60, 0, 0.8, 0);
+      if (t > C.duty - 0.45) hold(S, 'duty', ow, 1, V ? 30 : 60, 0, 0.8, 0);
       ow.lookAt(lookK ? 600 : lookD ? 1700 : t > C.why - 0.2 ? ow.st.x + 200 : ow.st.x + 120, lookK || lookD ? 470 : t > C.why ? 520 : 560);
       ow.face(t > C.why ? 'flat' : 'smile', t > C.why ? 1 : 0, t > C.why ? -5 : 0);
-      popAt(S, '.hq', C.why + 0.1, undefined, V ? 540 : 960, V ? 1530 : 960, -2);
+      popAt(S, '.hq', C.why + 0.1, undefined, V ? 540 : 960, V ? 1640 : 1000, -2);
     },
   });
 
@@ -220,52 +222,52 @@
   // ============================================================================================ 2 name: ask two questions, look at the work and listen, one person at a time
   sceneP('name', {
     people: { tr: TRN, ow: OWN, st: EXP },
-    order: ['r:rail', 'r:nslip', 'r:dish', 'r:slip', 'r:xx', 'p:tr', 'p:ow', 'p:st', 'r:tbl', 'r:books', 'r:bt', 'r:bs'],
-    props: { rail: RAIL, nslip: NEWSLIP, dish: DISH('dh'), slip: SLIP('sl'), xx: R.mark('xx-i', '✕', 90), tbl: TABLE(-1250, -430, F - 160), books: BOOKSF,
+    order: ['r:rail', 'r:nslip', 'p:tr', 'p:ow', 'p:st', 'r:tbl', 'r:books', 'r:bt', 'r:bs'],
+    props: { rail: RAIL, nslip: NEWSLIP, tbl: TABLE(-1250, -430, F - 160), books: BOOKSF,
       bt: R.bubble('bt-i', 'ขอฝึกเพิ่มได้ไหม?', 32, '#fff', 1), bs: R.bubble('bs-i', 'ช่วงนี้งานแน่นมาก', 32, '#fff', 1) },
-    fx: (V) => V ? '' : '<path class="qline" d="M640 985 H1280" stroke="' + INK + '" stroke-width="6" stroke-dasharray="16 12" opacity="0"/>',
+    fx: (V) => V ? '' : '<path class="qline" d="M640 1000 H1280" stroke="' + INK + '" stroke-width="6" stroke-dasharray="16 12" opacity="0"/>',
     overlay: (V) => R.tagHTML('Skill / Will Matrix', V) + chip('q1', 'งานนี้ทำเป็นไหม?', V ? 56 : 46, 'q') + chip('q2', 'อยากทำไหม?', V ? 56 : 46, 'q') + G4(V),
     cues: (T) => ({ nm: T('สกิล'), two: T('สองเรื่อง'), can: T('ทำเป็นไหม'), want: T('อยากทำไหม'), real: T('งานจริง'), tell: T('สิ่งที่เขาเล่า'), help: T('ความช่วยเหลือ'), judge: T('ตัดสิน'), kind: T('คนแบบไหน') }),
     panels: (C, V) => {
-      const ev = [1255, 470, 2.3], rail = [520, 450, 2.0];
-      if (V) {
+      if (V) {   // the owner sits down with the two, then one talk at a time, close
         const f = RECT.V.full;
-        return [track([0, f, [-860, 540, 1.55]], [C.two - 0.05, f, [-1000, 540, 1.9]], [C.real - 0.1, f, [1255, 470, 2.6]], [C.tell - 0.1, f, [-1000, 540, 1.9]], [C.help - 0.1, f, [-1000, 540, 1.9], 0.9, 1, 0.3],
-          [C.judge - 0.05, f, [-720, 540, 1.9], 0], [C.kind + 0.3, f, [500, 440, 2.4], 0]), null, null];
+        return [track([0, f, [-850, 700, 1.62]], [C.two - 0.05, f, cV(-980, 2.6)], [C.help - 0.1, f, cV(-980, 2.6), 0.9, 1, 0.3],
+          [C.judge - 0.05, f, cV(-750, 2.45), 0], [C.kind + 0.3, f, [505, 450, 2.6], 0]), null, null];
       }
-      const D = RECT.D, pair = [-1000, 480, 1.45], pair2 = [-720, 480, 1.45];
+      // 16:9: one room, the questions under it; when the staff speaks, his cause (the rail of slips) beside him
+      const D = RECT.D, room = cF(-845, 1.5);
       return [
-        track([0, [M, M, 0, 1024], ev, 0.35, 0], [C.two - 0.05, D.L, ev, 0.35, 1, 0.45], [C.real - 0.1, D.L, ev, 0, 1, 0.3], [C.tell - 0.15, D.L, ev, 0.55, 1, 0.3], [C.help - 0.15, D.L, ev, 0.9, 1, 0.3], [C.judge - 0.05, D.L, rail, 0.55, 1, 0], [C.kind + 0.2, D.L, rail, 0, 1, 0.3]),
-        track([0, D.full, [-860, 480, 1.45]], [C.two - 0.05, D.R, pair, 0, 1, 0.45], [C.real - 0.1, D.R, pair, 0.55, 1, 0.3], [C.tell - 0.15, D.R, pair, 0, 1, 0.3], [C.help - 0.15, D.R, pair, 0.9, 1, 0.3], [C.judge - 0.05, D.R, pair2, 0, 1, 0.5]),
+        track([0, D.R, [505, 450, 2.1], 0, 0], [C.judge - 0.05, D.R, [505, 450, 2.1], 0.55, 1, 0.4], [C.kind + 0.2, D.R, [505, 450, 2.1], 0, 1, 0.3]),
+        track([0, D.full, room], [C.help - 0.15, D.full, room, 0.9, 1, 0.3], [C.judge - 0.05, D.full, room, 0, 1, 0.3], [C.judge + 0.05, D.L, cD(-700, 1.45), 0, 1, 0.5]),
         null];
     },
     frame(t, S, C, V) {
       const { tr, ow, st } = S.p;
       S.put('tbl', 0, 0, 1, 0); S.put('rail', 500, 395, 1, 0); S.put('nslip', 660, 399, 1, 0);
-      S.put('dish', 1190, 505, 1, 0); S.put('slip', 1320, 407, 0.7, 0); S.put('xx', 1255, 525, 1, 0); S.q('.sl-ok').style.opacity = 0;
       // the owner came with manuals, pulls them back, sets them aside and sits down to listen
-      const sit = eio(seg(t, 1.9, 2.25));
+      // 9:16 seats the two a little closer to the owner so each talk fits one close frame
+      const TX = V ? -1080 : -1130, SX = V ? -620 : -560, BX = V ? -705 : -700, sit = eio(seg(t, 1.9, 2.25));
       ow.move(t, [[0, -800], [1.55, -800], [1.95, -880]], lerp(F, SY, sit), [[0, -1], [1.05, 1], [1.6, -1], [C.help - 0.1, 1]]);
-      if (t < 1.75) ow.hands(t, { l: null, r: [[0.1, -920, 600], [0.9, -920, 600], [1.0, -860, 640], [1.1, -725, 640], [1.45, -700, 650], [1.55, -700, 650]] });
+      if (t < 1.75) ow.hands(t, { l: null, r: [[0.1, -920, 600], [0.9, -920, 600], [1.0, -860, 640], [1.1, BX - 25, 640], [1.45, BX, 650], [1.55, BX, 650]] });
       else { const ox = ow.st.x, of = ow.st.flip; ow.hands(t, { l: [[2.05, ox - of * 25, 652], [14, ox - of * 25, 652]], r: [[2.05, ox + of * 60, 650], [14, ox + of * 60, 650]] }); }
-      if (t < 1.5) hold(S, 'books', ow, 1, 0, 10, 0.8, 0); else S.put('books', -700, 660, 0.8, 0);
-      ow.lookAt(t < 1.0 ? -1130 : t < 1.6 ? -720 : t < C.help ? -1130 : -560, t < 1.0 ? 560 : t < 1.6 ? 640 : 560);
+      if (t < 1.5) hold(S, 'books', ow, 1, 0, 10, 0.8, 0); else S.put('books', BX, 660, 0.8, 0);
+      ow.lookAt(t < 1.0 ? TX : t < 1.6 ? BX - 20 : t < C.help ? TX : SX, t < 1.0 ? 560 : t < 1.6 ? 640 : 560);
       ow.face('smile', 0, nod(t, C.tell, C.help) + nod(t, C.judge + 0.4, C.kind + 1.5));
       // the trainee tells what he wants (more practice); the staff tells that work is heavy now
-      tr.move(t, [[0, -1130]], SY, 1);
-      tr.hands(t, { l: [[0.1, -1080, 652], [14, -1080, 652]], r: [[0.1, -1050, 650], [C.tell - 0.2, -1050, 650], [C.tell + 0.2, -1025, 605], [C.help - 0.2, -1025, 605], [C.help + 0.2, -1050, 650], [14, -1050, 650]] });
-      tr.lookAt(t < 1.6 ? -880 : t < C.help + 0.3 ? -880 : -720, 560);
+      tr.move(t, [[0, TX]], SY, 1);
+      tr.hands(t, { l: [[0.1, TX + 50, 652], [14, TX + 50, 652]], r: [[0.1, TX + 80, 650], [C.tell - 0.2, TX + 80, 650], [C.tell + 0.2, TX + 105, 605], [C.help - 0.2, TX + 105, 605], [C.help + 0.2, TX + 80, 650], [14, TX + 80, 650]] });
+      tr.lookAt(t < C.help + 0.3 ? -880 : SX - 80, 560);
       speak(tr, t, [[C.two + 0.3, C.real - 0.3], [C.tell, C.help]]);
-      if (t > C.tell - 0.05 && t < C.help) S.put('bt', -1110, 440, 1, 0, C.tell);
-      st.move(t, [[0, -560]], SY, -1);
-      st.hands(t, { l: [[0.1, -520, 652], [14, -520, 652]], r: [[0.1, -640, 650], [C.judge, -640, 650], [C.judge + 0.4, -665, 605], [C.kind + 1.6, -665, 605], [C.kind + 2.0, -640, 650]] });
-      st.lookAt(t < C.help ? -1000 : -880, 560);
+      if (t > C.tell - 0.05 && t < C.help) S.put('bt', V ? TX + 70 : TX + 20, 440, 1, 0, C.tell);
+      st.move(t, [[0, SX]], SY, -1);
+      st.hands(t, { l: [[0.1, SX + 40, 652], [14, SX + 40, 652]], r: [[0.1, SX - 80, 650], [C.judge, SX - 80, 650], [C.judge + 0.4, SX - 105, 605], [C.kind + 1.6, SX - 105, 605], [C.kind + 2.0, SX - 80, 650]] });
+      st.lookAt(t < C.help ? TX + 130 : -880, 560);
       speak(st, t, [[C.judge + 0.1, C.kind + 1.8]], 'flat');
-      if (t > C.judge) S.put('bs', -600, 440, 1, 0, C.judge + 0.1);
+      if (t > C.judge) S.put('bs', V ? SX - 110 : SX - 40, 440, 1, 0, C.judge + 0.1);
       // the two questions; the name after the talk is seen; a short 2x2 with help in the cells and no faces
       R.tagRender(S, t, C.two - 0.05, C.real - 0.3);
-      popAt(S, '.q1', C.can - 0.05, C.help - 0.25, V ? 540 : 487, V ? 1560 : 985, -2);
-      popAt(S, '.q2', C.want - 0.05, C.help - 0.25, V ? 540 : 1433, V ? 1690 : 985, 2);
+      popAt(S, '.q1', C.can - 0.05, C.help - 0.25, V ? 540 : 487, V ? 1600 : 1000, -2);
+      popAt(S, '.q2', C.want - 0.05, C.help - 0.25, V ? 540 : 1433, V ? 1725 : 1000, 2);
       if (!V) S.q('.qline').style.opacity = R.fade(t, C.want + 0.1, C.help - 0.25).toFixed(2);
       popAt(S, '.g4', C.help - 0.05, C.judge - 0.15, V ? 540 : 960, V ? 960 : 520, 0);
     },
@@ -274,30 +276,30 @@
   // ============================================================================================ 3 help: practise with a trainer / listen first and change the plan together
   sceneP('help', {
     people: { ld: LEAD, tr: TRN, ow: OWN, st: EXP },
-    order: ['r:menu', 'r:rail', 'r:nslip', 'r:rota', 'r:stool', 'r:dish', 'r:slipw', 'r:xx', 'p:ld', 'p:tr', 'front', 'p:ow', 'p:st', 'r:man', 'r:blk', 'r:slip', 'r:ok', 'r:bt', 'r:bs'],
-    props: { menu: MENU, rail: RAIL, nslip: NEWSLIP, rota: ROTA, stool: STOOL, dish: DISH('dh'), slipw: SLIP('sw'), xx: R.mark('xx-i', '✕', 90), man: MANUAL, blk: BLOCK, slip: SLIP('sl'),
+    order: ['r:menu', 'r:rail', 'r:nslip', 'r:rota', 'p:ld', 'p:tr', 'd:1640', 'd:960:360', 'r:dish', 'r:slipw', 'r:xx', 'p:ow', 'p:st', 'r:man', 'r:blk', 'r:slip', 'r:ok', 'r:bt', 'r:bs'],
+    props: { menu: MENU, rail: RAIL, nslip: NEWSLIP, rota: ROTA, dish: DISH('dh'), slipw: SLIP('sw'), xx: R.mark('xx-i', '✕', 90), man: MANUAL, blk: BLOCK, slip: SLIP('sl'),
       ok: R.mark('ok-i', '✓', 110, '#2B7A4B'), bt: R.bubble('bt-i', 'ข้าวผัด ใช่ไหม?', 30, '#fff', -1), bs: R.bubble('bs-i', 'ช่วงนี้งานแน่นมาก', 30, '#fff', 1) },
     overlay: (V) => chip('c1', 'ยังไม่เป็น → ฝึกพร้อมคนช่วย', V ? 44 : 40, 'k') + chip('c2', 'ทำเป็นแต่หมดแรง → ฟังก่อน แล้วปรับวิธีช่วย', V ? 42 : 40, 'k'),
     cues: (T) => ({ want: T('อยากทำแต่'), train: T('ฝึก'), help: T('มีคนช่วย'), skilled: T('ส่วนคนที่ทำเป็น'), tired: T('หมดแรง'), listen: T('ลองฟัง'), heavy: T('งานหนัก'), meaning: T('ไม่เห็นความหมาย'), not: T('ไม่ได้ต้องการ'), train2: T('อบรมเพิ่ม') }),
     panels: (C, V) => {
-      const ev = [1255, 470, 2.3], rail = [520, 430, 2.0], desk = [1650, 470, 1.45], room = [-760, 500, 1.4], cut = C.skilled - 0.05;
-      if (V) {
-        const f = RECT.V.full, ins = [60, 1500, 960, 360];
-        return [track([0, f, [1640, 520, 1.75]], [cut, f, [-750, 520, 1.6]]),
-          track([0, ins, [1255, 470, 1.5], 0, 0], [C.want + 0.2, ins, [1255, 470, 1.5], 0, 1, 0.25], [C.train + 0.3, ins, [1255, 470, 1.5], 0, 0, 0.25], [C.tired, ins, [500, 420, 1.5], 0, 0], [C.tired + 0.1, ins, [500, 420, 1.5], 0, 1, 0.25], [C.listen + 0.8, ins, [500, 420, 1.5], 0, 0, 0.25]),
-          null];
+      const ev = cD(960, 2.3), rail = [505, 450, 2.1], desk = cD(1650, 1.45), room = cD(-770, 1.45), cut = C.skilled - 0.05;
+      if (V) {   // cause, then the help, one at a time: the wrong slip -> practice at the desk; the rail -> listening at the rota
+        const f = RECT.V.full;
+        return [track([0, f, cV(960, 2.6)], [C.want + 0.9, f, cV(1610, 2.35)], [cut, f, [505, 450, 2.6]], [C.tired + 0.4, f, cV(-760, 1.8)]), null, null];
       }
+      // 16:9: two parts only, cause | help: wrong slip | practice with a trainer, then the rail of slips | listening and moving a block
       const D = RECT.D;
       return [
         track([0, D.L, ev, 0], [C.train, D.L, ev, 0.55, 1, 0.3], [cut, D.L, rail, 0.55], [C.tired - 0.1, D.L, rail, 0, 1, 0.25], [C.listen, D.L, rail, 0.55, 1, 0.3]),
-        track([0, D.R, desk, 0.55], [C.train - 0.2, D.R, desk, 0, 1, 0.3], [cut, D.R, room, 0.55], [C.listen - 0.2, D.R, room, 0, 1, 0.3]),
+        track([0, D.R, desk, 0.55], [C.want + 0.2, D.R, desk, 0, 1, 0.3], [cut, D.R, room, 0.55], [C.listen - 0.2, D.R, room, 0, 1, 0.3]),
         null];
     },
     frame(t, S, C, V) {
       const { ld, tr, ow, st } = S.p;
       S.put('menu', 1590, 320, 0.75, 0); S.q('.mn-hl').style.opacity = R.fade(t, C.want + 0.3, C.skilled).toFixed(2);
-      S.put('rail', 500, 395, 1, 0); S.put('nslip', 660, 399, 1, 0); S.put('dish', 1190, 505, 1, 0); S.put('slipw', 1320, 407, 0.7, 0); S.put('xx', 1255, 525, 1, 0);
-      S.put('rota', -740, 520, 0.7, 0); S.put('stool', -1050, F, 1, 0); S.q('.sw-ok').style.opacity = 0; S.q('.sl-ok').style.opacity = 0;
+      S.put('rail', 500, 395, 1, 0); S.put('nslip', 660, 399, 1, 0);
+      S.put('dish', 900, DESK - 14, 1, 0); S.put('slipw', 1030, DESK - 186, 0.95, 0); S.put('xx', 900, DESK - 70, 1, 0);   // the evidence on a small counter of its own
+      S.put('rota', -740, 520, 0.7, 0); S.q('.sw-ok').style.opacity = 0; S.q('.sl-ok').style.opacity = 0;
       // --- A: the desk. The lead reads the slip against the menu, hands it over; the trainee repeats it back
       ld.move(t, [[0, 1470]], F, 1); tr.move(t, [[0, 1740]], F, -1);
       ld.hands(t, { l: [[0.1, 1450, 660], [13, 1450, 660]], r: [[0.1, 1530, 640], [C.want, 1530, 640], [C.want + 0.4, 1525, 470], [C.train - 0.7, 1525, 470], [C.train - 0.3, 1600, 610], [C.train + 0.1, 1600, 610], [C.train + 0.5, 1540, 650], [13, 1540, 650]] });
@@ -308,23 +310,23 @@
       tr.lookAt(t < C.want + 0.2 ? 1560 : t < C.train - 0.2 ? 1520 : t < C.train + 0.6 ? 1620 : 1470, t < C.want + 0.2 ? 640 : t < C.train - 0.2 ? 340 : t < C.train + 0.6 ? 640 : 510);
       speak(ld, t, [[C.want + 0.3, C.train - 0.4]], 'smile', 0, nod(t, C.skilled - 0.6, C.skilled));
       speak(tr, t, [[C.train + 0.2, C.skilled - 0.6]]);
-      popW(S, 'bt', 1830, 420, 1, C.train + 0.2, C.skilled - 0.55); popW(S, 'ok', 1830, 450, 1, C.skilled - 0.5, C.skilled - 0.05);
+      popW(S, 'bt', V ? 1680 : 1745, 385, 1, C.train + 0.2, C.skilled - 0.55); popW(S, 'ok', 1745, 400, 1, C.skilled - 0.5, C.skilled - 0.05);
       // --- B: the staff room. The owner holds a training manual, sets it down first and listens; they move one packed block together
-      ow.move(t, [[0, -950]], F, 1); st.move(t, [[0, -530]], F, -1);
-      ow.hands(t, { l: [[0.1, -1010, 660], [C.listen - 0.2, -1010, 660], [C.listen + 0.25, -1050, 640], [C.listen + 0.5, -1050, 640]],
-        r: [[C.not - 0.1, -880, 620], [C.not + 0.3, -805, 560], [C.train2 + 1.0, -805, 560]] });
-      if (t < C.listen + 0.4) hold(S, 'man', ow, 0, 0, -34, 0.6, 0); else S.put('man', -1050, 626, 0.6, 0);
+      ow.move(t, [[0, -930]], F, 1); st.move(t, [[0, -555]], F, -1);
+      ow.hands(t, { l: [[0.1, -990, 660], [C.listen - 0.2, -990, 660], [C.listen + 0.25, -1020, 640], [C.listen + 0.5, -1020, 640]],
+        r: [[C.not - 0.1, -860, 620], [C.not + 0.3, -790, 560], [C.train2 + 1.0, -790, 560]] });
+      if (t < C.listen + 0.4) hold(S, 'man', ow, 0, 0, -34, 0.6, 0); else S.put('man', -1020, 626, 0.6, 0);
       const pick = seg(t, C.not + 0.1, C.not + 0.9), by = lerp(495, 579, eio(pick));
       st.hands(t, { l: null, r: [[C.tired, -605, 520], [C.heavy - 0.2, -617, 505], [C.heavy + 0.8, -617, 505], [C.meaning, -640, 620], [C.not - 0.3, -640, 620], [C.not, -617, 500], [C.not + 0.1, -617, 500], [C.not + 0.9, -617, 584], [C.not + 1.3, -617, 584], [C.not + 1.7, -640, 640]] });
       if (t > C.not - 0.05) { S.put('blk', -617, by, 0.7, 0); S.q('.rt-mv').style.opacity = 0; } else S.q('.rt-mv').style.opacity = 1;
-      ow.lookAt(t < C.heavy - 0.2 ? -530 : t < C.meaning ? -617 : t < C.not ? -530 : -617, t < C.heavy - 0.2 ? 500 : t < C.meaning ? 495 : t < C.not ? 500 : by);
-      st.lookAt(t < C.heavy - 0.2 ? -950 : t < C.meaning ? -617 : t < C.not ? -950 : -617, t < C.heavy - 0.2 ? 500 : t < C.meaning ? 495 : t < C.not ? 500 : by);
+      ow.lookAt(t < C.heavy - 0.2 ? -555 : t < C.meaning ? -617 : t < C.not ? -555 : -617, t < C.heavy - 0.2 ? 500 : t < C.meaning ? 495 : t < C.not ? 500 : by);
+      st.lookAt(t < C.heavy - 0.2 ? -930 : t < C.meaning ? -617 : t < C.not ? -930 : -617, t < C.heavy - 0.2 ? 500 : t < C.meaning ? 495 : t < C.not ? 500 : by);
       ow.face(t > C.not + 0.9 ? 'smile' : 'flat', 0, nod(t, C.listen + 0.3, C.not) + nod(t, C.not + 1.0, C.not + 2.0));
       speak(st, t, [[C.tired, C.listen + 1.0], [C.meaning, C.not - 0.2]], 'flat');
-      popW(S, 'bs', -640, 395, 1, C.tired + 0.1, C.meaning);
+      popW(S, 'bs', V ? -690 : -640, 395, 1, C.tired + 0.1, C.meaning);
       // phase chips
-      popAt(S, '.c1', C.want - 0.1, C.skilled - 0.2, V ? 540 : 960, V ? 230 : 84, 0);
-      popAt(S, '.c2', C.tired - 0.1, undefined, V ? 540 : 960, V ? 230 : 84, 0);
+      popAt(S, '.c1', C.want - 0.1, C.skilled - 0.2, V ? 540 : 960, V ? 1620 : 1000, 0);
+      popAt(S, '.c2', C.tired - 0.1, undefined, V ? 540 : 960, V ? 1620 : 1000, 0);
     },
   });
 
@@ -345,15 +347,15 @@
     overlay: (V) => [['k1', 'คุยอุปสรรค'], ['k2', 'แบ่งงานเล็ก'], ['k3', 'นัดติดตาม'], ['k4', 'เป้าหมายชัด'], ['k5', 'อำนาจที่เหมาะ'], ['k6', 'ไม่ยืนคุมทุกขั้น']].map(([c, s]) => chip(c, s, V ? 44 : 36, 'k')).join(''),
     cues: (T) => ({ neither: T('ถ้ายังทำไม่เป็น'), obst: T('คุยอุปสรรค'), split: T('แบ่งงานเล็ก'), follow: T('นัดติดตาม'), both: T('ส่วนคนที่ทั้ง'), goal: T('เป้าหมายชัด'), auth: T('อำนาจ'), back: T('ไม่ต้องยืนคุม') }),
     panels: (C, V) => {
-      const A = [110, 470, 1.45], B = [810, 470, 1.45];
-      if (V) { const f = RECT.V.full; return [track([0, f, [140, 520, 1.75]], [C.both - 0.1, f, [790, 520, 1.75]]), null, null]; }
+      const A = cD(110, 1.45), B = cD(800, 1.45);
+      if (V) { const f = RECT.V.full; return [track([0, f, cV(80, 2.15)], [C.both - 0.1, f, cV(742, 2.3)]), null, null]; }
       const D = RECT.D;
       return [track([0, D.L, A, 0], [C.both - 0.15, D.L, A, 0.55, 1, 0.3]), track([0, D.R, B, 0.55], [C.both - 0.15, D.R, B, 0, 1, 0.3]), null];
     },
     frame(t, S, C, V) {
       const { ld, wa, ow, ch } = S.p;
       // --- A: by the stock shelf. One big task "count the stock"; where to start?; split in three; the first small step; a follow-up date
-      S.put('cal', -100, 560, 0.65, 0); S.q('.cal-r').setAttribute('stroke-dashoffset', (100 * (1 - seg(t, C.follow + 0.2, C.follow + 1.0))).toFixed(1));
+      S.put('cal', V ? -70 : -100, 560, 0.65, 0); S.q('.cal-r').setAttribute('stroke-dashoffset', (100 * (1 - seg(t, C.follow + 0.2, C.follow + 1.0))).toFixed(1));
       ld.move(t, [[0, 60]], F, 1); wa.move(t, [[0, 250]], F, -1);
       const sp = eio(seg(t, C.split - 0.1, C.split + 0.5)), take = t > C.split + 1.0;
       ld.hands(t, { l: [[C.follow - 0.2, -10, 610], [C.follow + 0.1, -40, 570], [C.follow + 1.4, -40, 570], [C.follow + 1.8, 0, 640]],
@@ -364,14 +366,14 @@
         S.put('s1', 155, lerp(600, 505, sp), 0.9 * Math.max(0.3, sp), 0); S.put('s2', 155, lerp(600, 555, sp), 0.9 * Math.max(0.3, sp), 0);
         if (!take) S.put('s3', 155, lerp(600, 605, sp), 0.9 * Math.max(0.3, sp), 0); else hold(S, 's3', wa, 1, 0, -8, 0.9, 0);
       }
-      popW(S, 'bw', 270, 410, 1, C.neither + 0.4, C.split - 0.1);
+      popW(S, 'bw', V ? 190 : 270, 410, 1, C.neither + 0.4, C.split - 0.1);
       ld.lookAt(t < C.obst ? 250 : t < C.split + 1.0 ? 155 : t < C.follow - 0.2 ? 200 : -120, t < C.obst ? 500 : t < C.follow - 0.2 ? 580 : 560);
       wa.lookAt(t < C.obst ? 60 : t < C.split + 1.2 ? 155 : t < C.follow ? 150 : t < C.follow + 1.6 ? -120 : 160, t < C.obst ? 500 : t < C.split + 1.2 ? 580 : t < C.follow ? 700 : t < C.follow + 1.6 ? 560 : 700);
       speak(ld, t, [[C.obst, C.split + 0.4], [C.follow - 0.1, C.follow + 1.2]]);
       speak(wa, t, [[C.neither + 0.4, C.obst + 0.4]], t < C.split + 1.0 ? 'flat' : 'smile');
       // --- B: by the stove. The owner hands over a clear goal; the chef pins it and cooks his own way; the owner starts to point, stops and steps back
       const pinT = C.goal + 1.0;
-      ow.move(t, [[0, 590], [C.back, 590], [C.back + 0.7, 550]], F, 1); ch.move(t, [[0, 760]], F, [[0, -1], [C.goal + 0.8, 1]]);
+      ow.move(t, [[0, 590], [C.back, 590], [C.back + 0.7, 575]], F, 1); ch.move(t, [[0, 760]], F, [[0, -1], [C.goal + 0.8, 1]]);
       ow.hands(t, { l: null, r: t < C.goal + 0.6 ? [[C.both + 0.2, 700, 612], [C.goal + 0.3, 702, 612]] : [[C.back - 0.9, 650, 620], [C.back - 0.6, 732, 522], [C.back - 0.05, 728, 526], [C.back + 0.4, 655, 650]] });
       const cook = t > C.auth + 0.6, wg = Math.sin(t * 9);
       ch.hands(t, { l: null, r: t < pinT + 0.8 ? [[C.goal - 0.2, 720, 620], [C.goal + 0.2, 708, 612], [C.goal + 0.6, 740, 600], [C.goal + 0.9, 860, 560], [pinT, 880, 484], [pinT + 0.5, 880, 484]] : [[pinT + 0.8, 850, 620], [C.auth + 0.6, 860, 618], [C.back + 3, 860, 618]].map(([a, x, y]) => [a, x + (cook ? wg * 12 : 0), y + (cook ? Math.cos(t * 9) * 7 : 0)]) });
@@ -380,7 +382,7 @@
         else if (t < pinT + 0.4) hold(S, 'goal', ch, 1, 20, -30, 0.7, -4);
         else { S.put('goal', 900, 440, 0.7, 0); S.put('pin', 900, 395, 0.8, 0); }
       }
-      popW(S, 'key', 1012, 520, 0.85, C.auth);
+      popW(S, 'key', V ? 850 : 1012, V ? 380 : 520, 0.85, C.auth);
       if (cook) { S.put('pan', ch.hw[1][0] + 4, ch.hw[1][1] + 4, 1, 0); S.e.pan.querySelector('.pn-f').setAttribute('transform', 'translate(0 ' + (-Math.abs(wg) * 14).toFixed(1) + ')'); S.put('steam', ch.hw[1][0] + 50, ch.hw[1][1] - 24, 1, 0); S.e.steam.style.opacity = (0.4 + 0.4 * Math.sin(t * 5)).toFixed(2); }
       ow.lookAt(t < C.goal + 0.6 ? 760 : t < C.back ? 900 : 900, t < C.goal + 0.6 ? 520 : 600);
       ch.lookAt(t < C.goal + 0.5 ? 590 : t < pinT + 0.6 ? 890 : 910, t < C.goal + 0.5 ? 500 : t < pinT + 0.6 ? 440 : 610);
@@ -394,7 +396,7 @@
   });
 
   // ============================================================================================ 5 change: same person, another task; readiness moves; the record is by task
-  const MACHINE = '<g><rect x="-52" y="-150" width="104" height="150" rx="10" fill="#8D97A5"' + sw(6) + '/><rect x="-38" y="-132" width="76" height="62" rx="6" fill="#1D2430"/><rect class="mc-scr" x="-34" y="-128" width="68" height="54" rx="4" fill="#245FA6"/><path class="mc-ok" d="M-18 -100 l12 14 l24 -28" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><circle cx="-24" cy="-48" r="8" fill="#FFC21A"/><circle cx="0" cy="-48" r="8" fill="#E5402F"/><circle cx="24" cy="-48" r="8" fill="#2B7A4B"/><rect x="-30" y="-28" width="60" height="14" rx="4" fill="#59606E"/><rect x="-28" y="-176" width="56" height="28" rx="8" fill="#FFC21A"' + sw(4) + ' transform="rotate(-6)"/><text x="0" y="-155" text-anchor="middle" font-size="22" font-weight="700" fill="' + INK + '" transform="rotate(-6)">ใหม่</text></g>';
+  const MACHINE = '<g><rect x="-52" y="-150" width="104" height="150" rx="10" fill="#8D97A5"' + sw(6) + '/><rect x="-38" y="-132" width="76" height="62" rx="6" fill="#1D2430"/><rect class="mc-scr" x="-34" y="-128" width="68" height="54" rx="4" fill="#245FA6"/><circle cx="-24" cy="-48" r="8" fill="#FFC21A"/><circle cx="0" cy="-48" r="8" fill="#E5402F"/><circle cx="24" cy="-48" r="8" fill="#2B7A4B"/><rect x="-30" y="-28" width="60" height="14" rx="4" fill="#59606E"/><rect x="-28" y="-176" width="56" height="28" rx="8" fill="#FFC21A"' + sw(4) + ' transform="rotate(-6)"/><text x="0" y="-155" text-anchor="middle" font-size="22" font-weight="700" fill="' + INK + '" transform="rotate(-6)">ใหม่</text></g>';
   const PROP = '<g><rect x="-75" y="-55" width="150" height="110" rx="10" fill="#FFFDF6"' + sw(5) + '/><text y="-20" text-anchor="middle" font-size="26" font-weight="700" fill="' + INK + '">ข้อเสนอ</text>' +
     '<rect x="-52" y="2" width="30" height="24" rx="4" fill="#F7C6BD"' + sw(3) + '/><path d="M-14 14 H14" stroke="' + INK + '" stroke-width="4"/><path d="M8 7 L16 14 L8 21" stroke="' + INK + '" stroke-width="4" fill="none"/><rect x="22" y="2" width="30" height="24" rx="4" fill="#BFE5CC"' + sw(3) + '/></g>';
   const REC = (V) => {
@@ -406,44 +408,47 @@
   };
   sceneP('change', {
     people: { st: EXP, ow: OWN, tr: TRN, ld: LEAD, cu: CUS },
-    order: ['p:st', 'p:ow', 'r:tbl', 'r:prop', 'p:tr', 'p:ld', 'front', 'r:mach', 'r:slip', 'r:pen', 'p:cu', 'r:ok', 'r:q', 'r:bt', 'r:bq'],
+    order: ['p:st', 'p:ow', 'r:tbl', 'r:prop', 'p:tr', 'p:ld', 'd:1640', 'r:mach', 'r:slip', 'r:pen', 'p:cu', 'r:ok', 'r:q', 'r:bt', 'r:bq'],
     props: { tbl: TABLE(-1250, -430, F - 160), prop: PROP, mach: MACHINE, slip: SLIP('sl'), pen: PEN('pn-i'), ok: R.mark('ok-i', '✓', 100, '#2B7A4B'), q: R.mark('q-i', '?', 100),
       bt: R.bubble('bt-i', 'ข้าวผัด ใช่ไหม?', 28, '#fff', -1), bq: R.bubble('bq-i', 'สาธิตให้ดู\nหน่อยได้ไหม?', 28, '#fff', -1) },
     overlay: (V) => chip('cn', 'คนเดิม · งานใหม่', V ? 50 : 42, 'q') + REC(V),
     cues: (T) => ({ same: T('คนเดียวกัน'), good1: T('คล่องงานหนึ่ง'), learn: T('ต้องฝึกอีกงาน'), ready: T('ความพร้อมเปลี่ยนได้'), back: T('กลับมาคุย'), result: T('ดูผล'), notuse: T('ไม่ใช้ตาราง'), good: T('เก่ง'), lazy: T('ขี้เกียจ') }),
     panels: (C, V) => {
-      const room = [-720, 520, 1.45], desk = [1700, 490, 1.45];
-      if (V) { const f = RECT.V.full; return [track([0, f, [1450, 520, 1.9]], [C.learn - 0.1, f, [1720, 520, 1.9]], [C.back - 0.1, f, [-720, 560, 1.9]], [C.result + 0.5, f, [1720, 520, 1.9]], [C.notuse - 0.1, f, [1720, 520, 1.9], 0.5, 1, 0.3]), null, null]; }
-      const D = RECT.D, b = C.back - 0.15;
+      if (V) { const f = RECT.V.full, dk = cV(1745, 2.25); return [track([0, f, cV(1470, 2.4)], [C.learn - 0.1, f, dk], [C.back - 0.1, f, cV(-720, 2.25)], [C.result + 0.5, f, dk], [C.notuse - 0.1, f, dk, 0.5, 1, 0.3]), null, null]; }
+      // 16:9: the desk as one shot (same order done, then the new machine); then two parts, proposal | trying the machine with the lead;
+      // from the record on both parts get shorter, so the card sits on plain floor below them and covers nobody
+      const D = RECT.D, b = C.back - 0.15, h = 700, LS = [D.L[0], M, D.L[2], h], RS = [D.R[0], M, D.R[2], h], cS = (x, z) => [x, F - 290 / z, z];
       return [
-        track([0, D.t0, [1260, 490, 1.55], 0], [C.learn - 0.1, D.t0, [1260, 490, 1.55], 0.55, 1, 0.3], [b, D.t0, room, 0.55], [b + 0.01, D.L, room, 0, 1, 0.45], [C.result - 0.1, D.L, room, 0.55, 1, 0.3], [C.notuse - 0.1, D.L, room, 0.7, 1, 0.3]),
-        track([0, D.t1, [1590, 490, 1.8], 0], [C.ready - 0.1, D.t1, [1590, 490, 1.8], 0.55, 1, 0.3], [b, D.R, desk, 0.55, 1, 0.45], [C.result - 0.1, D.R, desk, 0, 1, 0.3], [C.notuse - 0.1, D.R, desk, 0.7, 1, 0.3]),
-        track([0, D.t2, [1925, 490, 1.55], 0.55], [C.learn - 0.1, D.t2, [1925, 490, 1.55], 0, 1, 0.3], [b, [1892, M, 0, 1024], [1925, 490, 1.55], 0, 0, 0.45]),
-      ];
+        track([0, D.full, cF(1615, 1.7)], [b, D.full, cF(1615, 1.7)], [b + 0.01, D.R, cD(1760, 1.45), 0, 1, 0.45], [C.result - 0.5, RS, cS(1760, 1.3), 0, 1, 0.4], [C.notuse - 0.1, RS, cS(1760, 1.3), 0.7, 1, 0.3]),
+        track([0, D.L, cD(-720, 1.45), 0, 0], [b, D.L, cD(-720, 1.45), 0, 0], [b + 0.01, D.L, cD(-720, 1.45), 0, 1, 0.45], [C.result - 0.5, LS, cS(-720, 1.6), 0.55, 1, 0.4], [C.notuse - 0.1, LS, cS(-720, 1.6), 0.7, 1, 0.3]),
+        null];
     },
     frame(t, S, C, V) {
       const { st, ow, tr, ld, cu } = S.p;
       // --- at the desk: repeats the order, the customer confirms (done task); turns to the new machine and asks for a demo (new task)
       S.put('mach', 1810, DESK, 1, 0); S.put('tbl', 0, 0, 1, 0);
-      const scr = S.q('.mc-scr'), mok = S.q('.mc-ok'), pass = t > C.result + 0.2; scr.setAttribute('fill', pass ? '#2B7A4B' : (t > C.ready + 0.3 && t < C.ready + 0.9 ? '#4E89C4' : '#245FA6')); mok.style.opacity = pass ? 1 : 0;
+      // still learning: no tick on the machine. The trainee presses, the lead points at the screen beside him; the screen only blinks
+      const tries = t > C.result - 0.2 && t < C.good + 1.2, tap = tries && ((t - C.result) % 0.6) < 0.25;
+      S.q('.mc-scr').setAttribute('fill', tap || (t > C.ready + 0.3 && t < C.ready + 0.9) ? '#4E89C4' : '#245FA6');
       const turn = t > C.learn - 0.1, wig = Math.sin(t * 15) * 6;
       tr.move(t, [[0, 1590]], F, turn ? 1 : -1);
-      tr.hands(t, turn ? { l: [[C.learn, 1560, 668], [13, 1560, 668]], r: [[C.result - 0.7, 1700, 620], [C.result - 0.2, 1762, 632], [C.result + 0.6, 1762, 632], [C.result + 1.0, 1700, 650]] }
+      const taps = [[C.result - 0.7, 1700, 620]]; for (let k = C.result - 0.2; k < C.good + 1.2; k += 0.6) taps.push([k, 1762, 632], [k + 0.3, 1756, 612]);
+      tr.hands(t, turn ? { l: [[C.learn, 1560, 668], [13, 1560, 668]], r: taps }
         : { l: [[0.1, 1620, 668], [3, 1620, 668]], r: [[0.1, 1545, 640], [0.3, 1545 + wig, 636], [C.good1 - 0.3, 1545 + wig, 636], [C.good1, 1540, 650]] });
-      S.put('slip', 1540, 585, 0.5, 0); S.q('.sl-ok').style.opacity = seg(t, C.good1, C.good1 + 0.2).toFixed(2);
+      S.put('slip', V ? 1560 : 1540, 585, 0.5, 0); S.q('.sl-ok').style.opacity = seg(t, C.good1, C.good1 + 0.2).toFixed(2);
       if (t < C.good1 - 0.25) hold(S, 'pen', tr, 1, 4, 4, 0.8, -50);
-      cu.move(t, [[0, 1320]], F, 1); cu.hands(t, { l: null, r: [[0.1, 1380, 640], [13, 1380, 640]] });
+      cu.move(t, [[0, 1320], [C.good1 + 0.9, 1320], [C.learn + 0.4, 880]], F, [[0, 1], [C.good1 + 0.8, -1]]);   // the customer leaves with the order cu.hands(t, { l: null, r: [[0.1, 1380, 640], [13, 1380, 640]] });
       cu.lookAt(t < C.learn ? 1590 : 1540, t < C.learn ? 500 : 620); cu.face(t > C.good1 - 0.3 ? 'grin' : 'smile', 0, nod(t, 0.9, C.good1 + 0.4));
-      popW(S, 'ok', 1320, 410, 1, C.good1, C.learn + 0.6);
-      popW(S, 'bt', 1600, 400, 1, 0.25, C.good1 + 0.2);
+      popW(S, 'ok', 1320, 410, 1, C.good1, C.good1 + 0.9);
+      popW(S, 'bt', V ? 1520 : 1600, 400, 1, 0.25, C.good1 + 0.2);
       popW(S, 'q', 1810, 470, 1, C.learn + 0.1, C.ready + 0.2);
       popW(S, 'bq', 1600, 390, 1, C.learn + 0.6, C.ready + 0.4);
       tr.lookAt(!turn ? (t < C.good1 ? 1330 : 1540) : 1800, !turn ? (t < C.good1 ? 500 : 620) : t < C.result - 0.7 ? 560 : 590);
       speak(tr, t, [[0.25, C.good1 - 0.2], [C.learn + 0.6, C.ready + 0.2]], t > C.learn && t < C.ready ? 'flat' : 'smile');
       ld.move(t, [[0, 1900]], F, -1);
-      ld.hands(t, { l: [[0.1, 1945, 668], [13, 1945, 668]], r: [[C.ready - 0.2, 1850, 640], [C.ready + 0.2, 1812, 590], [C.ready + 0.9, 1812, 590], [C.ready + 1.3, 1850, 650]] });
-      ld.lookAt(t < C.learn ? 1700 : t < C.ready ? 1600 : 1810, t < C.ready ? 500 : 580); ld.face('smile', 0, nod(t, C.ready - 0.6, C.ready));
-      popAt(S, '.cn', C.ready - 0.05, C.back - 0.2, V ? 540 : 960, V ? 1580 : 985, -2);
+      ld.hands(t, { l: [[0.1, 1945, 668], [13, 1945, 668]], r: [[C.ready - 0.2, 1850, 640], [C.ready + 0.2, 1812, 590], [C.ready + 0.9, 1812, 590], [C.ready + 1.3, 1850, 650], [C.result - 0.6, 1850, 650], [C.result - 0.2, 1842, 522], [13, 1842, 522]] });
+      ld.lookAt(t < C.learn ? 1700 : t < C.ready ? 1600 : t < C.result - 0.3 ? 1810 : 1790, t < C.ready ? 500 : t < C.result - 0.3 ? 580 : 600); ld.face('smile', 0, nod(t, C.ready - 0.6, C.ready));
+      popAt(S, '.cn', C.ready - 0.05, C.back - 0.2, V ? 540 : 960, V ? 1610 : 1000, -2);
       // --- the staff room: come back to talk; the staff brings a proposal to change the process; the owner reads it
       st.move(t, [[0, -560]], SY, -1); ow.move(t, [[0, -880]], SY, 1);
       const pass2 = t > C.back + 0.8;
@@ -453,70 +458,68 @@
       st.lookAt(-880, 560); ow.lookAt(t < C.back + 0.8 ? -560 : -770, t < C.back + 0.8 ? 560 : 560);
       speak(st, t, [[C.back - 0.2, C.result + 0.6]]); ow.face('smile', 0, nod(t, C.back + 1.4, C.result + 1.0));
       // --- the record is by task and is edited; a label on a person is crossed out
-      const rx = V ? 540 : 960, ry = V ? 1600 : 900;
+      const rx = V ? 540 : 960, ry = V ? 1610 : 905;
       popAt(S, '.rec', C.result - 0.4, undefined, rx, ry, 0);
       const ed = t > C.result + 0.3; S.q('.r2a').style.display = ed ? 'none' : ''; S.q('.r2b').style.display = ed ? '' : 'none';
-      popAt(S, '.lbl', C.notuse - 0.05, undefined, V ? 540 : 960, V ? 1330 : 150, -3);
+      popAt(S, '.lbl', C.notuse - 0.05, undefined, V ? 540 : 960, V ? 280 : 150, -3);
       S.q('.lbx').style.width = (112 * eio(seg(t, C.good, C.lazy + 0.3))).toFixed(1) + '%';
     },
   });
 
   // ============================================================================================ 6 close: teach / listen / trust; the owner lowers the pointing hand, steps back, goes to the one who asks
+  /** the three kinds of help as one row, in spoken order; all three are on screen together, each turns dark when it is said */
+  const WSUM = (V) => { const fs = V ? 46 : 50, it = (c, w) => '<span class="' + c + '" style="display:inline-block;padding:4px 24px 10px;border-radius:999px;border:5px solid ' + INK + ';background:#fff;color:' + INK + '">' + w + '</span>', ar = '<span style="color:' + INK + '">→</span>';
+    return '<div class="wsum" style="position:absolute;left:0;top:0;opacity:0;display:flex;align-items:center;gap:' + (V ? 12 : 18) + 'px;white-space:nowrap;font-weight:700;font-size:' + fs + 'px;transform-origin:50% 50%">' + it('ws1', 'การสอน') + ar + it('ws2', 'การรับฟัง') + ar + it('ws3', 'ความไว้ใจ') + '</div>'; };
   sceneP('close', {
     people: { tr: TRN, ld: LEAD, ow: OWN, st: EXP, ch: CHEF },
-    order: ['r:menu', 'r:rota', 'r:goal', 'r:pin', 'p:ch', 'p:ow', 'p:st', 'p:ld', 'p:tr', 'front', 'r:slip', 'r:pan', 'r:steam', 'r:bt'],
+    order: ['r:menu', 'r:rota', 'r:goal', 'r:pin', 'p:ch', 'p:ow', 'p:st', 'p:ld', 'p:tr', 'd:1815', 'r:slip', 'r:pan', 'r:steam', 'r:bt'],
     props: { menu: MENU, rota: ROTA, goal: GOAL, pin: R.pin('pin-i'), slip: SLIP('sl'), pan: PANR, steam: STEAM, bt: R.bubble('bt-i', 'สอนอีกทีได้ไหม?', 30, '#fff', 1) },
-    overlay: (V) => chip('w1', 'การสอน', V ? 50 : 44, 'k') + chip('w2', 'การรับฟัง', V ? 50 : 44, 'k') + chip('w3', 'ความไว้ใจ', V ? 50 : 44, 'k') + chip('cq', 'ช่วยแค่ไหน · ถอยเมื่อไหร่?', V ? 60 : 52, 'q'),
+    overlay: (V) => WSUM(V) + chip('cq', 'ช่วยแค่ไหน · ถอยเมื่อไหร่?', V ? 60 : 52, 'q'),
     end: { title: 'ภาวะผู้นำตามสถานการณ์', sub: 'Situational Leadership', org: 'Paul Hersey · Ken Blanchard', next: (C) => C.next, name: (C) => C.nm },
     cues: (T) => ({ ask: T('ลองถาม'), teach: T('การสอน'), listen: T('การรับฟัง'), trust: T('ความไว้ใจ'), help: T('หัวหน้าควรช่วย'), back: T('เมื่อไหร่ควรถอย'), next: T('ตอนหน้า'), nm: T('เข็มทิศ') }),
     panels: (C, V) => {
-      const cut = C.help - 0.3;
-      if (V) { const f = RECT.V.full; return [track([0, f, [1680, 540, 1.9]], [C.listen - 0.1, f, [-760, 540, 1.6]], [C.trust - 0.1, f, [600, 540, 1.9]], [cut, f, [700, 540, 1.55]], [C.back + 0.6, f, [700, 540, 1.55]], [C.back + 0.61, f, [1300, 540, 1.55], 0, 1, 1.3]), null, null]; }
-      const D = RECT.D, mid = (r) => [r[0] + r[2] / 2, r[1], 0, r[3]];
-      return [
-        track([0, D.full, [1620, 490, 1.6]], [C.teach - 0.3, D.t0, [1680, 500, 1.55], 0, 1, 0.45], [cut, D.t0, [1680, 500, 1.55]], [cut + 0.01, D.full, [940, 480, 1.3]], [C.back + 0.6, D.full, [940, 480, 1.3]], [C.back + 0.61, D.full, [1160, 480, 1.3], 0, 1, 1.2]),
-        track([0, mid(D.t1), [-760, 500, 1.3], 0, 0], [C.listen - 0.3, D.t1, [-760, 500, 1.3], 0, 1, 0.4], [cut, D.t1, [-760, 500, 1.3]], [cut + 0.01, D.t1, [-760, 500, 1.3], 0, 0]),
-        track([0, mid(D.t2), [560, 500, 1.55], 0, 0], [C.trust - 0.3, D.t2, [560, 500, 1.55], 0, 1, 0.4], [cut, D.t2, [560, 500, 1.55]], [cut + 0.01, D.t2, [560, 500, 1.55], 0, 0]),
-      ];
+      const cut = C.help - 0.3, f = V ? RECT.V.full : RECT.D.full;
+      // one full frame in both sizes: teach (desk) -> listen (rota) -> trust (chef) -> the owner by the chef, steps back, turns to the trainee
+      if (V) return [track([0, f, [1820, 600, 2.5]], [C.listen - 0.1, f, cV(-760, 2.15)], [C.trust - 0.1, f, cV(440, 2.25)], [cut, f, cV(600, 2.0)]), null, null];
+      return [track([0, f, [1800, 540, 1.6]], [C.teach + 0.6, f, [1810, 520, 1.75], 0, 1, 0.5], [C.listen - 0.1, f, cF(-760, 1.6)], [C.trust - 0.1, f, cF(430, 1.8)], [cut, f, cF(560, 1.65)],
+        [C.back + 0.6, f, cF(560, 1.65)], [C.back + 0.61, f, cF(1360, 1.4), 0, 1, 0.01]), null, null];
     },
     frame(t, S, C, V) {
       const { tr, ld, ow, st, ch } = S.p, cut = C.help - 0.3;
-      S.put('menu', 1680, 300, 0.7, 0); S.put('rota', -760, 420, 0.6, 0); S.q('.sl-ok').style.opacity = 0;
+      S.put('menu', 1830, 300, 0.7, 0); S.put('rota', -760, 420, 0.6, 0); S.q('.sl-ok').style.opacity = 0;
       // teach: the trainee asks to be shown again; the lead reads the slip with him against the menu
-      tr.move(t, [[0, 1600]], F, [[0, 1], [C.back + 1.2, -1]]); ld.move(t, [[0, 1760]], F, -1);
-      tr.hands(t, { l: [[0.1, 1570, 668], [18, 1570, 668]], r: [[0.1, 1660, 640], [18, 1660, 640]] });
+      tr.move(t, [[0, 1745]], F, [[0, 1], [C.back + 1.2, -1]]); ld.move(t, [[0, 1890]], F, -1);
+      tr.hands(t, { l: [[0.1, 1715, 668], [18, 1715, 668]], r: [[0.1, 1805, 640], [18, 1805, 640]] });
       hold(S, 'slip', tr, 1, 20, -30, 0.5, 0);
-      ld.hands(t, { l: null, r: t < cut ? [[C.teach - 0.3, 1700, 600], [C.teach + 0.1, 1640, 430], [C.listen + 0.6, 1640, 430], [C.listen + 1.0, 1690, 610], [cut, 1690, 610]] : null });
-      tr.lookAt(t < C.teach ? 1760 : t < cut ? 1630 : t < C.back + 1.0 ? 1660 : 1300, t < C.teach ? 500 : t < cut ? 330 : t < C.back + 1.0 ? 620 : 500);
-      ld.lookAt(t < C.teach ? 1600 : 1630, t < C.teach ? 500 : 340);
+      ld.hands(t, { l: null, r: t < cut ? [[C.teach - 0.3, 1840, 600], [C.teach + 0.1, 1785, 420], [C.listen + 0.6, 1785, 420], [C.listen + 1.0, 1835, 610], [cut, 1835, 610]] : null });
+      tr.lookAt(t < C.teach ? 1890 : t < cut ? 1790 : t < C.back + 1.0 ? 1805 : 1300, t < C.teach ? 500 : t < cut ? 330 : t < C.back + 1.0 ? 620 : 500);
+      ld.lookAt(t < C.teach ? 1745 : 1790, t < C.teach ? 500 : 340);
       speak(tr, t, [[C.ask - 0.1, C.teach + 0.2]]); speak(ld, t, [[C.teach + 0.2, C.listen + 0.9]]);
-      popW(S, 'bt', 1600, 400, 1, C.ask, C.teach + 0.6);
+      popW(S, 'bt', V ? 1790 : 1745, 385, 1, C.ask, C.teach + 0.6);
       // listen: the staff points at the packed row; the owner listens
       st.move(t, [[0, -590]], F, -1);
       st.hands(t, { l: null, r: [[C.listen - 0.4, -660, 520], [C.listen, -680, 465], [cut, -680, 465]] });
       st.lookAt(t < C.listen ? -930 : -700, t < C.listen ? 500 : 420); speak(st, t, [[C.listen - 0.2, cut]], 'flat');
-      // trust: the chef starts his own work (his goal on the wall)
-      ch.move(t, [[0, 560]], F, 1); S.put('goal', 430, 440, 0.7, 0); S.put('pin', 430, 395, 0.8, 0);
+      // trust: the chef starts his own work (his goal pinned beside him)
+      ch.move(t, [[0, 420]], F, 1); const GX = V ? 265 : 290; S.put('goal', GX, 440, 0.7, 0); S.put('pin', GX, 395, 0.8, 0);
       const cook = t > C.trust - 0.2, wg = Math.sin(t * 9);
-      ch.hands(t, { l: null, r: cook ? [[C.trust - 0.2, 670 + wg * 12, 618 + Math.cos(t * 9) * 7], [18, 670 + wg * 12, 618 + Math.cos(t * 9) * 7]] : null });
+      ch.hands(t, { l: null, r: cook ? [[C.trust - 0.2, 530 + wg * 12, 618 + Math.cos(t * 9) * 7], [18, 530 + wg * 12, 618 + Math.cos(t * 9) * 7]] : null });
       if (cook) { S.put('pan', ch.hw[1][0] + 4, ch.hw[1][1] + 4, 1, 0); S.e.pan.querySelector('.pn-f').setAttribute('transform', 'translate(0 ' + (-Math.abs(wg) * 14).toFixed(1) + ')'); S.put('steam', ch.hw[1][0] + 50, ch.hw[1][1] - 24, 1, 0); S.e.steam.style.opacity = (0.4 + 0.4 * Math.sin(t * 5)).toFixed(2); }
-      ch.lookAt(cook ? 730 : 430, cook ? 620 : 470); ch.face('smile', 0, 0);
-      // the owner: in the staff room he listens; then by the stove he starts to point, lowers the hand, steps back and goes to the trainee who asked
+      ch.lookAt(cook ? 590 : 290, cook ? 620 : 470); ch.face('smile', 0, 0);
+      // the owner: in the staff room he listens; then by the chef he starts to point, lowers the hand, steps back and turns to the trainee who asked
       if (t < cut) {
         ow.move(t, [[0, -930]], F, 1); ow.hands(t, { l: null, r: null });
         ow.lookAt(t < C.listen ? -590 : -700, t < C.listen ? 500 : 430); ow.face('smile', 0, nod(t, C.listen + 0.4, cut));
       } else {
-        ow.move(t, [[cut, 790], [C.back, 790], [C.back + 0.6, 880]], F, [[cut, -1], [C.back + 0.85, 1]]);
-        ow.hands(t, { l: null, r: [[C.help - 0.1, 760, 610], [C.help + 0.3, 700, 540], [C.back - 0.1, 702, 542], [C.back + 0.5, 760, 650]] });
+        ow.move(t, [[cut, 700], [C.back, 700], [C.back + 0.6, 790]], F, [[cut, -1], [C.back + 0.85, 1]]);
+        ow.hands(t, { l: null, r: [[C.help - 0.1, 670, 610], [C.help + 0.3, 610, 540], [C.back - 0.1, 612, 542], [C.back + 0.5, 670, 650]] });
         const lk = t < C.back + 0.85;
-        ow.lookAt(lk ? 690 : 1600, lk ? 610 : 500); ow.face(t > C.back + 0.85 ? 'smile' : 'flat', 0, t > C.back && lk ? -4 : 0);
+        ow.lookAt(lk ? 560 : 1600, lk ? 610 : 500); ow.face(t > C.back + 0.85 ? 'smile' : 'flat', 0, t > C.back && lk ? -4 : 0);
       }
-      // chips: one word per beat; the closing question
-      const cx = V ? [540, 540, 540] : [329, 960, 1591], cy = V ? 1640 : 985;
-      popAt(S, '.w1', C.teach - 0.05, V ? C.listen - 0.15 : cut - 0.1, cx[0], cy, 0);
-      popAt(S, '.w2', C.listen - 0.05, V ? C.trust - 0.15 : cut - 0.1, cx[1], cy, 0);
-      popAt(S, '.w3', C.trust - 0.05, cut - 0.1, cx[2], cy, 0);
-      popAt(S, '.cq', C.help + 0.1, C.next - 0.7, V ? 540 : 960, V ? 380 : 120, -2);
+      // the summary row: complete from "การสอน" on, each word dark from the moment it is said; the closing question above
+      popAt(S, '.wsum', C.teach - 0.1, C.next - 0.7, V ? 540 : 960, V ? 1610 : 1000, 0);
+      [C.teach, C.listen, C.trust].forEach((a, i) => { const el = S.q('.ws' + (i + 1)), on = t > a - 0.05; el.style.background = on ? INK : '#fff'; el.style.color = on ? '#fff' : INK; });
+      popAt(S, '.cq', C.help + 0.1, C.next - 0.7, V ? 540 : 960, V ? 300 : 110, -2);
     },
   });
 
