@@ -148,7 +148,7 @@
       ch.lookAt(t < C.who ? TKX : PX, t < C.who ? top + 90 * ts : P.y); ch.face(t > C.who ? 'worry' : 'flat', t > C.who ? 1 : 0, 0);
       // C: both waiters see the same ticket, look at each other, nobody takes it
       const WA = V ? [270, 1560, 1.2] : [1300, 1050, 1.15], WB = V ? [810, 1560, 1.2] : [1580, 930, 1.05];
-      const vW = seg(t, C.all - 0.6, C.all - 0.2), lk = t >= C.look - 0.1 && t < C.both - 0.1;
+      const CV = window.__cover, vW = seg(t, C.all - 0.6, C.all - 0.2), lk = CV ? true : t >= C.look - 0.1 && t < C.both - 0.1;   // __cover: cover still only (both waiters look at each other, plate + ticket ringed); never set in the video
       stand(wa, WA[0], WA[1], WA[2], V ? 1 : (lk ? 1 : -1), t, vW); stand(wb, WB[0], WB[1], WB[2], -1, t, vW); rest(wa); rest(wb);
       const tc = [TKX, top + 90 * ts];
       if (lk) { wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); } else { wa.lookAt(...tc); wb.lookAt(...tc); }
@@ -160,6 +160,7 @@
       pop(E.qb, hb[0], hb[1] - 120 * WB[2], 1, t, C.look + 0.15); mul(E.qb, 1 - seg(t, C.both - 0.1, C.both + 0.1));
       // the cause (ticket seen by both) and the effect (the plate waits)
       pop(E.ring, TKX, top, ts, t, C.who - 0.1); pop(E.wait, V ? PX : PX + 20, V ? P.y - 150 : P.y + 100, 1, t, C.who + 0.2);
+      if (CV) { ['tA', 'tA2', 'tB', 'tC', 'sl', 'qa', 'qb'].forEach((k) => E[k] && vis(E[k], 0)); ch.show(0); stand(wa, WA[0], WA[1], WA[2], 1, t, 1); stand(wb, WB[0], WB[1], WB[2], -1, t, 1); rest(wa); rest(wb); wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); wa.face('worry', 1, 7); wb.face('worry', 1, 7); }
     },
   });
 
@@ -442,7 +443,7 @@
         pop(E.ar0, 680, 380, 1, t, C.change - 0.3); mul(E.ar0, fA); pop(E.ar1, 1240, 380, 1, t, C.date - 0.3); mul(E.ar1, fA);
         // A: the owner holds the notebook with the three steps, closes it; B: the phone at chest height, the message large
         const ox = lerp(960, 640, sg(t, tB0, tB0 + 0.6));
-        stand(ow, ox, 1010, 1.15, 1, t, seg(t, 0, 0.3) * (1 - seg(t, tE, tE + 0.3)));
+        stand(ow, ox, 1010, 1.15, 1, t, seg(t, 0, 0.3));
         const hb = [ox + 10, 760], u = sg(t, 0.1, 0.5) * (1 - sg(t, tB0 - 0.4, tB0));
         arm(ow, 0, u, hb[0] - 110, hb[1] + 20); arm(ow, 1, u, hb[0] + 110, hb[1] + 20);
         if (t < tB0) { pop(E.bko, hb[0], hb[1], 1, t, 0.3); vis(E.bko, closed ? 0 : fA); pop(E.bkc, hb[0], hb[1], 1); vis(E.bkc, closed ? fA : 0); vis(E.ph, 0); }
@@ -459,7 +460,7 @@
         [C.tell, C.change, C.date].forEach((a, i) => { pop(E['st' + i], 540, 520 + i * 200, 1, t, a - 0.15); mul(E['st' + i], fA); });
         pop(E.ar0, 540, 620, 1, t, C.change - 0.3); mul(E.ar0, fA); pop(E.ar1, 540, 820, 1, t, C.date - 0.3); mul(E.ar1, fA);
         const ox = lerp(540, 380, sg(t, tB0, tB0 + 0.6));
-        stand(ow, ox, 1580, 1.25, 1, t, seg(t, 0, 0.3) * (1 - seg(t, tE, tE + 0.3)));
+        stand(ow, ox, 1580, 1.25, 1, t, seg(t, 0, 0.3));
         const hb = [ox + 10, 1300], u = sg(t, 0.1, 0.5) * (1 - sg(t, tB0 - 0.4, tB0));
         arm(ow, 0, u, hb[0] - 115, hb[1] + 20); arm(ow, 1, u, hb[0] + 115, hb[1] + 20);
         if (t < tB0) { pop(E.bko, hb[0], hb[1], 1.1, t, 0.3); vis(E.bko, closed ? 0 : fA); pop(E.bkc, hb[0], hb[1], 1.1); vis(E.bkc, closed ? fA : 0); vis(E.ph, 0); }
@@ -468,7 +469,7 @@
         pop(E.ring, ox + 80, 1255, 1, t, C.sudden); mul(E.ring, 1 - seg(t, C.office, C.office + 0.4));
         pop(E.msg, 540, 720, 1, t, C.fri - 0.4);
         ow.lookAt(t < tB0 ? hb[0] : ox + 80, t < tB0 ? hb[1] : 1250); ow.face(t < C.sudden ? 'smile' : (t < C.twenty ? 'open' : 'worry'), t > C.twenty ? 1 : 0, 0);
-        const vK = seg(t, C.fri - 0.2, C.fri + 0.2) * (1 - seg(t, tE, tE + 0.3)), PS6 = { x: 870, y: 1330, s: 0.9 };
+        const vK = seg(t, C.fri - 0.2, C.fri + 0.2), PS6 = { x: 870, y: 1330, s: 0.9 };
         pl(E.pass, PS6.x, PS6.y, PS6.s); vis(E.pass, vK); pop(E.plate, 960, PS6.y - 10, 1.2, t, C.fri - 0.1); mul(E.plate, vK / Math.max(0.001, vK) * (vK > 0 ? 1 : 0)); vis(E.plate, Math.min(+E.plate.style.opacity, vK));
         pop(E.tk, 790, PS6.y + TKTOP * PS6.s, 0.75, t, C.fri - 0.1); vis(E.tk, Math.min(+E.tk.style.opacity, vK)); flipTK(E.tk, 0);
         stand(ch, 620, 1500, 1.0, 1, t, vK); rest(ch); ch.lookAt(t < C.twenty ? 960 : 790, t < C.twenty ? PS6.y - 10 : PS6.y - 150); ch.face(t > C.twenty ? 'worry' : 'flat', t > C.twenty ? 1 : 0, 0);
@@ -476,6 +477,7 @@
       fadeIn(E.msg, '.m1', t, C.fri - 0.15); fadeIn(E.msg, '.m2', t, C.twenty - 0.15); fadeIn(E.msg, '.m3', t, C.ok - 0.15);
       // end: veil, next episode, site block
       S.host.querySelector('.endc').style.opacity = seg(t, tE, tE + 0.4).toFixed(2);
+      S.host.querySelector('svg.w').style.opacity = (1 - seg(t, tE, tE + 0.4)).toFixed(2);   // the whole scene (people, phone, pass, bubble) leaves together under the veil: no object without its hand, no ghosts behind the end card
       KIT.endRender(S.host, t, V, C.yes, C.name - 0.9, C.name);
     },
   });
