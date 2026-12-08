@@ -70,3 +70,9 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - New set `r90v4-premortem-layout/case` (fix2 voice, script and timing unchanged, 84.10 s; fix2 set untouched). New flat `scenes.js`: no shop backdrop and no camera; 9:16 stacks one cause/action mid-screen, 16:9 pairs left/right (today vs imagined, cause vs effect, signal vs response).
 - Keyframe sheets at matching times for both ratios (`_r90/keyframes.py`) in `Shared/Remake-90s/output/EP17/layout-focus-v1/keyframes/`. Sent to ContentWriter before the full render.
 - Not done yet: full render, cover, 360 px comparison, README, decode/audio checks.
+
+## EP17 Pre-mortem layout-focus v1: six fixes + full render (2026-12-08)
+- ContentWriter's six points done in `r90v4-premortem-layout/case/scenes.js`: scene 4 counts 5→3 leave→2 with a green real-pickup slip per box; mobile scene 2/3 groups larger; phone beside the ear (face clear); scene 1 mobile arm exits off the bottom; profit bar labelled "กำไร"/"เกณฑ์"; scene 6 record B starts/stops by cause (green start dot, red stop dot, question held ~2.5 s).
+- After the first 360 px check: mobile risks pair 2 raised (text no longer touches the table), close slips start below the "มารับจริง" label.
+- New cover (`cover.html`), helpers `_r90/compare360.py` (old/new at 360 px) and `_r90/sheet360.py` (whole-clip stills).
+- Output `Shared/Remake-90s/output/EP17/layout-focus-v1/` (pre-fix keyframes/compare kept in `before-fixes/`). 84.10 s both sizes, decode to end clean, PCM byte-identical to fix2, lint ok. Checked as stills and 4 fps strips only; continuous playback and listening not done.

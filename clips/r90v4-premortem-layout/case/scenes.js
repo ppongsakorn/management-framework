@@ -71,7 +71,7 @@
       PA('M' + (-w * 0.36) + ' ' + (h * 0.34) + ' H' + (w * 0.36), INK, 5) + '<rect class="' + cls + 'r" x="' + (-w * 0.2) + '" y="0" width="' + (w * 0.26) + '" height="0" fill="#F7C6BD" stroke="' + RED + '" stroke-width="6"/>' +
       g(cls + 'u', PA('M0 40 V-40 M-26 -14 L0 -40 L26 -14', RED, 12), at(w * 0.27, h * 0.05)) ); };
   const receiptSet = (host, cls, h, u) => { const r = q(host, '.' + cls + 'r'), hh = lerp(h * 0.12, h * 0.56, u); r.setAttribute('y', (h * 0.34 - hh).toFixed(1)); r.setAttribute('height', hh.toFixed(1)); };
-  const GAUGE = (cls, w, h, th) => g(cls, RCc(w, h, '#fff', 6, 18) + '<rect class="' + cls + 'f" x="' + (-w / 2 + 12) + '" width="' + (w - 24) + '" y="0" height="0" rx="10" fill="' + GREEN + '"/>' + PA('M' + (-w / 2 - 30) + ' ' + th + ' H' + (w / 2 + 30), RED, 8, 'none', ' stroke-dasharray="18 12"') + TX('฿', 54, MUTE, 'middle', 0, h / 2 + 50));
+  const GAUGE = (cls, w, h, th) => g(cls, RCc(w, h, '#fff', 6, 18) + '<rect class="' + cls + 'f" x="' + (-w / 2 + 12) + '" width="' + (w - 24) + '" y="0" height="0" rx="10" fill="' + GREEN + '"/>' + PA('M' + (-w / 2 - 30) + ' ' + th + ' H' + (w / 2 + 30), RED, 8, 'none', ' stroke-dasharray="18 12"') + TX('กำไร', 56, INK, 'middle', 0, -h / 2 - 50) + TX('เกณฑ์', 48, RED, 'start', w / 2 + 40, th));
   const gaugeSet = (host, cls, h, u, th) => { const f = q(host, '.' + cls + 'f'), top = h / 2 - 12 - u * (h - 24); f.setAttribute('y', top.toFixed(1)); f.setAttribute('height', (h / 2 - 12 - top).toFixed(1)); f.setAttribute('fill', top > th ? RED : GREEN); };
   const POSTER = (cls, w, h) => g(cls, RCc(w, h, '#FFF4E3', 6, 14) + RC(-w / 2, -h / 2, w, h * 0.2, ORANGE, 6, 14) + TX('฿', h * 0.34, INK, 'middle', 0, -h * 0.02) + PA('M' + (-w * 0.3) + ' ' + (h * 0.26) + ' H' + (w * 0.3) + ' M' + (-w * 0.3) + ' ' + (h * 0.38) + ' H' + (w * 0.1), INK, 5, 'none', ' opacity=".35"') +
     g(cls + 'p', '<circle r="' + (w * 0.3) + '" fill="#fff" stroke="' + INK + '" stroke-width="6"/>' + RC(-w * 0.12, -w * 0.14, w * 0.08, w * 0.28, INK, 0, 4) + RC(w * 0.04, -w * 0.14, w * 0.08, w * 0.28, INK, 0, 4), 'translate(' + (w * 0.32) + ' ' + (-h * 0.34) + ')'));
@@ -108,7 +108,7 @@
       vis(this.tg, 1 - seg(t, tC - 0.2, tC + 0.1));
       // the owner's finger hovers over "open booking" (never presses), then draws back to listen
       const hin = sg(t, 0.1, 0.8), w = sg(t, C.listen - 0.1, C.listen + 0.6);
-      pl(this.hd, lerp(lerp(300, 46, hin), V ? 330 : 250, w), lerp(lerp(520, 176, hin), V ? 250 : 300, w) + Math.sin(t * 3) * 5 * (1 - w), 1, lerp(-38, -26, w));
+      pl(this.hd, lerp(lerp(300, 46, hin), V ? 260 : 250, w), lerp(lerp(520, 176, hin), V ? 860 : 300, w) + Math.sin(t * 3) * 5 * (1 - w), 1, lerp(-38, -26, w));
       // imagined: the lead stands by uncollected boxes holding the red profit book (line under zero)
       standP(this.fl, 300, 300, 0.85, -1, t, 1, 1); const hb = this.fl.reach(1, 80, -186, 1); this.fl.reach(0, 30, -150, 1); this.fl.look(0.9, 0.6); this.fl.face('worry', 1, 0);
       pl(this.bk, hb[0] - 36, hb[1] - 26, 1, -6);
@@ -136,7 +136,7 @@
     },
     render(t) {
       const C = this.C, V = this.V, sw = [C.all - 0.1, C.r1 - 0.25, C.r2 - 0.25], ew = [C.r1 - 0.25, C.r2 - 0.25, C.owner - 0.55];
-      const P = V ? { wr: [540, 850, 1.3], bd: [540, 1590, 1.0], ttl: [540, 200] } : { wr: [470, 600, 1.12], bd: [1300, 520, 1.0], ttl: [120, 130] };
+      const P = V ? { wr: [560, 900, 1.62], bd: [540, 1610, 1.0], ttl: [540, 200] } : { wr: [470, 600, 1.12], bd: [1300, 520, 1.0], ttl: [120, 130] };
       pop(this.ttl, P.ttl[0], P.ttl[1], 1, 0, t, C.write - 0.15);
       pop(this.bd, P.bd[0], P.bd[1], 1, 0, t, 0.25);
       const slots = V ? [-260, 0, 260] : [-195, 0, 195], cs = V ? 1.2 : 1.05;
@@ -187,14 +187,14 @@
     },
     render(t) {
       const C = this.C, V = this.V, s1 = 0.25, e1 = C.k2 - 0.3, s2 = C.k2 - 0.2, e2 = C.k3 - 0.3, s3 = C.k3 - 0.2, e3 = C.all - 0.25;
-      const P = V ? { c: [540, 670, 1.15], e: [540, 1220, 1.15], tag: [540, 190], m: [540, 1640], m2: [540, 1750] } : { c: [480, 640, 1.15], e: [1440, 640, 1.15], tag: [150, 64], a: [480, 180], b: [1440, 180], ar: [960, 180] };
+      const P = V ? { c: [540, 670, 1.15], e: [540, 1220, 1.15], c2: [480, 620, 1.3], e2: [500, 1190, 1.3], tag: [540, 190], m: [540, 1690], m2: [540, 1790] } : { c: [480, 640, 1.15], e: [1440, 640, 1.15], tag: [150, 64], a: [480, 180], b: [1440, 180], ar: [960, 180] };
       pop(this.tag, P.tag[0], P.tag[1], 1, 0, t, 0.15);
       // ---- pair 1: rain, booked guests don't come -> boxes left on the pickup shelf
       panel(this.c1, P.c, win(t, s1, e1)); rainSet(this.host, 'rnr', t, 210); vis(q(this.host, '.rnrd'), seg(t, C.rain - 0.2, C.rain + 0.2));
       panel(this.e1, P.e, win(t, C.noshow - 0.2, e1));
       standP(this.rl, 240, 284, 0.9, -1, t, 1, 1); this.rl.reach(0, 40, -170, 1); this.rl.reach(1, 30, -160, 1); this.rl.look(V ? 0.4 : 0.9, V ? -0.8 : 0); this.rl.face('worry', 1, V ? -4 : 0);
       // ---- pair 2: pickup customers arrive together -> diners wait for their plates
-      panel(this.c2, P.c, win(t, s2, e2)); panel(this.e2, P.e, win(t, C.cust - 0.25, e2));
+      panel(this.c2, P.c2 || P.c, win(t, s2, e2)); panel(this.e2, P.e2 || P.e, win(t, C.cust - 0.25, e2));
       const walk = sg(t, C.all2 - 0.4, C.tog + 0.3), mv = t > C.all2 - 0.4 && t < C.tog + 0.3;
       this.cu.forEach((p, i) => { const x = lerp(-620, 0, walk) + [-250, -80, 90][i]; p.place(x, 284, { s: 0.85, flip: 1, bob: mv ? -Math.abs(Math.sin(t * 11 + i)) * 7 : bobv(t, i) }); p.walk(mv ? t * 11 + i * 2 : 0, mv ? 26 : 0); L.rest(p, 0); p.show(1);
         const hs = p.reach(1, 86, -236, 1); pl(this['cs' + i], hs[0] + 10, hs[1] - 30, 1, 6 - i * 6); p.look(0.8, -0.2); p.face('smile', 0, 0); });
@@ -202,7 +202,7 @@
       clockSet(this.host, 'ckh', aC, over);
       [[this.da, -140, 1], [this.db, 40, -1]].forEach(([p, x, f], i) => { standP(p, x, 300, 0.8, f, t, i + 2, 1); p.look(f > 0 ? 0.6 : -0.3, -0.5); p.face(over ? 'worry' : 'flat', over ? 1 : 0, 0); });
       // ---- pair 3: the cost slip rises next to the unchanged menu price
-      panel(this.c3, P.c, win(t, s3, e3)); panel(this.e3, P.e, win(t, C.same - 0.25, e3));
+      panel(this.c3, P.c2 || P.c, win(t, s3, e3)); panel(this.e3, P.e2 || P.e, win(t, C.same - 0.25, e3));
       standP(this.rb, -230, 290, 0.9, 1, t, 4, 1); L.P(this.rb, 1, -140, 120, 1); this.rb.look(0.9, -0.3); this.rb.face('worry', 1, 0);
       const ru = sg(t, C.cost - 0.15, C.cost + 0.7); receiptSet(this.host, 'rc', 330, ru); vis(this.rcu, seg(t, C.cost + 0.2, C.cost + 0.45));
       pl(this.mt, 0, 0, 1, 0);
@@ -211,7 +211,7 @@
       if (V) [1, 2, 3].forEach((k) => { txt(this['a' + k], P.m, t, tA[k - 1] - 0.1, sE[k - 1]); txt(this['b' + k], P.m2, t, tB[k - 1] - 0.1, sE[k - 1]); });
       else [1, 2, 3].forEach((k) => { txt(this['a' + k], P.a, t, tA[k - 1] - 0.1, sE[k - 1]); txt(this['ar' + k], P.ar, t, tB[k - 1] - 0.2, sE[k - 1]); txt(this['b' + k], P.b, t, tB[k - 1] - 0.1, sE[k - 1]); });
       // ---- "all of these are risks": the three pictures become three notes
-      const NP = V ? [[230, 900], [540, 900], [850, 900]] : [[520, 580], [960, 580], [1400, 580]], ns = V ? 1.25 : 1.25;
+      const NP = V ? [[230, 900], [540, 900], [850, 900]] : [[500, 580], [960, 580], [1420, 580]], ns = V ? 1.25 : 1.6;
       [0, 1, 2].forEach((k) => pop(this['n' + k], NP[k][0], NP[k][1], ns, (k - 1) * 3, t, C.all - 0.1 + k * 0.2));
     },
   };
@@ -246,20 +246,21 @@
       panel(this.lp, P.lp, seg(t, tL, tL + 0.3));
       const ol = this.ol, call = sg(t, C.lead - 0.3, C.lead + 0.2), raise = sg(t, tL, tL + 0.4) * (1 - call);
       standP(ol, -120, 280, 1.0, 1, t, 0, 1);
-      const ph = ol.reach(0, lerp(-60, 34, call), lerp(-112, -318, call), 1); pl(this.lph, ph[0] + 6, ph[1] - 10, 0.9, -10); vis(this.lph, call);
+      const ph = ol.reach(0, lerp(-60, -76, call), lerp(-112, -272, call), 1); pl(this.lph, ph[0] + 8, ph[1] - 38, 0.8, -6); vis(this.lph, call);
       const hs = ol.reach(1, lerp(70, 104, call), lerp(-170, -176, call) - 200 * raise, 1); pl(this.lsl, hs[0] + 88, hs[1] - 12, 1, -3); vis(this.lsl, seg(t, C.lead - 0.2, C.lead + 0.1));
       vis(this.lok, seg(t, C.conf + 0.3, C.conf + 0.5)); ol.look(call > 0.5 ? 0.8 : 0.2, call > 0.5 ? 0.4 : -0.3); ol.face(call > 0.5 ? 'open' : 'smile', 0, 0);
       txt(this.tx, P.tx, t, C.lead - 0.1);
       // the record: every booking slip in "จอง"; only collected boxes add a green slip to "มารับจริง"; two boxes stay
       const tS = C.split - 0.3; pop(this.sh, P.sh[0], P.sh[1], 1, 0, t, tS - 0.2);
       const bx = [-220, -110, 0, 110, 220], go = [0, 2, 3];
-      [0, 1, 2, 3, 4].forEach((i) => { const b = this['b' + i], gi = go.indexOf(i), tg = C.real + 0.05 + gi * 0.38, u = gi < 0 ? 0 : sg(t, tg, tg + 0.45);
-        pop(b, P.sh[0] + bx[i] + 340 * u, P.sh[1] - 44 - 30 * Math.sin(u * Math.PI), 1, 0, t, tS - 0.1 + i * 0.05); dim(b, 1 - u);
+      const tGo = (k) => C.real + 0.05 + k * 0.55, exitX = V ? 1200 : 2040;
+      [0, 1, 2, 3, 4].forEach((i) => { const b = this['b' + i], gi = go.indexOf(i), tg = tGo(gi), u = gi < 0 ? 0 : sg(t, tg, tg + 0.4), x0 = P.sh[0] + bx[i];
+        pop(b, lerp(x0, exitX, u), P.sh[1] - 44 - 40 * Math.sin(u * Math.PI), 1, 0, t, tS - 0.1 + i * 0.05); dim(b, 1 - seg(u, 0.35, 0.8));
         vis(this.lo[i], gi < 0 ? seg(t, C.left - 0.2, C.left + 0.1) : 0); });
       [0, 1].forEach((k) => { pop(this['ty' + k], P.ty[k][0], P.ty[k][1], 1, 0, t, tS); pop(this['tf' + k], P.ty[k][0], P.ty[k][1], 1, 0, t, tS); });
       [0, 1, 2, 3, 4].forEach((i) => pop(this['js' + i], P.ty[0][0] - 112 + i * 56, P.ty[0][1] - 52 - (i % 2) * 10, 1, (i - 2) * 7, t, tS + 0.15 + i * 0.08));
-      [0, 1, 2].forEach((k) => { const tg = C.real + 0.05 + k * 0.38, u = sg(t, tg + 0.15, tg + 0.5); const ax = P.sh[0] + bx[go[k]] + 200, ay = P.sh[1] - 120, zx = P.ty[1][0] - 70 + k * 70, zy = P.ty[1][1] - 52;
-        pl(this['rs' + k], lerp(ax, zx, u), lerp(ay, zy, u), 1, (k - 1) * 8 * u); vis(this['rs' + k], seg(t, tg + 0.15, tg + 0.25)); });
+      [0, 1, 2].forEach((k) => { const tg = tGo(k), u = sg(t, tg + 0.15, tg + 0.4), zx = P.ty[1][0] - 70 + k * 70, zy = P.ty[1][1] - 52;
+        pl(this['rs' + k], zx, lerp(zy - 30, zy, u), 1, (k - 1) * 8); vis(this['rs' + k], seg(t, tg + 0.15, tg + 0.25)); });
       pop(this.ne, P.ne[0], P.ne[1], 1, 0, t, C.real - 0.1);
       pop(this.so, P.ty[0][0], P.ty[0][1] + 18, 1, -4, t, C.sold - 0.1);
     },
@@ -325,15 +326,17 @@
       const body = GT('pm', 'Pre-mortem', V ? 150 : 160, RED) + GT('p1', 'คิดวันแผนพัง ก่อนเริ่ม', V ? 88 : 92, INK) + ['lead', 'chef', 'buyer'].map((k, i) => PERSON('q' + i, CAST[k])).join('') +
         G('cp', PHONE('cph', 300, 540) + HAND('chd', BLUE, OWNERSKIN)) +
         G('ra', TRAYB(380, 'มารับจริง', 60) + [0, 1, 2, 3].map((i) => g('rr' + i, SLIP(120, 80, GREEN))).join('') + TRAYF(380)) +
-        G('rb', g('ck', CLOCK('cw', 120, 0), at(60, -70)) + TX('เข้าคิว', 54, MUTE, 'middle', -10, 120) + TX('→', 54, MUTE, 'middle', 90, 120) + TX('ได้อาหาร', 54, MUTE, 'middle', 210, 120) + PERSON('rd', CAST.diner_b) + '<g transform="translate(-200 170)">' + TBL(300) + '</g>' + g('rp', PLATE(true), at(-150, 40))) +
+        G('rb', g('ck', CLOCK('cw', 120, 0) + g('cks', '<circle r="17" fill="' + GREEN + '" stroke="' + INK + '" stroke-width="5"/>' + PA('M-5 -8 L8 0 L-5 8 Z', '#fff', 3, '#fff'), at(0, -120)) +
+          g('cke', '<circle r="17" fill="' + RED + '" stroke="' + INK + '" stroke-width="5"/>' + RC(-6, -6, 12, 12, '#fff', 0, 2)), at(60, -70)) +
+          g('lq', TX('เข้าคิว', 54, MUTE, 'middle', -10, 120)) + TX('→', 54, MUTE, 'middle', 90, 120) + g('lf', TX('ได้อาหาร', 54, MUTE, 'middle', 210, 120)) + PERSON('rd', CAST.diner_b) + '<g transform="translate(-200 170)">' + TBL(300) + '</g>' + g('rp', PLATE(true), at(-150, 40))) +
         GT('ta', 'มารับจริงกี่จาน?', V ? 88 : 88, INK) + GT('tb', 'คนในร้านได้กินทันไหม?', V ? 84 : 84, INK);
-      mount(this, host, W, H, body, '<div class="endc" style="position:absolute;inset:0;background:rgba(243,238,228,.96);opacity:0"></div>' + siteBlock(V));
+      mount(this, host, W, H, body, '<div class="endc" style="position:absolute;inset:0;background:rgb(243,238,228);opacity:0"></div>' + siteBlock(V));
       this.q = [0, 1, 2].map((i) => person(host, 'q' + i)); this.rd = person(host, 'rd');
-      grab(this, host, ['pm', 'p1', 'cp', 'cph', 'cphb', 'cphr', 'chd', 'ra', 'rr0', 'rr1', 'rr2', 'rr3', 'rb', 'rp', 'ta', 'tb', 'endc']);
+      grab(this, host, ['pm', 'p1', 'cp', 'cph', 'cphb', 'cphr', 'chd', 'ra', 'rr0', 'rr1', 'rr2', 'rr3', 'rb', 'rp', 'ta', 'tb', 'endc', 'cks', 'cke', 'lq', 'lf']);
       ['ec-h', 'cl-name', 'cl-url', 'cl-org', 'cl-ai'].forEach((c) => (this[c.replace('-', '')] = q(host, '.' + c)));
     },
     render(t) {
-      const C = this.C, V = this.V, tX = C.day1 - 0.45, tR = C.plates - 0.35, ec = C.nm - 0.35;
+      const C = this.C, V = this.V, tX = C.day1 - 0.45, tR = C.plates - 0.35, ec = C.nm + 0.55;
       const P = V ? { pm: [540, 600], p1: [540, 790], ppl: [[250, 1420], [540, 1420], [830, 1420]], ps: 0.95, cp: [540, 880, 1.35], ra: [540, 720, 1.5], rb: [560, 1380, 1.25], ta: [540, 290], tb: [540, 1060] }
         : { pm: [960, 300], p1: [960, 480], ppl: [[640, 1010], [960, 1010], [1280, 1010]], ps: 0.85, cp: [960, 560, 1.05], ra: [480, 680, 1.35], rb: [1430, 600, 1.2], ta: [480, 200], tb: [1430, 200] };
       txt(this.pm, P.pm, t, C.pm - 0.1, tX); txt(this.p1, P.p1, t, C.think - 0.1, tX);
@@ -346,17 +349,23 @@
       const pressed = t > C.ask - 0.2; q(this.cphb, 'rect').setAttribute('fill', pressed ? '#1F5C38' : GREEN); this.cphr.style.opacity = (seg(t, C.ask - 0.2, C.ask) * (1 - seg(t, C.ask + 0.1, C.ask + 0.7))).toFixed(2);
       this.cphr.setAttribute('r', (50 + 60 * seg(t, C.ask - 0.2, C.ask + 0.7)).toFixed(1));
       // two records, the one being asked about is lit
-      const onA = seg(t, tR, tR + 0.3), onB = seg(t, C.eat - 0.4, C.eat - 0.1);
+      const onA = seg(t, tR, tR + 0.3), onB = seg(t, C.eat - 0.7, C.eat - 0.4);
       panel(this.ra, P.ra, onA * lerp(1, 0.45, onB)); panel(this.rb, P.rb, V ? onB : onA * lerp(0.4, 1, onB));
-      [0, 1, 2, 3].forEach((i) => { const t0 = C.plates + 0.1 + i * 0.75, u = sg(t, t0, t0 + 0.45); pl(this['rr' + i], -90 + i * 60, lerp(-220, -30 - (i % 2) * 8, u), 1, (i - 1.5) * 7 * u); vis(this['rr' + i], seg(t, t0, t0 + 0.1)); });
-      const aW = 290 * sg(t, C.eat - 0.2, C.eat + 1.2); sweepSet(this.host, 'cw', 120, aW); clockSet(this.host, 'cw', aW, false);
-      standP(this.rd, -200, 300, 0.85, 1, t, 2, 1); this.rd.look(0.8, -0.3); const got = seg(t, C.eat + 1.1, C.eat + 1.3); this.rd.face(got > 0.5 ? 'smile' : 'flat', 0, 0); vis(this.rp, got); pl(this.rp, -150, 152, 1.1, 0);
-      txt(this.ta, P.ta, t, C.plates - 0.15); dim(this.ta, lerp(1, 0.6, onB)); txt(this.tb, P.tb, t, C.eat - 0.35);
+      [0, 1, 2, 3].forEach((i) => { const t0 = C.plates + 0.1 + i * 0.45, u = sg(t, t0, t0 + 0.4); pl(this['rr' + i], -90 + i * 60, lerp(-62, -30 - (i % 2) * 8, u), 1, (i - 1.5) * 7 * u); vis(this['rr' + i], seg(t, t0, t0 + 0.1)); });
+      // record B, by cause: the diner walks in and joins the queue -> the timer starts (green); the plate lands -> it stops (red)
+      const tW0 = C.eat - 0.5, tW1 = C.eat + 0.1, tS = C.eat + 0.15, tE = C.eat + 1.25, aStop = 260;
+      const aW = aStop * sg(t, tS, tE); sweepSet(this.host, 'cw', 120, aW); clockSet(this.host, 'cw', aW, false);
+      const rd = this.rd, wu = sg(t, tW0, tW1), mv = t > tW0 && t < tW1;
+      rd.place(lerp(-430, -200, wu), 300, { s: 0.85, flip: 1, bob: mv ? -Math.abs(Math.sin(t * 11)) * 7 : bobv(t, 2) }); rd.walk(mv ? t * 11 : 0, mv ? 26 : 0); L.rest(rd, 0); rd.show(seg(t, tW0, tW0 + 0.15));
+      const got = seg(t, tE - 0.15, tE); rd.look(got > 0.5 ? 0.3 : 0.8, got > 0.5 ? 0.6 : -0.3); rd.face(got > 0.5 ? 'smile' : 'flat', 0, 0); vis(this.rp, got); pl(this.rp, -150, lerp(110, 152, got), 1.1, 0);
+      put(this.cks, 0, -120, 1, 0, t, tS); const pe = ang(aStop, 120); put(this.cke, pe[0], pe[1], 1, 0, t, tE);
+      q(this.lq, 'text').setAttribute('fill', t > tS ? GREEN : MUTE); q(this.lf, 'text').setAttribute('fill', t > tE ? RED : MUTE);
+      txt(this.ta, P.ta, t, C.plates - 0.15); dim(this.ta, lerp(1, 0.6, onB)); txt(this.tb, P.tb, t, C.eat - 0.6);
       // end card: the site name as spoken
       vis(this.endc, seg(t, ec, ec + 0.3));
       const Pp = V ? { h: [80, 700], name: [80, 850], url: [80, 1030], org: [80, 1078], ai: [80, 1122] } : { h: [110, 330], name: [110, 500], url: [110, 680], org: [110, 740], ai: [110, 800] }, atp = L.atp;
-      CF.pop(this.ech, t, C.nm - 0.3, undefined, atp(Pp.h[0], Pp.h[1]), -2); CF.pop(this.clname, t, C.nm, undefined, atp(Pp.name[0], Pp.name[1]), -2);
-      CF.pop(this.clurl, t, C.nm + 0.4, undefined, atp(Pp.url[0], Pp.url[1])); CF.pop(this.clorg, t, C.nm + 0.6, undefined, atp(Pp.org[0], Pp.org[1])); CF.pop(this.clai, t, C.nm + 0.8, undefined, atp(Pp.ai[0], Pp.ai[1]));
+      CF.pop(this.ech, t, ec + 0.05, undefined, atp(Pp.h[0], Pp.h[1]), -2); CF.pop(this.clname, t, ec + 0.2, undefined, atp(Pp.name[0], Pp.name[1]), -2);
+      CF.pop(this.clurl, t, ec + 0.5, undefined, atp(Pp.url[0], Pp.url[1])); CF.pop(this.clorg, t, ec + 0.65, undefined, atp(Pp.org[0], Pp.org[1])); CF.pop(this.clai, t, ec + 0.8, undefined, atp(Pp.ai[0], Pp.ai[1]));
     },
   };
 

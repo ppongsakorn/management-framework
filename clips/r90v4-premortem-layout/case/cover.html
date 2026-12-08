@@ -43,25 +43,30 @@
   .cmc-caption { position: absolute; bottom: 0; max-width: 84%; padding: 12px 30px; border-radius: 18px; background: rgb(255 255 255 / 0.9); color: var(--ink); font: 600 44px/1.45 var(--font); text-align: center; }
 
   body{margin:0} #cv{position:relative;overflow:hidden;background:var(--ground)} #cv div,#cv p{margin:0}
-</style></head><body><div id="cv"></div>
   body{margin:0} #cv{position:relative;overflow:hidden;background:var(--ground)} #cv text{font-family:var(--font)}
 </style></head><body><div id="cv"></div>
-<script src="cf.js"></script><script src="rig27.js"></script><script src="shop27.js"></script><script src="cast-central.js"></script><script>
-const R = window.RIG, S = window.SHOP, FLOOR = 820, INK = '#1D2430', W = innerWidth, H = innerHeight, V = H > W, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
-const L = { x0: -500, x1: 2600, hatch: V ? [300, 620] : [640, 1060], hood: V ? 460 : 850, windows: V ? [-60] : [250, 1500], plants: V ? [] : [1800] };
-const chefX = V ? 400 : 850, gx = V ? 650 : 1400;
-const body = S.back(L) + S.frame('fr', V ? 190 : 560, V ? 150 : 90, V ? 640 : 1000, 740, 'สมมติ · อีกหกเดือน') + R.personSVG('ch', window.CAST.chef) + R.personSVG('gs', window.CAST.customer_a) + R.personSVG('ow', window.CAST.owner) + S.front(L) +
-  [0, 1, 2].map((i) => R.ticket('tk' + i, 118, 84, 'จอง', 'ใบจอง')).join('') + S.clock('ck') + R.bubble('bb', 'ขาดทุน', 36, '#FFE0DA', 0) +
-  '<g class="ph"><rect x="-34" y="-62" width="68" height="124" rx="13" fill="' + INK + '"/><rect x="-27" y="-54" width="54" height="104" rx="7" fill="#E3F3EA"/><text y="-22" text-anchor="middle" font-size="15" font-weight="700" fill="#2B7A4B">จองเต็ม ✓</text><rect x="-22" y="10" width="44" height="22" rx="6" fill="#2B7A4B"/></g>';
-cv.innerHTML = '<svg id="w" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + body + '</svg>';
-const svg = document.getElementById('w'); const z = V ? 1.0 : 0.62; R.camSet(svg, V, W, H, V ? 420 : 590, V ? 300 : 470, z);
-const put = (sel, x, y, rot, s) => svg.querySelector('.' + sel).setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + (s || 1) + ')');
-const ch = new R.Person(svg, 'ch'), gs = new R.Person(svg, 'gs'), ow = new R.Person(svg, 'ow');
-ch.place(chefX, FLOOR, { flip: 1 }); const lt = ch.toL(chefX + 230, 470); ch.reach(0, lt[0], lt[1], 1); ch.reach(1, 60, -150, 1); ch.look(0.8, -0.2); ch.face('worry', 2, 4);
-gs.place(gx, FLOOR, { flip: -1 }); gs.reach(0, 40, -190, 1); gs.reach(1, 60, -150, 1); gs.look(-0.4, 0.3); gs.face('worry', 1, -4);
-const ox = V ? 130 : 160; ow.place(ox, FLOOR, { flip: 1 }); const ph = ow.reach(0, 58, -210, 1); ow.reach(1, 92, -270, 1); ow.look(0.9, 0.4); ow.face('smile', 0, 0); const pw = ow.toW(58, -210); put('ph', pw[0] + 10, pw[1] - 30, 10, 0.95);
-[0, 1, 2].forEach((i) => put('tk' + i, (V ? 640 : 1180) + i * 50, (V ? 500 : 470) + (i % 2) * 24, (i - 1) * 14, 0.95)); put('ck', gx + 90, 320, 0, 1.2); put('bb', V ? 480 : 1000, 220, 0, 1);
-const title = V ? '<p style="font-weight:700;font-size:44px;color:var(--main)">Pre-mortem</p><p style="font-weight:700;font-size:96px;line-height:1.08">จองเต็ม<br>แต่ทำไม<br>ยังขาดทุน?</p>' : '<p style="font-weight:700;font-size:36px;color:var(--main)">Pre-mortem</p><p style="font-weight:700;font-size:82px;line-height:1.08">จองเต็ม แต่ทำไม<br>ยังขาดทุน?</p>';
-const tt = document.createElement('div'); tt.innerHTML = '<div class="sticker" style="padding:14px 46px 30px;border-width:8px;border-radius:26px;box-shadow:12px 14px 0 #1D2430;text-align:left;white-space:nowrap">' + title + '</div>'; const e = tt.firstElementChild; cv.appendChild(e); e.style.transform = 'translate(' + (V ? 50 : 60) + 'px,' + (V ? 270 : 26) + 'px) rotate(-2deg)';
+<script>
+/* EP17 layout-focus cover: flat, one focus. A full booking sheet (every slot ticked) next to boxes nobody collected, inside a dashed
+   "imagined" frame titled สมมติว่าแผนพัง, so it reads as a thought experiment, not a real failure. No numbers, no shop backdrop. */
+const INK = '#1D2430', GREEN = '#2B7A4B', BLUE = '#245FA6', GREY = '#8A8F99', PAPER = '#FFFDF6', W = innerWidth, H = innerHeight, V = H > W, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const RC = (x, y, w, h, f, sw, rx) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + f + '" stroke="' + INK + '" stroke-width="' + sw + '"/>';
+const PA = (d, c, sw, op) => '<path d="' + d + '" stroke="' + c + '" stroke-width="' + sw + '" fill="none" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : '') + '/>';
+const SLIP = (w, h) => RC(-w / 2, -h / 2, w, h, PAPER, 4, 8) + RC(-w / 2, -h / 2, w, h * 0.28, BLUE, 4, 8) + PA('M' + (-w * 0.3) + ' ' + (h * 0.08) + ' H' + (w * 0.3), INK, 4, 0.4);
+const FBOX = (w) => { const h = w * 0.6; return '<path d="M' + (-w / 2) + ' ' + (-h / 2) + ' H' + (w / 2) + ' L' + (w * 0.42) + ' ' + (h / 2) + ' H' + (-w * 0.42) + ' Z" fill="#E2B57A" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>' + RC(-w / 2 - 6, -h / 2 - 14, w + 12, 20, '#D9A86C', 5, 6) + '<g transform="translate(0 ' + (h * 0.1) + ') rotate(-6)">' + SLIP(w * 0.46, h * 0.5) + '</g>'; };
+const SHEET = (w, h, n) => { let s = RC(-w / 2, -h / 2, w, h, PAPER, 6, 14) + RC(-w / 2, -h / 2, w, h * 0.14, BLUE, 6, 14); const top = -h / 2 + h * 0.2, dy = h * 0.74 / n;
+  for (let i = 0; i < n; i++) { const y = top + dy * (i + 0.5); s += RC(-w / 2 + 22, y - 16, 32, 32, '#fff', 4, 6) + PA('M' + (-w / 2 + 28) + ' ' + y + ' l8 9 l16 -19', GREEN, 6) + PA('M' + (-w / 2 + 72) + ' ' + y + ' H' + (w / 2 - 24), INK, 5, 0.35); }
+  return s; };
+// the imagined scene, drawn in a 600x560 box, then placed per ratio
+const lab = 'สมมติว่าแผนพัง', lfs = 40, lw = lab.replace(/[ัิ-ฺ็-๎]/g, '').length * lfs * 0.6 + 56;
+const scene = '<rect x="0" y="0" width="600" height="560" rx="34" fill="rgba(255,255,255,.45)" stroke="' + GREY + '" stroke-width="7" stroke-dasharray="22 14"/>' +
+  '<g transform="translate(' + (34 + lw / 2) + ' 0)"><rect x="' + -lw / 2 + '" y="-32" width="' + lw + '" height="64" rx="32" fill="' + GREY + '"/><text y="14" text-anchor="middle" font-size="' + lfs + '" font-weight="700" fill="#fff">' + lab + '</text></g>' +
+  '<g transform="translate(170 250) rotate(-4)">' + SHEET(210, 300, 6) + '</g>' +
+  RC(300, 430, 270, 24, '#B98B5E', 6, 8) + RC(318, 454, 16, 70, INK, 0, 4) + RC(536, 454, 16, 70, INK, 0, 4) +
+  [[370, 388], [500, 388], [435, 316], [370, 244]].map(([x, y]) => '<g transform="translate(' + x + ' ' + y + ')">' + FBOX(116) + '</g>').join('') +
+  '<g transform="translate(560 220)">' + PA('M0 0 V-60 M-22 -38 L0 -60 L22 -38', '#E5402F', 0) + '</g>';
+const P = V ? { x: 60, y: 640, s: 1.0 } : { x: 650, y: 110, s: 0.97 };
+cv.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><g transform="translate(' + P.x + ' ' + P.y + ') scale(' + P.s + ')">' + scene + '</g></svg>';
+const title = V ? '<p style="font-weight:700;font-size:44px;color:var(--main)">Pre-mortem</p><p style="font-weight:700;font-size:92px;line-height:1.08">จองเต็ม<br>แต่ทำไม<br>ยังขาดทุน?</p>' : '<p style="font-weight:700;font-size:40px;color:var(--main)">Pre-mortem</p><p style="font-weight:700;font-size:78px;line-height:1.1">จองเต็ม<br>แต่ทำไม<br>ยังขาดทุน?</p>';
+const tt = document.createElement('div'); tt.innerHTML = '<div class="sticker" style="padding:14px 46px 30px;border-width:8px;border-radius:26px;box-shadow:12px 14px 0 #1D2430;text-align:left;white-space:nowrap">' + title + '</div>'; const e = tt.firstElementChild; cv.appendChild(e); e.style.transform = 'translate(' + (V ? 50 : 56) + 'px,' + (V ? 110 : 120) + 'px) rotate(-2deg)';
 window.__done = true;
 </script></body></html>
