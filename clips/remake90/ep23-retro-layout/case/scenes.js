@@ -225,33 +225,36 @@
       const fs = V ? 54 : 52;
       return { svg:
         G('tag', PILL('ย้อนดูเหตุการณ์', V ? 42 : 42, INK, '#fff')) + G('m1', TAG('มุมคนที่ 1', V ? 54 : 52, '#fff')) + G('m2', TAG('มุมคนที่ 2', V ? 54 : 52, '#fff')) + G('tC', TX('ทั้งคู่เห็นจริง', V ? 76 : 64)) +
-        G('pass', passSVG(V ? 560 : 520, 'จุดส่งอาหาร', V ? 0 : 0)) + G('plate', R.plate('pp')) + G('tk', TKSVG()) + G('ring', RINGTK) +
-        PS('cu', 'customer_a') + PS('wa', 'waiter_a') + PS('wb', 'waiter_b') + G('box', R.box(120, 86, '#D9A86C') + TX('ของจอง', 28, INK, 'middle', 0, -50)) + G('pad', RC(70, 90, '#fff', INK, 4, 6)) +
-        G('th1', THINK('เพื่อนรับแล้ว?', fs, -1)) + G('th2', THINK('เพื่อนดูอยู่?', fs, 1)) + G('sl', LN('a') + LN('b')) + G('whose', TAG('ใบนี้งานของใคร?', V ? 62 : 54, '#fff')) };
+        G('pass', passSVG(V ? 560 : 680, 'จุดส่งอาหาร', V ? 0 : -150)) + G('plate', R.plate('pp')) + G('tk', TKSVG()) + G('ring', RINGTK) +
+        PS('wb', 'waiter_b') + G('box', R.box(120, 86, '#D9A86C') + TX('ของจอง', 28, INK, 'middle', 0, -50)) + PS('cu', 'customer_a') + PS('wa', 'waiter_a') + G('pad', RC(70, 90, '#fff', INK, 4, 6)) +
+        G('th1', THINK('เพื่อนรับแล้ว?', fs, -1)) + G('th2', THINK('เพื่อนดูอยู่?', fs, 1)) + G('sl', LN('a') + LN('b')) + G('whose', TAG('ใบนี้งานของใคร?', V ? 50 : 54, '#fff')) };
     },
     render(t, E, C, V, S) {
       const { cu, wa, wb } = S.p, tB0 = C.other - 0.3, tC0 = C.both - 0.3;
       pop(E.tag, V ? 540 : 250, V ? 280 : 70, 1, t, 0.05); mul(E.tag, 1 - seg(t, tC0 - 0.3, tC0));
       if (!V) {
-        // 16:9  left = person 1 (with a customer), centre = the pass, right = person 2 (with the booking box)
-        const P = { x: 960, y: 700, s: 0.9 }, top = P.y + TKTOP * P.s, TKX = 900, tc = [TKX, top + 81];
-        pl(E.pass, P.x, P.y, P.s); vis(E.pass, 1); pop(E.plate, 1070, P.y - 11, 1.35, t, 0.05); pop(E.tk, TKX, top, P.s, t, 0.05); flipTK(E.tk, 0);
-        win(E.m1, 400, 200, 1, t, C.one - 0.2, tC0 - 0.3); win(E.m2, 1520, 200, 1, t, C.other - 0.2, tC0 - 0.3);
+        // 16:9  the same order as the opening (s1): pass with ticket -> plate on its right end -> waiter_a -> customer -> waiter_b.
+        // waiter_a takes the order next to the plate; waiter_b walks on the back line right of the customer (drawn behind, no face crosses a face)
+        const P = { x: 680, y: 700, s: 0.9 }, top = P.y + TKTOP * P.s, TKX = 590, tc = [TKX, top + 81], PX = 900;
+        pl(E.pass, P.x, P.y, P.s); vis(E.pass, 1); pop(E.plate, PX, P.y - 11, 1.35, t, 0.05); pop(E.tk, TKX, top, P.s, t, 0.05); flipTK(E.tk, 0);
+        const WA = [1140, 1070, 1.2], CU = [1440, 1070, 1.1], BY = 840, BS = 0.78, BX0 = 1570, BX1 = 1750;
+        win(E.m1, WA[0], 200, 1, t, C.one - 0.2, tC0 - 0.3); win(E.m2, BX1 - 40, 200, 1, t, C.other - 0.2, tC0 - 0.3);
         win(E.tC, 960, 110, 1, t, tC0);
-        stand(cu, 150, 1010, 1.1, 1, t, seg(t, 0, 0.3)); rest(cu); cu.lookAt(380, 640); cu.face('smile', 0, 0);
-        stand(wa, 400, 1010, 1.15, -1, t, seg(t, 0, 0.3));
-        const hp = arm(wa, 1, sg(t, 0.1, 0.5) * (1 - sg(t, tC0 - 0.3, tC0)), 330, 760); wa.rest(0, 0); pop(E.pad, hp[0] - 20, hp[1] - 20, 1, t, 0.3); mul(E.pad, 1 - seg(t, tC0 - 0.3, tC0));
-        // person 2 walks past the rail with the booking box, then works at the right
-        const wk = wb.move(t, [[C.think - 0.1, 700], [C.pass + 0.9, 1500]], 1010, 1, { s: 1.15 }); wb.show(seg(t, C.think - 0.3, C.think)); wb.blink(t);
-        const bx = wk.x + 30, by = 1010 - 150 * 1.15, hold = 1 - sg(t, tC0 - 0.3, tC0 + 0.1);
-        arm(wb, 0, hold, bx - 58, by - 40); arm(wb, 1, hold, bx + 58, by - 40); pop(E.box, bx, by, 1, t, C.think - 0.2); mul(E.box, hold);
+        const turned = t >= tC0 - 0.15;
+        stand(cu, CU[0], CU[1], CU[2], -1, t, seg(t, 0, 0.3)); rest(cu); cu.lookAt(WA[0], 760); cu.face('smile', 0, 0);
+        stand(wa, WA[0], WA[1], WA[2], turned ? -1 : 1, t, seg(t, 0, 0.3));
+        const hp = arm(wa, 1, sg(t, 0.1, 0.5) * (1 - sg(t, tC0 - 0.3, tC0)), WA[0] + 74, 815); wa.rest(0, 0); pop(E.pad, hp[0] + 20, hp[1] - 20, 1, t, 0.3); mul(E.pad, 1 - seg(t, tC0 - 0.3, tC0));
+        // person 2 leaves the rail's end with the booking box and works at the back right
+        const wk = wb.move(t, [[C.think - 0.1, BX0], [C.pass + 0.9, BX1]], BY, 1, { s: BS }); wb.show(seg(t, C.think - 0.3, C.think)); wb.blink(t);
+        const bx = wk.x + 22, by = BY - 150 * BS, hold = 1 - sg(t, tC0 - 0.3, tC0 + 0.1);
+        arm(wb, 0, hold, bx - 40, by - 30); arm(wb, 1, hold, bx + 40, by - 30); pop(E.box, bx, by, 0.68, t, C.think - 0.2); mul(E.box, hold * +wb.root.style.opacity);
         const lookB = t > C.watch - 0.2 && t < tC0;
-        wa.lookAt(t > C.pass - 0.5 && t < tC0 ? head(wb)[0] : (t >= tC0 ? tc[0] : 150), t >= tC0 ? tc[1] : 640); wb.lookAt(lookB ? tc[0] : (t >= tC0 ? tc[0] : 1900), lookB || t >= tC0 ? tc[1] : 640);
+        wa.lookAt(t > C.pass - 0.5 && t < tC0 ? head(wb)[0] : (t >= tC0 ? tc[0] : CU[0]), t >= tC0 ? tc[1] : (t > C.pass - 0.5 ? head(wb)[1] : 760)); wb.lookAt(lookB || t >= tC0 ? tc[0] : 1900, lookB || t >= tC0 ? tc[1] : 600);
         wa.face(t > C.none ? 'worry' : 'smile', t > C.none ? 1 : 0, 0); wb.face(t > C.none ? 'worry' : 'smile', t > C.none ? 1 : 0, 0);
-        win(E.th1, 480, 450, 1, t, C.think - 0.1, tC0 - 0.3); win(E.th2, 1430, 450, 1, t, C.watch - 0.1, tC0 - 0.3);
-        setL(E.sl, 'a', head(wa, 20), tc); setL(E.sl, 'b', head(wb, -20), tc); vis(E.sl, seg(t, C.both, C.both + 0.3) * 0.9);
-        pop(E.ring, TKX, top, P.s, t, C.none - 0.1); pop(E.whose, 960, 880, 1, t, C.whose - 0.2);
-        if (t >= tC0) wb.place(1500, 1010, { s: 1.15, flip: -1, bob: R.bob(t, wb.seed) });
+        win(E.th1, WA[0] - 20, 440, 1, t, C.think - 0.1, tC0 - 0.3); win(E.th2, BX1 - 120, 360, 1, t, C.watch - 0.1, tC0 - 0.3);
+        setL(E.sl, 'a', head(wa, -20), tc); setL(E.sl, 'b', head(wb, -20), tc); vis(E.sl, seg(t, C.both, C.both + 0.3) * 0.9);
+        pop(E.ring, TKX, top, P.s, t, C.none - 0.1); pop(E.whose, 600, 930, 1, t, C.whose - 0.2);
+        if (t >= tC0) wb.place(BX1, BY, { s: BS, flip: -1, bob: R.bob(t, wb.seed) });
       } else {
         // 9:16  A: person 1 with a customer, the pass above, person 2 small far behind; B: person 2 close; C: both and the ticket
         const P = { x: 540, y: 700, s: 0.8 }, top = P.y + TKTOP * P.s, TKX = 470, tc = [TKX, top + 72];
@@ -263,8 +266,9 @@
           stand(wa, 760, 1560, 1.25, -1, t, vA); const hp = arm(wa, 1, sg(t, 0.1, 0.5), 650, 1320); wa.rest(0, 0); pop(E.pad, hp[0] - 20, hp[1] - 20, 1, t, 0.3); mul(E.pad, vA);
           wa.lookAt(t > C.pass - 0.5 ? head(wb)[0] : 260, t > C.pass - 0.5 ? head(wb)[1] : 1180); wa.face('smile', 0, 0);
           // person 2, small and far, walks past the rail carrying the box
-          const wk = wb.move(t, [[C.pass - 0.9, 150], [C.pass + 0.9, 930]], 1000, 1, { s: 0.75 }); wb.show(seg(t, C.pass - 0.9, C.pass - 0.6) * (1 - seg(t, C.pass + 0.7, C.pass + 1.0))); wb.blink(t);
-          const bx = wk.x + 22, by = 1000 - 150 * 0.75; arm(wb, 0, 1, bx - 40, by - 28); arm(wb, 1, 1, bx + 40, by - 28); pop(E.box, bx, by, 0.7); mul(E.box, +wb.root.style.opacity);
+          // scale 0.58 keeps the head below the "จุดส่งอาหาร" label (y ~765) while the feet stay on the same line above the thought bubble
+          const ws = 0.58, wk = wb.move(t, [[C.pass - 0.9, 150], [C.pass + 0.9, 930]], 1000, 1, { s: ws }); wb.show(seg(t, C.pass - 0.9, C.pass - 0.6) * (1 - seg(t, C.pass + 0.7, C.pass + 1.0))); wb.blink(t);
+          const bx = wk.x + 22 * ws / 0.75, by = 1000 - 150 * ws; arm(wb, 0, 1, bx - 40 * ws / 0.75, by - 28 * ws / 0.75); arm(wb, 1, 1, bx + 40 * ws / 0.75, by - 28 * ws / 0.75); pop(E.box, bx, by, 0.7 * ws / 0.75); mul(E.box, +wb.root.style.opacity);
           wb.lookAt(1080, 760); wb.face('smile', 0, 0);
         } else if (t < tC0) {
           wa.show(0); vis(E.pad, 0);
@@ -273,12 +277,12 @@
           wb.lookAt(t > C.watch - 0.3 ? tc[0] : 1080, t > C.watch - 0.3 ? tc[1] : 1200); wb.face('smile', 0, 0);
         } else {
           vis(E.box, 0); vis(E.pad, 0);
-          stand(wb, 250, 1560, 1.15, 1, t, vC); stand(wa, 830, 1560, 1.15, -1, t, vC); rest(wa); rest(wb);   // waiter_a on the plate's side, as in s1
+          stand(wa, 600, 1560, 1.15, -1, t, vC); stand(wb, 880, 1500, 1.08, -1, t, vC); rest(wa); rest(wb);   // as in s1: plate -> waiter_a -> waiter_b, both turned to the ticket
           wa.lookAt(...tc); wb.lookAt(...tc); const f = t > C.none ? 'worry' : 'flat'; wa.face(f, 1, 0); wb.face(f, 1, 0);
         }
         win(E.th1, 640, 1030, 1, t, C.think - 0.1, tB0 - 0.3); win(E.th2, 580, 1060, 1, t, C.watch - 0.1, tC0 - 0.3);
-        setL(E.sl, 'a', head(wa, -20), tc); setL(E.sl, 'b', head(wb, 20), tc); vis(E.sl, vC * seg(t, C.both, C.both + 0.3) * 0.9);
-        pop(E.ring, TKX, top, P.s, t, C.none - 0.1); pop(E.whose, 540, 960, 1, t, C.whose - 0.2);
+        setL(E.sl, 'a', head(wa, -20), tc); setL(E.sl, 'b', head(wb, -20), tc); vis(E.sl, vC * seg(t, C.both, C.both + 0.3) * 0.9);
+        pop(E.ring, TKX, top, P.s, t, C.none - 0.1); pop(E.whose, 290, 1290, 1, t, C.whose - 0.2);   // left of waiter_a, off the sight lines
       }
     },
   });
