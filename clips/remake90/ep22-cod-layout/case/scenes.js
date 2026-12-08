@@ -103,23 +103,23 @@
     '<g class="m1" style="opacity:0"><path d="M32 -10 H120" stroke="' + GREY + '" stroke-width="5" stroke-dasharray="8 10" stroke-linecap="round"/></g>';
   /** the phone with the screen text; sc = phone scale */
   const PHONE = (sc, fs, lines, sub) => '<g transform="scale(' + sc + ')">' + R.phone('phx', '#fff') + '</g>' + RC(40 * sc, 8 * sc, FILB, INK, 3, 4 * sc, 0, -30 * sc) +
-    lines.map((l, i) => TX(l, fs, INK, 'middle', 0, (i - 0.5) * fs * 1.2)).join('') + (sub ? TX(sub, fs * 0.62, MUTE, 'middle', 0, fs * 1.55, 600) : '');
+    lines.map((l, i) => TX(l, fs, INK, 'middle', 0, (i - 0.5) * fs * 1.2)).join('') + (sub ? TX(sub, Math.max(32, fs * 0.62), MUTE, 'middle', 0, fs * 1.55, 600) : '');
   const veilHTML = '<div class="endc" style="position:absolute;inset:0;background:rgba(243,238,228,.97);opacity:0"></div>';
 
   // ------------------------------------------------------------------------------------------- the calculation of one option (s3 option 1, s4 option 2), both sizes
   /** groups: est, o0..o(n-1) tickets, lb2 "−2 นาที" label, e1 (n x 2 = per), e1s (small row, 9:16), cal (5 x per), e2 (per x 5 = tot), nt (total over orders and meals), pan (16:9 panel) */
   const formSVG = (V, k, n, per, tot) => {
     const tw = V ? 150 : 84, th = V ? 170 : 100;
-    let s = (V ? '' : G('pan', RC(960, 860, '#fff', INK, 6, 30))) + G('est', EST('คาดการณ์', V ? 46 : 38));
+    let s = (V ? '' : G('pan', RC(960, 860, '#fff', INK, 6, 30))) + G('est', EST('คาดการณ์', V ? 46 : 46));
     for (let i = 0; i < n; i++) s += G('o' + i, ORD(k, tw, th, V ? 34 : 22));
-    s += G('lb2', TX('ใบละ ' + TSP('l1', '−2 นาที', RED), V ? 56 : 40));
+    s += G('lb2', TX('ใบละ ' + TSP('l1', '−2 นาที', RED), V ? 56 : 52));
     s += V ? G('e1', TX(TSP('p1', n + ' × ') + TSP('p2', '2') + TSP('p3', ' = ') + TSP('p4', per, RED), 130) + TX(TSP('p5', 'นาที/มื้อ'), 64, INK, 'middle', 0, 120))
       : G('e1', TX(TSP('p1', n + ' × ') + TSP('p2', '2') + TSP('p3', ' = ') + TSP('p4', per, RED) + TSP('p5', ' นาที/มื้อ'), 76));
     if (V) s += G('e1s', TX(n + ' × 2 = ' + per + ' นาที/มื้อ', 54, MUTE));
     s += G('cal', CAL(V ? 800 : 760, V ? 150 : 110, V ? 66 : 50, per));
     s += V ? G('e2', TX(TSP('p1', per + ' × ') + TSP('p2', '5') + TSP('p3', ' = ') + TSP('p4', tot, RED), 130) + TX(TSP('p5', 'นาทีรวม'), 72, INK, 'middle', 0, 125))
       : G('e2', TX(TSP('p1', per + ' × ') + TSP('p2', '5') + TSP('p3', ' = ') + TSP('p4', tot, RED) + TSP('p5', ' นาทีรวม'), 80));
-    s += G('nt', TX('เวลารอรวมหลายออร์เดอร์ ตลอด 5 มื้อ', V ? 40 : 32, MUTE, 'middle', 0, 0, 600));
+    s += G('nt', TX('เวลารอรวมหลายออร์เดอร์ ตลอด 5 มื้อ', V ? 40 : 42, MUTE, 'middle', 0, 0, 600));
     return s;
   };
   /** c: { calc (estimate label + n), two, per, perw, delay, five, tot, bB, bC (9:16 beat starts), end (fade all, optional) } */
@@ -242,6 +242,25 @@
         pop(E.spot, 290, 1110, 1, t, tC0 + 0.1); mul(E.spot, vC);
         pop(E.q1, 540, 560, 1, t, C.loss - 0.1); fadeIn(E.q1, '.c1', t, C.loss - 0.1); pop(E.q2, 540, 660, 1, t, C.how - 0.15); fadeIn(E.q2, '.c2', t, C.how - 0.15);
       }
+      // cover only (window.__cover, never in the video): no captions; 9:16 puts the pushed lunch row, the task card and the waiting customer in one frame
+      if (window.__cover) {
+        ['tA', 'tB', 'q1', 'q2', 'da', 'db', 'stamp'].forEach((k) => vis(E[k], 0));
+        if (V) {
+          const KY = 700, cx = 900; vis(E.calh, 0); vis(E.cb, 0);
+          pl(E.cal, 520, 910, 1); vis(E.cal, 1); at(E.chip, cx, KY, 1, 1); at(E.hand, cx - 198, KY + 6, 0.85, 1, 90);
+          at(E.ca, 300, 1130, 0.5, 1, -4);
+          stand(cu, 600, 1640, 1.25, -1, t, 1); rest(cu); cu.lookAt(300, 1400); cu.face('worry', 1, 0);
+          pl(E.clk, 880, 1180, 0.9); vis(E.clk, 1); pl(E.spot, 290, 1480, 1); vis(E.spot, 1);
+        } else {
+          // 16:9: title top-left; the pushed row on the left with the owner's hand on the chip, card A top-right, the waiting customer by the spot on the right
+          const CY = 860, cx = 1240; vis(E.cb, 0);
+          pl(E.cal, 540, CY, 1); vis(E.cal, 1); pl(E.calh, 340, 752, 1); vis(E.calh, 1); at(E.chip, cx, CY, 1, 1);
+          stand(ow, 1050, 1040, 1.15, 1, t, 1); arm(ow, 1, 1, cx - 118, CY + 10); arm(ow, 0, 0, 0, 0); ow.lookAt(cx, CY); ow.face('flat', 1, 0);
+          at(E.ca, 1130, 260, 0.75, 1, -3);
+          stand(cu, 1780, 1040, 1.1, -1, t, 1); rest(cu); cu.lookAt(1520, 760); cu.face('worry', 1, 0);
+          pl(E.clk, 1560, 470, 1); vis(E.clk, 1); pl(E.spot, 1530, 840, 1); vis(E.spot, 1);
+        }
+      }
     },
   });
 
@@ -254,15 +273,15 @@
       const HDR = (k, name) => (k === 1 ? RC(W5(name, hf) + hf * 1.3, hf * 1.9, '#fff', INK, 6, 16) : RC(W5(name, hf) + hf * 1.3, hf * 1.9, '#fff', INK, 6, 16, 0, 0, DASH)) +
         '<g transform="translate(' + (-(W5(name, hf) + hf * 1.3) / 2 + hf * 0.85) + ' 0)">' + MK(k, hf * 0.36) + '</g>' + TX(name, hf, INK, 'middle', hf * 0.4, 0);
       const AVG = (n) => V ? TX(TSP('a1', 'เฉลี่ย ') + TSP('a2', String(n), RED), 76, INK, 'middle', 0, 0) + TX(TSP('a3', 'ออร์เดอร์/มื้อ'), 40, INK, 'middle', 0, 72)
-        : TX(TSP('a1', 'เฉลี่ย ') + TSP('a2', n + ' ออร์เดอร์', RED) + TSP('a3', '/มื้อ'), 48);
-      let s = G('tA', TX('จากที่เก็บเพิ่ม 2 มื้อ', V ? 70 : 62)) + G('tB', TX(TSP('b1', 'แยกคนละออร์เดอร์') + TSP('b2', ' ไม่นับซ้ำ', RED), V ? 66 : 62)) + G('rep', TX('บัตรในภาพ = ค่าเฉลี่ยต่อมื้อ', V ? 44 : 40, MUTE, 'middle', 0, 0, 600)) +
+        : TX(TSP('a1', 'เฉลี่ย ') + TSP('a2', n + ' ออร์เดอร์', RED) + TSP('a3', '/มื้อ'), 58);
+      let s = G('tA', TX('จากที่เก็บเพิ่ม 2 มื้อ', V ? 70 : 62)) + G('tB', TX(TSP('b1', 'แยกคนละออร์เดอร์') + TSP('b2', ' ไม่นับซ้ำ', RED), V ? 66 : 62)) + G('rep', TX('บัตรในภาพ = ค่าเฉลี่ยต่อมื้อ', V ? 44 : 50, MUTE, 'middle', 0, 0, 600)) +
         G('h1', HDR(1, 'รอเห็นบัตร')) + G('h2', HDR(2, 'คิวรับจองชน')) + G('g1', AVG(6)) + G('g2', AVG(4));
       for (let i = 0; i < 6; i++) s += G('a' + i, ORD(1, tw, th));
       for (let i = 0; i < 4; i++) s += G('b' + i, ORD(2, tw, th));
       s += PS('ld', 'lead') + PS('ow', 'owner') + G('src', SLIPS(V ? 300 : 200, V ? 190 : 130) + '<g transform="translate(0 ' + (V ? 150 : 110) + ')">' + TAG('ใบบันทึก', V ? 40 : 34, '#fff') + '</g>') +
         G('dp', RC(tw, th, '#fff', INK, 5, 8) + '<g transform="translate(' + (-tw * 0.2) + ' ' + (-th * 0.18) + ')">' + MK(1, tw * 0.13) + '</g><g transform="translate(' + (tw * 0.2) + ' ' + (-th * 0.18) + ')">' + MK(2, tw * 0.13) + '</g>' +
-          TX('ซ้ำ?', V ? 40 : 34, RED, 'middle', 0, th * 0.22) + '<g class="xx" style="opacity:0"><path d="M' + (-tw * 0.4) + ' ' + (-th * 0.4) + ' L' + (tw * 0.4) + ' ' + (th * 0.4) + '" stroke="' + GREY + '" stroke-width="8" stroke-linecap="round"/></g>') +
-        G('nn', TAG('ไม่นับซ้ำ', V ? 46 : 44, '#fff')) + G('one', PILL('คนละออร์เดอร์', V ? 46 : 40, INK, '#fff')) + (V ? G('hand', HAND(SL('lead'), SK('lead'))) : '');
+          TX('ซ้ำ?', 40, RED, 'middle', 0, th * 0.22) + '<g class="xx" style="opacity:0"><path d="M' + (-tw * 0.4) + ' ' + (-th * 0.4) + ' L' + (tw * 0.4) + ' ' + (th * 0.4) + '" stroke="' + GREY + '" stroke-width="8" stroke-linecap="round"/></g>') +
+        G('nn', TAG('ไม่นับซ้ำ', V ? 46 : 52, '#fff')) + G('one', PILL('คนละออร์เดอร์', V ? 46 : 40, INK, '#fff')) + (V ? G('hand', HAND(SL('lead'), SK('lead'))) : '');
       return { svg: s };
     },
     render(t, E, C, V, S) {
@@ -272,13 +291,13 @@
       const fly = (el, from, to, t0, s) => { const u = sg(t, t0, t0 + 0.45); at(el, lerp(from[0], to[0], u), lerp(from[1], to[1], u), (s || 1) * lerp(0.5, 1, u), seg(t, t0, t0 + 0.1), (1 - u) * 12); };
       if (!V) {
         // 16:9  the owner hands over the slips (right); two piles side by side; the lead in the middle takes out the doubtful ticket
-        stand(ow, 1740, 1040, 1.1, -1, t, seg(t, 0, 0.3)); const SRC = [1600, 740];
+        stand(ow, 1740, 1040, 1.1, -1, t, seg(t, 0, 0.3)); const SRC = [1560, 880];
         arm(ow, 0, 1, SRC[0] - 60, SRC[1] + 50); arm(ow, 1, 1, SRC[0] + 70, SRC[1] + 50); pop(E.src, SRC[0], SRC[1], 1, t, C.src - 0.3);
         ow.lookAt(t < C.sep ? 900 : 880, 560); ow.face('smile', 0, 0);
         pop(E.rep, 960, 178, 1, t, C.avg); mul(E.rep, 1 - seg(t, tB0 - 0.3, tB0));
         const X1 = 520, X2 = 1180;
-        pop(E.h1, X1, 270, 1, t, C.seen - 0.1); pop(E.g1, X1, 360, 1, t, C.avg - 0.1); fadeIn(E.g1, '.a1', t, C.avg - 0.1); fadeIn(E.g1, '.a2', t, C.six - 0.05); fadeIn(E.g1, '.a3', t, C.six + 0.2);
-        pop(E.h2, X2, 270, 1, t, C.clash - 0.1); pop(E.g2, X2, 360, 1, t, C.four - 0.1); fadeIn(E.g2, '.a1', t, C.four - 0.1); fadeIn(E.g2, '.a2', t, C.four - 0.05); fadeIn(E.g2, '.a3', t, C.four + 0.2);
+        pop(E.h1, X1, 270, 1, t, C.seen - 0.1); pop(E.g1, X1, 372, 1, t, C.avg - 0.1); fadeIn(E.g1, '.a1', t, C.avg - 0.1); fadeIn(E.g1, '.a2', t, C.six - 0.05); fadeIn(E.g1, '.a3', t, C.six + 0.2);
+        pop(E.h2, X2, 270, 1, t, C.clash - 0.1); pop(E.g2, X2, 372, 1, t, C.four - 0.1); fadeIn(E.g2, '.a1', t, C.four - 0.1); fadeIn(E.g2, '.a2', t, C.four - 0.05); fadeIn(E.g2, '.a3', t, C.four + 0.2);
         for (let i = 0; i < 6; i++) fly(E['a' + i], SRC, [X1 + ((i % 3) - 1) * 150, 520 + Math.floor(i / 3) * 175], C.six + i * 0.12);
         for (let i = 0; i < 4; i++) fly(E['b' + i], SRC, [X2 + ((i % 2) - 0.5) * 150, 520 + Math.floor(i / 2) * 175], C.four + i * 0.12);
         // the doubtful ticket (both marks) sits between the piles; the lead's hand takes it out of the count
@@ -329,7 +348,7 @@
         G('pass', passSVG(V ? 640 : 560, '', 0)) + G('tk', TKSVG()) + G('plate', R.plate('pp')) + G('sl', LN('a')) + PS('wa', 'waiter_a') +
         G('clk', CLK(V ? 80 : 62, 2)) + G('ct', TX('รอน้อยลง ' + TSP('k1', '2 นาที', RED), V ? 50 : 46)) + G('six', TAG('6 ออร์เดอร์', V ? 56 : 44, '#fff')) +
         formSVG(V, 1, 6, '12', '60') +
-        G('miss', TX('พลาดโอกาสลดเวลารอรวม', V ? 54 : 40, RED)) + G('estb', EST('คาดการณ์โอกาสลดเวลารอรวม', V ? 52 : 40)) };
+        G('miss', TX('พลาดโอกาสลดเวลารอรวม', V ? 54 : 48, RED)) + G('estb', EST('คาดการณ์โอกาสลดเวลารอรวม', V ? 52 : 46)) };
     },
     render(t, E, C, V, S) {
       const { wa } = S.p;
@@ -384,7 +403,7 @@
         G('jb', TAG('มารับของจอง', V ? 40 : 36, '#fff')) + G('jc', TAG('ลูกค้าในร้าน', V ? 40 : 36, '#fff')) + G('bang', TX('ชน!', V ? 84 : 72, RED)) +
         PS('cb', 'customer_b') + PS('ld', 'lead') + PS('cc', 'customer_c') + G('box', R.box(100, 76, '#D9A86C')) +
         G('bar', RC(V ? 820 : 720, V ? 120 : 110, '#fff', INK, 5, 18)) + G('s1', RC(V ? 330 : 290, V ? 84 : 76, FILB, INK, 4, 14, 0, 0, DASH) + TX('นัดรับ', V ? 42 : 38, INK)) + G('s2', RC(V ? 330 : 290, V ? 84 : 76, FILG, INK, 4, 14) + TX('ในร้าน', V ? 42 : 38, INK)) +
-        G('idea', TAG('แนวคิด · ยังไม่ยืนยัน', V ? 40 : 34, '#fff', ORANGE, ' stroke-dasharray="12 8"')) +
+        G('idea', TAG('แนวคิด · ยังไม่ยืนยัน', V ? 40 : 42, '#fff', ORANGE, ' stroke-dasharray="12 8"')) +
         G('clk', CLK(V ? 70 : 56, 2)) + G('ct', TX('รอน้อยลง ' + TSP('k1', '2 นาที', RED), V ? 50 : 46)) + G('fourt', TAG('4 ออร์เดอร์', V ? 56 : 44, '#fff')) +
         formSVG(V, 2, 4, '8', '40') +
         G('tC', TX('เทียบสองทาง ใต้เงื่อนไขเดียวกัน', V ? 58 : 60)) + G('m1', CMP(1, 'ย้ายบัตร', '60')) + G('m2', CMP(2, 'ปรับนัด', '40')) +
@@ -443,18 +462,18 @@
     people: { ld: 'lead', ow: 'owner' },
     cues: (T) => ({ cost: T('ต้นทุน'), start: T('เริ่มได้'), rail: T('ย้ายบัตรทำได้', 'ทำได้'), open: T('ก่อนเปิด'), appt: T('ส่วนเปลี่ยนนัด', 'เปลี่ยนนัด'), talk: T('คุยกับลูกค้า'), try: T('ร้านจึงลอง', 'ลองย้าย'), meas: T('วัดผลจริง', 'วัดผล') }),
     body(V) {
-      const cw = V ? 800 : 700, ch = V ? 210 : 250;
+      const cw = V ? 800 : 700, ch = V ? 210 : 290;
       const CARD = (k, name, num, ok, okc) => (k === 1 ? RC(cw, ch, '#fff', INK, 7, 26) : RC(cw, ch, '#fff', INK, 7, 26, 0, 0, DASH)) +
         '<g transform="translate(' + (-cw / 2 + 64) + ' ' + (-ch / 2 + 62) + ')">' + MK(k, 22) + '</g>' + TX(name, V ? 58 : 58, INK, 'start', -cw / 2 + 108, -ch / 2 + 62) +
-        TX('คาดการณ์ ' + num + ' นาทีรวม', V ? 34 : 32, GREY, 'end', cw / 2 - 40, -ch / 2 + 62, 600) +
+        (V ? TX('คาดการณ์ ' + num + ' นาทีรวม', 34, GREY, 'end', cw / 2 - 40, -ch / 2 + 62, 600) : TX('คาดการณ์ ' + num + ' นาทีรวม', 42, MUTE, 'start', -cw / 2 + 64, -ch / 2 + 136, 600)) +
         '<g class="ok" style="opacity:0">' + TX(ok, V ? 54 : 52, okc, 'middle', 0, ch / 2 - (V ? 62 : 72)) + '</g>';
       return { svg:
         G('nm', TX('Cost of Delay', V ? 100 : 104)) + G('nms', TX('ต้นทุนของการเลื่อนงาน', V ? 58 : 52, MUTE, 'middle', 0, 0, 600)) + G('tW', TX('แต่เริ่มได้เมื่อไหร่?', V ? 64 : 62, RED)) +
         G('c1', CARD(1, 'ย้ายบัตร', '60', 'ก่อนเปิด เริ่มทดลองได้', GREEN)) + G('c2', CARD(2, 'ปรับนัด', '40', 'ต้องคุยลูกค้าก่อน', ORANGE)) +
         G('tgt', '<rect x="-200" y="-24" width="400" height="48" rx="14" fill="none" stroke="' + GREEN + '" stroke-width="5" stroke-dasharray="12 9"/>') +
-        PS('ld', 'lead') + G('rail', RAIL(V ? 640 : 340)) + PS('ow', 'owner') + G('ph', PHONE(V ? 5.2 : 3.6, V ? 50 : 34, ['ต้องคุย', 'นัดลูกค้า'], 'ยังไม่ยืนยัน')) +
+        PS('ld', 'lead') + G('rail', RAIL(V ? 640 : 340)) + PS('ow', 'owner') + G('ph', PHONE(V ? 5.2 : 4.0, V ? 50 : 42, ['ต้องคุย', 'นัดลูกค้า'], 'ยังไม่ยืนยัน')) +
         (V ? G('hR', HAND(SL('lead'), SK('lead'))) + G('hP', HAND(SL('owner'), SK('owner'))) : '') +
-        G('ring', RC(V ? 860 : 760, V ? 270 : 310, 'none', GREEN, 9, 34)) + G('try', PILL('ลองก่อน', V ? 52 : 46, GREEN, '#fff')) + G('mz', TX('เริ่มได้ แล้ววัดผล', V ? 64 : 54, GREEN)) };
+        G('ring', RC(V ? 860 : 760, V ? 270 : 330, 'none', GREEN, 9, 34)) + G('try', PILL('ลองก่อน', V ? 52 : 46, GREEN, '#fff')) + G('mz', TX('เริ่มได้ แล้ววัดผล', V ? 64 : 54, GREEN)) };
     },
     render(t, E, C, V, S) {
       const { ld, ow } = S.p, tB = C.start - 0.25;
@@ -476,12 +495,12 @@
         stand(ow, 1560, 1040, 1.1, -1, t, seg(t, 0, 0.3));
         const pu = sg(t, C.appt - 0.4, C.appt);
         const hp = arm(ow, 1, pu, 1375, 860); ow.rest(0, 0);
-        pop(E.ph, 1360, 690, 1, t, C.appt - 0.1, 0); void hp;
+        pop(E.ph, 1360, 790, 1, t, C.appt - 0.1, 0); void hp;
         const lk = t < C.appt ? (Math.sin(t * 1.6) > 0 ? 520 : 1400) : 1360;
-        ow.lookAt(lk, t < C.appt ? 380 : 690); ow.face(t < C.try ? 'flat' : 'smile', t > C.start && t < C.appt ? 1 : 0, 0);
+        ow.lookAt(lk, t < C.appt ? 380 : 760); ow.face(t < C.try ? 'flat' : 'smile', t > C.start && t < C.appt ? 1 : 0, 0);
         // the choice: try option 1 first, then measure (no win/lose sticker)
         pop(E.ring, 520, 380, 1, t, C.try - 0.1); pop(E.try, 820, 230, 1, t, C.try);
-        pop(E.mz, 520, 560, 1, t, C.meas - 0.15);
+        pop(E.mz, 560, 602, 1, t, C.meas - 0.15);
       } else {
         // 9:16  A: the name + the two numbers receding + "แต่เริ่มได้เมื่อไหร่?"; B: the hand fits the rail; C: the phone; D: the circled option
         const tBb = C.rail - 0.15, tCc = C.appt - 0.15, tDd = C.try - 0.15;
@@ -549,11 +568,11 @@
         pop(E.nr, P.x + 180, top - 60, 1, t, C.newr - 0.1); mul(E.nr, 1 - seg(t, C.two - 0.3, C.two));
         ch.lookAt(t < C.ready + 0.6 ? PX : (t < C.who ? TKX : PX), t < C.ready + 0.6 ? P.y : (t < C.who ? top + 90 : P.y)); ch.face(t > C.who ? 'worry' : 'flat', t > C.who ? 1 : 0, 0); void cx;
         // the lead writes the two events (no clock times): ready = written, "ถึงมือ" = still empty; then walks off right
-        const lx = ld.move(t, [[0, 1650], [tB0 - 0.1, 1650], [tB0 + 1.1, 2150]], 1040, [[0, -1], [tB0 - 0.1, 1]], { s: 1.05 }).x; ld.show(seg(t, 0, 0.3)); ld.blink(t);
+        const lx = ld.move(t, [[0, 1650], [tB0 - 0.1, 1650], [tB0 + 0.9, 1740]], 1040, [[0, -1], [tB0 - 0.1, 1]], { s: 1.05 }).x, ldOut = 1 - seg(t, tB0 + 0.05, tB0 + 0.45); ld.show(seg(t, 0, 0.3) * ldOut); ld.blink(t);   // fades out well before the right edge
         const LP = [lx - 210 * (t < tB0 ? 1 : -1) * (t < tB0 ? 1 : 0) + (t < tB0 ? 0 : 160), 700];
         if (t < tB0 - 0.1) { arm(ld, 0, 1, LP[0] + 90, LP[1] + 150); const hpen = arm(ld, 1, 1, LP[0] + lerp(-90, 40, sg(t, C.ready, C.hand)) + Math.sin(t * 16) * 6, LP[1] + lerp(-10, 10, sg(t, C.ready, C.hand))); pop(E.pen, hpen[0], hpen[1], 1, t, 0.3); }
-        else { arm(ld, 1, 1, lx + 120, 760); ld.rest(0, 0); vis(E.pen, 0); }
-        pop(E.log, t < tB0 - 0.1 ? LP[0] : lx + 150, t < tB0 - 0.1 ? LP[1] : 720, t < tB0 - 0.1 ? 1 : 0.7, t, 0.2);
+        else { arm(ld, 1, 1, lx + 60, 880); ld.rest(0, 0); vis(E.pen, 0); }
+        pop(E.log, t < tB0 - 0.1 ? LP[0] : lx + 70, t < tB0 - 0.1 ? LP[1] : 870, t < tB0 - 0.1 ? 1 : 0.55, t, 0.2); mul(E.log, ldOut); mul(E.pen, ldOut);
         vis(q(E.log, '.m0'), seg(t, C.ready + 0.1, C.ready + 0.4)); vis(q(E.log, '.m1'), seg(t, C.hand + 0.1, C.hand + 0.4));
         ld.lookAt(LP[0], LP[1]); ld.face('flat', 0, 0);
         // the two waiters: busy facing right, turn together on "หันมา", look at each other on "เห็นแล้ว", nobody takes the plate
@@ -573,27 +592,27 @@
         const LG = [540, 760]; rest(ld);
         pop(E.log, LG[0], LG[1], 1.6, t, 0.2); mul(E.log, vA); vis(q(E.log, '.m0'), seg(t, C.ready + 0.1, C.ready + 0.4)); vis(q(E.log, '.m1'), seg(t, C.hand + 0.1, C.hand + 0.4));
         ld.lookAt(540, 800); ld.face('flat', 0, 0); vis(E.pen, 0);
-        // the shared geometry of the pass (wide) and its close-up (zoom around x 640, y 700, factor 1.6)
-        const PW = { x: 540, y: 880, s: 1.25 }, topW = PW.y + TKTOP * PW.s, TKX = 450, PX = 800, zk = 1.6;
-        const Z = (x, y) => inB ? [540 + (x - 640) * zk, 820 + (y - 700) * zk] : [x, y], zs = inB ? zk : 1;
+        // the shared geometry of the pass (wide) and its close-up (zoom around x 545, y 700, factor 1.6) = EP23 s1: ticket x 370, plate x 720 (between the chef and waiter_a)
+        const PW = { x: 540, y: 880, s: 1.25 }, topW = PW.y + TKTOP * PW.s, TKX = 370, PX = 720, zk = 1.6;
+        const Z = (x, y) => inB ? [540 + (x - 545) * zk, 820 + (y - 700) * zk] : [x, y], zs = inB ? zk : 1;
         const pz = Z(PW.x, PW.y); pl(E.pass, pz[0], pz[1], PW.s * zs); vis(E.pass, inB || vC ? 1 : 0);
         const plz = Z(PX, PW.y - 12 * PW.s); pop(E.plate, plz[0], plz[1], 1.5 * PW.s * zs); vis(E.plate, inB || vC ? 1 : 0);
         const hp = sg(t, put - 0.55, put), tk = Z(lerp(TKX - 30, TKX, hp), lerp(topW + 46 * PW.s, topW, hp));
         pl(E.tk, tk[0], tk[1], PW.s * zs); vis(E.tk, inB ? seg(t, put - 0.6, put - 0.5) : vC);
         const hu = sg(t, put - 0.75, put - 0.45) * (1 - sg(t, put + 0.3, put + 0.8));
         at(E.hC, tk[0] - 40 - (1 - hu) * 260, tk[1] + 180 * PW.s * zs + 40 + (1 - hu) * 200, 1, inB && hu > 0.01 ? 1 : 0, 28);
-        const nrz = Z(PW.x + 150, topW - 50); pop(E.nr, nrz[0], nrz[1], 1, t, C.newr - 0.1); mul(E.nr, inB ? 1 : 0);
-        // C: EP23 s1 positions (chef 185/1050, waiter_a 270/1560, waiter_b 810/1560)
-        stand(ch, 185, 1050, 1.15, 1, t, vC); rest(ch); ch.lookAt(t < C.who ? TKX : PX, t < C.who ? topW + 110 : PW.y); ch.face(t > C.who ? 'worry' : 'flat', t > C.who ? 1 : 0, 0);
-        const turned = t >= C.turn;
-        stand(wa, 270, 1560, 1.2, turned ? 1 : -1, t, vC); stand(wb, 810, 1560, 1.2, turned ? -1 : 1, t, vC); rest(wa); rest(wb);
-        const tc = [TKX, topW + 110];
-        if (!turned) { wa.lookAt(0, 1300); wb.lookAt(1080, 1300); } else if (lk) { wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); } else if (t < C.who + 0.2) { wa.lookAt(...tc); wb.lookAt(...tc); } else { wa.lookAt(PX, PW.y); wb.lookAt(PX, PW.y); }
+        const nrz = Z(PW.x + 190, topW - 62); pop(E.nr, nrz[0], nrz[1], 1, t, C.newr - 0.1); mul(E.nr, inB ? 1 : 0);
+        // C: EP23 s1 positions (chef 165/1050, waiter_a 720/1590, waiter_b 935/1500); the plate stays between the chef and waiter_a
+        stand(ch, 165, 1050, 1.15, 1, t, vC); rest(ch); ch.lookAt(t < C.who ? TKX : PX, t < C.who ? topW + 90 * PW.s : PW.y); ch.face(t > C.who ? 'worry' : 'flat', t > C.who ? 1 : 0, 0);
+        const turned = t >= C.turn, WA = [720, 1590, 1.2], WB = [935, 1500, 1.1];
+        stand(wa, WA[0], WA[1], WA[2], turned ? (lk ? 1 : -1) : 1, t, vC); stand(wb, WB[0], WB[1], WB[2], turned ? -1 : 1, t, vC); rest(wa); rest(wb);
+        const tc = [TKX, topW + 90 * PW.s];
+        if (!turned) { wa.lookAt(1200, 1350); wb.lookAt(1200, 1250); } else if (lk) { wa.lookAt(...head(wb)); wb.lookAt(...head(wa)); } else if (t < C.who + 0.2) { wa.lookAt(...tc); wb.lookAt(...tc); } else { wa.lookAt(PX, PW.y); wb.lookAt(PX, PW.y); }
         const fW = t > C.who ? 'worry' : (lk ? 'flat' : 'smile'); wa.face(fW, lk || t > C.who ? 1 : 0, 0); wb.face(fW, lk || t > C.who ? 1 : 0, 0);
-        setL(E.sl, 'a', head(wa, 20), tc); setL(E.sl, 'b', head(wb, -20), tc); vis(E.sl, vC * (turned && !lk && t < C.who + 0.2 ? seg(t, C.see - 0.2, C.see + 0.1) : 0) * 0.9);
+        setL(E.sl, 'a', head(wa, -20), tc); setL(E.sl, 'b', head(wb, -20), tc); vis(E.sl, vC * (turned && !lk && t < C.who + 0.2 ? seg(t, C.see - 0.2, C.see + 0.1) : 0) * 0.9);
         const ha = head(wa), hb = head(wb);
-        pop(E.qa, ha[0], ha[1] - 150, 1, t, C.seen); mul(E.qa, vC * (1 - seg(t, C.who + 0.1, C.who + 0.3)));
-        pop(E.qb, hb[0], hb[1] - 150, 1, t, C.seen + 0.15); mul(E.qb, vC * (1 - seg(t, C.who + 0.1, C.who + 0.3)));
+        pop(E.qa, ha[0], ha[1] - 120 * WA[2], 1, t, C.seen); mul(E.qa, vC * (1 - seg(t, C.who + 0.1, C.who + 0.3)));
+        pop(E.qb, hb[0], hb[1] - 120 * WB[2], 1, t, C.seen + 0.15); mul(E.qb, vC * (1 - seg(t, C.who + 0.1, C.who + 0.3)));
       }
       // end: veil, next episode (EP23), site block — only after the voice has told the action
       S.host.querySelector('.endc').style.opacity = seg(t, tE, tE + 0.4).toFixed(2);

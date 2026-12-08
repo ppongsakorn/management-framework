@@ -21,3 +21,13 @@ Brief: Shared/Transfers/eeb667cd-16b1-4a0d-8d2e-6ebe4881042c/EP22-Cost-of-Delay-
 ## Next, after approval
 
 Full MP4s in both sizes, covers, script/timing from the real words, per-scene comparison with the old version, README, QC (final MP4 duration <= 90 s, decode to the end, PCM against the original; still / continuous / listening reported separately).
+
+## 2026-12-09 full production (feedback 9687537a, shared EP22/EP23 pass staging)
+
+- s6: the plate sits between the chef and waiter_a in both ratios (left to right: chef, ticket, plate, waiter_a, waiter_b); 9:16 C-beat rebuilt on EP23 s1's layout. EP22's last frame = EP23 v1.1's first frame (seam sheets in both sizes).
+- s6 16:9: the lead fades out before the right edge (was cut at 67.0–67.25 s); the log is held at hip height.
+- s2 16:9 22.6 s: the owner holds the slips at chest height beside the body, face fully visible; key numbers and assumption notes enlarged in s2–s5.
+- Covers "เลื่อนไป 5 มื้อ / เสียโอกาสเท่าไหร่?" (cover-only layout via `window.__cover` in s1, never in the video), no 60/40.
+- MP4 both sizes 81.400 s (2442 frames), decode errors 0, PCM MD5 equal to the original in both sizes, -14.5 LUFS; edgecheck: no cut person, no 9:16 face in UI zones.
+- Output: Shared/Remake-90s/output/EP22/layout-focus-v1/ (README-layout-focus.md).
+- Not done: continuous viewing and listening.
