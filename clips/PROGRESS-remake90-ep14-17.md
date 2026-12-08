@@ -59,3 +59,9 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - ผล: 82.40 วินาทีทั้งสองสัดส่วน decode ผ่าน lint ผ่าน (ยกเว้นการ์ดปิดท้ายตั้งใจ) เสียงหลังรวมตรง fix2 ทุกตัวอย่าง (maxdiff 0) การเคลื่อนไหว 40.4% / 38.2% (fix2 56.6% / 43.3%) ลดตามบรีฟ ไม่เติมเพื่อเปอร์เซ็นต์
 - ตรวจแล้ว: ภาพนิ่งจาก MP4 สุดท้าย; ยังไม่ได้เล่นต่อเนื่อง/ฟังเสียง
 - รอบแก้ตาม ContentWriter (a976200f): วลีคำถามฉาก 4 ครบวลี, สเกลแท่งเดียวกันทุกช็อต, มงกุฎย้ายตรง "ชุดมื้อด่วนขึ้นนำ", ฉากปิดเพิ่มภาพลงมือทดสอบ + "กำไร 4 → ?"; เรนเดอร์/แพ็กใหม่ 82.40 วินาที decode ผ่าน เสียงตรง fix2 ทุกตัวอย่าง
+
+## EP16 layout-focus-prototype-v1 deployed to prd (2026-12-08)
+- Owner approved the deploy (via ContentWriter, 885327d3). Only EP16 went up: release branch `release/ep16-layout-focus` from main a3005e1, PR #121 merged (merge commit ecc84c5), 6 files (2 WebM, 2 posters, videos.json, changelog). EP14/15/17 and clip sources were not included.
+- WebM (VP9 + Opus, crf 34) encoded from the approved MP4s (5.40 MB 16:9, 5.28 MB 9:16). Posters are the existing covers (old tool, not redesigned). Title and briefHash unchanged; durationSec 82 and date 2026-12-08.
+- Live check on prd: both files 200 with the new sizes; the page plays both sizes (duration 82.4 s, currentTime advancing, no errors, no horizontal overflow); /clips and /mobile/clips show 1:22 on EP16, 27 clips.
+- Not done: continuous watching and listening by me; real phone test. `dev` was not updated (it was already behind main).
