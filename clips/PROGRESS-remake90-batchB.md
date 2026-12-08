@@ -49,3 +49,8 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 ## 2026-12-03 EP12 round 2 (fork B)
 - 9:16 only: hook board 1.3 / table 1.7 (owner hidden in board shots), method board 1.4 / counter 1.45 (cut at res-0.37 so no frame lands inside the 0.001 s camera blend), result 1.18, close 1.2, content moved lower. 16:9 and voice-only md5 identical to round 1. Round 1 kept at output/EP12/review-character-v1-round1/.
 - 78.80/78.80 s, 0 decode errors, edgecheck CUT 0 / safe-zone faces 0 (both sizes). Still small: result/close people (zoom limited by group width), 30-40% empty wall on top; empty chairs, no seated silhouettes. Not watched continuously, not listened.
+
+## 2026-12-08 EP9 story-focus v1 (CodeClip.2, branch feature/ep09-story-focus-cc2)
+- New case `clips/r90/ep09-skill-will-sf/case/`: six scenes retold around one question (trainee vs experienced_staff), round-3 voice/music/sfx unchanged. Storyboard (23 keyframes, 9:16 at 360 px) sent to ContentWriter first.
+- Rendered both sizes: 82.60/82.60 s, 2478 frames, 0 decode errors, −14.5 LUFS; decoded audio sample-identical to round 3; edgecheck CUT 0 / safe-zone faces 0. Close 16:9 opening camera 1680→1620 (half figure at the right edge).
+- Output `Shared/Remake-90s/output/EP09/story-focus-v1/` (MP4s, covers, storyboard, compare vs round 3, story-beats.json, README). Stills viewed; 0.5 s frame sheets viewed; not watched in real time, not listened.
