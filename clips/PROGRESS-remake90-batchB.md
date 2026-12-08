@@ -62,3 +62,7 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 ## 2026-12-08 EP12 OKR layout-focus v3 (ContentWriter's 2 notes on v2)
 - Goal text fades in whole phrase by phrase (ลูกค้า / อยากกลับมา / เติบโต / อย่างมีกำไร as tspans) instead of a clip mask sweeping through Thai glyphs; 9:16 close: owner hidden after part A (his last faded opacity used to stick behind the team); 16:9 close: plate hand-off lowered from face to chest height.
 - 78.80/78.80 s, 2364 frames, 0 decode errors, PCM md5 identical; edgecheck CUT 0 / safe-zone faces 0. Package output/EP12/layout-focus-v3/ (v2, v1 kept). Not watched continuously, not listened. Not pushed.
+
+## 2026-12-08 EP12 OKR layout-focus v3 deployed to prd (owner approval relayed by ContentWriter)
+- Site: PR #122 (release/ep12-okr-layout-focus from main ecc84c5; commits b420143 desktop, 958dacd mobile, 38e3762 changelog), merge 24f75f9, Pages run 48097528433 success. Only okr.webm/.webp, okr-mobile.webm/.webp, videos.json (title, 79 s, date) and changelog changed; 0334a21, EP09, EP17 not included; no YouTube.
+- Live check (headless Chromium, muted): /frameworks/okr/ desktop plays okr.webm 1920×1080, 78.81 s; phone (390 px) redirects to /mobile/f/okr/ and plays okr-mobile.webm 1080×1920, 78.81 s; both advance and reach the end, overflow 0, no console errors; /clips and /mobile/clips show "1:19". Live webm sizes match (7586305 / 7113307 B), posters md5-identical. Still not watched continuously by a person, not listened.
