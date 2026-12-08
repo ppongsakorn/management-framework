@@ -58,3 +58,7 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 ## 2026-12-08 EP12 OKR layout-focus v2 (ContentWriter's 6 keyframe notes)
 - Summary wording "ถึงเป้า / ยังไม่ถึงเป้า"; result items hold full until the next one (hard swap), summary from ~55.8 s (~6 s); quality clipboard beside the chef at chest height; goal text written phrase by phrase; 16:9 table without the tiny status, bigger target/result; plate hand-over with hands meeting (method and 16:9 close), waiting clock.
 - 78.80/78.80 s, 2364 frames, 0 decode errors, PCM md5 identical; edgecheck CUT 0 / safe-zone faces 0. Package output/EP12/layout-focus-v2/ (v1 kept). Not watched continuously, not listened. Not pushed.
+
+## 2026-12-08 EP12 OKR layout-focus v3 (ContentWriter's 2 notes on v2)
+- Goal text fades in whole phrase by phrase (ลูกค้า / อยากกลับมา / เติบโต / อย่างมีกำไร as tspans) instead of a clip mask sweeping through Thai glyphs; 9:16 close: owner hidden after part A (his last faded opacity used to stick behind the team); 16:9 close: plate hand-off lowered from face to chest height.
+- 78.80/78.80 s, 2364 frames, 0 decode errors, PCM md5 identical; edgecheck CUT 0 / safe-zone faces 0. Package output/EP12/layout-focus-v3/ (v2, v1 kept). Not watched continuously, not listened. Not pushed.

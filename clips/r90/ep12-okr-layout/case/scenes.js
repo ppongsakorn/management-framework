@@ -178,8 +178,8 @@
     body(V) {
       const cw = V ? 940 : 820, ch = V ? 380 : 360, fs = V ? 76 : 68;
       const card = RC(cw, ch, PAPER, INK, 7, 28) + RC(V ? 250 : 230, V ? 76 : 70, INK, INK, 0, 38, 0, -ch / 2 + 6) + TX('เป้าหมาย', V ? 44 : 40, '#fff', 'middle', 0, -ch / 2 + 6) +
-        '<clipPath id="okw1"><rect class="w1" x="0" y="' + (-ch / 2) + '" width="0" height="' + ch + '"/></clipPath><clipPath id="okw2"><rect class="w2" x="0" y="' + (-ch / 2) + '" width="0" height="' + ch + '"/></clipPath>' +
-        '<g class="gl1" clip-path="url(#okw1)">' + TX('ลูกค้าอยากกลับมา', fs, INK, 'middle', 0, -20) + '</g><g class="gl2" clip-path="url(#okw2)">' + TX('เติบโตอย่างมีกำไร', fs, GREEN, 'middle', 0, ch * 0.29) + '</g>';
+        TX('<tspan class="gp1" fill-opacity="0">ลูกค้า</tspan><tspan class="gp2" fill-opacity="0">อยากกลับมา</tspan>', fs, INK, 'middle', 0, -20) +
+        TX('<tspan class="gp3" fill-opacity="0">เติบโต</tspan><tspan class="gp4" fill-opacity="0">อย่างมีกำไร</tspan>', fs, GREEN, 'middle', 0, ch * 0.29);
       const bars = (V ? '' : '') + TX('รายรับ', 44, INK, 'start', 0, 0) + '<rect class="b1" x="190" y="-28" width="0" height="56" rx="10" fill="#BFE5CC" stroke="' + INK + '" stroke-width="5"/>' +
         TX('ต้นทุน', 44, INK, 'start', 0, 86) + '<rect class="b2" x="190" y="58" width="0" height="56" rx="10" fill="' + FILO + '" stroke="' + INK + '" stroke-width="5"/>';
       return { svg:
@@ -196,10 +196,9 @@
       // goal card (mobile: moves up and shrinks when the key results come in)
       if (V) { pop(E.card, 540, 640, 1, t, C.goal - 0.1); if (mv > 0) pl(E.card, 540, lerp(640, 545, mv), lerp(1, 0.8, mv)); }
       else pop(E.card, 1400, 440, 1, t, C.goal - 0.1);
-      // the goal is written in phrase by phrase while it is spoken (no empty card waiting for the words)
-      [['.gl1', '.w1', C.goal + 0.35, C.cust + 1.2], ['.gl2', '.w2', C.grow - 0.2, C.grow + 0.9]].forEach(([g, w, a, b]) => {
-        const bb = q(E.card, g + ' text').getBBox(), u = seg(t, a, b), r = q(E.card, w);
-        r.setAttribute('x', (bb.x - 10).toFixed(1)); r.setAttribute('width', (u * (bb.width + 20)).toFixed(1));
+      // the goal appears phrase by phrase while it is spoken: each whole phrase fades in, nothing sweeps through a Thai glyph
+      [['.gp1', C.goal + 0.35], ['.gp2', C.cust + 0.2], ['.gp3', C.grow - 0.2], ['.gp4', C.grow + 0.3]].forEach(([c, a]) => {
+        q(E.card, c).setAttribute('fill-opacity', seg(t, a, a + 0.3).toFixed(3));
       });
       // a customer comes back through the door to the table, the plate arrives, a heart; then income above cost
       const dx = V ? 150 : 230, tx = V ? 720 : 700, fy = V ? 1490 : 1000, cs = V ? 1.0 : 1.1, ex = V ? 470 : 500;
@@ -475,7 +474,7 @@
           const hL = arm(ow, 0, sg(t, C.work - 0.5, C.work), 380, 1170, -1), hR = arm(ow, 1, sg(t, C.see - 0.5, C.see), 700, 1170, 1);
           pop(E.stack, hL[0] - 60, hL[1] - 70, 1, t, C.work - 0.4); mul(E.stack, oA); pop(E.book, hR[0] + 70, hR[1] - 70, 1, t, C.see - 0.4); mul(E.book, oA);
           ow.lookAt(t < C.see ? 300 : 780, 1000); ow.face('flat', 0, 0);
-        } else { vis(E.stack, 0); vis(E.book, 0); }
+        } else { vis(E.stack, 0); vis(E.book, 0); if (t < tG) ow.show(0); }   // owner fully gone before the team steps in (no faded owner behind them)
         if (t >= tG) {
           const down = sg(t, tR, tR + 0.6), ox = 300;
           stand(ow, ox, 1560, 1.2, 1, t, oG * fE);
@@ -493,9 +492,9 @@
         const vB = seg(t, tB, tB + 0.3) * fE, p0 = C.better - 0.2, fy = 1010;
         stand(ch, 260, fy, 1.1, 1, t, vB); stand(ld, 600, fy, 1.1, 1, t, vB); stand(cu, 940, fy, 1.1, -1, t, vB);
         // the plate passes hand to hand: chef -> lead (hands meet), the lead carries it over, lead -> regular (hands meet), the regular takes it in
-        const a1 = sg(t, p0, p0 + 0.35) * (1 - sg(t, p0 + 0.75, p0 + 1.0)), hc = arm(ch, 1, a1, 425, 650);
-        const hl = arm(ld, 1, sg(t, p0 + 0.3, p0 + 0.6) * (1 - sg(t, p0 + 1.75, p0 + 2.05)), lerp(475, 765, sg(t, p0 + 0.8, p0 + 1.3)), 650);
-        const ti = sg(t, p0 + 1.9, p0 + 2.4), hu = arm(cu, 1, sg(t, p0 + 1.1, p0 + 1.5), lerp(815, 880, ti), lerp(655, 700, ti));
+        const a1 = sg(t, p0, p0 + 0.35) * (1 - sg(t, p0 + 0.75, p0 + 1.0)), hc = arm(ch, 1, a1, 425, 740);
+        const hl = arm(ld, 1, sg(t, p0 + 0.3, p0 + 0.6) * (1 - sg(t, p0 + 1.75, p0 + 2.05)), lerp(475, 765, sg(t, p0 + 0.8, p0 + 1.3)), 740);
+        const ti = sg(t, p0 + 1.9, p0 + 2.4), hu = arm(cu, 1, sg(t, p0 + 1.1, p0 + 1.5), lerp(815, 880, ti), lerp(745, 760, ti));
         ld.rest(0, 0); cu.rest(0, 0);
         if (t < p0 + 0.7) pop(E.plate, hc[0] + 25, hc[1] - 14, 1.2, t, p0); else if (t < p0 + 1.55) pop(E.plate, hl[0] + 25, hl[1] - 14, 1.2); else pop(E.plate, hu[0] - 25, hu[1] - 14, 1.2);
         mul(E.plate, vB);
