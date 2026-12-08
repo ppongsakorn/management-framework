@@ -65,3 +65,8 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - WebM (VP9 + Opus, crf 34) encoded from the approved MP4s (5.40 MB 16:9, 5.28 MB 9:16). Posters are the existing covers (old tool, not redesigned). Title and briefHash unchanged; durationSec 82 and date 2026-12-08.
 - Live check on prd: both files 200 with the new sizes; the page plays both sizes (duration 82.4 s, currentTime advancing, no errors, no horizontal overflow); /clips and /mobile/clips show 1:22 on EP16, 27 clips.
 - Not done: continuous watching and listening by me; real phone test. `dev` was not updated (it was already behind main).
+
+## EP17 Pre-mortem layout-focus v1: keyframes (2026-12-08)
+- New set `r90v4-premortem-layout/case` (fix2 voice, script and timing unchanged, 84.10 s; fix2 set untouched). New flat `scenes.js`: no shop backdrop and no camera; 9:16 stacks one cause/action mid-screen, 16:9 pairs left/right (today vs imagined, cause vs effect, signal vs response).
+- Keyframe sheets at matching times for both ratios (`_r90/keyframes.py`) in `Shared/Remake-90s/output/EP17/layout-focus-v1/keyframes/`. Sent to ContentWriter before the full render.
+- Not done yet: full render, cover, 360 px comparison, README, decode/audio checks.
