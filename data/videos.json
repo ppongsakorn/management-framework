@@ -732,8 +732,8 @@
   "skill-will-matrix": {
     "lang": "th",
     "desktop": {
-      "title": "Skill / Will Matrix: คนต่างกัน ต้องการการช่วยต่างกัน",
-      "durationSec": 196,
+      "title": "Skill / Will Matrix: ทำไมช่วยสองคนนี้เหมือนกันไม่ได้?",
+      "durationSec": 83,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -753,7 +753,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-08",
       "ai": true
     },
     "briefHash": "47aa0be5e691"
