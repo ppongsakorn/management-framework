@@ -334,8 +334,8 @@
       "poster": "videos/cost-of-delay.webp"
     },
     "mobile": {
-      "title": "Cost of Delay: ถ้ารออีกห้ามื้อ ใครเสียเวลา?",
-      "durationSec": 130,
+      "title": "Cost of Delay: เลื่อนไปห้ามื้อ ลูกค้าเสียเวลาเท่าไหร่?",
+      "durationSec": 81,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -625,8 +625,8 @@
       "poster": "videos/retrospective.webp"
     },
     "mobile": {
-      "title": "Retrospective: บัตรไปเร็วขึ้น แล้วอาหารล่ะ?",
-      "durationSec": 134,
+      "title": "Retrospective: เห็นบัตรทั้งคู่ แล้วใครยกจาน?",
+      "durationSec": 83,
       "aspect": "9:16",
       "source": {
         "kind": "file",
