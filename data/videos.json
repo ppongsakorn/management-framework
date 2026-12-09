@@ -60,7 +60,7 @@
   "swot": {
     "lang": "th",
     "desktop": {
-      "title": "SWOT: ร้านแรกขายดี เปิดร้านที่สองแล้วจะรวยขึ้นจริงเหรอ?",
+      "title": "SWOT: ร้านพร้อมขยายหรือยัง?",
       "durationSec": 77,
       "aspect": "16:9",
       "source": {
@@ -70,7 +70,7 @@
       "poster": "videos/swot.webp"
     },
     "mobile": {
-      "title": "SWOT: ร้านแรกขายดี เปิดร้านที่สองแล้วจะรวยขึ้นจริงเหรอ?",
+      "title": "SWOT: ร้านพร้อมขยายหรือยัง?",
       "durationSec": 77,
       "aspect": "9:16",
       "source": {
@@ -81,7 +81,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-30",
+      "date": "2026-12-09",
       "ai": true
     },
     "briefHash": "b42138721ff6"
