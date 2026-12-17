@@ -38,6 +38,8 @@ export interface Framework {
   /** Other frameworks to use first, alongside, or next (slugs). */
   related?: { before?: string[]; with?: string[]; after?: string[] };
   diagram: { type: string; spec: unknown };
+  /** Optional, for a `matrix` diagram: the phone page shows its cells as cards from top to bottom instead of the wide picture. */
+  mobileDiagram?: "cards";
 }
 
 export const groups = raw.groups as Group[];

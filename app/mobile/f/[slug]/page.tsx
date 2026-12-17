@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Diagram } from "@/components/Diagram";
 import { Example } from "@/components/Example";
+import { MMatrixCards } from "@/components/mobile/MMatrixCards";
 import { MTabs } from "@/components/mobile/MTabs";
 import { ShareButton } from "@/components/ShareButton";
 import { RelatedFrameworks } from "@/components/RelatedFrameworks";
@@ -52,7 +53,9 @@ export default async function MobileFramework({ params }: { params: Promise<{ sl
           {
             id: "diagram",
             label: "แผนภาพ",
-            content: (
+            content: fw.mobileDiagram === "cards" ? (
+              <MMatrixCards spec={fw.diagram.spec} />
+            ) : (
               <>
                 <p className="m-hint">เลื่อนซ้าย-ขวาเพื่อดูส่วนที่เหลือ หรือแตะเพื่อขยายเต็มจอ แล้วหมุนจอแนวนอน</p>
                 <div className="m-viz-scroll">
