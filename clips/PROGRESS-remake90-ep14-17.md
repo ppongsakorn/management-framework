@@ -76,3 +76,11 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - After the first 360 px check: mobile risks pair 2 raised (text no longer touches the table), close slips start below the "มารับจริง" label.
 - New cover (`cover.html`), helpers `_r90/compare360.py` (old/new at 360 px) and `_r90/sheet360.py` (whole-clip stills).
 - Output `Shared/Remake-90s/output/EP17/layout-focus-v1/` (pre-fix keyframes/compare kept in `before-fixes/`). 84.10 s both sizes, decode to end clean, PCM byte-identical to fix2, lint ok. Checked as stills and 4 fps strips only; continuous playback and listening not done.
+
+## EP17 Pre-mortem layout-focus v1 deployed to prd (2026-12-18)
+- Owner's order via ContentWriter (e0e211d9). Only EP17 went up: release branch `release/ep17-pre-mortem-layout-focus` from main bbb28da, PR #126 merged (merge commit d3fa180), 6 files (2 WebM, 2 posters, videos.json, changelog). Title "Pre-mortem: จองเต็ม แต่ทำไมยังขาดทุน?"; durationSec 84 (was 137). The voice is the existing ElevenLabs track.
+- The first deploy (run 50125928136) failed: tokenizers 1.0 broke `build-search-model.py`, not EP17. CodeClip.2 fixed it in PR #127 (dev) and #128 (main); run 50127336234 passed and put EP17 live.
+- Live check: 4 files byte-identical to the release. In Chromium, desktop `/frameworks/pre-mortem/` and phone-size `/mobile/f/pre-mortem/` played in real time from the play button to the end (84.108 s, 0 dropped frames, no stall after start, no page or media error); seek to 50/76.5/83 s works; sound signal present. `/clips/`, `/mobile/clips/`, `/updates/` show the new title and 1:24. Stills every ~2 s of that playback were viewed.
+- Machine transcript matches the script except "พรีมอร์เท็ม" (65-67 s), written as "Prima Temp"; a person should listen to it.
+- Seen on desktop: the site's "ตอนหน้า" chip (last 25 s) sits almost against the scene headline at about 65 s and 77 s. Not covered at 1366 px; narrower widths not checked.
+- Not done: a person watching or listening from start to end; a real phone.
