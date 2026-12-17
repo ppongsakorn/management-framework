@@ -52,6 +52,18 @@ test("every framework has a diagram spec that renders cleanly", () => {
   }
 });
 
+test("phone cards are only used for a labelled 2×2 matrix and match its axes", () => {
+  for (const f of frameworks.filter((x) => x.mobileDiagram)) {
+    const { type, spec } = f.diagram;
+    assert.equal(f.mobileDiagram, "cards", `${f.slug}: unknown mobileDiagram`);
+    assert.equal(type, "matrix", `${f.slug}: cards need a matrix`);
+    assert.equal(spec.q.length, 4, `${f.slug}: needs four cells`);
+    assert.deepEqual(spec.q.map((c) => parseInt(c.t, 10)).sort(), [1, 2, 3, 4], `${f.slug}: cells must be numbered 1 to 4`);
+    // The cards label each cell from the axes, so the cell's own heading must say the same.
+    spec.q.forEach((c, i) => assert.ok(c.t.includes(spec.xl[i % 2]) && c.t.includes(spec.yl[i < 2 ? 1 : 0]), `${f.slug}: cell ${i + 1} does not match its axes`));
+  }
+});
+
 test("every use case names its event and cites a source", () => {
   const cases = JSON.parse(fs.readFileSync("data/use-cases.json", "utf8"));
   const slugs = new Set(frameworks.map((f) => f.slug));
