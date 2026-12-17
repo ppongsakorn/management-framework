@@ -411,8 +411,8 @@
   "pre-mortem": {
     "lang": "th",
     "desktop": {
-      "title": "Pre-mortem: ยอดจองเต็ม แล้วร้านขาดทุนได้ยังไง?",
-      "durationSec": 137,
+      "title": "Pre-mortem: จองเต็ม แต่ทำไมยังขาดทุน?",
+      "durationSec": 84,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -421,8 +421,8 @@
       "poster": "videos/pre-mortem.webp"
     },
     "mobile": {
-      "title": "Pre-mortem: ยอดจองเต็ม แล้วร้านขาดทุนได้ยังไง?",
-      "durationSec": 137,
+      "title": "Pre-mortem: จองเต็ม แต่ทำไมยังขาดทุน?",
+      "durationSec": 84,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -432,7 +432,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-18",
       "ai": true
     },
     "briefHash": "0a17f74ecb94"
