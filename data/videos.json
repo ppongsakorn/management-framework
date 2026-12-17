@@ -421,8 +421,8 @@
       "poster": "videos/pre-mortem.webp"
     },
     "mobile": {
-      "title": "Pre-mortem: ยอดจองเต็ม แล้วร้านขาดทุนได้ยังไง?",
-      "durationSec": 137,
+      "title": "Pre-mortem: จองเต็ม แต่ทำไมยังขาดทุน?",
+      "durationSec": 84,
       "aspect": "9:16",
       "source": {
         "kind": "file",
