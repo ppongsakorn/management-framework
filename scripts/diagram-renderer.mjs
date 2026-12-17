@@ -19,15 +19,18 @@ function arrow(x1,y1,x2,y2,o){o=o||{};return '<line x1="'+x1+'" y1="'+y1+'" x2="
 function svg(h,body){return '<svg viewBox="0 0 '+W+' '+h+'" xmlns="http://www.w3.org/2000/svg" font-family="inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink2)"/></marker></defs>'+body+'</svg>';}
 
 var T={};
-T.matrix=function(d){var H=380,L=110,Tp=40,gw=(W-L-30)/2,gh=(H-Tp-70)/2;var o='';
+// Optional: `title` above the grid, `note` below it, `fs` = size of the text in the cells and on the axis ends.
+T.matrix=function(d){var H=380,L=110,Tp=40,gw=(W-L-30)/2,gh=(H-Tp-70)/2;var o='',fs=d.fs||12;
+  if(d.title)o+=tx(L+gw,25,d.title,{fs:16,w:600});
   var q=d.q;var pos=[[L,Tp],[L+gw,Tp],[L,Tp+gh],[L+gw,Tp+gh]];
   q.forEach(function(c,i){var x=pos[i][0],y=pos[i][1];o+=box(x+3,y+3,gw-6,gh-6,{f:c.hl?'var(--cbg)':'var(--paper)',s:c.hl?'var(--c)':'var(--line)',sw:c.hl?2:1.2});
-    o+=tx(x+gw/2,y+22,c.t,{fs:14,w:600,c:'var(--c)',top:1});if(c.e)o+=tx(x+gw/2,y+gh/2+12,c.e,{fs:12,c:'var(--ink2)'});});
-  o+=tx(L+gw/2,H-40,d.xl[0],{fs:12,c:'var(--ink2)'})+tx(L+gw*1.5,H-40,d.xl[1],{fs:12,c:'var(--ink2)'});
+    o+=tx(x+gw/2,y+22,c.t,{fs:14,w:600,c:'var(--c)',top:1});if(c.e)o+=tx(x+gw/2,y+gh/2+12,c.e,{fs:fs,c:'var(--ink2)'});});
+  o+=tx(L+gw/2,H-40,d.xl[0],{fs:fs,c:'var(--ink2)'})+tx(L+gw*1.5,H-40,d.xl[1],{fs:fs,c:'var(--ink2)'});
   o+=tx(L+gw,H-18,d.x,{fs:13,w:600});
-  o+='<g transform="translate('+(L-22)+','+(Tp+gh/2)+') rotate(-90)">'+tx(0,0,d.yl[1],{fs:12,c:'var(--ink2)'})+'</g>';
-  o+='<g transform="translate('+(L-22)+','+(Tp+gh*1.5)+') rotate(-90)">'+tx(0,0,d.yl[0],{fs:12,c:'var(--ink2)'})+'</g>';
+  o+='<g transform="translate('+(L-22)+','+(Tp+gh/2)+') rotate(-90)">'+tx(0,0,d.yl[1],{fs:fs,c:'var(--ink2)'})+'</g>';
+  o+='<g transform="translate('+(L-22)+','+(Tp+gh*1.5)+') rotate(-90)">'+tx(0,0,d.yl[0],{fs:fs,c:'var(--ink2)'})+'</g>';
   o+='<g transform="translate(30,'+(Tp+gh)+') rotate(-90)">'+tx(0,0,d.y,{fs:13,w:600})+'</g>';
+  if(d.note){var nh=nl(d.note)*18+8;o+=tx(W/2,H+nh/2,d.note,{fs:13,c:'var(--ink2)'});H+=nh+8;}
   return svg(H,o);};
 T.flow=function(d){var n=d.items.length,rows=n>4?2:1,per=Math.ceil(n/rows),H=rows*120+(d.note?40:20)+20;var gap=14,bw=(W-40-gap*(per-1))/per,bh=84;var o='';
   d.items.forEach(function(it,i){var r=Math.floor(i/per),c=i%per;if(d.rev)c=per-1-c;var x=20+c*(bw+gap),y=20+r*120;
