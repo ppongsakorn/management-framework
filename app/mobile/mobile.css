@@ -67,6 +67,16 @@
 .m-viz-scroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px 8px; -webkit-overflow-scrolling: touch; }
 .m-viz-scroll .viz { width: 600px; max-width: none; display: block; }
 .m-viz-scroll .viz-caption { display: none; }
+.m-mx h2 { font-size: 18px; line-height: 1.4; margin: 0 4px 10px; }
+.m-mx ol { list-style: none; counter-reset: mx; margin: 0; padding: 0; display: grid; gap: 10px; }
+.m-mx li { counter-increment: mx; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.m-mx li::before { content: counter(mx); width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+.m-mx h3 { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--c); display: grid; gap: 2px; }
+.m-mx h3 small { font-size: 13.5px; font-weight: 400; color: var(--ink2); }
+.m-mx li p { grid-column: 2; margin: 0; font-size: 16px; line-height: 1.65; }
+.m-mx li p span { display: inline-block; }
+.m-mx-note { margin: 12px 4px 0; font-size: 14px; line-height: 1.6; color: var(--ink2); }
+.m-mx-note span { display: block; }
 
 .m-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
 .m-pager a { display: grid; gap: 2px; min-height: 60px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-weight: 600; font-size: 15px; }
