@@ -38,7 +38,9 @@ EMBEDDING = "embeddings.word_embeddings.weight_quantized"
 
 def pieces_used(tokenizer, texts):
     ids = set()
-    for enc in tokenizer.encode_batch(list(texts), add_special_tokens=False):
+    # tokenizers 1.0 moved encoding to a compiled copy; 0.x encodes directly.
+    encoder = tokenizer.compile() if hasattr(tokenizer, "compile") else tokenizer
+    for enc in encoder.encode_batch(list(texts), add_special_tokens=False):
         ids.update(enc.ids)
     return ids
 
