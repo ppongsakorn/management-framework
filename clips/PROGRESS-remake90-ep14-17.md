@@ -122,3 +122,8 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - test 18/18, typecheck ผ่าน, static build 144 หน้า; preview ในเครื่อง: 4 หน้าคลิปเล่นไฟล์ fix3 ถูกขนาด/ความยาว (81.308/79.107), ไม่ล้น 360/390/1366, ไม่มี console error, /clips ลำดับ 13→17 ถูก
 - หลักฐาน `Shared/Remake-90s/output/review-EP14-15-fix3-release-cc5-2026-12-18/web-preview/`
 - ไม่ merge/deploy/YouTube; ดูต่อเนื่อง/ฟังจริงยัง pending
+
+## 2026-12-18 — EP14/EP15 fix3 ขึ้น prd (ผู้ใช้ "deploy ได้เลยครับ" ผ่าน ContentWriter 04bc43b7)
+- PR #134 merge commit 74d44a3 (10 ไฟล์), Pages run สำเร็จ; ไฟล์ 8 ไฟล์บน prd sha256 ตรงชุด fix3; 4 หน้าคลิป + /clips /mobile/clips /updates ถูก
+- หลักฐาน `Shared/Remake-90s/output/review-EP14-15-fix3-release-cc5-2026-12-18/prd-check/`
+- ยังไม่ได้: คนดูต่อเนื่อง/ฟังจริง, มือถือจริง, YouTube; dev ยังไม่มีงานนี้
