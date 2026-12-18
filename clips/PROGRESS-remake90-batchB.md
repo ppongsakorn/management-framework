@@ -73,3 +73,11 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - พบใหม่: EP10 สมุดบังหน้าเจ้าของ 12.4–18.5 s และ 65.75–68.75 s (เสนอแก้ scenes.js บรรทัด 94–95, 277–278, ยังไม่ทำ); EP11 คลิปบอร์ดบังหน้าชั่วครู่ 6.25–6.5 s
 - ชุดรีวิว: `Shared/Remake-90s/review-pack-EP10-11-2026-12-18/` (REVIEW-EP10-11.md, manifest.json, sheets/seams/covers/check)
 - ยังไม่มีคนดูต่อเนื่องหรือฟังจริง; ไม่ merge/deploy/YouTube
+
+## 2026-12-18 — EP10/EP11 รอบ 3: แก้ฉาก (ภาพนิ่งเท่านั้น รออนุมัติก่อน render)
+- EP10: สมุดลงข้างตัว/ระดับเอวช่วง 12.4–18.5 และ 65.75–68.75 ทั้งสองขนาด; 9:16 retry ภาพกว้าง→cut ใกล้, ask 46.75 หน้าไม่ทับ UI, close จัดตำแหน่งใหม่; ฉากครัวคงเดิม
+- EP11: คลิปบอร์ดต่ำ 6.25–6.5; hook ใช้ hard cut แทนเดินผ่านหน้า (16:9 1.08/2.92/4.34/5.66, 9:16 เพิ่ม 1.08); ไม้ชี้ไม่ผ่านหน้า; กองการ์ด/การ์ดย้ายลดต่ำกว่าหน้า; 9:16 close จัดใหม่
+- เครื่องตรวจใหม่ `_common/facecheck.mjs` (หน้าโดนบัง), `_common/cues.mjs`; edgecheck/facecheck/cues ออก exit 2 เมื่อหน้าเว็บ error
+- EP11 edgecheck/facecheck 0 ทั้งสองขนาด; EP10 เหลือจุดค้าง (16:9 46.5–47.5 ขอบ, 9:16 72.25, 52.5 ถาด 31%) และ EP11 การ์ดผ่านหน้า ≤0.1 s
+- ภาพก่อน/หลัง 360 px + diff เว็บ 3 ไฟล์ (ยังไม่ commit เว็บ): `Shared/Remake-90s/review-pack-EP10-11-round3-preview/`
+- ยังไม่ render MP4, ไม่มีคนดู/ฟังจริง; ไม่ merge/deploy/YouTube

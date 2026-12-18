@@ -37,7 +37,7 @@
     props: { tk0: T('tk0-i', '', { w: 88, h: 110 }), t0: tub(itemCol[0]), t1: tub(itemCol[1]), t2: tub(itemCol[2]), ok: R.mark('ok-i', '✓', 100, '#2B7A4B'), ex: R.mark('ex-i', '!', 120), q: R.mark('q-i', '?', 120) },
     cues: (T) => ({ done: T('เสร็จ'), go: T('เจ้าของก็ไป'), chef: T('หัวหน้าครัว'), bro: T('พี่ครับ'), long: T('มานาน'), help: T('ตั้งใจช่วย'), why: T('ทำไม'), block: T('ขวาง') }),
     cam: (C, V) => V
-      ? [[0, 330, 640, 1.6], [C.go + 1.0, 330, 640, 1.6], [C.bro - 0.5, 470, 640, 1.9], [C.help - 0.2, 470, 640, 1.9], [C.why - 0.3, 350, 640, 1.62]]
+      ? [[0, 345, 640, 1.6], [C.chef - 0.05, 345, 640, 1.6], [C.chef - 0.049, 470, 640, 1.9], [C.why - 0.3, 470, 640, 1.9], [C.why - 0.299, 350, 640, 1.62], [C.block + 3, 350, 640, 1.62]]   // round 3: cuts instead of pans, so nobody is half out of the frame
       : [[0, 240, 590, 1.55], [C.go - 0.2, 240, 590, 1.55], [C.go + 1.4, 400, 590, 1.55], [C.bro - 0.5, 470, 580, 1.8], [C.help - 0.2, 470, 580, 1.8], [C.why - 0.3, 360, 590, 1.4]],
     frame(t, S, C) {
       const { nw, ch, ow } = S.p;
@@ -81,18 +81,18 @@
     props: { mach: mach, veg: '<circle r="14" fill="#2B7A4B"' + sw(4) + '/><circle cx="-4" cy="-4" r="4" fill="#7DD29B"/>', veg2: '<circle r="14" fill="#E8A317"' + sw(4) + '/><circle cx="-4" cy="-4" r="4" fill="#F6D27A"/>', nb: nb, q: R.mark('q-i', '?', 110), ok: R.mark('ok-i', '✓', 100, '#2B7A4B') },
     cues: (T) => ({ name: T('ภาวะผู้นำ'), adj: T('ปรับ'), guide: T('ชี้แนะ'), sup: T('สนับสนุน'), nw: T('คนใหม่'), cant: T('ทำไม่เป็น'), steps: T('ขั้นตอนชัด'), watch: T('มีคนดู'), tryit: T('ลองทำ') }),
     cam: (C, V) => V
-      ? [[0, 380, 640, 1.4], [C.nw - 0.3, 470, 640, 1.6], [C.steps - 1.2, 510, 640, 1.75], [C.tryit + 2, 510, 640, 1.75]]
+      ? [[0, 230, 600, 2.0], [C.nw + 0.2, 230, 600, 2.0], [C.nw + 0.201, 520, 600, 2.0], [C.tryit + 2, 520, 600, 2.0]]   // round 3: closer, the notebook held at his side stays whole
       : [[0, 330, 590, 1.45], [C.nw - 0.3, 480, 590, 1.7], [C.steps - 1.2, 510, 590, 1.85], [C.tryit + 2, 510, 590, 1.85]],
     frame(t, S, C) {
-      const { nw, ow } = S.p, MX = 520, OX = 360, NX = 680;
+      const { nw, ow } = S.p, MX = 520, OX = 360, NX = 680, NBX = OX - 200;
       S.put('mach', MX, TOP, 1, 0); op(S.e.mach, 1);
       // owner holds the notebook beside him at the name; the two dials fill with "ชี้แนะ" and "สนับสนุน"; then he puts it away and demonstrates three steps
       ow.move(t, [[0, OX]], F, 1);
       const s1 = C.steps - 1.0, s2 = C.steps - 0.1, s3 = C.steps + 0.8;       // lid up, ingredient in, press
       const showNb = seg(t, C.name - 0.2, C.name + 0.3) * (1 - seg(t, C.nw - 0.2, C.nw + 0.2));
       const demoR = [[s1 - 0.6, 440, TOP - 60], [s1, 505, 475], [s1 + 0.5, 508, 470], [s2 - 0.5, 450, 560], [s2, 508, 480], [s2 + 0.5, 470, 530], [s3 - 0.4, 480, 540], [s3, 520, 568], [s3 + 0.5, 470, 560], [s3 + 1.0, 440, TOP - 60]];
-      ow.hands(t, { l: t < C.nw ? [[C.name - 0.4, 292, 700], [C.nw - 0.5, 292, 700]] : (t > C.watch - 0.3 ? [[C.watch - 0.3, 445, 470], [C.watch + 4, 445, 470]] : null), r: t < C.nw - 0.5 ? [[C.name - 0.4, 438, 700], [C.nw - 0.5, 438, 700]] : (t < C.nw + 0.5 ? null : demoR) });
-      S.put('nb', OX + 18, 668, 1.0, 0); op(S.e.nb, showNb);
+      ow.hands(t, { l: t < C.nw ? [[C.name - 0.4, NBX + 110, 690], [C.nw - 0.5, NBX + 110, 690]] : (t > C.watch - 0.3 ? [[C.watch - 0.3, 445, 470], [C.watch + 4, 445, 470]] : null), r: t < C.nw - 0.5 ? [[C.name - 0.4, OX + 40, 690], [C.nw - 0.5, OX + 40, 690]] : (t < C.nw + 0.5 ? null : demoR) });
+      S.put('nb', NBX, 650, 1.0, 0); op(S.e.nb, showNb);      // round 3: held at his side, below the chin (was in front of the face)
       [0, 1].forEach((r) => [0, 1, 2, 3].forEach((k) => { const el = S.q('.nb-' + 'ab'[r] + k); if (el) el.setAttribute('fill', t > (r ? C.sup : C.guide) + k * 0.12 ? (r ? '#245FA6' : '#E5402F') : '#fff'); }));
       // machine: lid and light (owner's demonstration, then the new hire's try)
       const tr = C.watch + 0.1, n1 = tr + 0.4, n2 = tr + 1.1, n3 = tr + 1.8;
@@ -111,7 +111,7 @@
       nw.hands(t, { l: null, r: stuck ? [[0.2, 640, 560], [C.nw - 0.3, 640, 560], [C.nw + 0.3, 590, 470], [C.nw + 1.2, 640, 470], [C.steps - 1.3, 650, 540]] : (t >= tr - 0.4 ? [[tr - 0.4, 580, TOP - 60], [n1, 575, 478], [n1 + 0.5, 575, 474], [n2 - 0.5, 580, 560], [n2, 575, 482], [n2 + 0.5, 560, 540], [n3 - 0.4, 560, 545], [n3, 528, 568], [n3 + 0.5, 570, 560]] : null) });
       const lookT = stuck ? [MX, TOP - 120] : (t < tr ? [ow.hw[1][0], ow.hw[1][1]] : [MX, TOP - 100]);
       nw.lookAt(lookT[0], lookT[1]); nw.face(stuck ? 'worry' : 'smile', stuck ? 1 : 0, stuck ? 5 : 0);
-      ow.lookAt(t < C.nw ? OX + 10 : (t < C.steps - 1.4 ? 690 : (t < tr ? MX : 680)), t < C.nw ? 680 : (t < tr ? TOP - 80 : 520)); ow.face('smile', 0, 0);
+      ow.lookAt(t < C.nw ? NBX + 40 : (t < C.steps - 1.4 ? 690 : (t < tr ? MX : 680)), t < C.nw ? 680 : (t < tr ? TOP - 80 : 520)); ow.face('smile', 0, 0);
       S.put('q', 690, 395, 1, 0, C.nw + 0.7); if (t > C.steps - 1.2) op(S.e.q, 0);
       S.put('ok', 520, 400, 0.9, 0, n3 + 0.4);
     },
@@ -128,14 +128,14 @@
     props: { tkA: T('tkA-i', '', { w: 96, h: 120 }), tkB: T('tkB-i', '', { w: 96, h: 120 }), tkC: T('tkC-i', '', { w: 96, h: 120 }), ring: '<ellipse rx="46" ry="12" fill="none" stroke="#E5402F" stroke-width="7"/>', xx: R.mark('xx-i', '✕', 80), ok: R.mark('ok-i', '✓', 100, '#2B7A4B'), pen: R.pen('pen-i'), heart: R.heart('heart-i', 1) },
     cues: (T) => ({ wrong: T('ผิด'), lost: T('เสียความมั่นใจ'), norep: T('อย่าสั่งซ้ำ'), loud: T('ดังขึ้น'), reason: T('ให้เหตุผล'), demo: T('สาธิต'), enc: T('ให้กำลังใจ'), better: T('ทำได้ดีขึ้น'), advice: T('คำแนะนำ'), supp: T('แรงสนับสนุน') }),
     cam: (C, V) => V
-      ? [[0, 1840, 640, 1.4], [C.advice + 4, 1840, 640, 1.4]]
+      ? [[0, 1900, 640, 1.25], [C.lost - 0.05, 1900, 640, 1.25], [C.lost - 0.049, 1668, 620, 2.2], [C.advice + 4, 1668, 620, 2.2]]   // round 3: the rush, then a cut close on the ticket, the owner and the new hire
       : [[0, 1665, 590, 1.7], [C.advice + 4, 1665, 590, 1.7]],
-    frame(t, S, C) {
-      const { nw, ow, g1, g2, g3 } = S.p;
+    frame(t, S, C, V) {
+      const { nw, ow, g1, g2, g3 } = S.p, gx = V ? 100 : 0;   // round 3 (9:16): the guests stand a little further right, out of the close shot on the desk
       // guests wait in a line looking at the desk; one folds arms, one checks the time; the first smiles when the right ticket is done
-      g1.move(t, [[0, 1930]], F, -1); g1.hands(t, { l: null, r: null }); g1.lookAt(padX, DESK - 80); g1.face(t > C.better + 1.9 ? 'smile' : 'flat', 0, 0);
-      g2.move(t, [[0, 2030]], F, -1); g2.hands(t, { l: [[0.2, 1990, 540], [C.advice + 4, 1990, 540]], r: [[0.2, 2060, 560], [C.advice + 4, 2060, 560]] }); g2.lookAt(padX, DESK - 80); g2.face('flat', 0, 0);
-      g3.move(t, [[0, 2130]], F, -1); const chk = Math.max(0, Math.sin(t * 0.9)); g3.hands(t, { l: null, r: [[0.2, 2100, 480], [C.advice + 4, 2100, 480]] }); g3.lookAt(2100, 480 + 20); g3.face('flat', 1, 2);
+      g1.move(t, [[0, 1930 + gx]], F, -1); g1.hands(t, { l: null, r: null }); g1.lookAt(padX, DESK - 80); g1.face(t > C.better + 1.9 ? 'smile' : 'flat', 0, 0);
+      g2.move(t, [[0, 2030 + gx]], F, -1); g2.hands(t, { l: [[0.2, 1990 + gx, 540], [C.advice + 4, 1990 + gx, 540]], r: [[0.2, 2060 + gx, 560], [C.advice + 4, 2060 + gx, 560]] }); g2.lookAt(padX, DESK - 80); g2.face('flat', 0, 0);
+      g3.move(t, [[0, 2130 + gx]], F, -1); const chk = Math.max(0, Math.sin(t * 0.9)); g3.hands(t, { l: null, r: [[0.2, 2100 + gx, 480], [C.advice + 4, 2100 + gx, 480]] }); g3.lookAt(2100 + gx, 480 + 20); g3.face('flat', 1, 2);
       // new hire: writes fast and cheerfully, the ticket is wrong, confidence drops, watches, then writes again carefully
       const w1 = t < C.wrong + 0.3, w2 = t > C.better - 0.3 && t < C.better + 2.0, jig = Math.sin(t * 15) * 6;
       nw.move(t, [[0, 1790]], F, -1);
@@ -175,11 +175,11 @@
     cam: (C, V) => V
       ? [[0, 1720, 640, 1.8], [C.ready - 0.4, 1720, 640, 1.8], [C.ready + 1.0, 1130, 640, 1.55], [C.own + 3, 1135, 640, 1.55]]
       : [[0, 1690, 590, 1.8], [C.ready - 0.4, 1690, 590, 1.8], [C.ready + 1.0, 1130, 590, 1.55], [C.own + 3, 1135, 590, 1.55]],
-    frame(t, S, C) {
+    frame(t, S, C, V) {
       const { nw, ow, ch } = S.p;
       S.put('rail', RX, RY, 1, 0); op(S.e.rail, 1); S.put('frame', RX, DESK - 4, 1, 0, C.frame - 0.1); if (t > C.ready - 0.2) op(S.e.frame, 0);
       // new hire: can do the job but hesitates; thinks in the silence; then re-orders the tickets on the rail his way
-      nw.move(t, [[0, 1850]], F, -1); nw.show(1 - seg(t, C.ready + 0.9, C.ready + 1.2));   // left behind after the pan to the kitchen: no half person at the edge
+      nw.move(t, [[0, 1850]], F, -1); nw.show(1 - (V ? seg(t, C.ready - 0.35, C.ready - 0.05) : seg(t, C.ready + 0.9, C.ready + 1.2)));   // left behind after the pan to the kitchen: no half person at the edge
       const hes = t < C.decide - 0.4;
       // ticket k slides along the rail to a new slot, one after another
       [0, 1, 2].forEach((k) => { const u = eio(clamp((t - (C.decide - 0.1 + k * 0.5)) / 0.6)), tx = lerp(tkSlots[k], tkSlots[(k + 1) % 3], u); S.put('k' + k, tx, RY + 6, 1, (k - 1) * 2, 0); op(S.e['k' + k], 1); });
@@ -259,31 +259,32 @@
     end: { title: 'คัมบัง', sub: 'Kanban', org: 'Leadership Studies · Paul Hersey & Ken Blanchard', next: (C) => C.next, name: (C) => C.nm },
     cues: (T) => ({ own: T('ทำเองได้'), adj: T('ปรับ'), shift: T('ความพร้อมเปลี่ยน'), stand: T('ไม่ยืนคุม'), ask: T('เดินถาม'), where: T('งานถึงไหน'), joint: T('เห็นงานร่วมกัน'), how: T('ได้ยังไง'), next: T('ตอนหน้า'), nm: T('เข็มทิศ') }),
     cam: (C, V) => V
-      ? [[0, 40, 640, 1.35], [C.ask - 0.4, 40, 640, 1.35], [C.where + 0.3, 40, 640, 1.35], [C.where + 1.4, -60, 640, 1.2], [C.joint + 0.2, -310, 640, 1.5], [C.how + 3, -310, 640, 1.5]]
+      ? [[0, 50, 640, 1.3], [C.own + 0.6, 50, 640, 1.3], [C.adj - 0.4, -95, 640, 1.9], [C.ask + 0.1, -95, 640, 1.9], [C.ask + 0.101, 160, 640, 1.75], [C.where + 0.5, 160, 640, 1.75], [C.where + 0.501, -380, 640, 1.5], [C.how + 3, -380, 640, 1.5]]   // round 3: close on the notebook, then on the question, then the group
       : [[0, 40, 590, 1.35], [C.ask - 0.4, 40, 590, 1.35], [C.where + 0.4, -120, 590, 1.4], [C.joint + 0.2, -280, 590, 1.35], [C.how + 3, -280, 590, 1.35]],
-    frame(t, S, C) {
-      const { nw, ow, ch } = S.p;
-      // newbie (far left, in front of the empty wall) fills in his training sheet on his own; chef taps his stock tablet on his own
-      nw.move(t, [[0, -280], [C.joint - 1.5, -280], [C.joint - 0.4, -500]], F, [[0, 1], [C.joint - 0.4, -1]]);
+    frame(t, S, C, V) {
+      const { nw, ow, ch } = S.p, NE = V ? -460 : -500, OE = V ? -290 : -280, CE = V ? -150 : -80;   // round 3 (9:16): the end group stands closer so the close shot keeps all three whole, in front of the empty wall) fills in his training sheet on his own; chef taps his stock tablet on his own
+      nw.move(t, [[0, -280], [C.joint - 1.5, -280], [C.joint - 0.4, NE]], F, [[0, 1], [C.joint - 0.4, -1]]);
       const wob = Math.sin(t * 12) * 5, nx = nw.st.x;
-      nw.hands(t, { l: [[0.2, nx + 40, 560], [C.how + 4, nx + 40, 560]], r: t < C.joint + 0.3 ? [[0.2, nx + 30, 555], [C.stand, nx + 40 + wob, 560 + Math.abs(wob)], [C.where + 1, nx + 35, 560], [C.joint + 0.3, nx + 35, 560]] : [[C.joint + 0.5, nx - 140, 400], [C.joint + 1.0, nx - 240, 380], [C.how + 4, nx - 240, 380]] });
+      nw.hands(t, { l: [[0.2, nx + 40, 600], [C.how + 4, nx + 40, 600]], r: t < C.joint + 0.3 ? [[0.2, nx + 30, 595], [C.stand, nx + 40 + wob, 600 + Math.abs(wob)], [C.where + 1, nx + 35, 600], [C.joint + 0.3, nx + 35, 600]] : [[C.joint + 0.5, nx - 140, 400], [C.joint + 1.0, nx - 240, 380], [C.how + 4, nx - 240, 380]] });
+      // round 3: the sheet is held lower, below his chin
       S.put('clip', nw.hw[0][0] + 12, nw.hw[0][1] + 34, 0.9, 4); op(S.e.clip, 1);
       S.put('pen', nw.hw[1][0] + 4, nw.hw[1][1] + 4, 0.7, 24); op(S.e.pen, t < C.joint ? 1 : 0);
-      nw.lookAt(t < C.joint ? nx + 40 : nx - 300, t < C.joint ? 560 : 400); nw.face('smile', 0, 0);
+      nw.lookAt(t < C.joint ? nx + 40 : nx - 300, t < C.joint ? 600 : 400); nw.face('smile', 0, 0);
       // owner: hands behind his back at first (notebook only to adjust a dial), then walks and asks each one where the work is
-      const toChef = C.ask + 0.2, back = C.where - 0.2, ox = [[0, -60], [toChef, -60], [toChef + 1.0, 190], [back, 190], [C.joint - 0.6, -150], [C.joint + 0.5, -280], [C.how + 4, -280]];
+      const toChef = C.ask + 0.2, back = C.where - 0.2, ox = [[0, -60], [toChef, -60], [toChef + 1.0, 190], [back, 190], [C.joint - 0.6, -150], [C.joint + 0.5, OE], [C.how + 4, OE]];
       ow.move(t, ox, F, [[0, 1], [back + 0.05, -1], [C.joint + 0.3, -1]]);
       const nbOn = t > C.adj - 0.5 && t < C.stand + 0.2;
-      ow.hands(t, { l: nbOn ? [[C.adj - 0.5, -100, 600], [C.stand + 0.1, -100, 600]] : null, r: nbOn ? [[C.adj - 0.5, -20, 600], [C.stand + 0.1, -20, 600]] : (t > C.ask ? (t < back ? [[toChef + 0.9, 250, 520], [toChef + 1.6, 250, 500], [back - 0.3, 250, 500]] : (t > C.joint - 0.2 ? [[C.joint + 0.5, -340, 440], [C.joint + 1.0, -430, 390], [C.how + 4, -430, 390]] : null)) : null) });
-      S.put('nb', ow.st.x + 6, 590, 0.72, 0); op(S.e.nb, nbOn ? seg(t, C.adj - 0.5, C.adj - 0.2) : 0);
+      const nbx = ow.st.x + 90, nby = 662;
+      ow.hands(t, { l: nbOn ? [[C.adj - 0.5, nbx - 85, 680], [C.stand + 0.1, nbx - 85, 680]] : null, r: nbOn ? [[C.adj - 0.5, nbx + 5, 680], [C.stand + 0.1, nbx + 5, 680]] : (t > C.ask ? (t < back ? [[toChef + 0.9, 250, 520], [toChef + 1.6, 250, 500], [back - 0.3, 250, 500]] : (t > C.joint - 0.2 ? [[C.joint + 0.5, OE - 60, 440], [C.joint + 1.0, OE - 150, 390], [C.how + 4, OE - 150, 390]] : null)) : null) });
+      S.put('nb', nbx, nby, 0.8, 0); op(S.e.nb, nbOn ? seg(t, C.adj - 0.5, C.adj - 0.2) : 0);   // round 3: held low in front of him, below the chin (was over the face)
       // the dials change when readiness changes: less guidance, support stays
       [0, 1].forEach((r) => [0, 1, 2, 3].forEach((k) => { const el = S.q('.nb-' + 'ab'[r] + k); if (el) { const lv = r ? 3 : (t > C.shift ? 1 : 3); el.setAttribute('fill', k < lv ? (r ? '#245FA6' : '#E5402F') : '#fff'); } }));
       const lk0 = t < C.ask ? [[nw.hw[1][0], 560], [330, 540]][Math.max(0, Math.floor(t / 1.6)) % 2] : (t < back ? [330, 540] : (t < C.joint ? [-200, 540] : [-640, 400]));
-      const lk = nbOn ? [-40, 640] : lk0; ow.lookAt(lk[0], lk[1]); ow.face(t < C.ask ? 'smile' : (t > C.where + 0.6 ? 'worry' : 'flat'), t > C.where + 0.6 ? 1 : 0, 0);
-      S.put('q', -280, 395, 1, 0, C.joint + 0.9);
+      const lk = nbOn ? [nbx, nby] : lk0; ow.lookAt(lk[0], lk[1]); ow.face(t < C.ask ? 'smile' : (t > C.where + 0.6 ? 'worry' : 'flat'), t > C.where + 0.6 ? 1 : 0, 0);
+      S.put('q', OE, 395, 1, 0, C.joint + 0.9);
       // head chef: works the tablet himself, shows it when asked, then joins the group
       const goL = C.where + 0.2;
-      ch.move(t, [[0, 330], [goL, 330], [C.joint + 0.6, -80], [C.how + 4, -80]], F, [[0, 1], [goL, -1]]);
+      ch.move(t, [[0, 330], [goL, 330], [V ? C.joint + 0.2 : C.joint + 0.6, CE], [C.how + 4, CE]], F, [[0, 1], [goL, -1]]);
       const cx = ch.st.x, rel = (dx, dy) => [cx + dx, dy];
       ch.hands(t, { l: [[0.2, cx - 40, 590], [C.how + 4, cx - 40, 590]],
         r: t < C.where ? [[0.2, cx + 30, 575], [0.9, cx + 42, 560], [1.5, cx + 34, 578], [2.6, cx + 42, 560], [3.4, cx + 34, 578], [C.stand + 0.4, cx + 42, 560], [C.ask + 1.0, cx + 42, 560]] : (t < C.joint + 0.4 ? [[C.where, cx + 30, 575], [C.joint + 0.4, cx + 30, 575]] : [[C.joint + 0.8, cx - 60, 540], [C.joint + 1.2, cx - 80, 520], [C.how + 4, cx - 80, 520]]) });

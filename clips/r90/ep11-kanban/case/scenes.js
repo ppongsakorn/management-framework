@@ -84,17 +84,18 @@
       q: R.mark('', '?', 120),
     },
     cues: (T) => ({ stock: T('สต็อก'), train: T('อบรม'), stove: T('ซ่อมเตา'), busy: T('ทุกคนยุ่ง'), none: T('ไม่มีอะไรเสร็จ'), resp: T('มีคนรับผิดชอบ'), cant: T('มองไม่เห็น'), where: T('ค้างตรงไหน') }),
+    // round 3: one shot per question; the owner changes place on the cut, so he never walks across someone's face (ContentWriter 2026-12-18)
     cam: (C, V) => V
-      ? [[0, 330, 540, 1.45], [C.stove - 0.1, 330, 540, 1.45], [C.stove - 0.099, 650, 540, 1.45], [C.busy - 0.4, 650, 540, 1.45], [C.busy - 0.399, 490, 500, 1.15], [C.none - 0.4, 490, 500, 1.15], [C.none - 0.399, 330, 540, 1.45], [99, 330, 540, 1.45]]   // 9:16: close on the owner and whoever is asked, one wide shot when everyone is busy
-      : [[0, 520, 560, 1.3], [99, 520, 560, 1.3]],
+      ? [[0, 250, 540, 1.55], [C.train - 0.5, 250, 540, 1.55], [C.train - 0.499, 370, 540, 1.75], [C.stove - 0.1, 370, 540, 1.75], [C.stove - 0.099, 680, 540, 1.75], [C.busy - 0.4, 680, 540, 1.75], [C.busy - 0.399, 512, 520, 1.2], [C.none - 0.4, 512, 520, 1.2], [C.none - 0.399, 330, 540, 1.45], [99, 330, 540, 1.45]]
+      : [[0, 262, 560, 1.62], [C.train - 0.5, 262, 560, 1.62], [C.train - 0.499, 620, 560, 1.55], [C.stove - 0.1, 620, 560, 1.55], [C.stove - 0.099, 790, 560, 1.7], [C.busy - 0.4, 790, 560, 1.7], [C.busy - 0.399, 520, 560, 1.3], [C.none - 0.4, 520, 560, 1.3], [C.none - 0.399, 275, 560, 1.7], [99, 275, 560, 1.7]],
     frame(t, S, C, V) {
       const { sn, vt, ch, ow } = S.p, SNX = V ? 175 : 150, VTX = V ? 470 : 600, CHX = V ? 850 : 980;   // 9:16: the three stand closer so nobody is cut by the narrow frame
       // owner walks from the fridge to the shelf, the prep table, the stove, then back to the empty "done" tray
-      const wp = V ? [[0, 50], [C.stock - 0.4, 50], [C.train - 0.5, 50], [C.train + 0.2, 340], [C.stove - 0.6, 340], [C.stove + 0.1, 600], [C.busy - 0.2, 600], [C.none - 0.3, 600], [C.none + 0.9, 270], [99, 270]]
-        : [[0, -90], [C.stock - 0.4, 5], [C.train - 0.5, 5], [C.train + 0.2, 470], [C.stove - 0.6, 470], [C.stove + 0.1, 860], [C.busy - 0.2, 860], [C.none - 0.3, 860], [C.none + 0.9, 420], [99, 420]];
-      const o = ow.move(t, wp, F, [[0, 1], [C.none - 0.3, -1]]);
+      const jump = (a, b, c, d) => [[0, a], [C.train - 0.5, a], [C.train - 0.499, b], [C.stove - 0.1, b], [C.stove - 0.099, c], [C.none - 0.4, c], [C.none - 0.399, d], [99, d]];
+      const wp = V ? jump(50, 340, 600, 270) : [[0, -90], [C.stock - 0.4, 5], ...jump(5, 470, 860, 420).slice(1)];
+      const o = ow.move(t, wp, F, [[0, 1], [C.none - 0.399, -1]]);
       const ox = (tt) => kl(tt, wp)[0];
-      const ask = [[C.stock - 0.3, ox(C.stock - 0.3) + 100, 540], [C.stock + 1.0, ox(C.stock + 1.0) + 100, 540], [C.train - 0.2, ox(C.train - 0.2) + 100, 540], [C.train + 1.1, ox(C.train + 1.1) + 100, 540], [C.stove - 0.1, ox(C.stove - 0.1) + 100, 540], [C.stove + 1.2, ox(C.stove + 1.2) + 100, 540]];
+      const ask = [[C.stock - 0.3, ox(C.stock - 0.3) + 100, 600], [C.stock + 1.0, ox(C.stock + 1.0) + 100, 600], [C.train - 0.2, ox(C.train - 0.2) + 100, 600], [C.train + 1.1, ox(C.train + 1.1) + 100, 600], [C.stove - 0.1, ox(C.stove - 0.1) + 100, 600], [C.stove + 1.2, ox(C.stove + 1.2) + 100, 600]];
       const empty = t > C.none - 0.4 ? [[C.none - 0.3, 330, 600], [C.none + 0.6, 330, 560], [C.none + 1.3, 330, 600], [C.where + 3, 330, 600]] : null;
       ow.hands(t, { l: empty ? [[C.none - 0.2, ox(C.none) - 100, 560], [C.where + 3, ox(C.where) - 100, 560]] : null, r: t < C.none - 0.4 ? ask : null });
       ow.lookAt(t < C.train - 0.4 ? SNX : t < C.stove - 0.4 ? VTX : t < C.busy ? CHX : 330, t > C.busy ? 640 : 500); ow.face(t > C.cant ? 'worry' : t > C.busy ? 'flat' : 'smile', t > C.cant ? 2 : 0, t > C.cant ? -4 : 0);
@@ -102,7 +103,7 @@
       sn.move(t, [[0, SNX]], F, -1); vt.move(t, [[0, VTX]], F, -1); ch.move(t, [[0, CHX]], F, -1);
       const wob = (a) => Math.sin(t * 8 + a) * 6, busy = seg(t, C.busy - 0.1, C.busy + 0.3);
       sn.hands(t, { l: [[0, SNX - 70, 560], [99, SNX - 70 + wob(0), 560]], r: [[0, SNX - 20, 640], [99, SNX - 20, 640]] }, [-1, 1]);
-      vt.hands(t, { l: [[0, VTX - 70, 560], [99, VTX - 70, 560 + wob(1)]], r: [[0, VTX - 20, 640], [99, VTX - 20, 640]] }, [-1, 1]);
+      vt.hands(t, { l: [[0, VTX - 70, 650], [99, VTX - 70, 650 + wob(1)]], r: [[0, VTX - 20, 640], [99, VTX - 20, 640]] }, [-1, 1]);
       ch.hands(t, { l: [[0, CHX - 60, 620], [99, CHX - 60 + wob(2), 600]], r: [[0, CHX - 80, 640], [99, CHX - 80, 640]] }, [-1, 1]);
       // everyone is handed a second job: cards travel between neighbours
       const tl = (a, b) => eio(clamp((t - a) / (b - a)));
@@ -110,7 +111,7 @@
       if (busy > 0) {
         const hs = [sn.hw[1], vt.hw[1], ch.hw[1]];
         sn.hands(t, { l: [[0, SNX - 70, 560], [99, SNX - 70 + wob(0), 560]], r: [[C.busy - 0.2, SNX + 10, 620], [C.busy + 0.6, SNX - 30, 560], [C.busy + 1.2, SNX + 10, 580], [99, SNX - 20, 560 + wob(0)]] }, [-1, 1]);
-        vt.hands(t, { l: [[0, VTX - 70, 560], [99, VTX - 70, 560 + wob(1)]], r: [[C.busy - 0.1, VTX + 10, 620], [C.busy + 0.7, VTX - 30, 560], [C.busy + 1.3, VTX + 10, 580], [99, VTX - 20, 560 + wob(1)]] }, [-1, 1]);
+        vt.hands(t, { l: [[0, VTX - 70, 650], [99, VTX - 70, 650 + wob(1)]], r: [[C.busy - 0.1, VTX + 10, 620], [C.busy + 0.7, VTX - 30, 560], [C.busy + 1.3, VTX + 10, 580], [99, VTX - 20, 560 + wob(1)]] }, [-1, 1]);
         ch.hands(t, { l: [[0, CHX - 60, 620], [99, CHX - 60 + wob(2), 600]], r: [[C.busy, CHX - 60, 620], [C.busy + 0.8, CHX - 60, 560], [C.busy + 1.4, CHX - 60, 580], [99, CHX - 50, 560 + wob(2)]] }, [-1, 1]);
         [[0, sn, 1, 0], [1, vt, 3, 1], [2, ch, 5, 2]].forEach(([i, p, jk, n]) => { const h = p.hw[1]; S.put('jk' + (jk === 1 ? 1 : jk), h[0] + 8, h[1] - 18, 1, -6 + n * 6, C.busy + n * 0.2); });
       }
@@ -146,7 +147,7 @@
       const { sn, ow } = S.p; showBoard(S, t, C.kb - 0.15); R.tagRender(S, t, C.kb);
       [C.todo, C.doing, C.rev, C.done].forEach((t0, i) => hdrFlash(S, t, i, t0));
       // senior: writes in a notebook, then walks to the board with a stack of cards and posts one per job
-      const SX0 = V ? -1130 : -1215, SXP = -985;
+      const SX0 = V ? -1185 : -1215, SXP = -985;
       sn.move(t, [[0, SX0], [C.each - 0.8, SX0], [C.each - 0.1, SXP], [99, SXP]], F, 1);
       const ta = (k) => C.each + 0.25 + k * 0.32, wk = [];
       for (let tt = 0.7, i = 0; tt < C.each - 0.7; tt += 0.12, i++) wk.push([tt, SX0 + 55 + (i % 2 ? 9 : -9), 590 + (i % 3) * 3]);
@@ -157,12 +158,14 @@
       else if (t < ta(11) + 0.3) S.put('stack3', sn.hw[0][0] + 6, sn.hw[0][1] - 12, 0.9, 0);
       for (let k = 0; k < 12; k++) showCard(S, k, t, [[ta(k) - 0.2, 0, 0, 'sn', 1, 'late'], [ta(k), slot12(k)[0], slot12(k)[1], 0]]);
       // owner: walks along the board and points at each column in turn, then steps aside
-      const oc = [-1085, -905, -715, -525], OW = [[0, V ? -400 : -330], [0.7, V ? -400 : -330], [C.todo - 0.2, oc[0]], [C.doing - 0.25, oc[1]], [C.rev - 0.25, oc[2]], [C.done - 0.25, oc[3]], [C.each - 0.3, oc[3]], [C.each + 0.8, V ? -400 : -330], [99, V ? -400 : -330]];
+      const oc = B.col.map((x) => x + 75), OW = [[0, V ? -400 : -330], [0.7, V ? -400 : -330], [C.todo - 0.2, oc[0]], [C.doing - 0.75, oc[0]], [C.doing - 0.25, oc[1]], [C.rev - 0.75, oc[1]], [C.rev - 0.25, oc[2]], [C.done - 0.75, oc[2]], [C.done - 0.25, oc[3]], [C.each - 0.3, oc[3]], [C.each + 0.8, V ? -400 : -330], [99, V ? -400 : -330]];
       ow.move(t, OW, F, [[0, 1]]);
-      const ph = [[C.todo - 0.3, oc[0] + 62, 470], [C.doing - 0.3, oc[1] + 62, 470], [C.rev - 0.3, oc[2] + 62, 470], [C.done - 0.3, oc[3] + 62, 470], [C.each - 0.1, oc[3] + 62, 470], [C.empty - 0.4, -440, 540], [C.empty + 2, -440, 540]];
-      ow.hands(t, { l: null, r: ph });
+      const ph = [[C.todo - 0.3, B.col[0] + 5, 545], [C.doing - 0.75, B.col[0] + 5, 545], [C.doing - 0.3, B.col[1] + 5, 545], [C.rev - 0.75, B.col[1] + 5, 545], [C.rev - 0.3, B.col[2] + 5, 545], [C.done - 0.75, B.col[2] + 5, 545], [C.done - 0.3, B.col[3] + 5, 545], [C.each - 0.1, B.col[3] + 5, 545], [C.each + 0.5, V ? -455 : -385, 650], [99, V ? -455 : -385, 650]];
+      // round 3: the owner stands right of each column and points up with the near hand, so the stick runs beside the face, not across it
+      ow.hands(t, { l: ph, r: [[C.empty - 0.4, -440, 540], [C.empty + 2, -440, 540]] });
       const col = t < C.doing - 0.1 ? 0 : t < C.rev - 0.1 ? 1 : t < C.done - 0.1 ? 2 : 3;
-      pointAt(S, t, ow.hw[1], [B.col[col], B.hdr + 20], t > C.todo - 0.3 && t < C.each - 0.1);
+      // the stick shows only while the owner stands at a column, never while walking past the board
+      pointAt(S, t, ow.hw[0], [ow.hw[0][0] - 5, B.hdr + 20], t > C.todo - 0.3 && t < C.each - 0.1 && Math.abs(ow.st.x - oc[col]) < 25);
       ow.lookAt(t < C.each ? B.col[col] : -700, 470); ow.face(t > C.empty ? 'worry' : 'smile', t > C.empty ? 1 : 0, 0);
       S.put('n12', B.col[1] + 66, 346, 1, 0, C.twelve - 0.05);
       const gl = t > C.empty - 0.2 ? 0.55 + 0.45 * Math.sin(t * 6) : 0; S.q('.doneglow').style.opacity = gl.toFixed(2);
@@ -184,7 +187,8 @@
       const SX = -985; sn.move(t, [[0, SX]], F, 1);
       const avg = (a) => [a.reduce((u, v) => u + v[0], 0) / a.length, a.reduce((u, v) => u + v[1], 0) / a.length];
       const rk = [], lk = [];
-      batches.forEach((b, i) => { const pk = avg(b.map(slot12)), dr = avg(b.map((k) => QX[k])); rk.push([tp(i) - 0.25, SX - 30, 600], [tp(i), pk[0], pk[1]], [td(i), dr[0], dr[1]]); });
+      // round 3: the stack dips below the senior's face on its way to the queue
+      batches.forEach((b, i) => { const pk = avg(b.map(slot12)), dr = avg(b.map((k) => QX[k])); rk.push([tp(i) - 0.25, SX - 30, 600], [tp(i), pk[0], pk[1]], [(tp(i) + td(i)) / 2, (pk[0] + dr[0]) / 2, 615], [td(i), dr[0], dr[1]]); });
       const pullFrom = QX[3]; lk.push([C.pull - 0.5, SX - 60, 600], [C.pull - 0.15, pullFrom[0], pullFrom[1]], [C.pull + 0.8, slot12(2)[0], slot12(2)[1]], [C.pull + 1.2, SX - 60, 600]);
       sn.hands(t, { l: lk, r: rk }, [-1, 1]);
       batches.forEach((b, i) => { if (t > tp(i) && t < td(i)) S.put('stack3', sn.hw[1][0] + 4, sn.hw[1][1] - 14, 0.9, -4); });
@@ -201,7 +205,7 @@
       showCard(S, 2, t, [[0, slot12(2)[0], slot12(2)[1], 0], [tc0, slot12(2)[0], slot12(2)[1], 'ch', 0], [tc1, slotD(0)[0], slotD(0)[1], 0]]);
       ch.lookAt(t < tc1 ? slot12(2)[0] : -455, 520); ch.face('smile', 0, 0);
       // owner on the left: the agreement (badge "WIP 3"), the pointer to the three places, then to the pile that waits
-      ow.move(t, [[0, V ? -440 : -330], [0.3, V ? -440 : -330], [C.agree + 0.9, -1165], [99, -1165]], F, [[0, -1], [C.agree + 1, 1]]);
+      ow.move(t, [[0, -1165], [99, -1165]], F, [[0, 1]]);   // round 3: already on the left at the cut, so he never walks across the senior
       const aim = t < C.full - 0.3 ? slot12(1) : t < C.more ? [B.col[1], 520] : [B.col[0], 470];
       ow.hands(t, { l: null, r: [[C.three - 0.4, -1062, 500], [C.more - 0.3, -1062, 500], [C.more, -1075, 470], [C.more + 1.6, -1075, 470]] });
       ow.lookAt(B.col[1], 480); ow.face(t > C.more ? 'worry' : 'smile', t > C.more ? 1 : 0, 0);
@@ -230,14 +234,14 @@
       const call0 = C.who + 0.3, call1 = C.pretty + 1.2, tagOn = t > C.supp - 0.1 && t < call1 + 0.5;
       if (tagOn) S.put('tagB', slot12(0)[0] - 36, slot12(0)[1] - 50, 1, -4, C.supp - 0.1);
       // senior (stock owner) on the left: the supplier list, then the phone call
-      sn.move(t, [[0, -985], [0.4, -1215], [99, -1215]], F, 1);
+      sn.move(t, [[0, -1215], [99, -1215]], F, 1);
       const earP = [-1215 + 52, 520];
       sn.hands(t, { l: [[0.5, -1235, 600], [C.wait - 0.3, -1235, 600], [C.wait, -1262, 560], [C.who - 0.2, -1262, 560], [C.who + 0.2, -1255, 600], [C.who + 0.5, -1255, 600]], r: [[C.who - 0.1, -1215 + 40, 600], [C.who + 0.4, earP[0] + 8, 470], [call1, earP[0] + 8, 470], [call1 + 0.4, -1215 + 40, 600], [99, -1215 + 40, 600]] }, [-1, 1]);
       if (t < C.who + 0.1) S.put('list', sn.hw[0][0] + 6, sn.hw[0][1] - 8, 0.9, -4);   // held at the side of the body, never in front of her face
       if (t > C.who + 0.1 && t < call1 + 0.4) { S.put('phone', sn.hw[1][0] + 4, sn.hw[1][1] - 6, 0.8, 8); S.put('ring', sn.hw[1][0] - 14, sn.hw[1][1] - 18, 1, 0); S.e.ring.style.opacity = (t < call0 + 0.4 ? 0.3 + 0.7 * Math.abs(Math.sin(t * 9)) : 0).toFixed(2); }
       sn.lookAt(t < C.who ? -1215 + 40 : -1100, 560); sn.face(t > call1 ? 'smile' : 'worry', t > call1 ? 0 : 1, t > call1 ? 0 : 3);
       // owner next to the stock card: points at it, shakes his head at the pretty chart, takes the tag off after the call
-      ow.move(t, V ? [[0, -745], [99, -745]] : [[0, -1160], [0.5, -1160], [C.stuck + 0.9, -745], [99, -745]], F, [[0, 1]]);   // 9:16: he is already at the board at the cut, so his head never crosses the stock card while the tag appears (ContentWriter 2026-12-03)
+      ow.move(t, V ? [[0, -745], [99, -745]] : [[0, -1080], [0.5, -1080], [C.stuck + 0.9, -745], [99, -745]], F, [[0, 1]]);   // 9:16: he is already at the board at the cut, so his head never crosses the stock card while the tag appears (ContentWriter 2026-12-03)
       ow.hands(t, { l: [[C.seen - 0.4, -790, 470], [call1 - 0.3, -790, 470], [call1 + 0.1, slot12(0)[0] + 60, slot12(0)[1] - 44], [call1 + 0.8, -800, 540], [call1 + 1.6, -760, 600]], r: null }, [-1, 1]);
       pointAt(S, t, ow.hw[0], [slot12(0)[0] + (V ? 52 : 0), slot12(0)[1] + 4], t > C.seen - 0.4 && t < call1 - 0.3);   // 9:16: the stick touches the card's right edge, not its label
       ow.lookAt(t < C.pile ? slot12(0)[0] : -645, 500); ow.face(t > C.pretty && t < call1 ? 'flat' : 'smile', t > C.pretty && t < call1 ? -1 : 0, 0);
@@ -267,7 +271,7 @@
       // the veteran trains: moves the training card to the check column, later to "เสร็จ"
       const tm0 = C.end + 0.1, tm1 = C.end + 0.9, tc0 = C.close - 0.2, tc1 = C.close + 0.6;
       vt.move(t, [[0, -770], [tm1 + 0.2, -770], [tc0 - 0.9, -590], [99, -590]], F, [[0, 1]]);
-      vt.hands(t, { l: [[tm0 - 0.2, -840, 540], [tm0, slot12(1)[0], slot12(1)[1]], [tm1, slotR(0)[0], slotR(0)[1]], [tm1 + 0.4, -700, 600]], r: [[tc0, slotR(0)[0] + 10, slotR(0)[1]], [tc1, slotD(1)[0], slotD(1)[1]], [tc1 + 0.5, -520, 600], [99, -520, 600]] }, [-1, 1]);
+      vt.hands(t, { l: [[tm0 - 0.2, -840, 540], [tm0, slot12(1)[0], slot12(1)[1]], [(tm0 + tm1) / 2, (slot12(1)[0] + slotR(0)[0]) / 2, 615], [tm1, slotR(0)[0], slotR(0)[1]], [tm1 + 0.4, -700, 600]], r: [[tc0, slotR(0)[0] + 10, slotR(0)[1]], [(tc0 + tc1) / 2, (slotR(0)[0] + slotD(1)[0]) / 2, 615], [tc1, slotD(1)[0], slotD(1)[1]], [tc1 + 0.5, -520, 600], [99, -520, 600]] }, [-1, 1]);
       showCard(S, 1, t, [[0, slot12(1)[0], slot12(1)[1], 0], [tm0, slot12(1)[0], slot12(1)[1], 'vt', 0], [tm1, slotR(0)[0], slotR(0)[1], 0], [tc0, slotR(0)[0], slotR(0)[1], 'vt', 1], [tc1, slotD(1)[0], slotD(1)[1], 0]]);
       vt.lookAt(t < tm1 ? slot12(1)[0] : t < tc0 ? -230 : slotD(1)[0], 520); vt.face(t > C.close ? 'smile' : 'flat', 0, 0);
       // the rehearsal on the right: the senior reads an order, the new hire repeats it
@@ -303,7 +307,7 @@
       showCard(S, 3, t, [[0, slot12(2)[0], slot12(2)[1], 0], [a0, slot12(2)[0], slot12(2)[1], 'vt', 0], [a1, slotR(0)[0], slotR(0)[1], 0], [b0, slotR(0)[0], slotR(0)[1], 'ch', 0], [b1, slotD(2)[0], slotD(2)[1], 0]]);
       showCard(S, 0, t, [[0, slot12(0)[0], slot12(0)[1], 0], [b0, slot12(0)[0], slot12(0)[1], 'vt', 0], [b1, slotR(0)[0], slotR(0)[1], 0], [c0, slotR(0)[0], slotR(0)[1], 'ch', 0], [c1, slotD(3)[0], slotD(3)[1], 0]]);
       for (let j = 0; j < 8; j++) showCard(S, [4, 5, 6, 7, 8, 9, 10, 11][j], t, [[0, slotQ(j)[0], slotQ(j)[1], 0]]);
-      vt.move(t, [[0, -740], [c1 + 0.3, -740], [c1 + 1.5, -930], [99, -930]], F, [[0, 1], [c1 + 0.3, -1]]); ch.move(t, [[0, -560], [c1 + 0.3, -560], [c1 + 1.8, V ? -900 : -810], [99, V ? -900 : -810]], F, [[0, -1], [c1 + 0.3, -1]]); sn.move(t, [[0, -985], [0.6, V ? -1020 : -1050], [99, V ? -1020 : -1050]], F, [[0, 1]]);
+      vt.move(t, [[0, -740], [c1 + 0.3, -740], [c1 + 1.5, V ? -925 : -930], [99, V ? -925 : -930]], F, [[0, 1], [c1 + 0.3, -1]]); ch.move(t, [[0, -560], [c1 + 0.3, -560], [c1 + 1.8, V ? -840 : -810], [99, V ? -840 : -810]], F, [[0, -1], [c1 + 0.3, -1]]); sn.move(t, [[0, -985], [0.6, V ? -1045 : -1050], [99, V ? -1045 : -1050]], F, [[0, 1]]);
       vt.hands(t, { l: [[a0 - 0.2, -840, 540], [a0, slot12(2)[0], slot12(2)[1]], [a1, slotR(0)[0], slotR(0)[1]], [b0 - 0.1, -840, 540], [b0, slot12(0)[0], slot12(0)[1]], [b1, slotR(0)[0], slotR(0)[1]], [b1 + 0.3, -700, 600]], r: null }, [-1, 1]);
       ch.hands(t, { l: [[b0 - 0.3, -640, 560], [b0, slotR(0)[0], slotR(0)[1]], [b1, slotD(2)[0], slotD(2)[1]], [c0 - 0.2, -640, 540], [c0, slotR(0)[0], slotR(0)[1]], [c1, slotD(3)[0], slotD(3)[1]], [c1 + 0.3, -600, 600]], r: null }, [-1, 1]);
       // after the notebooks are open: the owner lifts them while talking about the board, shakes them at "ไม่ได้บอก"; the team looks at the board, then at the notebooks, and nods

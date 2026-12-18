@@ -8,7 +8,7 @@ const [, , caseDir, sz, stepS = '0.25', outJ] = process.argv; const step = +step
 const dir = path.resolve(caseDir, sz), tl = JSON.parse(fs.readFileSync(dir + '/timeline.json')), W = tl.width, H = tl.height, V = H > W, D = tl.duration;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(b); } }); }).listen(0);
-const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: W, height: H } });
+const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: W, height: H } }); pg.on("pageerror", (e) => { console.error("PAGE ERROR " + e.message); process.exit(2); });
 await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?capture`); await pg.evaluate(() => window.__ready);
 const rows = [];
 for (let t = 0; t <= D - 0.02; t += step) {
