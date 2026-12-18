@@ -61,7 +61,9 @@
     else if (b && !a[3]) { const u = eio(clamp((t - a[0]) / Math.max(0.05, b[0] - a[0]))); if (b[0] > a[0] && (b[1] !== a[1] || b[2] !== a[2])) { x = lerp(a[1], b[1], u); y = lerp(a[2], b[2], u); } }
     return { x, y, front, vis, rot };
   };
-  const showCard = (S, k, t, pts) => { const c = cardPlace(S, k, t, pts); if (!c || !c.vis) return null; S.put((c.front ? 'h' : 'c') + k, c.x, c.y, 1, c.rot, pts[0][5] === 'pop' ? pts[0][0] : undefined); return c; };
+  // round 3: with low = true a held card stays in the board layer (behind people) while it is at board height, so it never covers a face; it comes to the front once it is below the chin
+  const LOW_Y = 560;
+  const showCard = (S, k, t, pts, low) => { const c = cardPlace(S, k, t, pts); if (!c || !c.vis) return null; const fr = c.front && !(low && c.y < LOW_Y); S.put((fr ? 'h' : 'c') + k, c.x, c.y, 1, c.rot, pts[0][5] === 'pop' ? pts[0][0] : undefined); return c; };
   const hdrFlash = (S, t, i, t0) => { const e = S.q('.hd' + i), a = seg(t, t0 - 0.05, t0 + 0.15) * (1 - seg(t, t0 + 0.9, t0 + 1.3)), cx = B.col[i] - B.cx; e.setAttribute('transform', 'translate(' + cx + ' -180) scale(' + (1 + 0.06 * a).toFixed(3) + ') translate(' + -cx + ' 180)'); e.style.opacity = (1).toFixed(1); };
   const pointAt = (S, t, hand, tip, show) => { // a pointing stick from a hand towards a tip
     if (!show) return; const dx = tip[0] - hand[0], dy = tip[1] - hand[1], len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
@@ -176,8 +178,8 @@
   // =========================================================================================== 3 limit: three places, the rest wait openly, close one, pull one
   R.scene('limit', {
     people: { ow: CAST.owner, sn: CAST.senior, ch: CAST.chef },
-    props: boardProps({}),
-    order: order(['ow', 'sn', 'ch'], [], []),
+    props: boardProps({ stack3b: stack3G() }),
+    order: order(['ow', 'sn', 'ch'], ['r:stack3b'], []),
     cues: (T) => ({ agree: T('ทีมตกลง'), three: T('ไม่เกินสามงาน', 'สามงาน'), full: T('เต็มแล้ว'), close: T('ปิดงานเดิม'), room: T('มีที่ว่าง'), pull: T('ดึงงานสำคัญ'), more: T('เริ่มมากขึ้น'), nodone: T('ไม่ได้แปลว่า') }),
     cam: (C, V) => V ? [[0, -760, 500, 1.05], [99, -760, 500, 1.05]] : [[0, -740, 565, 1.3], [C.close, -700, 565, 1.3], [C.nodone, -760, 565, 1.3]],
     frame(t, S, C, V) {
@@ -188,10 +190,11 @@
       const avg = (a) => [a.reduce((u, v) => u + v[0], 0) / a.length, a.reduce((u, v) => u + v[1], 0) / a.length];
       const rk = [], lk = [];
       // round 3: the stack dips below the senior's face on its way to the queue
-      batches.forEach((b, i) => { const pk = avg(b.map(slot12)), dr = avg(b.map((k) => QX[k])); rk.push([tp(i) - 0.25, SX - 30, 600], [tp(i), pk[0], pk[1]], [(tp(i) + td(i)) / 2, (pk[0] + dr[0]) / 2, 615], [td(i), dr[0], dr[1]]); });
+      batches.forEach((b, i) => { const pk = avg(b.map(slot12)), dr = avg(b.map((k) => QX[k])); rk.push([tp(i) - 0.25, SX - 30, 600], [tp(i), pk[0], pk[1]], [(tp(i) + td(i)) / 2, (pk[0] + dr[0]) / 2, 665], [td(i), dr[0], dr[1]]); });
       const pullFrom = QX[3]; lk.push([C.pull - 0.5, SX - 60, 600], [C.pull - 0.15, pullFrom[0], pullFrom[1]], [C.pull + 0.8, slot12(2)[0], slot12(2)[1]], [C.pull + 1.2, SX - 60, 600]);
       sn.hands(t, { l: lk, r: rk }, [-1, 1]);
-      batches.forEach((b, i) => { if (t > tp(i) && t < td(i)) S.put('stack3', sn.hw[1][0] + 4, sn.hw[1][1] - 14, 0.9, -4); });
+      // round 3: at board height the stack is drawn behind the senior (stack3b), so it never covers his face
+      batches.forEach((b, i) => { if (t > tp(i) && t < td(i)) S.put(sn.hw[1][1] - 14 < LOW_Y ? 'stack3b' : 'stack3', sn.hw[1][0] + 4, sn.hw[1][1] - 14, 0.9, -4); });
       batches.forEach((b, i) => b.forEach((k) => {
         const from = slot12(k), q = QX[k], pts = [[0, from[0], from[1], 0], [tp(i), from[0], from[1], 'hide'], [td(i), q[0], q[1], 0]];
         if (k === 3) pts.push([C.pull - 0.15, q[0], q[1], 'sn', 0], [C.pull + 0.8, slot12(2)[0], slot12(2)[1], 0]);
@@ -202,7 +205,7 @@
       const tc0 = C.close + 0.7, tc1 = C.close + 2.0;
       const CW0 = V ? -420 : -250; ch.move(t, [[0, CW0], [C.full - 0.3, CW0], [tc0 - 0.1, -800], [tc0 + 0.15, -800], [tc1 - 0.2, -565], [99, -565]], F, [[0, -1], [tc0 + 0.1, 1]]);
       ch.hands(t, { l: [[tc0 - 0.3, -840, 560], [tc0, slot12(2)[0], slot12(2)[1]], [tc1, slotD(0)[0], slotD(0)[1]]], r: [[C.nodone - 0.3, -565 + 50, 600], [C.nodone + 0.2, -470, 570], [C.nodone + 2, -470, 570]] }, [-1, -1]);
-      showCard(S, 2, t, [[0, slot12(2)[0], slot12(2)[1], 0], [tc0, slot12(2)[0], slot12(2)[1], 'ch', 0], [tc1, slotD(0)[0], slotD(0)[1], 0]]);
+      showCard(S, 2, t, [[0, slot12(2)[0], slot12(2)[1], 0], [tc0, slot12(2)[0], slot12(2)[1], 'ch', 0], [tc1, slotD(0)[0], slotD(0)[1], 0]], true);
       ch.lookAt(t < tc1 ? slot12(2)[0] : -455, 520); ch.face('smile', 0, 0);
       // owner on the left: the agreement (badge "WIP 3"), the pointer to the three places, then to the pile that waits
       ow.move(t, [[0, -1165], [99, -1165]], F, [[0, 1]]);   // round 3: already on the left at the cut, so he never walks across the senior
@@ -271,8 +274,8 @@
       // the veteran trains: moves the training card to the check column, later to "เสร็จ"
       const tm0 = C.end + 0.1, tm1 = C.end + 0.9, tc0 = C.close - 0.2, tc1 = C.close + 0.6;
       vt.move(t, [[0, -770], [tm1 + 0.2, -770], [tc0 - 0.9, -590], [99, -590]], F, [[0, 1]]);
-      vt.hands(t, { l: [[tm0 - 0.2, -840, 540], [tm0, slot12(1)[0], slot12(1)[1]], [(tm0 + tm1) / 2, (slot12(1)[0] + slotR(0)[0]) / 2, 615], [tm1, slotR(0)[0], slotR(0)[1]], [tm1 + 0.4, -700, 600]], r: [[tc0, slotR(0)[0] + 10, slotR(0)[1]], [(tc0 + tc1) / 2, (slotR(0)[0] + slotD(1)[0]) / 2, 615], [tc1, slotD(1)[0], slotD(1)[1]], [tc1 + 0.5, -520, 600], [99, -520, 600]] }, [-1, 1]);
-      showCard(S, 1, t, [[0, slot12(1)[0], slot12(1)[1], 0], [tm0, slot12(1)[0], slot12(1)[1], 'vt', 0], [tm1, slotR(0)[0], slotR(0)[1], 0], [tc0, slotR(0)[0], slotR(0)[1], 'vt', 1], [tc1, slotD(1)[0], slotD(1)[1], 0]]);
+      vt.hands(t, { l: [[tm0 - 0.2, -840, 540], [tm0, slot12(1)[0], slot12(1)[1]], [(tm0 + tm1) / 2, (slot12(1)[0] + slotR(0)[0]) / 2, 665], [tm1, slotR(0)[0], slotR(0)[1]], [tm1 + 0.4, -700, 600]], r: [[tc0, slotR(0)[0] + 10, slotR(0)[1]], [(tc0 + tc1) / 2, (slotR(0)[0] + slotD(1)[0]) / 2, 665], [tc1, slotD(1)[0], slotD(1)[1]], [tc1 + 0.5, -520, 600], [99, -520, 600]] }, [-1, 1]);
+      showCard(S, 1, t, [[0, slot12(1)[0], slot12(1)[1], 0], [tm0, slot12(1)[0], slot12(1)[1], 'vt', 0], [tm1, slotR(0)[0], slotR(0)[1], 0], [tc0, slotR(0)[0], slotR(0)[1], 'vt', 1], [tc1, slotD(1)[0], slotD(1)[1], 0]], true);
       vt.lookAt(t < tm1 ? slot12(1)[0] : t < tc0 ? -230 : slotD(1)[0], 520); vt.face(t > C.close ? 'smile' : 'flat', 0, 0);
       // the rehearsal on the right: the senior reads an order, the new hire repeats it
       sn.move(t, [[0, -300]], F, [[0, -1]]); nw.move(t, [[0, -160]], F, [[0, -1]]);
@@ -304,11 +307,11 @@
       const f0 = C.flow - 0.2, a0 = f0, a1 = f0 + 0.7, b0 = f0 + 0.9, b1 = f0 + 1.5, c0 = f0 + 1.7, c1 = f0 + 2.3;
       // training, stove and the stock card are done already; the two starred and queue cards move on during "งานเริ่มไหล"
       showCard(S, 2, t, [[0, slotD(0)[0], slotD(0)[1], 0]]); showCard(S, 1, t, [[0, slotD(1)[0], slotD(1)[1], 0]]);
-      showCard(S, 3, t, [[0, slot12(2)[0], slot12(2)[1], 0], [a0, slot12(2)[0], slot12(2)[1], 'vt', 0], [a1, slotR(0)[0], slotR(0)[1], 0], [b0, slotR(0)[0], slotR(0)[1], 'ch', 0], [b1, slotD(2)[0], slotD(2)[1], 0]]);
-      showCard(S, 0, t, [[0, slot12(0)[0], slot12(0)[1], 0], [b0, slot12(0)[0], slot12(0)[1], 'vt', 0], [b1, slotR(0)[0], slotR(0)[1], 0], [c0, slotR(0)[0], slotR(0)[1], 'ch', 0], [c1, slotD(3)[0], slotD(3)[1], 0]]);
+      showCard(S, 3, t, [[0, slot12(2)[0], slot12(2)[1], 0], [a0, slot12(2)[0], slot12(2)[1], 'vt', 0], [a1, slotR(0)[0], slotR(0)[1], 0], [b0, slotR(0)[0], slotR(0)[1], 'ch', 0], [b1, slotD(2)[0], slotD(2)[1], 0]], true);
+      showCard(S, 0, t, [[0, slot12(0)[0], slot12(0)[1], 0], [b0, slot12(0)[0], slot12(0)[1], 'vt', 0], [b1, slotR(0)[0], slotR(0)[1], 0], [c0, slotR(0)[0], slotR(0)[1], 'ch', 0], [c1, slotD(3)[0], slotD(3)[1], 0]], true);
       for (let j = 0; j < 8; j++) showCard(S, [4, 5, 6, 7, 8, 9, 10, 11][j], t, [[0, slotQ(j)[0], slotQ(j)[1], 0]]);
       vt.move(t, [[0, -740], [c1 + 0.3, -740], [c1 + 1.5, V ? -925 : -930], [99, V ? -925 : -930]], F, [[0, 1], [c1 + 0.3, -1]]); ch.move(t, [[0, -560], [c1 + 0.3, -560], [c1 + 1.8, V ? -840 : -810], [99, V ? -840 : -810]], F, [[0, -1], [c1 + 0.3, -1]]); sn.move(t, [[0, -985], [0.6, V ? -1045 : -1050], [99, V ? -1045 : -1050]], F, [[0, 1]]);
-      vt.hands(t, { l: [[a0 - 0.2, -840, 540], [a0, slot12(2)[0], slot12(2)[1]], [a1, slotR(0)[0], slotR(0)[1]], [b0 - 0.1, -840, 540], [b0, slot12(0)[0], slot12(0)[1]], [b1, slotR(0)[0], slotR(0)[1]], [b1 + 0.3, -700, 600]], r: null }, [-1, 1]);
+      vt.hands(t, { l: [[a0 - 0.2, -840, 540], [a0, slot12(2)[0], slot12(2)[1]], [a1, slotR(0)[0], slotR(0)[1]], [b0 - 0.1, -840, 540], [b0, slot12(0)[0], slot12(0)[1]], [(b0 + b1) / 2 + 0.1, (slot12(0)[0] + slotR(0)[0]) / 2, 665], [b1, slotR(0)[0], slotR(0)[1]], [b1 + 0.3, -700, 600]], r: null }, [-1, 1]);
       ch.hands(t, { l: [[b0 - 0.3, -640, 560], [b0, slotR(0)[0], slotR(0)[1]], [b1, slotD(2)[0], slotD(2)[1]], [c0 - 0.2, -640, 540], [c0, slotR(0)[0], slotR(0)[1]], [c1, slotD(3)[0], slotD(3)[1]], [c1 + 0.3, -600, 600]], r: null }, [-1, 1]);
       // after the notebooks are open: the owner lifts them while talking about the board, shakes them at "ไม่ได้บอก"; the team looks at the board, then at the notebooks, and nods
       const look = (p, x, k) => { p.lookAt(t < C.open ? x : t < C.board ? -280 + dx : t < C.notsay ? -640 : -280 + dx, 520); p.face(t > C.why ? 'flat' : 'smile', 0, t > C.board ? Math.sin(t * 2.6 + k) * 4 : 0); };

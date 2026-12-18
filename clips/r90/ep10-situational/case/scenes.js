@@ -44,7 +44,8 @@
       // --- new hire (left): proud of the ticket he has just been taught to write, nods
       nw.move(t, [[0, 100]], F, 1);
       nw.hands(t, { l: [[0.2, 150, TOP - 40], [C.chef + 3, 150, TOP - 40]], r: null });
-      S.put('tk0', nw.hw[0][0] + 8, nw.hw[0][1] - 100, 1, 5); op(S.e.tk0, 1);
+      // round 3: the ticket is held a little lower (was hand - 100) so it does not cover his cheek
+      S.put('tk0', nw.hw[0][0] + 8, nw.hw[0][1] - 60, 1, 5); op(S.e.tk0, 1);
       S.put('ok', 120, 405, 0.9, 0, C.done + 0.1);
       const nod = Math.sin(t * 3.2) * (t < C.done ? 5 : 2);
       nw.lookAt(t < C.done ? 220 : 330, 560); nw.face('grin', 0, nod);
@@ -60,12 +61,12 @@
       // --- head chef: sorts tubs fluently with one hand; stops at "พี่ครับ", palm up
       ch.move(t, [[0, 590]], F, -1);
       const k0 = [0.5, 1.9, 3.3], key = [];
-      k0.forEach((a, k) => { const sx = itemX.s[k], sy = TOP - 26 - (2 - k) * 36, gx = itemX.g[k], gy = TOP - 26; key.push([a - 0.35, sx, sy - 14], [a, sx, sy - 14], [a + 0.45, (sx + gx) / 2, Math.min(sy, gy) - 90], [a + 0.9, gx, gy - 14]); });
+      k0.forEach((a, k) => { const sx = itemX.s[k], sy = TOP - 26 - (2 - k) * 36, gx = itemX.g[k], gy = TOP - 26; key.push([a - 0.35, sx, sy - 14], [a, sx, sy - 14], [a + 0.4, sx, gy - 14], [a + 0.9, gx, gy - 14]); });
       const stopT = C.bro - 0.3, palm = seg(t, stopT, stopT + 0.3);
       ch.hands(t, { l: null, r: t < stopT ? key : [[stopT, 480, TOP - 40], [stopT + 0.35, 430, 430], [C.why + 4, 430, 430]] });
       for (let k = 0; k < 3; k++) {
         const a = k0[k], u = eio(clamp((t - a) / 0.9)), sx = itemX.s[k], sy = TOP - 26 - (2 - k) * 36, gx = itemX.g[k], gy = TOP - 26;
-        S.put('t' + k, lerp(sx, gx, u), lerp(sy, gy, u) - Math.sin(Math.PI * u) * 90, 1, 0); op(S.e['t' + k], 1);
+        S.put('t' + k, lerp(sx, gx, eio(clamp((u - 0.3) / 0.7))), lerp(sy, gy, eio(clamp(u * 2.5))), 1, 0); op(S.e['t' + k], 1);
       }
       ch.lookAt(t < stopT ? 470 : 330, t < stopT ? TOP - 20 : 460);
       ch.face(t < stopT ? 'smile' : 'flat', t < stopT ? 0 : -2, t < stopT ? 0 : 3);
@@ -229,13 +230,14 @@
       const walkT = C.news - 0.4;
       ch.move(t, [[0, 600], [walkT, 600], [walkT + 0.7, 480]], F, -1);
       const k0 = [0.3, 1.2, 2.1], key = [];
-      k0.forEach((a, k) => { const sx = itemX5.s[k], sy = TOP - 26 - (2 - k) * 36, gx = itemX5.g[k], gy = TOP - 26; key.push([a - 0.3, sx, sy - 14], [a, sx, sy - 14], [a + 0.4, (sx + gx) / 2, Math.min(sy, gy) - 90], [a + 0.8, gx, gy - 14]); });
+      k0.forEach((a, k) => { const sx = itemX5.s[k], sy = TOP - 26 - (2 - k) * 36, gx = itemX5.g[k], gy = TOP - 26; key.push([a - 0.3, sx, sy - 14], [a, sx, sy - 14], [a + 0.36, sx, gy - 14], [a + 0.8, gx, gy - 14]); });
       const stuck0 = C.news + 0.5, tapA = C.teach + 1.6, tapB = C.teach + 2.4, tapC = C.work + 0.6;
       ch.hands(t, { l: t > stuck0 && t < C.teach - 0.2 ? [[stuck0, 505, 470], [C.teach - 0.4, 505, 470]] : null,
         r: t < walkT ? key : (t < C.teach - 0.2 ? [[walkT + 0.7, 400, 600], [C.teach - 0.3, 405, 590]] : [[C.teach + 1.0, 420, 580], [tapA, 372, 578], [tapA + 0.35, 395, 584], [tapB, 372, 560], [tapB + 0.35, 395, 568], [tapC - 0.3, 410, 585], [tapC, 368, 552], [tapC + 0.35, 395, 562], [C.ten + 1.5, 420, 585]]) });
+      // round 3: each tub drops to the table first, then slides across, so it passes below the chef's chin (was an arc over his face)
       for (let k = 0; k < 3; k++) {
         const a = k0[k], u = eio(clamp((t - a) / 0.8)), sx = itemX5.s[k], sy = TOP - 26 - (2 - k) * 36, gx = itemX5.g[k], gy = TOP - 26;
-        S.put('t' + k, lerp(sx, gx, u), lerp(sy, gy, u) - Math.sin(Math.PI * u) * 90, 1, 0); op(S.e['t' + k], 1);
+        S.put('t' + k, lerp(sx, gx, eio(clamp((u - 0.3) / 0.7))), lerp(sy, gy, eio(clamp(u * 2.5))), 1, 0); op(S.e['t' + k], 1);
       }
       const stuck = t > stuck0 - 0.3 && t < tapA - 0.5;
       ch.lookAt(t < walkT ? 500 : TX + 20, t < walkT ? TOP - 10 : 560); ch.face(stuck ? 'worry' : (t < walkT ? 'smile' : 'smile'), stuck ? 2 : 0, stuck ? 5 : 0);
@@ -271,11 +273,14 @@
       S.put('pen', nw.hw[1][0] + 4, nw.hw[1][1] + 4, 0.7, 24); op(S.e.pen, t < C.joint ? 1 : 0);
       nw.lookAt(t < C.joint ? nx + 40 : nx - 300, t < C.joint ? 600 : 400); nw.face('smile', 0, 0);
       // owner: hands behind his back at first (notebook only to adjust a dial), then walks and asks each one where the work is
-      const toChef = C.ask + 0.2, back = C.where - 0.2, ox = [[0, -60], [toChef, -60], [toChef + 1.0, 190], [back, 190], [C.joint - 0.6, -150], [C.joint + 0.5, OE], [C.how + 4, OE]];
+      const toChef = C.ask + 0.2, back = C.where - 0.2, ox = V
+        ? [[0, -60], [toChef, -60], [toChef + 1.0, 190], [C.where + 0.5, 190], [C.where + 0.501, OE], [C.how + 4, OE]]
+        : [[0, -60], [toChef, -60], [toChef + 1.0, 190], [back, 190], [C.joint - 0.6, -150], [C.joint + 0.5, OE], [C.how + 4, OE]];
+      // round 3 (9:16): owner and chef are already at the group on the cut at where+0.5, so nobody walks in through the UI zone
       ow.move(t, ox, F, [[0, 1], [back + 0.05, -1], [C.joint + 0.3, -1]]);
       const nbOn = t > C.adj - 0.5 && t < C.stand + 0.2;
       const nbx = ow.st.x + 90, nby = 662;
-      ow.hands(t, { l: nbOn ? [[C.adj - 0.5, nbx - 85, 680], [C.stand + 0.1, nbx - 85, 680]] : null, r: nbOn ? [[C.adj - 0.5, nbx + 5, 680], [C.stand + 0.1, nbx + 5, 680]] : (t > C.ask ? (t < back ? [[toChef + 0.9, 250, 520], [toChef + 1.6, 250, 500], [back - 0.3, 250, 500]] : (t > C.joint - 0.2 ? [[C.joint + 0.5, OE - 60, 440], [C.joint + 1.0, OE - 150, 390], [C.how + 4, OE - 150, 390]] : null)) : null) });
+      ow.hands(t, { l: nbOn ? [[C.adj - 0.5, nbx - 85, 680], [C.stand + 0.1, nbx - 85, 680]] : null, r: nbOn ? [[C.adj - 0.5, nbx + 5, 680], [C.stand + 0.1, nbx + 5, 680]] : (t > C.ask ? (t < back ? [[toChef + 0.9, 250, 520], [toChef + 1.6, 250, 500], [back - 0.3, 250, 500]] : (t > C.joint - 0.2 ? [[C.joint + 0.5, OE - 60, 440], [C.joint + 1.0, OE - (V ? 95 : 150), V ? 430 : 390], [C.how + 4, OE - (V ? 95 : 150), V ? 430 : 390]] : null)) : null) });
       S.put('nb', nbx, nby, 0.8, 0); op(S.e.nb, nbOn ? seg(t, C.adj - 0.5, C.adj - 0.2) : 0);   // round 3: held low in front of him, below the chin (was over the face)
       // the dials change when readiness changes: less guidance, support stays
       [0, 1].forEach((r) => [0, 1, 2, 3].forEach((k) => { const el = S.q('.nb-' + 'ab'[r] + k); if (el) { const lv = r ? 3 : (t > C.shift ? 1 : 3); el.setAttribute('fill', k < lv ? (r ? '#245FA6' : '#E5402F') : '#fff'); } }));
@@ -284,7 +289,7 @@
       S.put('q', OE, 395, 1, 0, C.joint + 0.9);
       // head chef: works the tablet himself, shows it when asked, then joins the group
       const goL = C.where + 0.2;
-      ch.move(t, [[0, 330], [goL, 330], [V ? C.joint + 0.2 : C.joint + 0.6, CE], [C.how + 4, CE]], F, [[0, 1], [goL, -1]]);
+      ch.move(t, V ? [[0, 330], [C.where + 0.5, 330], [C.where + 0.501, CE], [C.how + 4, CE]] : [[0, 330], [goL, 330], [C.joint + 0.6, CE], [C.how + 4, CE]], F, [[0, 1], [goL, -1]]);
       const cx = ch.st.x, rel = (dx, dy) => [cx + dx, dy];
       ch.hands(t, { l: [[0.2, cx - 40, 590], [C.how + 4, cx - 40, 590]],
         r: t < C.where ? [[0.2, cx + 30, 575], [0.9, cx + 42, 560], [1.5, cx + 34, 578], [2.6, cx + 42, 560], [3.4, cx + 34, 578], [C.stand + 0.4, cx + 42, 560], [C.ask + 1.0, cx + 42, 560]] : (t < C.joint + 0.4 ? [[C.where, cx + 30, 575], [C.joint + 0.4, cx + 30, 575]] : [[C.joint + 0.8, cx - 60, 540], [C.joint + 1.2, cx - 80, 520], [C.how + 4, cx - 80, 520]]) });
