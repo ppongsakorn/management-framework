@@ -161,8 +161,9 @@
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, by = this.by, ch = this.ch, g = this.g;
+      // 9:16 'asks for evidence' (last key): wide enough for the owner (face, pen, price card), the stove with its '?' and the chef's sheet in one shot
       // 9:16: follow the carry so the chef's hands and the stove stay in frame (stove ends at x 1720, chef at 1935), then pan to the book with the owner and the buyer for the cost lines
-      camSet(this, t, [[0, 1330, 500, 1.2]], [[0, 1485, 520, 1.5], [C.move - 0.2, 1485, 520, 1.5], [C.move + 0.7, 1640, 520, 1.5], [C.fit + 0.4, 1640, 520, 1.5], [C.cost + 0.0, 1250, 520, 1.5], [C.ask - 0.3, 1250, 520, 1.5], [C.ask + 0.8, 1660, 520, 1.5]]);
+      camSet(this, t, [[0, 1330, 500, 1.2]], [[0, 1485, 520, 1.5], [C.move - 0.2, 1485, 520, 1.5], [C.move + 0.7, 1640, 520, 1.5], [C.fit + 0.4, 1640, 520, 1.5], [C.cost + 0.0, 1250, 520, 1.5], [C.ask - 0.3, 1250, 520, 1.5], [C.ask + 0.8, 1520, 600, 1.02]]);
       // the stove is carried away from its pad by the buyer (left end) and the chef (right end)
       const mv = eio(seg(t, C.move - 0.2, C.fit + 0.3)), SX = lerp(1560, 1720, mv), lift = Math.sin(clamp(mv) * Math.PI) * 22;
       put(g('stv'), SX, FLOOR - 20 - lift, 1, 0, 99, 0); put(g('pad'), 1560, FLOOR + 6, 1, 0, 99, 0);
@@ -183,7 +184,8 @@
       const keepP = pulse(t, C.keep - 0.1, C.full + 2);
       if (keepP > 0.01) {
         // owner holds the stove price card and the pen stops short of crossing it out
-        const hc = handL(ow, 0, -92, lerp(-190, -250, keepP), -1); put(g('pq'), hc[0] - 14, hc[1] - 50, 1, -4, 99, 0);
+        // the card is held clear of his head so the whole 'ราคาเตา' label reads
+        const hc = handL(ow, 0, -135, lerp(-190, -250, keepP), -1); put(g('pq'), hc[0] - 14, hc[1] - 50, 1, -4, 99, 0);
         const pc = handL(ow, 1, lerp(60, -20, Math.sin(t * 4) * 0.5 + 0.5) * keepP + 60 * (1 - keepP), lerp(-190, -265, keepP), 1);
         put(g('pen'), pc[0], pc[1], 1, 20, 99, 0); setOp(g('pen'), keepP);
       } else {
