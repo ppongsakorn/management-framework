@@ -54,3 +54,10 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - New defect: EP20 9:16 7.4–8.9 s "7 นาที ?" tag cut by the left edge (c07 at fixed x=690, scenes.js:105). Proposed 9:16-only fix with stream-copied audio; not done (waiting for decision).
 - Content questions: EP20 bar swap 47.5–49.8 s; EP20 vs EP21 table-6 card wording. Minor: EP19 9:16 tag occlusion 29–31.5 s, EP19 cover has no framework chip. Continuity EP18→22 OK.
 - Drafted videos.json title/duration/note + changelog text for release (repo not changed). Not checked: continuous playback, listening. No merge/deploy/YouTube.
+
+## 2026-12-18 — Pre-release fixes EP19/EP20, 360 px stills only (no full render)
+- ContentWriter (reply to release check) asked for fixes keeping 18 scenes, audio and timing; stills before a full render. Delivery: Shared/Remake-90s/review-character-v1/fix-preview-2026-12-18/ (README + 360px/ before/after + narration-subject-for-cut-items/). Old release-check folder untouched.
+- EP20 (fa247c5, feature/character-v1-ep20-cc1, pushed): 9:16 hook "7 นาที?" chip at x 930 inside safe area from 7.4 s, lead stays right of the 8 screen until ~9.2 s, 12:07 clears her head; what-if label "สมมติ: กดรับช้าลง 1 นาที" 46.5–49.5 s, screen turns 8→7 with the 8|7 bar swap and back with 7|8; 9:16 screen/camera/customer moved, chef out of frame. 16:9 hook unchanged (diff 0.0).
+- EP19 (534cab3, feature/character-v1-ep19-cc1, pushed): ledger hung 165 px higher, owner taps from below; both "paid" tags clear 28.5–33 s in both sizes.
+- No change: table-6 card wording, cover chip. Items 7–9 kept; FLAG EP19 9:16 32.6–35.9 s owner (who asks for evidence) leaves frame; proposed camera [C.ask+0.8,1565,560,1.27] not applied, waiting for decision.
+- Regression: frames outside edited scenes identical (1 s grid; EP20 9:16 re-checked after last edit). Not checked: continuous playback, listening. No full render/merge/deploy/YouTube.
