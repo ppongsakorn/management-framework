@@ -88,3 +88,10 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - ค้าง: EP10 0–0.8 ยอดกองถาดใกล้ปาก (จุดเริ่มเดิม), 55.3–56.1 "?" 17%, 16:9 46.50 หน้าเชฟครึ่งนอกขอบ ~0.2 s; EP11 43.5–44.5 รายการ "?" 19%, 9:16 0.5/9.5–12/68.3, 9:16 ฉากบอร์ดยังภาพกว้าง; ยังไม่ทำปก/WebM
 - diff เว็บ 3 ไฟล์ (ข้อความ WIP, videos.json, changelog บังคับรวมคลิป+สูตร WIP; ตัดคำว่าปกใหม่ออก) apply บน origin/main d2c7462 ผ่าน, data test 9/9; ลงพร้อม WebM ใน release เดียว ยังไม่ commit เว็บ
 - ยังไม่มีคนดูต่อเนื่องหรือฟังจริง (รวม "คัมบัง" และประโยคปิด); ไม่ merge/deploy/YouTube
+
+## 2026-12-18 — EP10/EP11 รอบ 3: ชุดตรวจครบ (ContentWriter ส่งต่อ "process ต่อได้เลย", ยังไม่ใช่ release)
+- ในโฟลเดอร์ round3 ทั้งสองตอน: `web/` WebM VP9+Opus จาก MP4 รอบ 3 (EP10 11.7/7.8 MB 81.908 s, EP11 15.9/7.9 MB 81.907 s, decode error 0) + poster = ปกเดิม; ปก 16x9/9x16 **ใช้ปกเดิมจาก v1** (sha ตรง, ตรงคำถามในชื่อตอน, อ่านได้ที่ 360 px); voice-only PCM ตรง v1; tarball ซอร์ส (scenes.js ตรง repo); narration/timings คัดจาก v1; SHA256SUMS.txt
+- รอยต่อ EP09→10→11→12 จากไฟล์สุดท้าย (EP09/EP12 WebM บน prd): การ์ดตอนหน้าต่อกันถูก; EP12 สไตล์ layout-focus ต่างชัด
+- QC เครื่องวัด: cut ตรงแผนทุกจุด (EP11 hook 1.10/2.93/4.37/5.67), ค้างเฉพาะการ์ดท้าย, ไม่มีจอดำ; จุดเสี่ยง EP10 16:9 46.53–47.30 แพนเร็ว, 9:16 65.43–65.83, 68.67 สมุดหาย 1 เฟรม (เหมือน v1); loudness -14.8/-14.7 LUFS, TP -1.2/-1.1
+- diff เว็บ 2 เพิ่ม madeWith.date 2026-12-18; README preview ระบุแล้ว; ยังไม่ apply/commit เว็บ
+- ยังไม่มีคนดูต่อเนื่องหรือฟังจริง; ไม่ merge/deploy/YouTube
