@@ -80,8 +80,9 @@
       const read = seg(t, C.scr - 0.4, C.scr + 0.1);
       if (step < 0.05) hand(ow, 1, 880 + 60, 560, 1); else ow.rest(1); ow.rest(0); ow.look(t < C.scr ? -0.3 : -1, 0.1); ow.face(t < C.gone ? 'smile' : 'worry', t < C.gone ? 0 : 1, 0);
       // lead: beside the owner, walks to the table, then back along the shop to the queue, pointing at each clock in turn
-      const goT = seg(t, C.tbl - 0.4, C.w15 + 0.6), goB = seg(t, C.t15 + 0.6, C.t07 - 0.1), goQ = seg(t, C.t07 + 0.5, C.t00 - 0.1);
-      let hx = lerp(1190, 1440, goT); hx = lerp(hx, 960, goB); hx = lerp(hx, 770, goQ);   // stops 170 from the queue (was 700: shoulders overlapped the customer)
+      const goT = seg(t, C.tbl - 0.4, C.w15 + 0.6), goB = seg(t, C.t15 + 0.6, C.t07 - 0.1), goQ = seg(t, C.t07 + (V ? 1.4 : 0.5), C.t00 - 0.1);   // 9:16: she leaves the screen only after "กดรับเที่ยงเจ็ด" ends, so the 8 stays readable through the comparison
+      // 9:16: she stands right of the screen so the 8 stays readable and the 12:07 sign clears her head
+      let hx = lerp(1190, 1440, goT); hx = lerp(hx, V ? 1075 : 960, goB); hx = lerp(hx, 770, goQ);   // stops 170 from the queue (was 700: shoulders overlapped the customer)
       const face = (t < C.tbl ? 1 : -1) * 1; const moving = (goT > 0 && goT < 1) || (goB > 0 && goB < 1) || (goQ > 0 && goQ < 1);
       hs.place(hx, FLOOR + 22, { flip: (t < C.tbl ? -1 : (goT < 1 ? 1 : -1)), bob: moving ? 0 : bob(t, 1) });   // lead stands/walks one step nearer the camera, so passing the owner/waiter reads as in front hs.walk(t * 13, moving ? 24 : 0);
       if (t > C.t15 - 0.2 && t < C.t07 - 0.2) hand(hs, 1, 1700 - 10, 480, 1); else if (t > C.t07 - 0.2 && t < C.t00 - 0.2) hand(hs, 1, 880 + 20, 470, 1); else if (t >= C.t00 - 0.2) hand(hs, 1, 470 + 10, 430, 1); else hs.rest(1);
@@ -102,7 +103,9 @@
       cq.place(600, FLOOR, { flip: 1, bob: bob(t, 3) }); c2.place(430, FLOOR, { flip: 1, bob: bob(t, 4) }); cq.rest(0); cq.rest(1); c2.rest(0); c2.rest(1); cq.look(0.7, 0); c2.look(0.7, 0); cq.face('flat', 0, 0); c2.face('flat', 0, 0);
       // chips: 15 beside the guest, 7 over the gap between queue and screen
       put(this.c15, 1760, 300, 1, -3, t, C.w15 - 0.3); setOp(this.c15, +this.c15.style.opacity * (1 - seg(t, C.t15 - 0.5, C.t15 - 0.2)));
-      put(this.c07, 690, 280, 1, 3, t, C.seven - 0.3); setOp(this.c07, +this.c07.style.opacity * (1 - seg(t, C.t07 + 0.8, C.t07 + 1.2)));
+      if (V) {   // 9:16: the frame only reaches the 12:07 sign after the pan back, so the 7 sits above it inside the safe area and comes in once the camera has stopped
+        put(this.c07, 930, 215, 1, 3, t, C.t07 - 0.55); setOp(this.c07, +this.c07.style.opacity * (1 - seg(t, toQ - 0.3, toQ)));
+      } else { put(this.c07, 690, 280, 1, 3, t, C.seven - 0.3); setOp(this.c07, +this.c07.style.opacity * (1 - seg(t, C.t07 + 0.8, C.t07 + 1.2))); }
       this.pt.style.opacity = 0;
       // the screen number: 8
       q(host, '.pos-t').textContent = '8';
@@ -202,31 +205,37 @@
         '<g transform="translate(-270 -60)"><rect class="nb-b1" x="0" y="-34" width="0" height="68" rx="10" fill="#F7C6BD" stroke="' + INK + '" stroke-width="5"/><text class="nb-t1" y="16" font-size="46" font-weight="700" fill="' + INK + '" opacity="0">7</text>' +
         '<rect class="nb-b2" x="0" y="-34" width="0" height="68" rx="10" fill="#BFE5CC" stroke="' + INK + '" stroke-width="5"/><text class="nb-t2" y="16" font-size="46" font-weight="700" fill="' + INK + '" opacity="0">8</text></g>' +
         '<g transform="translate(-270 40)"><path class="nb-br" d="M0 0 H0" stroke="#E5402F" stroke-width="9" stroke-linecap="round" fill="none"/><text class="nb-t3" x="270" y="66" text-anchor="middle" font-size="64" font-weight="700" fill="#E5402F" opacity="0">15</text></g>' +
-        '<text class="nb-q" x="0" y="190" text-anchor="middle" font-size="60" font-weight="700" fill="#E5402F" opacity="0">?</text></g>';
+        '<text class="nb-q" x="0" y="190" text-anchor="middle" font-size="60" font-weight="700" fill="#E5402F" opacity="0">?</text>' +
+        '<g class="nb-if" opacity="0"><rect x="-280" y="-276" width="560" height="70" rx="16" fill="#FFE680" stroke="' + INK + '" stroke-width="5"/><text x="0" y="-226" text-anchor="middle" font-size="42" font-weight="700" fill="' + INK + '">สมมติ: กดรับช้าลง 1 นาที</text></g></g>';
       const body = R.shopBG(0) + '<g class="pos0">' + posProp('pos') + '</g><g class="nbw">' + nb + '</g>' + people(['hs', 'ch', 'ow']);
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body)); this.svg = q(host, 'svg.w'); this.P = mkP(host, ['hs', 'ch', 'ow']);
       Object.assign(this, { host, pos: q(host, '.pos'), nbw: q(host, '.nbw') });
     },
     render(t) {
       const C = this.C, V = this.V, P = this.P, host = this.host, { hs, ch, ow } = P;
-      camSet(this, t, [[0, 930, 500, 1.15], [C.both - 0.4, 930, 500, 1.15]], [[0, 1010, 560, 1.5], [C.both - 0.4, 1010, 560, 1.5]]);
-      put(this.pos, 640, COUNTER_TOP + 10, 1, 0, 99, 0); this.pos.style.opacity = 1; q(host, '.pos-t').textContent = '8';
+      camSet(this, t, [[0, 930, 500, 1.15], [C.both - 0.4, 930, 500, 1.15]], [[0, 975, 560, 1.5], [C.both - 0.4, 975, 560, 1.5]]);
+      const scrX = V ? 760 : 640;   // 9:16: the screen moves into frame so its number can be read when it changes
+      put(this.pos, scrX, COUNTER_TOP + 10, 1, 0, 99, 0); this.pos.style.opacity = 1;
       // the notebook hangs on the wall above the counter, behind the people
       const sc = V ? 0.8 : 0.85, nbx = V ? 1020 : 1190, nby = V ? 300 : 290;
       put(this.nbw, nbx, nby, sc, -1, t, C.both - 0.6);
       // chef reads the screen: the kitchen keeps looking at it
-      ch.place(520, FLOOR, { flip: 1, bob: bob(t, 0) }); ch.rest(1); hand(ch, 0, 600, 560, 1); ch.look(0.9, -0.2); ch.face('flat', 0, 0);
+      // 9:16: chef stays out of frame (no sliver at the edge)
+      ch.place(V ? 420 : 520, FLOOR, { flip: 1, bob: bob(t, 0) }); ch.rest(1); if (V) ch.rest(0); else hand(ch, 0, 600, 560, 1); ch.look(0.9, -0.2); ch.face('flat', 0, 0);
       // the stretches grow as they are spoken, then the bracket, then seconds move between them (the total stays 15)
-      const g7 = seg(t, C.seven - 0.4, C.seven + 0.9), g8 = seg(t, C.eight - 0.4, C.eight + 0.9), br = seg(t, C.fifteen - 0.5, C.fifteen + 0.6), mv = seg(t, C.moved, C.same + 0.4) * (1 - seg(t, C.find, C.find + 0.5));
+      const g7 = seg(t, C.seven - 0.4, C.seven + 0.9), g8 = seg(t, C.eight - 0.4, C.eight + 0.9), br = seg(t, C.fifteen - 0.5, C.fifteen + 0.6), mv = seg(t, C.moved + 0.3, C.same + 0.4) * (1 - seg(t, C.find, C.find + 0.5));
+      const ifOn = seg(t, C.moved - 0.4, C.moved - 0.1) * (1 - seg(t, C.find + 0.15, C.find + 0.35));
       const u = 34, w7 = 7 * u * g7, w8 = 8 * u * g8, shift = u * mv;
       const b1 = q(host, '.nb-b1'), b2 = q(host, '.nb-b2');
       b1.setAttribute('width', (w7 + shift * g7).toFixed(1)); b2.setAttribute('x', (w7 + shift).toFixed(1)); b2.setAttribute('width', Math.max(0, w8 - shift * g8).toFixed(1));
       const t1 = q(host, '.nb-t1'), t2 = q(host, '.nb-t2'); t1.setAttribute('x', ((w7 + shift) / 2).toFixed(1)); t2.setAttribute('x', ((w7 + shift) + (w8 - shift) / 2).toFixed(1));
-      t1.setAttribute('opacity', g7.toFixed(2)); t2.setAttribute('opacity', g8.toFixed(2)); t1.textContent = shift > u / 2 ? '8' : '7'; t2.textContent = shift > u / 2 ? '7' : '8';
+      t1.setAttribute('opacity', g7.toFixed(2)); t2.setAttribute('opacity', g8.toFixed(2)); const swapped = shift > u / 2; t1.textContent = swapped ? '8' : '7'; t2.textContent = swapped ? '7' : '8';
+      q(host, '.pos-t').textContent = swapped ? '7' : '8'; q(host, '.pos-rg').setAttribute('opacity', (0.9 * ifOn).toFixed(2));   // the screen shows the after-tap stretch, so it reads 7 while the bar does
+      q(host, '.nb-if').setAttribute('opacity', ifOn.toFixed(2));
       q(host, '.nb-br').setAttribute('d', 'M0 0 H' + (15 * u * br).toFixed(1)); q(host, '.nb-t3').setAttribute('x', (15 * u / 2).toFixed(1)); q(host, '.nb-t3').setAttribute('opacity', br.toFixed(2));
-      q(host, '.nb-q').setAttribute('opacity', seg(t, C.find - 0.3, C.find + 0.2).toFixed(2));
+      q(host, '.nb-q').setAttribute('opacity', seg(t, C.find + 0.3, C.find + 0.7).toFixed(2));   // after the what-if label has gone
       // lead points up at the stretch being spoken, owner scratches his chin and then points at the question mark
-      hs.place(V ? 860 : 930, FLOOR, { flip: 1, bob: bob(t, 1) });
+      hs.place(V ? 910 : 930, FLOOR, { flip: 1, bob: bob(t, 1) });
       const bx = (V ? 1020 : 1190) - 300 * sc, tx = t < C.eight - 0.4 ? bx + 3.5 * u * sc : t < C.fifteen - 0.4 ? bx + 11 * u * sc : bx + 7.5 * u * sc;
       hand(hs, 1, Math.max(hs.st.x + 20, Math.min(hs.st.x + 110, tx)), 470, 1); hs.rest(0); hs.look(0.5, -0.9); hs.face('smile', 0, 0);
       ow.place(V ? 1150 : 1330, FLOOR, { flip: -1, bob: bob(t, 2) }); ow.rest(0);
