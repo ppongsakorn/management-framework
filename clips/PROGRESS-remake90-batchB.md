@@ -81,3 +81,10 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - PR #131 (dev, 5c88c67, run 50131478386 success): EP09 page content, cards, series lines and two changelog entries only. dev still has the old 196 s EP09 clip and its clip record, so page text and clip differ there. Promoting dev to main later may conflict at the top of changelog.json.
 - Checked live on prd and /dev at 390, 360, 320 and 360 dark: 7/7 texts, page overflow 0, inner sideways scroll 0, smallest text 13.5 px, console errors 0. Desktop 2x2 picture byte-identical, clip and cover md5 unchanged, search scores unchanged, three other phone pages unchanged. Evidence in `output/EP09/page-content-live-check/mobile-cards/`.
 - Not done: real phone; clip not watched or listened to continuously. `docs/videos/production.md` line 267 still lists the old EP09 clip (3:16).
+
+## 2026-12-18 EP9 clip on dev matches prd; production log fixed (ContentWriter fe377206)
+- PR #132 (dev, merge 6437d6c, Pages run 50204202954 success): the two clips and two covers of skill-will-matrix copied byte-for-byte from main, plus main's skill-will-matrix record in `data/videos.json` and main's episode-9 clip changelog entry. No other episode's files. `docs/videos/production.md` line 267 now reads 1:23 and keeps 3:16 as the earlier clip.
+- PR #133 (main, merge d2c7462, run 50204222622 success): the same production log line, docs only.
+- Live md5 identical on prd and /dev: webm 0e1c3069…, mobile webm d7e3f284…, webp dccf885d…, mobile webp 5c1dc203…; both clips 82.607 s (ffprobe of the downloaded files and the browser).
+- Live player check on /dev and prd, desktop 1440 and iPhone 13 size: cover loads, length 1:23, new title on page and /clips, old title absent, plays, seeking to the end ends with the EP10 card, console errors 0, HTTP errors 0, overflow 0. Evidence in `output/EP09/page-content-live-check/dev-clip-sync/`.
+- Not done: nobody has watched or listened to the clip continuously; no real phone.
