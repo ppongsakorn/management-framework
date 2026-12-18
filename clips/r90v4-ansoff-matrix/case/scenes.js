@@ -195,8 +195,9 @@
       put(this.ta, 1150, 270, 1, 0, t, C.what - 0.2); put(this.ch0, 990, 340, 1, 0, t, C.what - 0.1); put(this.ch1, 1310, 340, 1, 0, t, C.what + 0.1);
       put(this.tb, 735, 395, 1, 0, t, C.who - 0.2); put(this.rh0, 740, 480, 1, 0, t, C.who - 0.1); put(this.rh1, 740, 670, 1, 0, t, C.who + 0.1);
       // the owner puts four tokens on the board: left column first, then he steps into the gap between the columns and stays there (he never walks back across the row labels)
-      const step = sg(t, 5.2, 6.0), ox = t < 1.4 ? lerp(560, 870, sg(t, 0.4, 1.3)) : lerp(870, 1175, step), mvO = (t > 0.4 && t < 1.3) || (step > 0 && step < 1);
-      ow.place(ox, FLOOR, { flip: 1, bob: mvO ? hop(t, 0) : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, mvO ? 26 : 0); L.swing(ow, t, 0, mvO); ow.reach(0, 30, -120, 1);
+      // he crosses before the board appears, then stays in the gap between the columns: facing left for the left column, right for the right one
+      const ox = lerp(560, 1175, sg(t, 0.3, 1.6)), mvO = t > 0.3 && t < 1.6, fl = t < 1.6 || t >= 5.7 ? 1 : -1;
+      ow.place(ox, FLOOR, { flip: fl, bob: mvO ? hop(t, 0) : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, mvO ? 26 : 0); L.swing(ow, t, 0, mvO); ow.reach(0, 30, -120, 1);
       const cells = [[990, 480], [990, 670], [1310, 480], [1310, 670]], ts = [4.3, 4.95, 6.4, 7.05]; let hand = null; const handBase = [70, -190];
       const kpos = cells.map(([cx, cy], i) => { const a = ts[i] - 0.35, u = sg(t, ts[i] - 0.1, ts[i] + 0.35); if (t < a) return null; const h0 = ow.toW(handBase[0], handBase[1]); const x = lerp(h0[0], cx, u), y = lerp(h0[1], cy, u); if (t < ts[i] + 0.35) hand = [x, y]; return [x, y, u]; });
       if (t < 8.6) { if (hand) L.P(ow, 1, hand[0] - 14, hand[1] + 8, 1); else ow.reach(1, handBase[0], handBase[1], 1); } else ow.reach(1, 56, -110, 1);
