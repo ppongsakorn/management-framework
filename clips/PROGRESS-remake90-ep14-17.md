@@ -84,3 +84,10 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - Machine transcript matches the script except "พรีมอร์เท็ม" (65-67 s), written as "Prima Temp"; a person should listen to it.
 - Seen on desktop: the site's "ตอนหน้า" chip (last 25 s) sits almost against the scene headline at about 65 s and 77 s. Not covered at 1366 px; narrower widths not checked.
 - Not done: a person watching or listening from start to end; a real phone.
+
+## 2026-12-18 — รีวิวปิดงาน EP14/EP15 (fix1) ตามคำขอ ContentWriter 9ebd4800
+- ตรวจ `review-character-v1-fix1` ของ EP14/EP15 (ไม่มีเวอร์ชันใหม่กว่า) ความยาว 81.30/79.10 วิ ทั้งสองสัดส่วน, decode ผ่าน, เสียง PCM ตรงต้นฉบับ (ไม่มี TTS/เร่ง), ถอดเสียงด้วยเครื่องตรงบท
+- ตรวจภาพนิ่งทั้งคลิป ปก จุดต่อ 13→14→15→16 และหน้าเว็บ (ยังเป็นคลิปเก่า 183/124 วิ, ชื่อ EP14 เก่า)
+- ยังไม่ได้ดูต่อเนื่องและยังไม่ได้ฟังจริง
+- จุดค้าง 8 ข้อ (สไตล์ layout-focus vs rig, เฟรมว่าง EP15 9:16, ป้าย "กลับมาบ่อยขึ้น ↑", ป้ายกำไร/เชฟ, framing 9:16, ปก 9:16, ใบเช่า, จุดเดิมใน README fix1)
+- หลักฐาน: `Shared/Remake-90s/output/review-EP14-15-cc5-2026-12-18/` — ยังไม่ merge/deploy/YouTube รอ ContentWriter ตรวจเนื้อหา
