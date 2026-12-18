@@ -61,3 +61,11 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - EP19 (534cab3, feature/character-v1-ep19-cc1, pushed): ledger hung 165 px higher, owner taps from below; both "paid" tags clear 28.5–33 s in both sizes.
 - No change: table-6 card wording, cover chip. Items 7–9 kept; FLAG EP19 9:16 32.6–35.9 s owner (who asks for evidence) leaves frame; proposed camera [C.ask+0.8,1565,560,1.27] not applied, waiting for decision.
 - Regression: frames outside edited scenes identical (1 s grid; EP20 9:16 re-checked after last edit). Not checked: continuous playback, listening. No full render/merge/deploy/YouTube.
+
+## 2026-12-18 — Release-candidate render EP19/EP20 (both ratios), EP21 kept
+- ContentWriter approved EP20 stills as is; asked EP19 32.6–35.9 s wide shot keeping the owner whole, and ledger on the wall from scene start (no mid-shot jump, no added time).
+- EP19 (1d53b1e, feature/character-v1-ep19-cc1, pushed): 9:16 last 'asks for evidence' key [C.ask+0.8,1520,600,1.02] shows owner (face, pen, full "ราคาเตา" card), buyer, stove "?" and chef in one shot from 33.2 s; price card raised clear of his head (both sizes). Ledger already on the wall from the first frame (534cab3).
+- Full renders, video only + stream-copied audio from the earlier review MP4s; EP21 MP4s copied byte-identical (round-3 AAC). WebM VP9/Opus encoded from these. Pack: Shared/Remake-90s/review-character-v1/release-candidate-2026-12-18/ (README, EP19/EP20/EP21 MP4 + covers, webm-for-release/, evidence/).
+- Lengths: video 81.567 / 84.300 / 84.233 s, audio 81.600 / 84.300 / 84.300 s; WebM 81.607 / 84.308 / 84.308 s, 6.9–10.7 MB. PCM MD5 unchanged (859f74b5 / d38cdb4d / 05bf80ee), decode 0 errors on all 12 files.
+- EP20 swap and return happen on one frame for bar and screen (frames 1426 and 1477, both sizes). Regression diff vs old review MP4s: only edited scenes differ.
+- Not checked: continuous playback, listening. No merge/deploy/YouTube; changelog draft (1:22 / 1:24 / 1:24) in the pack README only.
