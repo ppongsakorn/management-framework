@@ -177,7 +177,8 @@
       const loose = seg(t, C.move, C.move + 0.8); g('pipe').setAttribute('d', 'M1690 760 H' + (1640 - 26 * loose) + ' q-24 ' + (30 * loose) + ' -14 ' + (64 * loose));
       // the book: the owner taps the two lines, the stamps stay
       const tapb = pulse(t, C.cost - 0.2, C.paid + 0.5);
-      put(g('nb'), 1030, TOPY, 1, 0, 99, 0); setOp(g('p1'), seg(t, C.cost + 0.2, C.cost + 0.5)); setOp(g('p2'), seg(t, C.inst + 0.2, C.inst + 0.5));
+      // the book hangs on the wall above the owner's head, so his head, arm and the price card never cover the two 'paid' stamps
+      const NBY = TOPY - 165; put(g('nb'), 1030, NBY, 1, 0, 99, 0); setOp(g('p1'), seg(t, C.cost + 0.2, C.cost + 0.5)); setOp(g('p2'), seg(t, C.inst + 0.2, C.inst + 0.5));
       ow.place(V ? 1200 : 1190, FLOOR, { flip: -1, bob: bob(t, 2) });   // 9:16: owner whole in the opening frame (was 42% cut at the left edge 23.6-25.0 s); 30 further from the buyer at the start (shoulders touched at 125 apart)
       const keepP = pulse(t, C.keep - 0.1, C.full + 2);
       if (keepP > 0.01) {
@@ -187,7 +188,7 @@
         put(g('pen'), pc[0], pc[1], 1, 20, 99, 0); setOp(g('pen'), keepP);
       } else {
         g('pen').style.opacity = 0; ow.rest(0, 0);
-        const ht = tapb > 0.01 ? hand(ow, 1, 1090 - 30 * Math.abs(Math.sin(t * 5)), 600, 1) : ow.rest(1, 0); put(g('pq'), 1205, 540, 1, -5, t, 99);
+        const ht = tapb > 0.01 ? hand(ow, 1, 1095, NBY + 34 - 14 * Math.abs(Math.sin(t * 5)), 1) : ow.rest(1, 0); put(g('pq'), 1205, 540, 1, -5, t, 99);
         g('pq').style.opacity = t > C.keep - 0.5 ? 1 : 0;
       }
       if (t < C.keep - 0.5) g('pq').style.opacity = 0;
