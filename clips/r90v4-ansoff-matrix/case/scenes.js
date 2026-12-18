@@ -245,7 +245,7 @@
       if (tgt && act > 0.02) { const l = ow.toL(tgt[0], tgt[1]); const rl = [lerp(8, l[0], act), lerp(130, l[1], act)]; hf = ow.reach(1, rl[0], rl[1], 1); } else { hf = ow.reach(1, lerp(56, 80, up), lerp(-110, -320, up), 1); }
       put(this.fold, fold[0] + 4, fold[1] - 44, 0.9, -4, t, pt[0] - 0.8); fade(this.fold, t, 4.1, 4.4);
       [this.p0, this.p1, this.p2].forEach((e, i) => { const p = pt[i] + 0.55, inH = t >= pt[i] + 0.1 && t < p + 0.1, x = inH ? hf[0] + 4 : t >= p + 0.1 ? spot[i] : fold[0], y = inH ? hf[1] - 10 : t >= p + 0.1 ? cardY - 40 : fold[1] - 44; put(e, x, y, 0.9, t >= p + 0.1 ? (i - 1) * 3 : 4, t, pt[i] - 0.05); });
-      put(this.pk, 1485, cardY - 34, 0.95, 4, t, C.left); this.pk.style.opacity = (+this.pk.style.opacity * 0.4).toFixed(2);
+      put(this.pk, 1485, cardY - 34, 0.95, 4, t, C.left); this.pk.style.opacity = (+this.pk.style.opacity * 0.4).toFixed(2); fade(this.pk, t, C.newc - 1.3, C.newc - 1.0); // still parked, hidden before the lead steps in behind it
       ow.look(0.9, t > C.pick ? 0.3 : 0); ow.face(t > C.pick ? 'worry' : 'smile', t > C.pick ? 1 : 0, 0);
       put(this.qm, 1255, FLOOR - 430 + bob(t, 8) * 2, 0.9, 6, t, C.pick - 0.2); fade(this.qm, t, C.load - 0.5, C.load - 0.2);
       // three criteria, one per role as in EP16: profit over the chef, new customers over the lead, kitchen load over the owner; each raises a hand on his word and keeps it up
