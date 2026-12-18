@@ -246,7 +246,7 @@
       if (tgt && act > 0.02) { const l = ow.toL(tgt[0], tgt[1]); const rl = [lerp(8, l[0], act), lerp(130, l[1], act)]; hf = ow.reach(1, rl[0], rl[1], 1); } else { hf = ow.reach(1, lerp(56, 80, up), lerp(-110, -320, up), 1); }
       put(this.fold, fold[0] + 4, fold[1] - 44, 0.9, -4, t, pt[0] - 0.8); fade(this.fold, t, 4.1, 4.4);
       [this.p0, this.p1, this.p2].forEach((e, i) => { const p = pt[i] + 0.55, inH = t >= pt[i] + 0.1 && t < p + 0.1, x = inH ? hf[0] + 4 : t >= p + 0.1 ? spot[i] : fold[0], y = inH ? hf[1] - 10 : t >= p + 0.1 ? cardY - 40 : fold[1] - 44; put(e, x, y, 0.9, t >= p + 0.1 ? (i - 1) * 3 : 4, t, pt[i] - 0.05); });
-      put(this.pk, 1485, cardY - 34, 0.95, 4, t, C.left); this.pk.style.opacity = (+this.pk.style.opacity * 0.4).toFixed(2); fade(this.pk, t, C.newc - 1.3, C.newc - 1.0); // still parked, hidden before the lead steps in behind it
+      put(this.pk, 1470, cardY - 34, 0.8, 4, t, C.left); this.pk.style.opacity = (+this.pk.style.opacity * 0.4).toFixed(2); fade(this.pk, t, C.profit - 1.2, C.profit - 0.9); // still parked; hidden before the camera moves to the chef and before the lead steps in behind it
       ow.look(0.9, t > C.pick ? 0.3 : 0); ow.face(t > C.pick ? 'worry' : 'smile', t > C.pick ? 1 : 0, 0);
       put(this.qm, 1255, FLOOR - 430 + bob(t, 8) * 2, 0.9, 6, t, C.pick - 0.2); fade(this.qm, t, C.load - 0.5, C.load - 0.2);
       // three criteria, one per role as in EP16: profit over the chef, new customers over the lead, kitchen load over the owner; each raises a hand on his word and keeps it up
@@ -255,7 +255,7 @@
       ch.show(seg(t, C.profit - 0.9, C.profit - 0.6)); stand(ch, 860, 1, t, 2); ch.reach(1, lerp(56, 115, cp), lerp(-110, -330, cp), 1); ch.look(0.9, 0.3); ch.face('smile', 0, 0);
       ld.show(seg(t, C.newc - 0.9, C.newc - 0.6)); stand(ld, 1440, -1, t, 3); ld.reach(1, lerp(56, 115, lp), lerp(-110, -330, lp), 1); ld.look(0.9, 0.3); ld.face('smile', 0, 0);
       camSet(this, t, [[0, 1100, 600, 1.1], [pt[0] - 0.3, 1100, 600, 1.1], [pt[2], 1150, 600, 1.1], [C.profit + 0.5, 1180, 600, 1.0], [C.load + 3, 1180, 600, 1.0]],
-        [[0, 1000, 461, 1.45], [pt[0] - 0.3, 1000, 461, 1.45], [pt[2], 1160, 461, 1.45], [4.4, 1160, 461, 1.45], [C.profit - 0.9, 1150, 461, 1.45], [C.profit - 0.3, 1005, 461, 1.45], [C.newc - 0.5, 1005, 461, 1.45], [C.newc - 0.1, 1300, 461, 1.45], [C.load - 0.5, 1300, 461, 1.45], [C.load, 1165, 417, 1.29], [C.load + 3, 1165, 417, 1.29]]);
+        [[0, 1000, 461, 1.45], [pt[0] - 0.3, 1000, 461, 1.45], [pt[2], 1200, 461, 1.45], [4.4, 1200, 461, 1.45], [C.profit - 0.9, 1150, 461, 1.45], [C.profit - 0.3, 1030, 461, 1.45], [C.newc - 0.5, 1030, 461, 1.45], [C.newc - 0.1, 1320, 461, 1.45], [C.load - 0.5, 1320, 461, 1.45], [C.load, 1165, 417, 1.29], [C.load + 3, 1165, 417, 1.29]]);
       this.endc.style.opacity = seg(t, out, out + 0.3).toFixed(2);
       KIT.endRender(this.host, t, V, C.ep - 0.1, C.see < 1 ? C.nm - 0.8 : C.see, C.nm);
     },

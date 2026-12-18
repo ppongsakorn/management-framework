@@ -135,11 +135,11 @@
       [0, 1, 2].forEach((i) => { this['rw' + i].style.opacity = seg(t, C.hard + 0.3 + i * 0.8, C.hard + 0.5 + i * 0.8).toFixed(2); });
       put(this.cst, 1010, 300, 1.0, -2, t, C.cost - 0.2); this.cst.style.opacity = (+this.cst.style.opacity * (1 - seg(t, rs + 2.0, rs + 2.4))).toFixed(2);
       // the menu price card on the board: the owner raises it, the guest in front of the board turns away
-      const pY = lerp(FLOOR - 250, FLOOR - 300, raise); put(this.mp, 1960, pY, 1.0, 2, t, C.cost + 0.3); if (V) op(this.mp, +this.mp.style.opacity * (1 - seg(t, C.keep - 1.9, C.keep - 1.5)));
+      const pY = lerp(FLOOR - 250, FLOOR - 300, raise); put(this.mp, 1960, pY, 1.0, 2, t, C.cost + 0.3); if (V) op(this.mp, +this.mp.style.opacity * (1 - seg(t, C.keep - 1.4, C.keep - 1.2)));
       const away = sg(t, rs + 0.5, rs + 2.6), cx = lerp(2120, 3050, away);
       cu.place(cx, FLOOR, { flip: away > 0.05 ? 1 : -1, bob: away > 0 && away < 1 ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 2) }); if (away > 0 && away < 1) { cu.walk(t * 11, 26); L.rest(cu, 28 * Math.sin(t * 11)); } else { cu.walk(0, 0); L.rest(cu, 0); }
       cu.look(away > 0.05 ? 0.8 : -0.9, 0); cu.face(away > 0.05 ? 'worry' : 'flat', away > 0.05 ? 2 : 0, 0); cu.show(seg(t, C.cost + 0.2, C.cost + 0.5) * (1 - seg(t, rs + 2.4, rs + 2.7)));
-      put(this.x, 2160, FLOOR - 470, 1, 4, t, rs + 0.6); this.x.style.opacity = (+this.x.style.opacity * (1 - seg(t, rs + 2.2, rs + 2.5))).toFixed(2);
+      put(this.x, 2160, FLOOR - 470, 1, 4, t, rs + 0.6); this.x.style.opacity = (+this.x.style.opacity * (1 - seg(t, V ? C.keep - 1.4 : rs + 2.2, V ? C.keep - 1.2 : rs + 2.5))).toFixed(2); // 9:16: gone before the camera pans back
       // the chef steps up to the same crate and checks it with a lens; the question stays open
       const look = sg(t, C.keep - 0.6, C.keep + 0.4), cxh = lerp(1420, 1170, sg(t, C.keep - 1.6, C.keep - 0.6));
       ch.place(cxh, FLOOR, { flip: -1, bob: moving(t, C.keep - 1.6, C.keep - 0.6) ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 3) }); ch.walk(moving(t, C.keep - 1.6, C.keep - 0.6) ? t * 11 : 0, 26); ch.show(seg(t, C.keep - 1.7, C.keep - 1.4));
@@ -147,7 +147,7 @@
       put(this.lens, lh[0] + 4 + 8 * Math.sin(t * 2) * look, lh[1] - 6, 0.9, -20, t, C.keep - 0.5);
       put(this.qm, 1150, FLOOR - 500 + bob(t, 7) * 2, 1, 5, t, C.keep + 0.5);
       camSet(this, t, [[0, 780, 540, 1.0], [C.hard - 0.5, 1000, 540, 1.0], [C.cost + 0.2, 1000, 540, 1.0], [C.cost + 1.4, 1500, 540, 1.0], [rs + 1.8, 1700, 540, 1.0], [C.keep - 1.7, 1700, 540, 1.0], [C.keep - 0.5, 1200, 540, 1.0]],
-        [[0, 700, 461, 1.45], [C.hard - 0.5, 1000, 461, 1.45], [C.cost + 0.2, 1000, 461, 1.45], [C.cost + 1.0, 1700, 461, 1.45], [rs + 0.2, 1930, 461, 1.45], [C.keep - 1.7, 1940, 461, 1.45], [C.keep - 0.5, 1080, 461, 1.45]]);
+        [[0, 700, 461, 1.45], [C.hard - 0.5, 1000, 461, 1.45], [C.cost + 0.2, 1000, 461, 1.45], [C.cost + 1.0, 1700, 461, 1.45], [rs + 0.2, 1990, 461, 1.45], [C.keep - 1.2, 2000, 461, 1.45], [C.keep - 0.4, 1080, 461, 1.45]]);
     },
   };
 
