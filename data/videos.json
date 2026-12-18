@@ -89,8 +89,8 @@
   "porters-5-forces": {
     "lang": "th",
     "desktop": {
-      "title": "Porter's 5 Forces: ยังไม่ทันเปิดร้าน ทำไมเหมือนโดนล้อมไว้หมดแล้ว?",
-      "durationSec": 183,
+      "title": "Porter's 5 Forces: คนเดินเยอะ แล้วกำไรเหลือไหม?",
+      "durationSec": 81,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -99,8 +99,8 @@
       "poster": "videos/porters-5-forces.webp"
     },
     "mobile": {
-      "title": "Porter's 5 Forces: ยังไม่ทันเปิดร้าน ทำไมเหมือนโดนล้อมไว้หมดแล้ว?",
-      "durationSec": 183,
+      "title": "Porter's 5 Forces: คนเดินเยอะ แล้วกำไรเหลือไหม?",
+      "durationSec": 81,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -110,7 +110,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-18",
       "ai": true
     },
     "briefHash": "3a37562a57b2"
@@ -470,7 +470,7 @@
     "lang": "th",
     "desktop": {
       "title": "Ansoff Matrix: โตได้ไหม ถ้ายังไม่เปิดสาขา?",
-      "durationSec": 124,
+      "durationSec": 79,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -480,7 +480,7 @@
     },
     "mobile": {
       "title": "Ansoff Matrix: โตได้ไหม ถ้ายังไม่เปิดสาขา?",
-      "durationSec": 124,
+      "durationSec": 79,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -490,7 +490,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-18",
       "ai": true
     },
     "briefHash": "f563e032a835"
