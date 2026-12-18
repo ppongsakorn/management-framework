@@ -48,16 +48,16 @@
 </style></head><body><div id="cv"></div>
 <script src="cf.js"></script><script src="rig27.js"></script><script src="shop27.js"></script><script src="cast-central.js"></script><script src="lib27.js"></script><script>
 const R = window.RIG, S = window.SHOP, L = window.L27, FLOOR = 820, INK = '#1D2430', W = innerWidth, H = innerHeight, V = H > W, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
-const RC = ['#E5402F', '#245FA6', '#6B3FA0'], sx = V ? [330, 600, 870] : [1000, 1270, 1540];
+const RC = ['#E5402F', '#245FA6', '#6B3FA0'], sx = V ? [380, 640, 900] : [1000, 1270, 1540];
 const body = L.street({ x0: -600, x1: 3000 }) + RC.map((c, i) => L.shopF('rs' + i, 230, c)).join('') + RC.map((_, i) => L.saleTag('tg' + i)).join('') + ['customer_a', 'customer_b', 'diner_a'].map((k, i) => R.personSVG('g' + i, window.CAST[k])).join('') + R.personSVG('ow', window.CAST.owner) + L.lease('ls', '') + L.emoji('qm', '❓', 150);
 cv.innerHTML = '<svg id="w" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + body + '</svg>';
-const svg = document.getElementById('w'); R.camSet(svg, V, W, H, V ? 560 : 950, V ? 520 : 480, V ? 1.3 : 0.9);
+const svg = document.getElementById('w'); R.camSet(svg, V, W, H, V ? 560 : 950, V ? 459 : 480, V ? 1.5 : 0.9);  // 9:16 (fix2): closer, the owner's face, hands and the folded lease below the title
 const put = (sel, x, y, rot, s) => svg.querySelector('.' + sel).setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + (s || 1) + ')');
 sx.forEach((x, i) => { put('rs' + i, x, FLOOR, 0, 1); put('tg' + i, x, FLOOR - 586, i % 2 ? 4 : -4, 1); });
-const gx = V ? [250, 470, 700] : [620, 800, 1180];
+const gx = V ? [720, 1000, 1150] : [620, 800, 1180];
 ['g0', 'g1', 'g2'].forEach((k, i) => { const p = new R.Person(svg, k); p.place(gx[i], FLOOR - 12, { flip: i === 1 ? -1 : 1, s: 0.95 }); p.walk(i * 1.7, 20); p.reach(0, -60 + i * 8, -110, 1); p.reach(1, 60 - i * 8, -110, -1); p.look(0.6, 0); p.face('smile', 0, 0); });
-const ow = new R.Person(svg, 'ow'), ox = V ? 130 : 330; ow.place(ox, FLOOR, { flip: 1 }); const hl = ow.reach(1, 100, -280, 1); ow.reach(0, 40, -170, 1); ow.look(0.9, -0.2); ow.face('worry', 2, 0); put('ls', hl[0] + 8, hl[1] - 24, 8, 1.2); put('qm', ox + 40, FLOOR - 520, 6, 1);
+const ow = new R.Person(svg, 'ow'), ox = V ? 430 : 330; ow.place(ox, FLOOR, { flip: 1 }); const hl = ow.reach(1, V ? 125 : 100, V ? -250 : -280, 1); ow.reach(0, 40, -170, 1); ow.look(0.9, -0.2); ow.face('worry', 2, 0); put('ls', hl[0] + (V ? 50 : 8), hl[1] - (V ? 40 : 24), 8, V ? 1.4 : 1.2); put('qm', ox + 40, FLOOR - 520, 6, 1); if (V) svg.querySelector('.qm').style.display = 'none';
 const title = V ? '<p style="font-weight:700;font-size:44px;color:var(--main)">Porter\'s 5 Forces</p><p style="font-weight:700;font-size:100px;line-height:1.08">คนเดินเยอะ<br>แล้วกำไร<br>เหลือไหม?</p>' : '<p style="font-weight:700;font-size:36px;color:var(--main)">Porter\'s 5 Forces</p><p style="font-weight:700;font-size:82px;line-height:1.08">คนเดินเยอะ<br>แล้วกำไรเหลือไหม?</p>';
-const tt = document.createElement('div'); tt.innerHTML = '<div class="sticker" style="padding:14px 46px 30px;border-width:8px;border-radius:26px;box-shadow:12px 14px 0 #1D2430;text-align:left;white-space:nowrap">' + title + '</div>'; const e = tt.firstElementChild; cv.appendChild(e); e.style.transform = 'translate(' + (V ? 50 : 60) + 'px,' + (V ? 270 : 26) + 'px) rotate(-2deg)';
+const tt = document.createElement('div'); tt.innerHTML = '<div class="sticker" style="padding:14px 46px 30px;border-width:8px;border-radius:26px;box-shadow:12px 14px 0 #1D2430;text-align:left;white-space:nowrap">' + title + '</div>'; const e = tt.firstElementChild; cv.appendChild(e); e.style.transform = 'translate(' + (V ? 50 : 60) + 'px,' + (V ? 34 : 26) + 'px) rotate(-2deg)';
 window.__done = true;
 </script></body></html>

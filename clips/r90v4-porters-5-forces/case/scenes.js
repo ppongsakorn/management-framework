@@ -124,11 +124,11 @@
       const th = sp.toW(150, -210); put(this.tag, th[0] + 30, th[1] - 104, 0.9, -3); op(this.tag, offer);
       // the owner (facing left across the table) turns the notebook's pages and finds only one supplier that passes the check; then walks to the menu board
       const toBoard = sg(t, C.cost + 0.4, C.cost + 1.9), rs = Math.max(C.price - 0.2, C.cost + 2.0), raise = sg(t, rs, rs + 0.6) * (1 - sg(t, rs + 1.8, rs + 2.4)), grab = sg(t, rs - 0.5, rs);
-      const ox = lerp(1250, 1830, toBoard), mvO = toBoard > 0 && toBoard < 1;
+      const ox = lerp(1250, 1720, toBoard), mvO = toBoard > 0 && toBoard < 1;
       ow.place(ox, FLOOR, { flip: toBoard > 0.4 ? 1 : -1, bob: mvO ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 1) }); ow.walk(mvO ? t * 11 : 0, mvO ? 26 : 0);
       const flipP = 0.5 + 0.5 * Math.sin(t * 2.6), pages = sg(t, C.hard - 0.4, C.hard + 0.1);
       if (t < C.cost + 0.4) { const hn = ow.reach(1, lerp(40, 66, pages), lerp(-120, -176, pages), 1); ow.reach(0, 20 + 14 * flipP * pages, -190 + 14 * flipP, 1); put(this.nb, hn[0] + 10, hn[1] - 12, 0.8, -4); op(this.nb, 1); }
-      else if (t < rs + 2.0) { L.rest(ow, 0); const l = ow.toL(1950, lerp(FLOOR - 250, FLOOR - 300, raise) + 10); const g = [lerp(60, l[0], grab), lerp(-110, l[1], grab)]; ow.reach(1, g[0], g[1], 1); op(this.nb, 0); }
+      else if (t < rs + 2.0) { L.rest(ow, 0); const l = ow.toL(1882, lerp(FLOOR - 250, FLOOR - 300, raise) + 6); const g = [lerp(60, l[0], grab), lerp(-110, l[1], grab)]; ow.reach(1, g[0], g[1], 1); op(this.nb, 0); }
       else { L.rest(ow, 0); op(this.nb, 0); }
       ow.look(t < C.cost + 0.4 ? 0.9 : 0.8, t < C.hard ? 0 : 0.3); ow.face(t > C.cost ? 'worry' : 'flat', t > C.cost ? 2 : 0, 0);
       put(this.lst, 1010, 300, 0.9, -1, t, C.hard + 0.1); this.lst.style.opacity = (+this.lst.style.opacity * (1 - seg(t, C.cost - 0.2, C.cost + 0.1))).toFixed(2);
@@ -147,7 +147,7 @@
       put(this.lens, lh[0] + 4 + 8 * Math.sin(t * 2) * look, lh[1] - 6, 0.9, -20, t, C.keep - 0.5);
       put(this.qm, 1150, FLOOR - 500 + bob(t, 7) * 2, 1, 5, t, C.keep + 0.5);
       camSet(this, t, [[0, 780, 540, 1.0], [C.hard - 0.5, 1000, 540, 1.0], [C.cost + 0.2, 1000, 540, 1.0], [C.cost + 1.4, 1500, 540, 1.0], [rs + 1.8, 1700, 540, 1.0], [C.keep - 1.7, 1700, 540, 1.0], [C.keep - 0.5, 1200, 540, 1.0]],
-        [[0, 700, 627, 1.3], [C.hard - 0.5, 1000, 627, 1.3], [C.cost + 0.2, 1000, 627, 1.3], [C.cost + 1.0, 1700, 627, 1.3], [rs + 1.8, 1960, 627, 1.3], [C.keep - 1.7, 1960, 627, 1.3], [C.keep - 0.5, 1080, 627, 1.3]]);
+        [[0, 700, 461, 1.45], [C.hard - 0.5, 1000, 461, 1.45], [C.cost + 0.2, 1000, 461, 1.45], [C.cost + 1.0, 1700, 461, 1.45], [rs + 0.2, 1930, 461, 1.45], [C.keep - 1.7, 1940, 461, 1.45], [C.keep - 0.5, 1080, 461, 1.45]]);
     },
   };
 
@@ -238,8 +238,8 @@
     init(host, api) {
       const T = HEARD(api, 'close'), W = api.W, H = api.H;
       this.C = { who: T('ตลาดของคุณ', 'ใครกดดัน'), most: T('กดดันกำไรมากที่สุด', 'มากที่สุด'), know: T('รู้แรงกดดัน'), grow: T('ค่อยเลือกวิธีโต', 'วิธีโต'), nb: T('ไม่จำเป็นต้องเริ่ม', 'ไม่จำเป็น'), br: T('เปิดสาขา'), ep: T('ตอนหน้า'), see: T('ดูวิธี'), nm: T('เข็มทิศ') };
-      const paper = (cls, txt) => tagBox(cls, 196, 78, ['p0', 'p1', 'p2'].indexOf(cls) === 0 ? '#E3F3EA' : cls === 'p1' ? '#FFF4E3' : '#E3EEFA', txt, 25);
-      const body = backdrop({ windows: [330, 1900, 2750] }) + PERSON('ow', cast.owner) + L.table('tb', 1500) + L.lease('ls', '') + '<g class="st"><rect x="-90" y="-24" width="180" height="48" rx="8" fill="rgba(255,255,255,.7)" stroke="#2B7A4B" stroke-width="7"/><text y="12" text-anchor="middle" font-size="30" font-weight="700" fill="#2B7A4B">ยังไม่เซ็น</text></g>' +
+      const paper = (cls, txt) => tagBox(cls, 196, 72, ['p0', 'p1', 'p2'].indexOf(cls) === 0 ? '#E3F3EA' : cls === 'p1' ? '#FFF4E3' : '#E3EEFA', txt, 27);
+      const body = backdrop({ windows: [330, 1900, 2750] }) + PERSON('ow', cast.owner) + L.table('tb', 1500) + L.lease('ls', '') + tagBox('st', 150, 50, '#fff', 'ยังไม่เซ็น', 26) +
         L.emoji('fold', '🗂️', 96) + paper('p0', '👥 ลูกค้าเดิม') + paper('p1', '📋 เมนูใหม่') + paper('p2', '🏢 สำนักงาน') + bubbleQ('qm');
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body) + '<div class="endc" style="position:absolute;inset:0;background:rgba(243,238,228,.97);opacity:0"></div>' + L.hud('hud', H > W, FORCES) + KIT.nextCard(H > W, 'cl-next', 'Ansoff Matrix', 'โตได้หลายทาง ไม่ต้องเปิดสาขาก่อน') + KIT.siteBlock(H > W, 'Strategic Management · Michael Porter'));
       this.svg = q(host, 'svg.w'); this.host = host; this.ow = new R.Person(host, 'ow'); ['tb', 'ls', 'st', 'p0', 'p1', 'p2', 'fold', 'qm', 'endc'].forEach((c) => (this[c] = q(host, '.' + c)));
@@ -247,26 +247,27 @@
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, out = C.ep - 0.5, tw = 950;
       put(this.tb, 1250, FLOOR - 150, 1, 0, 99, 0); op(this.tb, 1); const cardY = FLOOR - 150 - 24;
-      // he lays the unsigned lease on the table, then takes three papers from a folder in his other hand and lays them in a row, stepping before each so that his hand reaches
-      const pt = [C.know + 0.4, C.know + 2.3, C.know + 4.2], spot = [1120, 1450, 1780], oxs = [960, 1290, 1620], leaseX = 700;
-      let ox = 600; for (let i = 0; i < 3; i++) ox = lerp(ox, oxs[i], sg(t, pt[i] - 1.0, pt[i] - 0.25));
-      const mvO = [0, 1, 2].some((i) => moving(t, pt[i] - 1.0, pt[i] - 0.25));
-      ow.place(ox, FLOOR, { flip: 1, bob: mvO ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, 26);
-      const bk = [62, -150], hbW = ow.reach(0, bk[0], bk[1], 1), fold = [hbW[0] + 6, hbW[1] - 4];
+      // he lays the unsigned lease on the table (facing left), then takes three papers from a folder in his other hand: he walks right past the spot, turns back and lays each paper
+      // behind him, so a laid paper is never in front of his body (fix2)
+      const pt = [C.know + 0.4, C.know + 2.3, C.know + 4.2], spot = [1080, 1240, 1400], oxs = [1230, 1390, 1550], leaseX = 920;
+      let ox = 1080; for (let i = 0; i < 3; i++) ox = lerp(ox, oxs[i], sg(t, pt[i] - 1.0, pt[i] - 0.25));
+      const mvO = [0, 1, 2].some((i) => moving(t, pt[i] - 1.0, pt[i] - 0.25)), dir = mvO ? 1 : -1;
+      ow.place(ox, FLOOR, { flip: dir, bob: mvO ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, 26);
+      const bk = [62, -150], hbW = ow.reach(0, bk[0], bk[1], 1), fold = [hbW[0] - 6 * dir, hbW[1] - 4];
       let tgt = null, act = 0; const lay = sg(t, 0.1, 1.0);
-      if (t < 2.2) { tgt = [lerp(ox + 70, leaseX, lay), lerp(FLOOR - 380, cardY - 8, lay)]; act = 1 - sg(t, 1.5, 2.1); }
-      for (let i = 0; i < 3; i++) { const a = pt[i] - 0.3, g = pt[i] + 0.15, p = pt[i] + 0.9, r = pt[i] + 1.5;
-        if (t >= a && t < r) { const u1 = sg(t, a, g), u2 = sg(t, g, p); tgt = u2 > 0 ? [lerp(fold[0], spot[i], u2), lerp(fold[1], cardY - 8, u2) - 40 * Math.sin(u2 * Math.PI)] : [lerp(ox + 70, fold[0], u1), lerp(FLOOR - 330, fold[1], u1)]; act = t < p + 0.1 ? 1 : 1 - sg(t, p + 0.1, r); } }
+      if (t < 2.2) { tgt = [lerp(ox - 70, leaseX, lay), lerp(FLOOR - 380, cardY - 8, lay)]; act = 1 - sg(t, 1.5, 2.1); }
+      for (let i = 0; i < 3; i++) { const a = pt[i] - 0.2, g = pt[i] + 0.15, p = pt[i] + 0.9, r = pt[i] + 1.3;
+        if (t >= a && t < r) { const u1 = sg(t, a, g), u2 = sg(t, g, p); tgt = u2 > 0 ? [lerp(fold[0], spot[i], u2), lerp(fold[1], cardY - 8, u2) - 40 * Math.sin(u2 * Math.PI)] : [lerp(ox - 70, fold[0], u1), lerp(FLOOR - 330, fold[1], u1)]; act = t < p + 0.1 ? 1 : 1 - sg(t, p + 0.1, r); } }
       let hf; if (tgt && act > 0.02) { const l = ow.toL(tgt[0], tgt[1]); const rl = [lerp(8, l[0], act), lerp(130, l[1], act)]; hf = ow.reach(1, rl[0], rl[1], 1); } else { ow.reach(1, 56, -110, 1); hf = ow.toW(56, -110); }
-      put(this.fold, fold[0] + 4, fold[1] - 44, 0.9, -4, t, pt[0] - 0.8);
-      put(this.ls, t < 1.2 ? hf[0] + 6 : leaseX, t < 1.2 ? hf[1] - 10 : cardY - 40, 0.85, t < 1.2 ? 6 : -2); put(this.st, leaseX + 8, cardY - 62, 0.8, -5, t, 1.8);
-      [this.p0, this.p1, this.p2].forEach((e, i) => { const p = pt[i] + 0.9, inH = t >= pt[i] + 0.15 && t < p + 0.1, x = inH ? hf[0] + 4 : t >= p + 0.1 ? spot[i] : fold[0], y = inH ? hf[1] - 10 : t >= p + 0.1 ? cardY - 40 : fold[1] - 44; put(e, x, y, 0.8, t >= p + 0.1 ? (i - 1) * 3 : 4, t, pt[i] - 0.05); });
-      ow.look(0.9, t > C.most ? 0.3 : 0); ow.face(t > C.most ? 'worry' : 'smile', t > C.most ? 1 : 0, 0);
+      put(this.fold, fold[0] - 4 * dir, fold[1] - 44, 0.9, -4 * dir, t, pt[0] - 0.8);
+      put(this.ls, t < 1.0 ? hf[0] - 6 : leaseX, t < 1.0 ? hf[1] - 10 : cardY - 34, 0.9, t < 1.0 ? -6 : -2); put(this.st, leaseX, cardY - 118, 0.9, 0, t, 1.6);
+      [this.p0, this.p1, this.p2].forEach((e, i) => { const p = pt[i] + 0.9, inH = t >= pt[i] + 0.15 && t < p + 0.1, x = inH ? hf[0] - 4 : t >= p + 0.1 ? spot[i] : fold[0], y = inH ? hf[1] - 10 : t >= p + 0.1 ? cardY - 36 : fold[1] - 44; put(e, x, y, 0.9, t >= p + 0.1 ? (i - 1) * 2 : -4, t, pt[i] - 0.05); });
+      ow.look(0.9, t > C.most ? 0.3 : 0.15); ow.face(t > C.most ? 'worry' : 'smile', t > C.most ? 1 : 0, 0);
       // the narrator's question: the five tags light one after another
       q(this.host, '.hud').style.opacity = (seg(t, C.who - 0.2, C.who) * (1 - seg(t, C.know - 0.3, C.know))).toFixed(2); hudShow(this.host, 'hud', t, C.who - 0.2);
       const hot = Math.floor(Math.max(0, t - C.who) / 0.55) % 5; L.hudRender(this.host, 'hud', 5, t, { 0: -1, 1: -1, 2: -1, 3: -1, 4: -1 }, t > C.who && t < C.know - 0.3 ? hot : -1);
-      put(this.qm, ox + 110, FLOOR - 470 + bob(t, 8) * 2, 1, 6, t, C.most - 0.2); this.qm.style.opacity = (+this.qm.style.opacity * (1 - seg(t, C.know - 0.3, C.know))).toFixed(2);
-      camSet(this, t, [[0, 1000, 600, 1.2], [pt[0] - 0.3, 1050, 600, 1.2], [pt[2] - 0.2, 1300, 600, 1.2], [pt[2] + 3, 1300, 600, 1.2]], [[0, 800, 627, 1.3], [pt[0] - 0.3, 960, 627, 1.3], [pt[1] - 0.2, 1290, 627, 1.3], [pt[2] - 0.2, 1620, 627, 1.3], [pt[2] + 3, 1620, 627, 1.3]]);
+      put(this.qm, ox - 110 * dir, FLOOR - 470 + bob(t, 8) * 2, 1, 6, t, C.most - 0.2); this.qm.style.opacity = (+this.qm.style.opacity * (1 - seg(t, C.know - 0.3, C.know))).toFixed(2);
+      camSet(this, t, [[0, 1000, 600, 1.2], [pt[0] - 0.3, 1050, 600, 1.2], [pt[2] - 0.2, 1230, 600, 1.2], [pt[2] + 3, 1230, 600, 1.2]], [[0, 1000, 461, 1.45], [pt[0] - 1.0, 1000, 461, 1.45], [pt[0] - 0.2, 1085, 461, 1.45], [pt[1] - 1.0, 1085, 461, 1.45], [pt[1] - 0.2, 1160, 449, 1.4], [pt[2] - 1.0, 1160, 449, 1.4], [pt[2] - 0.2, 1250, 426, 1.32], [pt[2] + 3, 1250, 426, 1.32]]);
       this.endc.style.opacity = seg(t, out, out + 0.3).toFixed(2);
       KIT.endRender(this.host, t, V, C.ep - 0.1, C.see < 1 ? C.nm - 0.8 : C.see, C.nm);
     },

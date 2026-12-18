@@ -65,9 +65,9 @@
       this.C = { reg: T('ลูกค้าประจำ'), short: T('พักเที่ยงสั้น', 'พักเที่ยง'), book: T('ให้จองอาหารเดิม', 'จองอาหาร'), before: T('ก่อนมาถึง'), qq: T('ไหม'), old: T('ขายของเดิม', 'ของเดิม'), toold: T('ให้ลูกค้าเดิม', 'ลูกค้าเดิม'), like: T('ที่ชอบร้าน', 'ชอบร้าน'), back: T('กลับมาบ่อยขึ้น', 'บ่อยขึ้น') };
       const body = shopBack({ windows: [650, 1250], hatch: [1700, 2100], hood: 1900 }) + PERSON('ld', cast.lead) + PERSON('ch', cast.chef) + S.front({ counters: [[1000, 1480]], hatch: [1700, 2100] }) + PERSON('ca', cast.customer_a) + PERSON('wt', cast.waiter_a) +
         L.table('dk', 300) + L.emoji('pc', '🖥️', 110) + R.phone('pho', '#fff') + R.phone('lph', '#fff') + R.bubble('msg', 'จอง', 36, '#FFF4E3', 0) + bubbleQ('qm') + tagBox('tg0', 270, 64, '#E3EEFA', 'ลูกค้าประจำ', 32) + S.clock('clk') +
-        '<g class="rail"><rect x="-90" y="-8" width="180" height="16" rx="8" fill="#8E99A8" stroke="' + INK + '" stroke-width="4"/></g>' + tagBox('tk', 120, 56, '#FFF4E3', 'จอง', 28) + L.pan('pan') + L.emoji('st', '♨️', 56) + S.plate('pl') + L.emoji('ht0', '❤️', 66) + L.emoji('ht1', '❤️', 52) + tagBox('tg1', 340, 66, '#E3F3EA', 'กลับมาบ่อยขึ้น ↑', 30);
+        '<g class="rail"><rect x="-90" y="-8" width="180" height="16" rx="8" fill="#8E99A8" stroke="' + INK + '" stroke-width="4"/></g>' + tagBox('tk', 120, 56, '#FFF4E3', 'จอง', 28) + L.pan('pan') + L.emoji('st', '♨️', 56) + S.plate('pl') + tagBox('tg1', 360, 66, '#E3F3EA', 'กลับมาบ่อยขึ้นไหม?', 30);
       host.insertAdjacentHTML('beforeend', svgOpen(this, W, H, body)); this.svg = q(host, 'svg.w'); this.host = host;
-      ['ld', 'ch', 'ca', 'wt'].forEach((k) => (this[k] = new R.Person(host, k))); ['dk', 'pc', 'pho', 'lph', 'msg', 'qm', 'tg0', 'clk', 'rail', 'tk', 'pan', 'st', 'pl', 'ht0', 'ht1', 'tg1'].forEach((c) => (this[c] = q(host, '.' + c)));
+      ['ld', 'ch', 'ca', 'wt'].forEach((k) => (this[k] = new R.Person(host, k))); ['dk', 'pc', 'pho', 'lph', 'msg', 'qm', 'tg0', 'clk', 'rail', 'tk', 'pan', 'st', 'pl', 'tg1'].forEach((c) => (this[c] = q(host, '.' + c)));
     },
     render(t) {
       const C = this.C, V = this.V, ld = this.ld, ch = this.ch, ca = this.ca, wt = this.wt;
@@ -99,8 +99,7 @@
       else if (t < 7.0) { plX = 2010; plY = 622; L.P(wt, 1, lerp(2090, 2020, wp), lerp(640, 604, wp), 1); }
       else { const hh = wt.toW(100, -190); wt.reach(1, 100, -190, 1); plX = hh[0]; plY = hh[1] + 12; }
       put(this.pl, plX, plY, 1, 0, t, 6.5); wt.look(t > 6.95 ? 0.9 : -0.8, 0.2); wt.face('smile', 0, 0);
-      // the guest is happy: hearts and the "come back more often" tag
-      put(this.ht0, 2530, FLOOR - 470 - 24 * ((t * 0.9) % 1), 1, 0, t, 8.6); put(this.ht1, 2600, FLOOR - 440 - 18 * ((t * 0.9 + 0.5) % 1), 1, 0, t, 8.8);
+      // the hoped-for result stays a question (no hearts, no up arrow): will the guest come back more often?
       put(this.tg1, 2500, 240, 0.95, -2, t, C.back - 0.2);
       camSet(this, t, [[0, 700, 540, 1.0], [3.3, 800, 540, 1.0], [4.3, 1250, 540, 1.0], [5.1, 1500, 540, 1.0], [6.3, 1850, 540, 1.0], [7.2, 2100, 540, 1.0], [11, 2150, 540, 1.0]],
         [[0, 400, 627, 1.2], [3.4, 420, 627, 1.2], [4.3, 1000, 627, 1.2], [5.0, 1500, 627, 1.2], [6.3, 1900, 627, 1.2], [7.2, 2250, 627, 1.2], [11, 2300, 627, 1.2]]);
@@ -162,16 +161,17 @@
       const bpos = handed ? bc : bw; put(this.bx, bpos[0], bpos[1], 1, 0, t, 0.2); wt.look(0.8, 0); wt.face('smile', 0, 0);
       put(this.tg0, 1380, 190, 0.95, -2, t, C.newc - 0.2);
       // the chef carries a meal kit to a home cook and sets it on a table between them
-      const chX = mvp(ch, 1, 2350, 2930, t, 4.2, 5.4, 1), lay = sg(t, C.cook - 0.4, C.cook + 0.3), carry = t < C.cook - 0.4;
+      const chX = mvp(ch, 1, 2680, 2930, t, 4.45, 5.45, 1), lay = sg(t, C.cook - 0.4, C.cook + 0.3), carry = t < C.cook - 0.4;
       put(this.tk, 3035, FLOOR - 150, 1, 0, 99, 0); op(this.tk, seg(t, 4.5, 4.9)); const tkTop = FLOOR - 150 - 24;
-      ch.show(seg(t, 4.1, 4.4));
+      ch.show(seg(t, 4.3, 4.45));
       if (carry) { ch.reach(0, 40, -160, 1); ch.reach(1, 125, -170, 1); } else { const kh = ch.toW(85, -170); L.P(ch, 1, lerp(kh[0], 3010, lay), lerp(kh[1], tkTop - 20, lay), 1); L.P(ch, 0, lerp(kh[0], 2990, lay) - 20, lerp(kh[1], tkTop - 40, lay) * 0 + lerp(kh[1], tkTop - 40, lay), 1); }
       const kp = ch.toW(85, -170); put(this.kit, lerp(kp[0], 3040, lay), lerp(kp[1] + 40, tkTop - 2, lay), 1, 0, t, C.kit - 0.7); this.kit.style.opacity = seg(t, 4.3, 4.6).toFixed(2);
       ch.look(0.8, 0.1); ch.face('smile', 0, 0);
       stand(cb, 3140, -1, t, 3); cb.show(seg(t, 5.0, 5.4)); const take = sg(t, C.cook + 0.5, C.cook + 1.1); L.P(cb, 1, lerp(3170, 3070, take), lerp(FLOOR - 150, tkTop - 10, take), 1); cb.look(-0.8, 0.2); cb.face('flat', 1, 0);
       put(this.tg1, 2950, 235, 0.95, -3, t, C.both - 0.2); put(this.tg2, 3180, 235, 0.95, 3, t, C.buyer - 0.2); put(this.qm, 3065, 350 + bob(t, 6) * 2, 0.9, 5, t, C.learn - 0.2);
-      camSet(this, t, [[0, 900, 540, 1.0], [3.0, 1000, 540, 1.0], [3.5, 1100, 540, 1.0], [4.4, 2600, 540, 1.0], [5.2, 2950, 540, 1.0], [13, 3000, 540, 1.0]],
-        [[0, 700, 627, 1.2], [1.4, 900, 627, 1.2], [3.0, 1150, 627, 1.2], [3.5, 1150, 627, 1.2], [4.4, 2700, 627, 1.2], [5.2, 2950, 627, 1.2], [13, 3050, 627, 1.2]]);
+      // the camera stays on the office guest taking the box while "ลูกค้ากลุ่มใหม่" is said, then cuts to the chef just before "ส่วนชุดพร้อมปรุง" (no empty pan)
+      camSet(this, t, [[0, 900, 540, 1.0], [3.0, 1000, 540, 1.0], [3.5, 1100, 540, 1.0], [4.5, 1130, 540, 1.0], [4.51, 2880, 540, 1.0], [5.4, 2950, 540, 1.0], [13, 3000, 540, 1.0]],
+        [[0, 760, 461, 1.45], [1.4, 950, 461, 1.45], [3.0, 1300, 461, 1.45], [4.5, 1310, 461, 1.45], [4.51, 2960, 461, 1.45], [5.4, 3010, 461, 1.45], [13, 3040, 461, 1.45]]);
     },
   };
 
@@ -193,17 +193,17 @@
       const C = this.C, V = this.V, ow = this.ow, ch = this.ch;
       put(this.bd, 1150, 575, 1, 0, t, C.ask - 0.2);
       put(this.ta, 1150, 270, 1, 0, t, C.what - 0.2); put(this.ch0, 990, 340, 1, 0, t, C.what - 0.1); put(this.ch1, 1310, 340, 1, 0, t, C.what + 0.1);
-      put(this.tb, 700, 395, 1, 0, t, C.who - 0.2); put(this.rh0, 705, 480, 1, 0, t, C.who - 0.1); put(this.rh1, 705, 670, 1, 0, t, C.who + 0.1);
-      // the owner puts four tokens on the board: left column first, then he steps to the right column
-      const step = sg(t, 5.2, 6.0), aside = sg(t, 7.5, 9.2), ox = t < 1.4 ? lerp(560, 870, sg(t, 0.4, 1.3)) : lerp(lerp(870, 1190, step), 500, aside), mvO = (t > 0.4 && t < 1.3) || (step > 0 && step < 1) || (aside > 0 && aside < 1);
-      ow.place(ox, FLOOR, { flip: aside > 0 && aside < 1 ? -1 : 1, bob: mvO ? hop(t, 0) : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, mvO ? 26 : 0); L.swing(ow, t, 0, mvO); ow.reach(0, 30, -120, 1);
+      put(this.tb, 735, 395, 1, 0, t, C.who - 0.2); put(this.rh0, 740, 480, 1, 0, t, C.who - 0.1); put(this.rh1, 740, 670, 1, 0, t, C.who + 0.1);
+      // the owner puts four tokens on the board: left column first, then he steps into the gap between the columns and stays there (he never walks back across the row labels)
+      const step = sg(t, 5.2, 6.0), ox = t < 1.4 ? lerp(560, 870, sg(t, 0.4, 1.3)) : lerp(870, 1175, step), mvO = (t > 0.4 && t < 1.3) || (step > 0 && step < 1);
+      ow.place(ox, FLOOR, { flip: 1, bob: mvO ? hop(t, 0) : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, mvO ? 26 : 0); L.swing(ow, t, 0, mvO); ow.reach(0, 30, -120, 1);
       const cells = [[990, 480], [990, 670], [1310, 480], [1310, 670]], ts = [4.3, 4.95, 6.4, 7.05]; let hand = null; const handBase = [70, -190];
       const kpos = cells.map(([cx, cy], i) => { const a = ts[i] - 0.35, u = sg(t, ts[i] - 0.1, ts[i] + 0.35); if (t < a) return null; const h0 = ow.toW(handBase[0], handBase[1]); const x = lerp(h0[0], cx, u), y = lerp(h0[1], cy, u); if (t < ts[i] + 0.35) hand = [x, y]; return [x, y, u]; });
       if (t < 8.6) { if (hand) L.P(ow, 1, hand[0] - 14, hand[1] + 8, 1); else ow.reach(1, handBase[0], handBase[1], 1); } else ow.reach(1, 56, -110, 1);
       // the chef takes the meal-kit token (new product, new customers), walks it to the dashed tray and parks it
-      const cIn = sg(t, 7.6, 8.4), chx0 = lerp(1650, 1430, cIn), grab = sg(t, 8.5, 8.9), walkC = sg(t, 9.0, 9.7), chx = t < 9.0 ? chx0 : lerp(1430, 1560, walkC), mvC = (cIn > 0 && cIn < 1) || (walkC > 0 && walkC < 1);
+      const cIn = sg(t, 7.6, 8.4), chx0 = lerp(1650, 1430, cIn), grab = sg(t, 8.5, 8.9), walkC = sg(t, 9.0, 9.7), chx = t < 9.0 ? chx0 : lerp(1430, 1530, walkC), mvC = (cIn > 0 && cIn < 1) || (walkC > 0 && walkC < 1);
       ch.show(seg(t, 7.4, 7.7)); ch.place(chx, FLOOR, { flip: t < 9.0 ? -1 : 1, bob: mvC ? hop(t, 1) : bob(t, 1) }); ch.walk(mvC ? t * 11 + 1 : 0, mvC ? 26 : 0); L.swing(ch, t, 1, mvC); ch.reach(0, 30, -120, 1);
-      const land = sg(t, 9.7, 10.1), tray = [1730, 650]; let kitXY = null;
+      const land = sg(t, 9.7, 10.1), tray = [1680, 650]; let kitXY = null;
       if (t < 8.5) ch.reach(1, 56, -110, 1);
       else if (t < 9.0) { kitXY = [lerp(1310, 1310 - 0, grab), 670]; L.P(ch, 1, 1310 + 16, 670 + 4, 1); }
       else { const hk = ch.toW(100, -190); kitXY = [lerp(1310, hk[0], sg(t, 8.9, 9.1)), lerp(670, hk[1], sg(t, 8.9, 9.1))]; if (t >= 9.7) kitXY = [lerp(hk[0], tray[0], land), lerp(hk[1], tray[1] - 14, land)]; if (t < 9.7) ch.reach(1, 100, -190, 1); else L.P(ch, 1, kitXY[0] - 16, kitXY[1] + 6, 1); }
@@ -211,9 +211,9 @@
       kpos.forEach((p, i) => { const e = this['k' + i]; if (!p) { e.style.opacity = 0; return; } let x = p[0], y = p[1] - (i === 1 || i === 3 ? 0 : 0); if (i === 3 && kitXY) { x = kitXY[0]; y = kitXY[1]; } put(e, x, y, 1, i === 3 && t > 9.7 ? -3 : 0); e.style.opacity = i === 3 && t > 10.1 ? 0.55 : 1; });
       // notes of what is still unknown, one per cell
       [[0, 5.9], [1, 6.15], [2, 6.8], [3, 7.5]].forEach(([i, a]) => put(this['n' + i], cells[i][0], cells[i][1] + 62, 0.95, i % 2 ? 2 : -2, t, a));
-      put(this.tray, 1740, 650, 1, 0, t, C.park - 0.4);
-      put(this.p0, 1625, 320, 1, -2, t, C.rec - 0.1); put(this.p1, 1740, 320, 1, 2, t, C.pack - 0.1); put(this.p2, 1865, 320, 1, -2, t, C.buy - 0.1);
-      camSet(this, t, [[0, 1100, 540, 1.0], [7.8, 1250, 540, 1.0], [9.4, 1330, 540, 1.0], [14, 1330, 540, 1.0]], [[0, 1040, 627, 1.1], [7.4, 1040, 627, 1.1], [9.0, 1380, 627, 1.1], [14, 1450, 627, 1.1]]);
+      put(this.tray, 1690, 650, 1, 0, t, C.park - 0.4);
+      put(this.p0, 1565, 320, 1, -2, t, C.rec - 0.1); put(this.p1, 1680, 320, 1, 2, t, C.pack - 0.1); put(this.p2, 1795, 320, 1, -2, t, C.buy - 0.1);
+      camSet(this, t, [[0, 1100, 540, 1.0], [7.8, 1250, 540, 1.0], [9.4, 1330, 540, 1.0], [14, 1330, 540, 1.0]], [[0, 1060, 387, 1.2], [7.7, 1060, 387, 1.2], [8.4, 1476, 440, 1.37], [14, 1476, 440, 1.37]]);
     },
   };
 
@@ -233,7 +233,7 @@
       const C = this.C, V = this.V, ow = this.ow, ch = this.ch, ld = this.ld, out = C.ep - 0.5;
       put(this.tb, 1200, FLOOR - 150, 1, 0, 99, 0); op(this.tb, 1); const cardY = FLOOR - 150 - 24;
       // he takes three papers from a folder in his other hand and lays them in a row, stepping before each so that his hand reaches
-      const pt = [0.95, 2.1, 3.25], spot = [1080, 1240, 1400], oxs = [970, 1130, 1290];
+      const pt = [0.95, 2.1, 3.25], spot = [1000, 1160, 1320], oxs = [890, 1050, 1210];
       let ox = 800; for (let i = 0; i < 3; i++) ox = lerp(ox, oxs[i], sg(t, pt[i] - 0.65, pt[i] - 0.1)); ox = lerp(ox, 1150, sg(t, 4.3, 5.0));
       const mvO = [0, 1, 2].some((i) => moving(t, pt[i] - 0.65, pt[i] - 0.1)) || moving(t, 4.3, 5.0);
       ow.place(ox, FLOOR, { flip: 1, bob: mvO ? hop(t, 0) : bob(t, 0) }); ow.walk(mvO ? t * 11 : 0, mvO ? 26 : 0); L.swing(ow, t, 0, mvO);
@@ -241,20 +241,20 @@
       let tgt = null, act = 0;
       for (let i = 0; i < 3; i++) { const a = pt[i] - 0.25, g = pt[i] + 0.1, p = pt[i] + 0.55, r = pt[i] + 0.85;
         if (t >= a && t < r) { const u1 = sg(t, a, g), u2 = sg(t, g, p); tgt = u2 > 0 ? [lerp(fold[0], spot[i], u2), lerp(fold[1], cardY - 8, u2) - 40 * Math.sin(u2 * Math.PI)] : [lerp(ox + 70, fold[0], u1), lerp(FLOOR - 330, fold[1], u1)]; act = t < p + 0.1 ? 1 : 1 - sg(t, p + 0.1, r); } }
-      const up = sg(t, 4.8, 5.3) * (1 - sg(t, 9.0, 9.4)); let hf;
+      const up = sg(t, C.load - 0.4, C.load + 0.2) * (1 - sg(t, C.ep - 0.6, C.ep - 0.3)); let hf;
       if (tgt && act > 0.02) { const l = ow.toL(tgt[0], tgt[1]); const rl = [lerp(8, l[0], act), lerp(130, l[1], act)]; hf = ow.reach(1, rl[0], rl[1], 1); } else { hf = ow.reach(1, lerp(56, 80, up), lerp(-110, -320, up), 1); }
       put(this.fold, fold[0] + 4, fold[1] - 44, 0.9, -4, t, pt[0] - 0.8); fade(this.fold, t, 4.1, 4.4);
       [this.p0, this.p1, this.p2].forEach((e, i) => { const p = pt[i] + 0.55, inH = t >= pt[i] + 0.1 && t < p + 0.1, x = inH ? hf[0] + 4 : t >= p + 0.1 ? spot[i] : fold[0], y = inH ? hf[1] - 10 : t >= p + 0.1 ? cardY - 40 : fold[1] - 44; put(e, x, y, 0.9, t >= p + 0.1 ? (i - 1) * 3 : 4, t, pt[i] - 0.05); });
-      put(this.pk, 1500, cardY - 34, 0.95, 4, t, C.left); this.pk.style.opacity = (+this.pk.style.opacity * 0.4).toFixed(2);
+      put(this.pk, 1485, cardY - 34, 0.95, 4, t, C.left); this.pk.style.opacity = (+this.pk.style.opacity * 0.4).toFixed(2);
       ow.look(0.9, t > C.pick ? 0.3 : 0); ow.face(t > C.pick ? 'worry' : 'smile', t > C.pick ? 1 : 0, 0);
-      put(this.qm, 1300, FLOOR - 440 + bob(t, 8) * 2, 1, 6, t, C.pick - 0.2); fade(this.qm, t, C.ep - 0.7, C.ep - 0.4);
-      // three criteria: profit (the owner's raised hand points up at it), new customers (the lead points), kitchen load (the chef points)
-      put(this.cr0, 1150, 300, 1, -2, t, C.profit - 0.1); put(this.cr1, 1500, 330, 1, 2, t, C.newc - 0.1); put(this.cr2, 800, 330, 1, -2, t, C.load - 0.1);
-      const cp = sg(t, C.load - 0.4, C.load + 0.2) * (1 - sg(t, C.ep - 0.6, C.ep - 0.3)), lp = sg(t, C.newc - 0.5, C.newc + 0.1) * (1 - sg(t, C.load, C.load + 0.5));
-      ch.show(seg(t, C.load - 0.9, C.load - 0.6)); stand(ch, 740, 1, t, 2); ch.reach(1, lerp(56, 115, cp), lerp(-110, -330, cp), 1); ch.look(0.9, 0.3); ch.face('smile', 0, 0);
-      ld.show(seg(t, C.newc - 0.9, C.newc - 0.6)); stand(ld, 1660, -1, t, 3); ld.reach(1, lerp(56, 115, lp), lerp(-110, -330, lp), 1); ld.look(0.9, 0.3); ld.face('smile', 0, 0);
+      put(this.qm, 1255, FLOOR - 430 + bob(t, 8) * 2, 0.9, 6, t, C.pick - 0.2); fade(this.qm, t, C.load - 0.5, C.load - 0.2);
+      // three criteria, one per role as in EP16: profit over the chef, new customers over the lead, kitchen load over the owner; each raises a hand on his word and keeps it up
+      put(this.cr0, 860, 300, 1, -2, t, C.profit - 0.1); put(this.cr1, 1440, 300, 1, 2, t, C.newc - 0.1); put(this.cr2, 1150, 290, 1, -2, t, C.load - 0.1);
+      const cp = sg(t, C.profit - 0.4, C.profit + 0.2) * (1 - sg(t, C.ep - 0.6, C.ep - 0.3)), lp = sg(t, C.newc - 0.4, C.newc + 0.2) * (1 - sg(t, C.ep - 0.6, C.ep - 0.3));
+      ch.show(seg(t, C.profit - 0.9, C.profit - 0.6)); stand(ch, 860, 1, t, 2); ch.reach(1, lerp(56, 115, cp), lerp(-110, -330, cp), 1); ch.look(0.9, 0.3); ch.face('smile', 0, 0);
+      ld.show(seg(t, C.newc - 0.9, C.newc - 0.6)); stand(ld, 1440, -1, t, 3); ld.reach(1, lerp(56, 115, lp), lerp(-110, -330, lp), 1); ld.look(0.9, 0.3); ld.face('smile', 0, 0);
       camSet(this, t, [[0, 1100, 600, 1.1], [pt[0] - 0.3, 1100, 600, 1.1], [pt[2], 1150, 600, 1.1], [C.profit + 0.5, 1180, 600, 1.0], [C.load + 3, 1180, 600, 1.0]],
-        [[0, 1100, 627, 1.3], [pt[0] - 0.3, 1100, 627, 1.3], [pt[2], 1200, 627, 1.3], [C.profit - 0.2, 1100, 627, 1.3], [C.newc - 0.6, 1350, 627, 1.3], [C.load - 0.8, 1000, 627, 1.3], [C.load + 3, 1000, 627, 1.3]]);
+        [[0, 1000, 461, 1.45], [pt[0] - 0.3, 1000, 461, 1.45], [pt[2], 1160, 461, 1.45], [4.4, 1160, 461, 1.45], [C.profit - 0.9, 1150, 461, 1.45], [C.profit - 0.3, 1005, 461, 1.45], [C.newc - 0.5, 1005, 461, 1.45], [C.newc - 0.1, 1300, 461, 1.45], [C.load - 0.5, 1300, 461, 1.45], [C.load, 1165, 417, 1.29], [C.load + 3, 1165, 417, 1.29]]);
       this.endc.style.opacity = seg(t, out, out + 0.3).toFixed(2);
       KIT.endRender(this.host, t, V, C.ep - 0.1, C.see < 1 ? C.nm - 0.8 : C.see, C.nm);
     },
