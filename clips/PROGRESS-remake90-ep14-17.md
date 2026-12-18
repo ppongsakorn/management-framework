@@ -109,3 +109,10 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - ร่าง videos.json/changelog (patch), WebM VP9 crf 34 ×4 (13.6/11.0/9.7/8.1 MB) + ปก; video check ผ่าน, npm test 18/18 บนสำเนา main ชั่วคราว
 - ดูต่อเนื่อง/ฟังจริงยังไม่ได้ทำ (ระบบทำไม่ได้); ยังไม่ merge/deploy/YouTube
 - หลักฐาน: `Shared/Remake-90s/output/review-EP14-15-fix2-release-cc5-2026-12-18/`
+
+## 2026-12-18 — EP14/EP15 fix3 แก้ภาพ 2 จุด + ชุดปล่อยสุดท้าย (ContentWriter 1485711f)
+- EP14 ฉากกลับร้าน ทั้งสองขนาด: ใบเช่าวางที่ขอบโต๊ะซ้ายรูป (1572, FLOOR−142) แทนทับมุมรูป → ป้าย "ชุดอาหารไปออฟฟิศ" อ่านครบ 57.5–62.7 วิ ไม่บังหน้า
+- EP15 9:16 ฉากตาราง: keyframe กล้องหลังซูม z1.37/cx1476 → z1.075/cx1372 (เวลาเดิม 54.33–55.03) เห็น "ขายอะไร" + ของเดิม/ของใหม่ครบ, ไม่มีเศษขอบซ้าย, ยังเห็นพักไว้ก่อน/สูตร แพ็ก คนซื้อ/เชฟ/เจ้าของ
+- Output `Shared/Remake-90s/output/EP1{4,5}/review-character-v1-fix3/` (EP15 16:9 = สำเนา fix2 ทุก byte; render ใหม่ภาพตรงทุกเฟรม) PCM ตรง fix2 ทุก byte, 81.30/79.10 วิ; PSNR ต่างจริงเฉพาะช่วงแก้
+- ชุดปล่อยสุดท้าย `Shared/Remake-90s/output/review-EP14-15-fix3-release-cc5-2026-12-18/` (WebM ใหม่ 3 ไฟล์ + ansoff.webm เดิม, patch เดิมผ่าน apply --check กับ main d2c7462, ก่อน/หลัง, QC, seams ใหม่); README fix2 ชี้ไป fix3
+- ดูต่อเนื่อง/ฟังจริงยัง pending; ไม่ใช่อนุมัติ release; ไม่ merge/deploy/YouTube; ไม่แตะ dev/main

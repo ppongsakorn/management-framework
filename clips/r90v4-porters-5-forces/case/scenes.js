@@ -226,7 +226,7 @@
       ow.place(ox, FLOOR, { flip: 1, bob: mvO ? -Math.abs(Math.sin(t * 11)) * 7 : bob(t, 4) }); ow.walk(mvO ? t * 11 : 0, 26);
       const hn = ow.reach(1, lerp(70, 110, lay), lerp(-176, -200, lay), 1), hl = ow.reach(0, lerp(26, 120, lay), lerp(-168, -150, lay), 1); ow.look(t < C.back ? 0.9 : t < C.off - 0.5 ? 0.9 : 1.1, t < C.back ? 0 : -0.1); ow.face(t > C.branch - 0.3 ? 'worry' : 'smile', t > C.branch - 0.3 ? 1 : 0, 0);
       put(this.nb, hn[0] + 8, hn[1] - 24, 0.8, 8); op(this.nb, 1 - lay);
-      put(this.ls, lerp(hl[0] + 8, 1625, lay), lerp(hl[1] - 24, FLOOR - 150 - 24 - 42, lay), 0.8, lerp(-6, 8, lay));
+      put(this.ls, lerp(hl[0] + 8, 1572, lay), lerp(hl[1] - 24, FLOOR - 150 + 8, lay), 0.8, lerp(-6, -4, lay)); // fix3: lies on the table edge left of the picture, clear of its caption
       put(this.c1, ox - 170, FLOOR - 560, 1, -3, t, C.branch - 0.3); put(this.c2, ox + 260, FLOOR - 580, 1, 3, t, C.off - 0.8); put(this.qm, ox + 40, FLOOR - 500 + bob(t, 6) * 2, 1, 5, t, C.old - 0.2);
       camSet(this, t, [[0, 1300, 540, 1.0], [C.five + 1, 1300, 540, 1.0], [C.back - 1, 1500, 540, 1.0], [C.back + 1, 1600, 540, 1.0], [C.off + 1, 1600, 540, 1.0]],
         [[0, 760, 627, 1.3], [C.five + 1, 1150, 627, 1.3], [C.back - 1.2, 1150, 627, 1.3], [C.back + 0.2, 1500, 627, 1.3], [C.off + 1, 1620, 627, 1.3]]);
