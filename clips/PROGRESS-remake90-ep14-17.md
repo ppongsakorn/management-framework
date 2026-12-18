@@ -116,3 +116,9 @@ Rendered full EP17 on locked cast-all.json (18 codes) into Shared/.../EP17/revie
 - Output `Shared/Remake-90s/output/EP1{4,5}/review-character-v1-fix3/` (EP15 16:9 = สำเนา fix2 ทุก byte; render ใหม่ภาพตรงทุกเฟรม) PCM ตรง fix2 ทุก byte, 81.30/79.10 วิ; PSNR ต่างจริงเฉพาะช่วงแก้
 - ชุดปล่อยสุดท้าย `Shared/Remake-90s/output/review-EP14-15-fix3-release-cc5-2026-12-18/` (WebM ใหม่ 3 ไฟล์ + ansoff.webm เดิม, patch เดิมผ่าน apply --check กับ main d2c7462, ก่อน/หลัง, QC, seams ใหม่); README fix2 ชี้ไป fix3
 - ดูต่อเนื่อง/ฟังจริงยัง pending; ไม่ใช่อนุมัติ release; ไม่ merge/deploy/YouTube; ไม่แตะ dev/main
+
+## 2026-12-18 — EP14/EP15 fix3 เตรียมหน้าเว็บ + build + preview (ContentWriter 3fcee432, ผู้ใช้ "OK ละ ต่อได้เลย")
+- branch `release/ep14-15-character-fix3` จาก main d2c7462 (push แล้ว ไม่มี PR): a8f91d4 desktop, a4cd535 mobile, f1cf39d videos.json+changelog (patch fix3)
+- test 18/18, typecheck ผ่าน, static build 144 หน้า; preview ในเครื่อง: 4 หน้าคลิปเล่นไฟล์ fix3 ถูกขนาด/ความยาว (81.308/79.107), ไม่ล้น 360/390/1366, ไม่มี console error, /clips ลำดับ 13→17 ถูก
+- หลักฐาน `Shared/Remake-90s/output/review-EP14-15-fix3-release-cc5-2026-12-18/web-preview/`
+- ไม่ merge/deploy/YouTube; ดูต่อเนื่อง/ฟังจริงยัง pending
