@@ -66,3 +66,10 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 ## 2026-12-08 EP12 OKR layout-focus v3 deployed to prd (owner approval relayed by ContentWriter)
 - Site: PR #122 (release/ep12-okr-layout-focus from main ecc84c5; commits b420143 desktop, 958dacd mobile, 38e3762 changelog), merge 24f75f9, Pages run 48097528433 success. Only okr.webm/.webp, okr-mobile.webm/.webp, videos.json (title, 79 s, date) and changelog changed; 0334a21, EP09, EP17 not included; no YouTube.
 - Live check (headless Chromium, muted): /frameworks/okr/ desktop plays okr.webm 1920×1080, 78.81 s; phone (390 px) redirects to /mobile/f/okr/ and plays okr-mobile.webm 1080×1920, 78.81 s; both advance and reach the end, overflow 0, no console errors; /clips and /mobile/clips show "1:19". Live webm sizes match (7586305 / 7113307 B), posters md5-identical. Still not watched continuously by a person, not listened.
+
+## 2026-12-18 — ปิดรีวิว EP10/EP11 (ContentWriter สั่ง, ไม่ผลิตใหม่)
+- ใช้ `output/EP10/review-character-v1` (รอบ 2) และ `output/EP11/review-character-v1` (รอบ 3, 9:16 ใหม่กว่า round2); sha256 ตรง manifest 3 ธ.ค.; ไม่พบฉบับใหม่กว่า
+- ตรวจเครื่อง: 81.900 s ทั้ง 4 ไฟล์, decode 0 error, บทคำต่อคำตรง brief, PCM เสียงเดิม, ตัวละครกลาง 19 รหัสตรง, ปก/การ์ดตอนถัดไป/series ถูก, รอยต่อ EP09→12 บทต่อกัน
+- พบใหม่: EP10 สมุดบังหน้าเจ้าของ 12.4–18.5 s และ 65.75–68.75 s (เสนอแก้ scenes.js บรรทัด 94–95, 277–278, ยังไม่ทำ); EP11 คลิปบอร์ดบังหน้าชั่วครู่ 6.25–6.5 s
+- ชุดรีวิว: `Shared/Remake-90s/review-pack-EP10-11-2026-12-18/` (REVIEW-EP10-11.md, manifest.json, sheets/seams/covers/check)
+- ยังไม่มีคนดูต่อเนื่องหรือฟังจริง; ไม่ merge/deploy/YouTube
