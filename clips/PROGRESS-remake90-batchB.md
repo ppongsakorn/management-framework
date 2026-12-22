@@ -103,3 +103,11 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - EP11 ไม่แก้ (คง cut). ตรวจภาพนิ่ง 1.08/2.92/4.34/5.66, 9:16 46.61/68.31, บอร์ด, ปก 360 px; ปก 16:9 ชื่อเล็กกว่าตอนอื่น รอตัดสิน.
 - RC: output/release-candidate-EP10-11-round4-cc4-2026-12-22/ (webm×4, patch, bundle บน main 74d44a3, หลักฐาน). Preview worktree repo/web-ep10-11 branch preview/ep10-11-round4-cc4 (ไม่ push): test 18/18, typecheck, static build ผ่าน, Playwright เดสก์ท็อป/390/360 เล่นได้ 81.9 วินาที ไม่ล้น.
 - ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ merge/deploy/YouTube.
+
+## 2026-12-22 — EP11 รอบ 4 (ContentWriter: ชื่องานบนการ์ด 9:16 + ปก 16:9)
+- 9:16: ชื่องาน สต็อก/อบรม/ซ่อมเตา เป็นป้ายแยกเฉพาะแนวตั้ง ตัว 24 (ซ่อมเตา 21) + แถบสี; WIP 3 ×1.2, เต็ม ขยับขวา. 16:9 ไม่เปลี่ยน (164/164 เฟรมเหมือน). Commit 24366b1.
+- ปก 16:9: ตัวอักษร 74/50 → 104/70 (เท่า EP09/10/12), กล้องปก -695,470,1.2 ไม่บังหัวคอลัมน์ ข้อความเดิม.
+- ตรวจทุกเฟรม 12–82 (2101 เฟรม): ป้ายล้นการ์ด 0, WIP ทับหน้า 0, WIP–เต็ม ทับ 3.4 px เฉพาะ 30.33–30.53 (เด้งเข้า). cut เท่าเดิม, PCM = round3, 81.90 วินาทีทั้งสองขนาด.
+- ส่งที่ output/EP11/review-character-v1-round4/ (README + SHA256SUMS + compare/ ก่อน-หลัง 360 px).
+- RC ใหม่: output/release-candidate-EP10r4-EP11r4-cc4-2026-12-22/ (ชุดเดิมไม่แก้). Preview branch +2 commit (095616a, 37e7d46): test 18/18, typecheck, video:check, static build, Playwright ผ่าน, เสิร์ฟไฟล์ตรง round4.
+- ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ push/merge/deploy/YouTube.
