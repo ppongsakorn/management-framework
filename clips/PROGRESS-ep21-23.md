@@ -88,3 +88,19 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - ร่างเว็บ: `feature/ep01-03-character-v1-web` 01e730c (pushed, ไม่มี PR) — exampleSteps/diagram/ชื่อ/note/briefHash/ความยาวของ 3 slug + series.md; ไฟล์วิดีโอยังชี้คลิปเดิม; test 18/18, typecheck ผ่าน
 - ยังไม่ได้: ฟังจริง (ชื่อเฟรมเวิร์ก, ก้างปลา, ชื่อเว็บ, และ/แล้ว, อย่าเพิ่ง), ดูต่อเนื่องโดยคน; ห้าม merge/deploy/YouTube จนผู้ใช้ดูชุดใหม่
 - ค้าง: series.md แถว EP6 ยังมีคำว่า "แคชเชียร์" (นอกขอบเขต EP1–3)
+
+## 2026-12-22 — EP1–3 (5 Whys / PDCA / Fishbone) the central-cast version is on prd
+
+- The owner watched the review set and approved the deploy. I opened release branch `release/ep01-03-character-v1` from main 2861350. It is PR #138, merged at 21:41 as 09df9e5, and the Pages run succeeded.
+- What changed on the site:
+  - WebM files and covers for both sizes. All 12 are byte-identical to `review-character-v1`.
+  - videos.json: lengths 75/79/78 s.
+  - frameworks.json: example and diagram.
+  - series.md and a 2026-12-22 changelog entry.
+- Live checks, all passed (12/12 files match):
+  - Every media file's sha256 matches the review set.
+  - Desktop and mobile play, and the next-episode card goes 1→2→3→4.
+  - All example steps and diagrams are shown.
+  - /clips shows 27 episodes in order, and /updates still has the older entries.
+  - Evidence: `Shared/Remake-90s/output/EP01-03-prd-check-2026-12-22/`
+- Not done: no YouTube upload. The team has not listened for real or watched the clips start to finish. The series.md EP6 cashier mention is untouched (outside this scope).
