@@ -132,3 +132,4 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - ส่งที่ output/EP07/review-character-v1-fix2-2026-12-23/: 2489 เฟรม 83.0 วินาที, PCM MP4 ee162e0f555c2b10, WebM 188b70633981f222 (8.2/7.3 MB), framecheck 46→41 / 84→74 runs.
 - EP08 fix2: เปลี่ยนเฉพาะการ์ดท้าย 9:16; MP4 16:9 ไบต์เดิม. ส่งที่ output/EP08/review-character-v1-fix2-2026-12-23/, PCM 0eaad4302b565511, framecheck เท่าเดิม.
 - ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ merge/deploy/YouTube.
+- EP08 fix3 (ContentWriter เพิ่มเติม): ปก 16:9 ย้ายแถบชื่อ (x 730 กว้าง 1060, RACI x 730) ให้ ? เหนือ buyer เห็นครบ ข้อความเดิม; cover-batch.mjs รับตำแหน่งแถบชื่อแบบเลือกได้. ส่งที่ output/EP08/review-character-v1-fix3-2026-12-23/ (วิดีโอไบต์เดิมจาก fix2). ชุดปัจจุบัน: EP07 fix2, EP08 fix3.
