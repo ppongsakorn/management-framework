@@ -556,8 +556,8 @@
   "kanban": {
     "lang": "th",
     "desktop": {
-      "title": "Kanban: ทุกคนยุ่งหมด แล้วทำไมงานไม่เสร็จ?",
-      "durationSec": 187,
+      "title": "Kanban: กำลังทำ 12 งาน แล้วเสร็จกี่งาน?",
+      "durationSec": 82,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -566,8 +566,8 @@
       "poster": "videos/kanban.webp"
     },
     "mobile": {
-      "title": "Kanban: ทุกคนยุ่งหมด แล้วทำไมงานไม่เสร็จ?",
-      "durationSec": 187,
+      "title": "Kanban: กำลังทำ 12 งาน แล้วเสร็จกี่งาน?",
+      "durationSec": 82,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -577,10 +577,10 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-18",
       "ai": true
     },
-    "briefHash": "aa13cd52fa81"
+    "briefHash": "a5ff3450f72d"
   },
   "raci": {
     "lang": "th",
@@ -673,8 +673,8 @@
   "situational-leadership": {
     "lang": "th",
     "desktop": {
-      "title": "Situational Leadership: ทำไมบริหารทุกคนเหมือนกันไม่ได้",
-      "durationSec": 194,
+      "title": "Situational Leadership: ช่วยแค่ไหน ถึงไม่ขวางคนทำงาน?",
+      "durationSec": 82,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -683,8 +683,8 @@
       "poster": "videos/situational-leadership.webp"
     },
     "mobile": {
-      "title": "Situational Leadership: ทำไมบริหารทุกคนเหมือนกันไม่ได้",
-      "durationSec": 194,
+      "title": "Situational Leadership: ช่วยแค่ไหน ถึงไม่ขวางคนทำงาน?",
+      "durationSec": 82,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -694,7 +694,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-28",
+      "date": "2026-12-22",
       "ai": true
     },
     "briefHash": "00623b4bb502"
