@@ -78,3 +78,13 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Playwright บน live: เล่นได้ seek ท้ายขึ้นการ์ด 19→20→21→22 ทั้ง desktop และ mobile, /clips /updates และหน้ามือถือมีรายการใหม่ ไม่ทับ EP อื่น, error 0
 - หลักฐาน: Shared/Remake-90s/review-character-v1/release-ep19-21-2026-12-22/
 - ยังไม่ได้: ฟังจริง / ดูต่อเนื่องโดยคน / มือถือจริง
+
+## 2026-12-22 — EP1–3 (5 Whys / PDCA / Fishbone) ชุดตัวละครกลาง ส่งรีวิว
+
+- คำสั่ง: ContentWriter d75b1aad (บรีฟ EP01-03-character-production-brief-2026-12-22) ทำใหม่ 7 ฉากต่อตอน cast กลางเท่านั้น ไม่มีแคชเชียร์/ไล่ออก/เจ๊ง; ต่อด้วย 43b08f79 ให้ใช้กระดานทีมของ EP1 (เหนือโต๊ะ x2060) ใน EP2/3 และไม่อัดเสียงใหม่ตาม Whisper
+- ซอร์ส: branch `feature/character-v1-ep01-03-cc1` commit 7c0cf4e (pushed) — `clips/5-whys-90`, `clips/pdca-90`, `clips/fishbone-90`; `_shared/no-skill/align.py` อ่าน `voice/takes.json` เลือกเทคต่อฉาก
+- ไฟล์จริง: EP1 75.40 วิ, EP2 78.80 วิ, EP3 78.30 วิ ทั้ง 16:9/9:16; −15.2/−15.2/−15.3 LUFS; TP MP4 −1.4/−1.4/−1.1, WebM −1.0 ทุกไฟล์ (ชนเพดานพอดี); WebM 8.5–13.7 MB; decode 0 error
+- ส่งที่ `Shared/Remake-90s/output/EP01|EP02|EP03/review-character-v1/` (MP4+WebM สองขนาด, ปก, เสียงล้วน, บทที่อัดจริง, timings, metrics, sheets, ภาพความต่อเนื่องกระดาน, source.tar.gz, README)
+- ร่างเว็บ: `feature/ep01-03-character-v1-web` 01e730c (pushed, ไม่มี PR) — exampleSteps/diagram/ชื่อ/note/briefHash/ความยาวของ 3 slug + series.md; ไฟล์วิดีโอยังชี้คลิปเดิม; test 18/18, typecheck ผ่าน
+- ยังไม่ได้: ฟังจริง (ชื่อเฟรมเวิร์ก, ก้างปลา, ชื่อเว็บ, และ/แล้ว, อย่าเพิ่ง), ดูต่อเนื่องโดยคน; ห้าม merge/deploy/YouTube จนผู้ใช้ดูชุดใหม่
+- ค้าง: series.md แถว EP6 ยังมีคำว่า "แคชเชียร์" (นอกขอบเขต EP1–3)
