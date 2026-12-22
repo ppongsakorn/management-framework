@@ -175,12 +175,12 @@
     cues: (T) => ({ able: T('คนที่ทำได้'), nerve: T('ไม่กล้า'), ask: T('ลองถามว่า'), what: T('ถ้าเป็นเรา'), how: T('จะทำยังไง'), decide: T('ตัดสินใจ'), frame: T('ในกรอบ'), ready: T('คนที่พร้อม'), goal: T('เป้าหมาย'), bound: T('ขอบเขต'), own: T('เลือกวิธี') }),
     cam: (C, V) => V
       ? [[0, 1720, 640, 1.8], [C.ready - 0.4, 1720, 640, 1.8], [C.ready + 1.0, 1130, 640, 1.55], [C.own + 3, 1135, 640, 1.55]]
-      : ((t) => {   // round 4 (16:9 only): same start, end and times as before; sine ease (about half the peak speed of the cubic) and a short zoom-out mid-pan, so the chef enters whole and the camera settles gently
+      : ((t) => {   // round 4 (16:9 only): same start, end and times as before; smootherstep ease (no jolt at the start or the stop, ~60% of the cubic's peak speed) and a short zoom-out mid-pan, so the chef enters whole
         const a = C.ready - 0.4, b = C.ready + 1.0;
         if (t <= a) return [1690, 590, 1.8];
         if (t >= b) return R.kf(t, [[b, 1130, 590, 1.55], [C.own + 3, 1135, 590, 1.55]]);
-        const u = (t - a) / (b - a), e = (1 - Math.cos(Math.PI * u)) / 2;
-        return [1690 - 560 * e, 590, 1.8 - 0.25 * e - 0.15 * Math.pow(Math.sin(Math.PI * u), 2)];
+        const u = (t - a) / (b - a), e = u * u * u * (u * (6 * u - 15) + 10), w = 4 * u * (1 - u);
+        return [1690 - 560 * e, 590, 1.8 - 0.25 * e - 0.18 * w * w];
       }),
     frame(t, S, C, V) {
       const { nw, ow, ch } = S.p;
@@ -203,7 +203,7 @@
       ow.face(t < C.decide ? 'flat' : 'smile', 0, 0);
       S.put('q', 1550, 395, 1, 0, C.what + 0.2); if (t > C.how + 0.3) op(S.e.q, 0);
       // kitchen side: the ready head chef receives only the goal and the boundary, then arranges the cart his own way
-      ch.show(V ? seg(t, C.ready - 0.3, C.ready) : seg(t, C.ready - 0.08, C.ready + 0.17));   // round 4 (16:9): fades in only once his whole head is inside the wider pan
+      ch.show(V ? seg(t, C.ready - 0.3, C.ready) : seg(t, C.ready - 0.04, C.ready + 0.21));   // round 4 (16:9): fades in only once his whole head is inside the wider pan
       const turn = C.goal + 1.5, mine = C.goal + 1.7;
       ch.move(t, [[0, 1140]], F, [[0, 1], [turn, -1]]);
       ch.hands(t, { l: null, r: t < turn ? [[C.goal - 0.4, 1185, 590], [C.goal + 0.2, 1222, 580], [C.goal + 1.3, 1190, 600]] : [[mine - 0.3, 1040, 580], [mine + 0.4, 1010, 600], [mine + 1.0, 1070, 590], [mine + 1.6, 1110, 600], [mine + 2.2, 1050, 590], [C.own + 4, 1060, 600]] });
