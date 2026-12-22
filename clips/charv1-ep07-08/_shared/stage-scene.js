@@ -24,7 +24,7 @@
         });
         this.S = SD.finish(SD.build(host, L, { id, bg: d.bg, fg: d.fg, actors: d.actors, props: d.props, pins: d.pins, cam: d.cam, focus: d.focus, gf: d.gf, update: d.update, zk: d.zk, cyoff: d.cyoff }));
         if (d.end) {
-          const e = d.end, P = V ? { pd: [80, 300], next: [520, 860], see: [80, 1130], name: [80, 1195], url: [80, 1360], org: [80, 1410], ai: [80, 1455] }
+          const e = d.end, P = V ? { pd: [80, 300], next: [520, 860], see: [80, 1130], name: [80, 1195], url: [80, 1405], org: [80, 1455], ai: [80, 1500] }
                                  : { pd: [110, 150], next: [1370, 360], see: [110, 560], name: [110, 650], url: [110, 830], org: [110, 890], ai: [110, 970] };
           this.P = P;
           host.insertAdjacentHTML('beforeend',

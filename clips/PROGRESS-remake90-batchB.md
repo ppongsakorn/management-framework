@@ -124,3 +124,11 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - EP08: output/EP08/review-character-v1-2026-12-23/ 2515 เฟรม 83.833 วินาที (container 83.9), PCM MP4 0eaad4302b565511 = v2, WebM 89aaa03213adddca = live, WebM 7.3/6.9 MB.
 - framecheck EP08: 16:9 ไม่มีช่วง ≥6 เฟรม; 9:16 มี 1 ช่วง (หัว supplier_rep 64.37–64.57, 7 เฟรม 8%) ที่เหลือ 1–5 เฟรมระหว่างแพน. README แต่ละตอนมีตาราง mapping ทุกฉากและ QC แยกชนิด.
 - ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ merge/deploy/YouTube.
+
+## 2026-12-23 — EP07/EP08 character v1 fix2 (ContentWriter: หัว chef ล้นระหว่างแพน, ขอบ lead/owner, วงแดง, การ์ดท้าย 9:16)
+- EP07 ฉาก tell: กล้องตาม chef+owner (16:9 จาก 28.83 รวมจุดยืน lead x1260; 9:16 จาก 28.53, ป้าย "บอก" 9:16 จบ 28.53) → หัว chef ตัด 29.60–29.97 (12 เฟรม 57%) เหลือ 0 ทั้งสองขนาด.
+- EP07 ฉาก ladder: lead เริ่ม x1240 (เดิม 1400) ใน 16:9 → lead ตัด 41.43–41.87 เหลือ 0. คงไว้: owner เดินเข้า 58.30 (6 เฟรม 6%), lead เดินเข้า 9:16 31.33 (6 เฟรม 6%).
+- วงแดง hook: rx118/ry138 ยึดหัว owner ไม่ทับตา/ปาก. การ์ดท้าย 9:16 (stage-scene.js ใช้ร่วม): URL ลง 45 px ไม่อยู่ใต้ป้ายชื่อเว็บ.
+- ส่งที่ output/EP07/review-character-v1-fix2-2026-12-23/: 2489 เฟรม 83.0 วินาที, PCM MP4 ee162e0f555c2b10, WebM 188b70633981f222 (8.2/7.3 MB), framecheck 46→41 / 84→74 runs.
+- EP08 fix2: เปลี่ยนเฉพาะการ์ดท้าย 9:16; MP4 16:9 ไบต์เดิม. ส่งที่ output/EP08/review-character-v1-fix2-2026-12-23/, PCM 0eaad4302b565511, framecheck เท่าเดิม.
+- ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ merge/deploy/YouTube.

@@ -25,7 +25,7 @@
     P.p2 = prop('paper', { w: 70, h: 80, label: ['ใบสั่ง', 'ของ'], fs: 17, z: 3 }, hand('buyer', 'R', 0, -26));
     P.pan = prop('pan', { scale: 0.7, z: 1 }, at(300, 508)); P.ok = prop('check', { z: 5, hidden: true, scale: 0.8 }, at(280, 400)); P.ok.appear(cStove);
     P.bottle = prop('custom', { svg: bottle(), z: 5, hidden: true, scale: 0.9 }, at(600, 330)); P.bottle.appear(cOwner - 0.2);
-    P.ring = prop('custom', { z: 5, hidden: true, svg: '<ellipse class="rg" rx="106" ry="170" style="fill:none;stroke:' + RED + ';stroke-width:8;stroke-dasharray:22 14"/>', update: (el, t) => el.pi.querySelector('.rg').setAttribute('transform', 'rotate(' + (t * 40).toFixed(1) + ')') }, at(560, 440)); P.ring.appear(cOwner);
+    P.ring = prop('custom', { z: 5, hidden: true, svg: '<ellipse class="rg" rx="118" ry="138" style="fill:none;stroke:' + RED + ';stroke-width:8;stroke-dasharray:22 14"/>', update: (el, t) => el.pi.querySelector('.rg').setAttribute('transform', 'rotate(' + (t * 40).toFixed(1) + ')') }, head('owner', 28)); P.ring.appear(cOwner);
     // the owner is busy at the desk, then stops to answer
     owner.pose('L', 0, 'chest', 0.01).gaze(0, '#nb'); for (let k = 0; k < 5; k++) owner.pose('R', 0.2 + k * 0.4, k % 2 ? 'deskW2' : 'deskW', 0.18);
     owner.gaze(1.4, '@buyer').pose('R', 2.0, 'down', 0.3); P.pen.go(1.9, 2.2, at(650, 522, 60), 10); owner.gaze(c1 - 0.6, [tbx, 520, 'w']).gaze(c1 + 0.6, '#p1').pose('R', c1 + 0.8, 'give', 0.3).pose('R', c1 + 1.5, 'down', 0.3);
@@ -43,7 +43,7 @@
       bg: SC.room() + SC.window(480, 230) + SC.window(1000, 230) + SC.stove(300, 300, 3) + SC.table(tbx, 180, 548) + SC.plant(1460),
       fg: SC.counter(600, 260, 560),
       actors: { owner, wa, buyer }, props: P, pins: N,
-      focus: [{ t: 0, ids: ['owner', 310], pad: 160 }, { t: 1.0, ids: ['owner', 790], pad: 220 }, { t: c1 - 0.9, ids: V ? [1020, tbx + 60] : ['owner', tbx], pad: V ? 220 : 140 }, { t: c2 - 0.5, ids: ['owner', 790], pad: 200 }, { t: cNeck, ids: [V ? 300 : 190], pad: 200 }, { t: cOwner - 0.6, ids: ['owner', 1020], pad: 200 }],
+      focus: [{ t: 0, ids: ['owner', 310], pad: 160 }, { t: 1.0, ids: ['owner', 790], pad: 220 }, { t: c1 - 0.9, ids: V ? [1020, tbx + 60] : ['owner', tbx], pad: V ? 220 : 140 }, { t: c2 - 0.5, ids: ['owner', 790], pad: 200 }, { t: cNeck, ids: [V ? 300 : 190], pad: 200 }, { t: cOwner - 0.6, ids: V ? [440, 1020] : ['owner', 1020], pad: V ? 130 : 200 }],
       kpis: [],
     };
   });
@@ -114,11 +114,11 @@
     owner.pose('L', cOwnPick + 0.3, 'down', 0.3).pose('R', cOwnPick + 0.4, 'high', 0.3).pose('R', cShift + 1.2, 'down', 0.4);
     owner.gaze(cOwnPick + 0.4, [sbx, 380, 'w']); lead.gaze(cOwnPick + 0.5, [sbx, 380, 'w']); chef.gaze(cOwnPick + 0.6, [sbx, 380, 'w']);
     chef.expr(0, 'worry', 1).expr(cTell + 1.2, 'flat', 0); owner.expr(0, 'flat', 1); lead.expr(0, 'flat', 0).expr(cShift + 0.9, 'smile', 0);
-    const N = { tell: show(pin('บอก', at(220, 360), { size: 44, bg: YEL }), cTell + 0.1, cTell + 2.0), sell: show(pin('อธิบาย', at(760, 270), { size: 44, bg: '#BFD6F2' }), cSell, V ? cAsk - 0.55 : cSell + 2.4), ask: show(pin('ปรึกษา', V ? at(800, 205) : at(sbx, 222), { size: 44, bg: '#BFE5CC' }), cAsk - 0.3, V ? cOwnPick - 0.3 : undefined) };
+    const N = { tell: show(pin('บอก', at(220, 360), { size: 44, bg: YEL }), cTell + 0.1, V ? cTell + 1.3 : cTell + 2.0), sell: show(pin('อธิบาย', at(760, 270), { size: 44, bg: '#BFD6F2' }), cSell, V ? cAsk - 0.55 : cSell + 2.4), ask: show(pin('ปรึกษา', V ? at(800, 205) : at(sbx, 222), { size: 44, bg: '#BFE5CC' }), cAsk - 0.3, V ? cOwnPick - 0.3 : undefined) };
     return {
       bg: SC.room() + SC.window(560, 230) + SC.fridge(180, true) + SC.rail(660, 260) + SC.counter(790, 220, 548) + board + SC.plant(1000),
       actors: { owner, chef, lead }, props: P, pins: N,
-      focus: [{ t: 0, ids: [330, 440], pad: 150 }, { t: cSell - 0.6, ids: [700, 880], pad: 160 }, ...(V ? [{ t: cAsk - 0.9, ids: [680, 1100], pad: 120, tr: 1.2 }, { t: cOwnPick - 0.2, ids: [655, 1445], pad: 60, tr: 1.2, dy: -30 }] : [{ t: cAsk - 0.9, ids: [700, 1450], pad: 140, tr: 1.2, dy: -50 }])],
+      focus: [{ t: 0, ids: [330, 440], pad: 150 }].concat(V ? [{ t: cTell + 1.3, ids: ['chef', 'owner'], pad: 200, tr: 0.6 }, { t: cSell - 0.6, ids: [700, 880], pad: 160 }] : [{ t: cTell + 1.6, ids: ['chef', 'owner', 1260], pad: 260, tr: 0.9 }, { t: cSell - 0.6, ids: [700, 1260], pad: 140 }]).concat(V ? [{ t: cAsk - 0.9, ids: [680, 1100], pad: 120, tr: 1.2 }, { t: cOwnPick - 0.2, ids: [655, 1445], pad: 60, tr: 1.2, dy: -30 }] : [{ t: cAsk - 0.9, ids: [700, 1450], pad: 140, tr: 1.2, dy: -50 }]),
       kpis: [],
     };
   });
@@ -126,7 +126,7 @@
   // =============================================================== 4 levels 4-7 on one board: owner and lead place task cards and point at who decides
   SD.defScene('ladder', ({ L, V, T }) => {
     const cAgree = T('ตัดสินใจร่วม', 'ร่วมกัน'), cAdv = T('คำแนะนำ', 'แนะนำ'), cInq = T('แล้วค่อยถามผล', 'ถามผล'), cDel = T('มอบอำนาจ', 'เต็ม'), cNot = T('ไม่ต้องผลัก', 'ผลัก');
-    const owner = actor('owner', 560), lead = actor('lead', 1400, { face: -1 });
+    const owner = actor('owner', 560), lead = actor('lead', V ? 1400 : 1240, { face: -1 });
     const P = {}, bx0 = 700, cw = 140, cx = (i) => bx0 + cw / 2 + i * cw, cy = 318;   // columns for levels 4, 5, 6, 7
     let board = R(bx0, 196, cw * 4, 190, '#fff', ';stroke:' + INK + ';stroke-width:6') + R(bx0 - 8, 386, cw * 4 + 16, 12, WOOD, ';stroke:' + INK + ';stroke-width:4');
     for (let i = 1; i < 4; i++) board += '<path d="M' + (bx0 + i * cw) + ' 196 V386" style="stroke:' + INK + ';stroke-width:3"/>';
@@ -172,7 +172,7 @@
     return {
       bg: SC.room() + SC.window(330, 230) + SC.plant(470) + board + SC.window(1500, 230) + SC.plant(1620),
       actors: { owner, lead }, props: P, pins: { res: show(pin('ผล?', head('owner', -12, -110), { size: 36, bg: '#BFE5CC' }), cInq + 0.6, cDel - 0.3) },
-      focus: [{ t: 0, ids: [560, 1400], pad: 160, dy: -40 }, { t: cAgree - 1.1, ids: [650, 1000], pad: 200, dy: -40 }, { t: cAdv - 0.9, ids: [760, 1120], pad: 200, dy: -40 }, { t: cInq - 1.0, ids: V ? [600, 1330] : [800, 1160], pad: V ? 150 : 200, dy: -40 }, { t: cDel - 1.0, ids: V ? [600, 1330] : [960, 1320], pad: V ? 150 : 200, dy: -40 }, { t: cNot - 0.2, ids: [640, 1320], pad: 220, tr: 1.2, dy: -40 }],
+      focus: [{ t: 0, ids: [560, V ? 1400 : 1240], pad: 160, dy: -40 }, { t: cAgree - 1.1, ids: [650, 1000], pad: 200, dy: -40 }, { t: cAdv - 0.9, ids: [760, 1120], pad: 200, dy: -40 }, { t: cInq - 1.0, ids: V ? [600, 1330] : [800, 1160], pad: V ? 150 : 200, dy: -40 }, { t: cDel - 1.0, ids: V ? [600, 1330] : [960, 1320], pad: V ? 150 : 200, dy: -40 }, { t: cNot - 0.2, ids: [640, 1320], pad: 220, tr: 1.2, dy: -40 }],
       kpis: [],
     };
   });
