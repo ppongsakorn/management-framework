@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai } from "next/font/google";
 import { frameworks } from "@/lib/data";
 import { isProd } from "@/lib/site";
+import { EARLY_CLICK } from "@/lib/video";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans_Thai({
@@ -33,7 +34,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th" className={plex.variable} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        {/* Before the page's JavaScript is ready, keep a click on a clip's play button (lib/video.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY_CLICK }} />
+        {children}
+      </body>
     </html>
   );
 }
