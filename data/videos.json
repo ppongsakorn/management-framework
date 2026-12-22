@@ -148,8 +148,8 @@
   "value-stream-mapping": {
     "lang": "th",
     "desktop": {
-      "title": "Value Stream Mapping: แปดนาทีนั้น อาหารอยู่ไหน?",
-      "durationSec": 135,
+      "title": "Value Stream Mapping: สิบห้านาที อาหารรอตรงไหน?",
+      "durationSec": 84,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -158,8 +158,8 @@
       "poster": "videos/value-stream-mapping.webp"
     },
     "mobile": {
-      "title": "Value Stream Mapping: แปดนาทีนั้น อาหารอยู่ไหน?",
-      "durationSec": 135,
+      "title": "Value Stream Mapping: สิบห้านาที อาหารรอตรงไหน?",
+      "durationSec": 84,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -169,7 +169,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-18",
       "ai": true
     },
     "briefHash": "cf780407b6c7"
@@ -295,8 +295,8 @@
   "reversible-vs-irreversible": {
     "lang": "th",
     "desktop": {
-      "title": "Reversible vs Irreversible: ลองแบ่งรอบพรุ่งนี้ หรือสั่งเตาวันนี้?",
-      "durationSec": 134,
+      "title": "Reversible vs Irreversible: ลองแบ่งรอบ หรือซื้อเตาเลย?",
+      "durationSec": 82,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -305,8 +305,8 @@
       "poster": "videos/reversible-vs-irreversible.webp"
     },
     "mobile": {
-      "title": "Reversible vs Irreversible: ลองแบ่งรอบพรุ่งนี้ หรือสั่งเตาวันนี้?",
-      "durationSec": 134,
+      "title": "Reversible vs Irreversible: ลองแบ่งรอบ หรือซื้อเตาเลย?",
+      "durationSec": 82,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -316,7 +316,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-18",
       "ai": true
     },
     "briefHash": "dc31ed10d44e"
@@ -761,8 +761,8 @@
   "goodharts-law": {
     "lang": "th",
     "desktop": {
-      "title": "Goodhart's Law: เจ็ดนาทีหายไปไหน?",
-      "durationSec": 134,
+      "title": "Goodhart's Law: จอบอกแปดนาที ลูกค้ารอสิบห้า",
+      "durationSec": 84,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -771,8 +771,8 @@
       "poster": "videos/goodharts-law.webp"
     },
     "mobile": {
-      "title": "Goodhart's Law: เจ็ดนาทีหายไปไหน?",
-      "durationSec": 134,
+      "title": "Goodhart's Law: จอบอกแปดนาที ลูกค้ารอสิบห้า",
+      "durationSec": 84,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -782,7 +782,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-18",
       "ai": true
     },
     "briefHash": "5e6b9d07b594"
