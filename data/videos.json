@@ -266,8 +266,8 @@
   "second-order-thinking": {
     "lang": "th",
     "desktop": {
-      "title": "Second-Order Thinking: ยี่สิบชุด รับไหวไหม?",
-      "durationSec": 132,
+      "title": "Second-Order Thinking: ยี่สิบชุด แล้วโต๊ะในร้านล่ะ?",
+      "durationSec": 82,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -276,8 +276,8 @@
       "poster": "videos/second-order-thinking.webp"
     },
     "mobile": {
-      "title": "Second-Order Thinking: ยี่สิบชุด รับไหวไหม?",
-      "durationSec": 132,
+      "title": "Second-Order Thinking: ยี่สิบชุด แล้วโต๊ะในร้านล่ะ?",
+      "durationSec": 82,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -287,7 +287,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-18",
       "ai": true
     },
     "briefHash": "fce78a36d377"
@@ -382,8 +382,8 @@
   "backcasting": {
     "lang": "th",
     "desktop": {
-      "title": "Backcasting: ชุดสุดท้ายต้องออกจากร้านกี่โมง?",
-      "durationSec": 140,
+      "title": "Backcasting: จะถึงห้องเที่ยงยี่สิบห้า ต้องพร้อมกี่โมง?",
+      "durationSec": 81,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -392,8 +392,8 @@
       "poster": "videos/backcasting.webp"
     },
     "mobile": {
-      "title": "Backcasting: ชุดสุดท้ายต้องออกจากร้านกี่โมง?",
-      "durationSec": 140,
+      "title": "Backcasting: จะถึงห้องเที่ยงยี่สิบห้า ต้องพร้อมกี่โมง?",
+      "durationSec": 81,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -403,7 +403,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-22",
       "ai": true
     },
     "briefHash": "8f0cbf7dcf78"
@@ -440,8 +440,8 @@
   "scenario-planning": {
     "lang": "th",
     "desktop": {
-      "title": "Scenario Planning: ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?",
-      "durationSec": 173,
+      "title": "Scenario Planning: กล่องครบ แต่คนรับยังไม่มา",
+      "durationSec": 83,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -450,8 +450,8 @@
       "poster": "videos/scenario-planning.webp"
     },
     "mobile": {
-      "title": "Scenario Planning: ถ้าถึงเวลานัดแล้วคนรับยังไม่มา?",
-      "durationSec": 173,
+      "title": "Scenario Planning: กล่องครบ แต่คนรับยังไม่มา",
+      "durationSec": 83,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -461,7 +461,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-21",
       "ai": true
     },
     "briefHash": "fbf27911b690"
