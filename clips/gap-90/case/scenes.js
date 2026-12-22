@@ -109,7 +109,7 @@
       const sum = '<g class="sm"><rect x="-210" y="-82" width="420" height="164" rx="18" fill="#fff" stroke="' + INK + '" stroke-width="6"/>' + T('รวม 150 นาที', 0, -26, 42, INK, 'text-anchor="middle" class="s1"') + T('÷ 10 = 15 นาที', 0, 44, 52, '#E5402F', 'text-anchor="middle" class="s2"') + '</g>';
       const note = '<g class="nt"><rect x="-120" y="-70" width="240" height="140" rx="8" fill="#FFE680" stroke="' + INK + '" stroke-width="5"/>' + T('เฉลี่ย', 0, -14, 34, INK, 'text-anchor="middle"') + T('≤ 10 นาที', 0, 38, 46, '#2B7A4B', 'text-anchor="middle"') + '</g>';
       // exits are drawn first so a guest walking away passes behind the ones still waiting
-      const body = R.shopBG(0) + '<g transform="translate(1000 470)">' + rail + '</g>' + peopleAs({ g1: 'customer_a', g2: 'customer_b', g3: 'customer_c', ow: 'owner', hs: 'lead' }) + tks + sum + note + '<g transform="translate(1340 240)">' + wallClock('wc') + '</g>' + stopwatch('sw') + pen('pn', '#245FA6') + bag('b0') + bag('b1') + bag('b2');
+      const body = R.shopBG(0) + '<g transform="translate(1000 300)">' + rail + '</g>' + peopleAs({ g1: 'customer_a', g2: 'customer_b', g3: 'customer_c', ow: 'owner', hs: 'lead' }) + tks + sum + note + '<g transform="translate(1340 200)">' + wallClock('wc') + '</g>' + stopwatch('sw') + pen('pn', '#245FA6') + bag('b0') + bag('b1') + bag('b2');
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body)); finish(host, this);
       this.ow = new R.Person(host, 'ow'); this.hs = new R.Person(host, 'hs'); this.g1 = new R.Person(host, 'g1'); this.g2 = new R.Person(host, 'g2'); this.g3 = new R.Person(host, 'g3');
       Object.assign(this, { host, sw: q(host, '.sw'), swh: q(host, '.sw-h'), pn: q(host, '.pn'), sm: q(host, '.sm'), nt: q(host, '.nt'), s1: q(host, '.s1'), s2: q(host, '.s2'), wch: q(host, '.wc-h'), bags: [q(host, '.b0'), q(host, '.b1'), q(host, '.b2')], ks: [...Array(10).keys()].map((i) => q(host, '.k' + i)) });
@@ -117,21 +117,23 @@
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, hs = this.hs, gs = [this.g1, this.g2, this.g3];
       camSet(this, t, [[0, 880, 540, 1.15], [C.first - 0.3, 880, 540, 1.15], [C.first + 0.4, 1000, 520, 1.2], [C.sum + 0.3, 1000, 480, 1.25]],
-        [[0, 400, 600, 1.5], [C.ten, 400, 600, 1.5], [C.first - 0.5, 400, 600, 1.5], [C.first + 0.5, 1000, 600, 1.2], [C.sum + 0.3, 1000, 560, 1.2]]);
+        [[0, 445, 600, 1.4], [C.ten, 445, 600, 1.4], [C.first - 0.5, 445, 600, 1.4], [C.first + 0.5, 975, 600, 1.1], [C.sum + 0.3, 975, 560, 1.1]]);   // fix2: 9:16 opens at 445/1.4 so the head of shop's head (x 735-825) is inside the frame, was 400/1.5; then wide enough for the owner (x 542) and all ten tickets (to x 1395); was 1000 at 1.2, which cut the owner at the left edge
       const PS = 430, FRONT = FLOOR, BACK = FLOOR - 24;                       // pick-up spot for guests, floor lines of the queue and of the exits
       // owner serves at the pick-up spot (faces left); before that he sticks the target note on the wall at "ไม่เกินสิบนาที"
       ow.place(600, FLOOR, { flip: -1, bob: bob(t, 0) });
-      const st = A(t, C.ten - 0.5, C.ten + 0.1), noteDone = st >= 1;
+      // fix2: the target note goes on the wall above head height (faces sit at y 440-560), held at arm's length to the left of the owner's face
+      const NX = 410, NY = 370, NS = 0.72, up = A(t, C.ten - 1.0, C.ten - 0.5), st = A(t, C.ten - 0.5, C.ten + 0.1), down = A(t, C.ten + 0.2, C.ten + 0.7), noteDone = st >= 1;
       // serve times: guest 1 at "ได้อาหาร", guests 2 and 3 in the quick run after "สิบคนแรก"
       const serve = [C.to, C.first + 0.2, C.first + 1.0], arrive = serve.map((v) => v - 0.9), leave = serve.map((v) => v + 0.5);
       const handing = serve.map((v) => A(t, v - 0.45, v)), after = serve.map((v) => t > v);
       let owHand;
       const hi = serve.findIndex((v, i) => t > v - 0.7 && t < v + 0.3);
       if (!noteDone || hi < 0) {
-        const nh = reachW(ow, 1, mix(580, 498, st), mix(610, 520, st), 1); owHand = nh;
-        put(this.nt, noteDone ? 380 : nh[0] - 18, noteDone ? 505 : nh[1] - 6, 0.78, noteDone ? -2 : -6, 99, 0); this.nt.style.opacity = t > C.ten - 0.7 ? 1 : 0;
+        const hx = noteDone ? mix(500, 520, down) : mix(580, 500, up), hy = noteDone ? mix(462, 640, down) : mix(610, 462, up);
+        const nh = reachW(ow, 1, hx, hy, 1); owHand = nh;
+        put(this.nt, noteDone ? NX : mix(nh[0] - 86, NX, st), noteDone ? NY : mix(nh[1] - 78, NY, st), NS, noteDone ? -2 : mix(-6, -2, st), 99, 0); setOp(this.nt, A(t, C.ten - 0.5, C.ten - 0.35));   // appears only once the arm is up, clear of the first guest's face
         ow.rest(0, 0);
-      } else { owHand = reachW(ow, 1, PS + 80, 625, 1); ow.rest(0, 0); put(this.nt, 380, 505, 0.78, -2, 99, 0); this.nt.style.opacity = 1; }
+      } else { owHand = reachW(ow, 1, PS + 80, 625, 1); ow.rest(0, 0); put(this.nt, NX, NY, NS, -2, 99, 0); this.nt.style.opacity = 1; }
       ow.look(hi >= 0 ? -1 : -0.9, hi >= 0 ? 0.3 : 0.1); ow.face('smile', 0, 0);
       // the three guests: step up to the spot, take a bag from the owner's hand, then walk off to the left behind the others
       const wait = [PS - 90, PS - 200, PS - 300];
@@ -155,15 +157,16 @@
       const hx = idx === 0 ? mix(780, pos(0), A(t, C.from - 0.3, tw0)) : mix(pos(cur), pos(nxt), idx >= 10 ? 0 : Math.min(1, f * 1.2));
       const hX = Math.min(1330, hx) - 10;
       hs.place(hX, FLOOR, { flip: 1, bob: bob(t, 1) }); hs.walk(t * 10, (idx > 0 && idx < 10) || (idx === 0 && t > C.from) ? 14 : 0);
-      const writing = t > tw0 - 0.2 && idx < 10; const tgt = [hX + 100, 590 - (writing ? 60 * Math.sin(Math.min(1, f) * Math.PI) : 0) + 12];
+      // fix2: tickets hang above head height (y 315-405), so the pen writes from below: hand near y 455-470, pen tip at the ticket's lower edge
+      const writing = t > tw0 - 0.2 && idx < 10; const tgt = [hX + 95, 478 - (writing ? 14 * Math.sin(Math.min(1, f) * Math.PI) : 0)];
       const hh = reachW(hs, 1, tgt[0], tgt[1] - 8, 1), lh = reachW(hs, 0, hX + 70, 640, 1);
       const runs = t > C.from && t < tw0 + 0.1; put(this.sw, lh[0] + 2, lh[1] - 30, 0.8, 0, 99, 0); this.sw.style.opacity = t > C.from - 0.4 ? 1 : 0; this.swh.setAttribute('transform', 'rotate(' + (runs ? (t - C.from) * 160 : 360 * 0.6).toFixed(0) + ')');
       this.pn.setAttribute('transform', at(hh[0], hh[1]) + ' rotate(-16)'); this.pn.style.opacity = writing ? 1 : 0;
       hs.look(0.8, -0.2); hs.face('smile', 0, 0);
-      this.ks.forEach((k, i) => { const a0 = gaps(i); const o = A(t, a0, a0 + 0.12); put(k, 640 + i * 80, 530, 0.8, (i % 2 ? 1 : -1) * 1.5, t, a0 - 0.1); k.style.opacity = o.toFixed(2); });
+      this.ks.forEach((k, i) => { const a0 = gaps(i); const o = A(t, a0, a0 + 0.12); put(k, 640 + i * 80, 360, 0.8, (i % 2 ? 1 : -1) * 1.5, t, a0 - 0.1); k.style.opacity = o.toFixed(2); });
       // wall clock: slow while the first guest waits, a time-lapse once the run of ten begins
       this.wch.setAttribute('transform', 'rotate(' + (t < C.first ? t * 14 : C.first * 14 + (t - C.first) * 150).toFixed(1) + ')');
-      put(this.sm, 1000, 300, 1, 0, t, C.sum - 0.4);
+      put(this.sm, 1000, 185, 1, 0, t, C.sum - 0.4);   // fix2: above the raised ticket rail (was 300)
       setOp(this.s1, A(t, C.sum - 0.3, C.sum)); setOp(this.s2, A(t, C.div - 0.2, C.div + 0.2));
     },
   };
