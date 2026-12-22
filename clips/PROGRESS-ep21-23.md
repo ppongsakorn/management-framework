@@ -132,3 +132,17 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
   - In 9:16, scenes 3/4/5 leave some characters out of frame.
   - The 9:16 cover has no cust_t6.
 - Not done: no listening by a person, no continuous viewing, no real phone. No merge, deploy or YouTube.
+
+## 2026-12-23 — EP18 fix2: target note and ticket row no longer cover faces
+
+- Request: ContentWriter b1912274. Fix the two pre-existing issues raised above, in a separate set. Audio, script, timing, length and the approved actions stay unchanged.
+- Source: commit 93f85d5 on `feature/character-v1-ep18-cc1` (pushed). Only scene 2 changed (10.97–23.00 s):
+  - The "≤10 นาที" note is stuck on the wall above head height. Same text and timing.
+  - The ticket rail moved y 530→360, with the sum card and wall clock above it. Order 12,18,9,21,14,19,11,16,13,17 is kept, card 6 = 19.
+  - 9:16 camera: 400/1.5→445/1.4 at the start and 1000/1.2→975/1.1 at the end.
+  - Added `qc-facecheck.mjs`, a per-frame check that faces are not covered and heads are not cut.
+- Per-frame check, 10.5–23.5 s at 30 fps, both sizes: fix2 has 0 covered faces and 0 cut heads. v1 had the note over owner/customers 12.6–18.9 s, tickets over owner/lead 16.1–23.2 s, and the lead's head cut in 9:16 10.8–14.8 s.
+- Other scenes: raw frames are pixel-identical at 12 sample times. Audio md5 matches v1 and the reviewed files (MP4 AAC/PCM, WebM Opus/PCM). Length 78.800/78.808 s, 0 decode errors.
+- Delivered to `Shared/Remake-90s/output/EP18/review-character-v1-fix2-2026-12-23/`. The v1 set is untouched.
+- Web draft branch is unchanged (still v1 files). At release, only the EP18 files go onto a new branch from the latest main, never all of dev.
+- Not done: no listening, no continuous viewing, no real phone. No PR, merge, deploy or YouTube.
