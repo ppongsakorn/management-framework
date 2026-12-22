@@ -3,7 +3,7 @@
     "lang": "th",
     "desktop": {
       "title": "5 Whys: อาหารช้า เพราะคนหรือขั้นตอน?",
-      "durationSec": 58,
+      "durationSec": 75,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -13,7 +13,7 @@
     },
     "mobile": {
       "title": "5 Whys: อาหารช้า เพราะคนหรือขั้นตอน?",
-      "durationSec": 58,
+      "durationSec": 75,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -23,7 +23,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "ai": true
     },
     "briefHash": "7946ff6a90a8",
@@ -33,7 +33,7 @@
     "lang": "th",
     "desktop": {
       "title": "Fishbone: หลายข้อสงสัย เริ่มตรวจตรงไหน?",
-      "durationSec": 72,
+      "durationSec": 78,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -43,7 +43,7 @@
     },
     "mobile": {
       "title": "Fishbone: หลายข้อสงสัย เริ่มตรวจตรงไหน?",
-      "durationSec": 72,
+      "durationSec": 78,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -53,7 +53,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-25",
+      "date": "2026-12-22",
       "ai": true
     },
     "briefHash": "635ebd1bad69",
@@ -530,7 +530,7 @@
     "lang": "th",
     "desktop": {
       "title": "PDCA: จากสี่สิบเหลือสามสิบสอง แล้วลองอะไรต่อ?",
-      "durationSec": 75,
+      "durationSec": 79,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -540,7 +540,7 @@
     },
     "mobile": {
       "title": "PDCA: จากสี่สิบเหลือสามสิบสอง แล้วลองอะไรต่อ?",
-      "durationSec": 75,
+      "durationSec": 79,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -550,7 +550,7 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-22",
       "ai": true
     },
     "briefHash": "8eeb67800e5b",
