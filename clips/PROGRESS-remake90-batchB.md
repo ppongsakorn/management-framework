@@ -117,3 +117,10 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - ไฟล์บน prd sha256 ตรง RC EP10r4-EP11r4 8/8. Playwright prd: หน้าเดสก์ท็อป/390/360 เล่น 81.9 วินาที, ปกใหม่, ชื่อใหม่, /clips /mobile/clips 27 ตอนเรียงถูก, /updates ผ่าน.
 - หลักฐาน: output/deploy-EP10-11-prd-2026-12-22/. ส่ง main commit ให้ CodeClip.3 ทำ EP24–26 ต่อ.
 - ไม่ขึ้น YouTube. ยังไม่มีการดูต่อเนื่อง/ฟังจริงโดยผม. dev ยังไม่รับ commit นี้.
+
+## 2026-12-23 — EP07/EP08 character v1 (ผู้ใช้สั่งผ่าน ContentWriter: ปรับ EP4/5/6/7/8/18 ให้ตรงชุดเดียวกัน; ผมรับ EP07–08)
+- ซอร์ส `clips/charv1-ep07-08/` (delegation-remake, raci-remake): บท เสียง จังหวะของ batch A v2 เดิม ไม่มี TTS ใหม่ ไม่เร่ง เปลี่ยนคนเป็นรหัสกลาง cast-all ตามบรีฟรายฉาก ไม่มีเจ้าของหนวด/พ่อครัวเสื้อกระดุม/ชายหมวกฟ้า.
+- EP07: output/EP07/review-character-v1-2026-12-23/ 2489 เฟรม 83.0 วินาที, PCM MP4 ee162e0f555c2b10 = v2, WebM 188b70633981f222 = live.
+- EP08: output/EP08/review-character-v1-2026-12-23/ 2515 เฟรม 83.833 วินาที (container 83.9), PCM MP4 0eaad4302b565511 = v2, WebM 89aaa03213adddca = live, WebM 7.3/6.9 MB.
+- framecheck EP08: 16:9 ไม่มีช่วง ≥6 เฟรม; 9:16 มี 1 ช่วง (หัว supplier_rep 64.37–64.57, 7 เฟรม 8%) ที่เหลือ 1–5 เฟรมระหว่างแพน. README แต่ละตอนมีตาราง mapping ทุกฉากและ QC แยกชนิด.
+- ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ merge/deploy/YouTube.
