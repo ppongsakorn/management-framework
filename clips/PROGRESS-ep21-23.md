@@ -104,3 +104,31 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
   - /clips shows 27 episodes in order, and /updates still has the older entries.
   - Evidence: `Shared/Remake-90s/output/EP01-03-prd-check-2026-12-22/`
 - Not done: no YouTube upload. The team has not listened for real or watched the clips start to finish. The series.md EP6 cashier mention is untouched (outside this scope).
+
+## 2026-12-23 — EP18 (Gap Analysis) central-cast version sent for review
+
+- Request: ContentWriter 0e7896a3 (brief EP04-05-06-07-08-18-character-v1-production-brief-2026-12-23). Scope was EP18 only. Script, voice and timing unchanged, no new TTS.
+- Cast changes:
+  - chef and buyer now use the central characters.
+  - cust_t6 stays cust_t6, not organizer.
+  - The scene 2 queue uses customer_a/b/c.
+- Source: branch `feature/character-v1-ep18-cc1`, commit cd479aa (pushed), in `clips/gap-90/case` (cast-central.js, rig-extensions.js, remux-original-audio.sh). Scene 5 in 9:16: the last camera keyframe moved x 880→1000 so the chef is no longer cut in half.
+- Real files:
+  - MP4: 78.800 s in both sizes. The AAC packets and PCM md5 match the reviewed set exactly (stream copy).
+  - WebM: 78.808 s. The Opus packets and PCM md5 match live prd exactly.
+  - Loudness −15.1 LUFS. WebM sizes 7.2/5.6 MB. Decode 0 errors.
+- Delivered to `Shared/Remake-90s/output/EP18/review-character-v1-2026-12-23/`:
+  - MP4 and WebM in both sizes, covers, voice-only track.
+  - source tar, metrics, SHA256SUMS.
+  - qc folder: before/after sheets, central reference comparison, 0.25 s motion frames, seams 17→18→19.
+  - README and scene-mapping.
+- Web draft: `feature/ep18-character-v1-web` (pushed, no PR):
+  - Desktop commit 704a507 and mobile commit bf85535: webm and webp.
+  - madeWith.date set to 2026-12-23.
+  - Title, note, durationSec 79 and briefHash unchanged.
+- Pre-existing issues, not fixed, sent as proposals:
+  - The "≤10 นาที" note covers faces.
+  - In 9:16 around 18–22 s, the owner's head is cut at the left edge.
+  - In 9:16, scenes 3/4/5 leave some characters out of frame.
+  - The 9:16 cover has no cust_t6.
+- Not done: no listening by a person, no continuous viewing, no real phone. No merge, deploy or YouTube.
