@@ -52,6 +52,7 @@
   };
 
   // =========================================================================================== 2 limit (80 ordered, 60 cooked)
+  const POSTER = [1850, 236];  // on the wall above the tables, clear of the four servers (x 1370-1685)
   CF.scenes.limit = {
     init(host, api) {
       const T = CF.heard(api, 'limit');
@@ -60,9 +61,13 @@
       const extra = pin('p-ord', 'สั่ง 80 จาน/ชม.', 36, YEL, INK) + pin('p-stv', 'เตา 60 จาน/ชม.', 36, RED, '#fff') +
         '<ellipse class="ring" cx="925" cy="520" rx="250" ry="150" style="fill:none;stroke:' + RED + ';stroke-width:9;stroke-dasharray:22 14;opacity:0"/>' +
         '<path class="route" pathLength="100" d="M745 300 Q850 360 925 440 T1230 500" style="fill:none;stroke:' + RED + ';stroke-width:9;stroke-dasharray:100 100;stroke-dashoffset:100;stroke-linecap:round;opacity:0"/>' +
-        '<text class="xx" x="1632" y="410" style="font-size:110px;font-weight:700;fill:' + RED + ';text-anchor:middle;opacity:0">✕</text>';
+        // the fix "add servers" is a wall poster with faceless stand-in figures, set apart from the real staff; the cross goes on the poster, never on a person
+        '<g class="fixp" style="opacity:0"><rect x="-130" y="-92" width="260" height="184" rx="16" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:6"/>' +
+        '<text y="-42" style="font-size:36px;font-weight:700;fill:' + INK + ';text-anchor:middle">เพิ่มคนเสิร์ฟ</text>' +
+        [-62, 0, 62].map((x) => '<g transform="translate(' + x + ' 0)"><circle cy="4" r="14" style="fill:#9AA1AD"/><path d="M-19 72 V36 Q-19 22 -5 22 H5 Q19 22 19 36 V72 Z" style="fill:#9AA1AD"/></g>').join('') + '</g>' +
+        '<g class="xx" style="opacity:0"><path d="M-92 -12 L92 84 M92 -12 L-92 84" style="fill:none;stroke:' + RED + ';stroke-width:24;stroke-linecap:round"/></g>';
       const s = shell(host, api, 'li', sim, extra, undefined, kp('li-k1', 'สั่ง 80', 0, '') + kp('li-u', 'จานต่อชั่วโมง', 0, 'mute') + kp('li-k2', 'เตา 60', 0, 'red'));
-      Object.assign(this, s, { k1: q(host, '.li-k1'), u: q(host, '.li-u'), k2: q(host, '.li-k2'), po: q(host, '.p-ord'), ps: q(host, '.p-stv'), ring: q(host, '.ring'), route: q(host, '.route'), xx: q(host, '.xx') });
+      Object.assign(this, s, { k1: q(host, '.li-k1'), u: q(host, '.li-u'), k2: q(host, '.li-k2'), po: q(host, '.p-ord'), ps: q(host, '.p-stv'), ring: q(host, '.ring'), route: q(host, '.route'), xx: q(host, '.xx'), fixp: q(host, '.fixp') });
       const V = s.L.V; this.k1.style.fontSize = (V ? 84 : 92) + 'px'; this.u.style.fontSize = (V ? 40 : 40) + 'px'; this.k2.style.fontSize = (V ? 84 : 92) + 'px';
       this.cam = keys([[0, 1100, 430, 0.8], [C.eighty - 0.4, 1100, 430, 0.8], [C.eighty + 0.3, 900, 400, 1.15], [C.sixty - 0.4, 900, 400, 1.15], [C.sixty + 0.3, 960, 440, 1.2], [C.every - 0.1, 960, 440, 1.2], [C.every + 0.6, 1060, 430, 0.85],
         [C.more - 0.3, 1060, 430, 0.85], [C.more + 0.5, 1620, 470, 0.95]]);
@@ -75,7 +80,7 @@
       put(this.po, 700, 228, 1, -2, t, C.eighty); put(this.ps, 1040, 286, 1, 2, t, C.sixty);
       this.ring.style.opacity = (seg(t, C.every, C.every + 0.3) * (0.6 + 0.4 * Math.sin(t * 8))).toFixed(2);
       const rp = eo(seg(t, C.every, C.here + 0.4)); this.route.style.opacity = seg(t, C.every, C.every + 0.1); this.route.style.strokeDashoffset = (100 * (1 - rp)).toFixed(1);
-      this.xx.style.opacity = seg(t, C.no - 0.1, C.no + 0.2).toFixed(2);
+      put(this.fixp, POSTER[0], POSTER[1], 1, -2, t, C.more + 0.4); put(this.xx, POSTER[0], POSTER[1], 1, -2, t, C.no - 0.1);
     },
   };
 
@@ -89,7 +94,7 @@
       const extra = '<path class="foot" pathLength="100" d="M930 676 H560" style="fill:none;stroke:' + RED + ';stroke-width:9;stroke-dasharray:14 14;opacity:0"/>' +
         '<text class="xx" x="745" y="738" style="font-size:96px;font-weight:700;fill:' + RED + ';text-anchor:middle;opacity:0">✕</text>';
       const s = shell(host, api, 'kt', sim, extra, undefined, kp('kt-k', 'เตา 60', 0, 'red') + kp('kt-u', 'จานต่อชั่วโมง', 0, 'mute'));
-      Object.assign(this, s, { k: q(host, '.kt-k'), u: q(host, '.kt-u'), foot: q(host, '.foot'), xx: q(host, '.xx') });
+      Object.assign(this, s, { k: q(host, '.kt-k'), u: q(host, '.kt-u'), foot: q(host, '.foot'), xx: q(host, '.xx'), fixp: q(host, '.fixp') });
       this.k.style.fontSize = (s.L.V ? 84 : 92) + 'px'; this.u.style.fontSize = '40px';
       this.cam = keys([[0, 800, 450, 1.0], [1.0, 640, 450, 1.0], [back - 0.2, 760, 450, 1.0], [C.stir + 0.2, 930, 440, 1.2]]);
     },
@@ -157,6 +162,8 @@
   };
 
   // =========================================================================================== 5 moved (4th burner, clean plates run out)
+  // waiter_b leaves her serving spot (HOME[1]) at the start of scene 5 and walks to the sink; she only washes once she is there
+  const WALK_B = [0.1, 4.3];  // crosses the whole kitchen view (behind the stove) while the camera holds wide, before "เพิ่มเตา"
   CF.scenes.moved = {
     init(host, api) {
       const T = CF.heard(api, 'moved');
@@ -166,15 +173,15 @@
       let best = null;
       for (const dw of [1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.8, 1.9, 2.0]) {
         for (let r0 = 2; r0 <= 12; r0++) {
-          const sm = WD.runSim({ arr: arrEvery(-1.2, 0.9, 20), rate: (t) => (t < C.add + 0.5 ? 72 : 96), rack0: r0, wash: { w0: 0, dw }, dirty0: 5, servers: [0, 2, 3] });
+          const sm = WD.runSim({ arr: arrEvery(-1.2, 0.9, 20), rate: (t) => (t < C.add + 0.5 ? 72 : 96), rack0: r0, wash: { w0: WALK_B[1], dw }, dirty0: 5, servers: [0, 2, 3] });
           let t0 = null; for (let t = 0.5; t < 20; t += 0.05) { if (WD.racked(sm, t) === 0) { t0 = t; break; } }
           if (t0 !== null && (!best || Math.abs(t0 - (C.empty - 0.05)) < best.d)) best = { r0, d: Math.abs(t0 - (C.empty - 0.05)), sm };
         }
       }
-      const sim = this.sim = best ? best.sm : WD.runSim({ arr: arrEvery(-1.2, 0.9, 20), rate: (t) => (t < C.add + 0.5 ? 72 : 96), rack0: 6, wash: { w0: 0, dw: 1.5 }, dirty0: 5, servers: [0, 2, 3] });
+      const sim = this.sim = best ? best.sm : WD.runSim({ arr: arrEvery(-1.2, 0.9, 20), rate: (t) => (t < C.add + 0.5 ? 72 : 96), rack0: 6, wash: { w0: WALK_B[1], dw: 1.5 }, dirty0: 5, servers: [0, 2, 3] });
       const extra = pin('p-h4', 'เตาหัวที่ 4', 38, YEL, INK) + pin('p-out', 'หมด!', 56, RED, '#fff') +
         '<ellipse class="ring" cx="128" cy="545" rx="104" ry="118" style="fill:none;stroke:' + RED + ';stroke-width:10;stroke-dasharray:22 14;opacity:0"/>';
-      const s = shell(host, api, 'mv', sim, extra, { sinkB: 1 }, kp('mv-k1', 'เตา 72', 0, '') + kp('mv-k2', 'จานสะอาด 0', 0, ''));
+      const s = shell(host, api, 'mv', sim, extra, { sinkB: 1, ledge: 1 }, kp('mv-k1', 'เตา 72', 0, '') + kp('mv-k2', 'จานสะอาด 0', 0, ''));
       Object.assign(this, s, { k1: q(host, '.mv-k1'), k2: q(host, '.mv-k2'), p4: q(host, '.p-h4'), po: q(host, '.p-out'), ring: q(host, '.ring') });
       const V = s.L.V; this.k1.style.fontSize = (V ? 84 : 92) + 'px'; this.k2.style.fontSize = (V ? 66 : 70) + 'px';
       this.cam = keys([[0, 935, 440, 1.15], [C.add - 0.5, 935, 440, 1.15], [C.add + 0.2, 1010, 430, 1.45], [C.n96 - 0.5, 960, 440, 1.1], [C.but - 0.1, 960, 440, 1.1], [C.but + 0.9, 400, 480, 1.25],
@@ -184,11 +191,15 @@
     render(t) {
       const L = this.L, C = this.C;
       // the lead goes for clean plates as "แต่คราวนี้" is said and finds the rack empty; waiter_b at the sink cannot keep up
+      // first she parks the ticket stack on the side board (so the ticket work is paused, not carried along), then walks
+      const p0 = C.but - 0.8, p1 = C.but - 0.3, pk = eio(seg(t, p0, p1)), parked = t >= p1;
+      const held = [lerp(G.TAKER + 44, 676, pk), lerp(530, 500, pk) - 14 * Math.sin(Math.PI * pk)];
       const w0 = C.but + 0.1, w1 = Math.max(w0 + 0.6, C.clean - 0.1), lx = lerp(G.TAKER, 412, eio(seg(t, w0, w1))), walking = t > w0 && t < w1;
       const r = eo(seg(t, w1 - 0.05, w1 + 0.3)), worried = t > C.empty - 0.15;
+      const hand = t < p1 ? { reach: [held[0] + 6, held[1] - 6], reach0: t < p0 ? [G.TAKER + 34, 534] : null } : { reach: r > 0.01 ? [lerp(lx - 30, 364, r), lerp(560, 538, r)] : null };
       const info = WD.update(this.W, t, { cam: WD.camAt(t, this.cam), hob4: eob(seg(t, C.add - 0.1, C.add + 0.5), 1.4), tray: { x: 730, y: 516, n: 3 },
-        lead: { x: lx, flip: t > w0 ? -1 : 1, walk: walking ? 1 : 0, reach: r > 0.01 ? [lerp(lx - 30, 364, r), lerp(560, 538, r)] : null, face: worried ? 'worry' : 'smile', brow: worried ? 1 : 0, look: [1, 0.5] },
-        washFace: t > C.neck - 0.2 ? 'worry' : 'flat', washBrow: t > C.neck - 0.2 ? 1 : 0.5 });
+        lead: Object.assign({ x: lx, flip: t > w0 ? -1 : 1, walk: walking ? 1 : 0, held: parked ? [676, 500] : held, face: worried ? 'worry' : 'smile', brow: worried ? 1 : 0, look: t < p1 ? [1, 0.4] : [1, 0.5] }, hand),
+        washWalk: { t0: WALK_B[0], t1: WALK_B[1], from: G.HOME[1] }, washFace: t > C.neck - 0.2 ? 'worry' : 'flat', washBrow: t > C.neck - 0.2 ? 1 : 0.5 });
       const num = Math.round(lerp(72, 96, eo(seg(t, C.add + 0.4, C.add + 1.4))));
       this.k1.textContent = 'เตา ' + num; this.k1.style.color = num > 72 ? 'var(--d)' : '';
       CF.pop(this.k1, t, 0.3, undefined, at(L.tx, KROW(L, 0)), -1);

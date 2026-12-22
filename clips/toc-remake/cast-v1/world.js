@@ -140,16 +140,18 @@
     const tray = '<g class="tray" style="opacity:0"><rect x="-30" y="-6" width="60" height="10" rx="4" style="fill:' + WOOD + ';stroke:' + INK + ';stroke-width:4"/>' + kits + '</g>';
     const held = '<g class="held" style="opacity:0">' + [0, 1, 2].map((i) => '<rect x="' + (-14 + i * 5) + '" y="' + (-22 - i * 4) + '" width="30" height="44" rx="4" style="fill:' + CREAM + ';stroke:' + INK + ';stroke-width:4"/>').join('') + '</g>';
     const ctub = '<g class="ctub" style="opacity:0"><rect x="-24" y="-30" width="48" height="32" rx="6" style="fill:' + GRN + ';stroke:' + INK + ';stroke-width:5"/></g>';
-    const washer = cfg.sinkB ? castSVG('p_wsh', 'waiter_b') : '';
+    // small side board on the stove's left end where the lead can park the ticket stack (scene 5)
+    const ledge = R(650, 522, 66, 12, WOOD, ';stroke:' + INK + ';stroke-width:4') + '<path d="M660 534 L700 534 L700 560 Z" style="fill:#8F623B;stroke:' + INK + ';stroke-width:4;stroke-linejoin:round"/>';
+    const washer = cfg.sinkB ? '<g class="wsh-back">' + castSVG('p_wsh', 'waiter_b') + '</g>' : '';
     const svg = '<svg width="' + vw + '" height="' + vh + '" viewBox="0 0 ' + vw + ' ' + vh + '" style="display:block"><g class="cam">' +
       staticSVG(cfg.id).replace('@@WASHER@@', washer) + signs + rack + pile +
       castSVG('p_chef', 'chef') + ctub +
-      stove + castSVG('p_lead', 'lead') + tray + held + rail + tickets + flames + plates + servers +
+      stove + (cfg.ledge ? ledge : '') + castSVG('p_lead', 'lead') + tray + held + rail + tickets + flames + plates + servers + (cfg.sinkB ? '<g class="wsh-front"></g>' : '') +
       (cfg.extra || '') + '</g></svg>';
     host.insertAdjacentHTML('beforeend', '<div class="lyr ' + cfg.id + '-vp" style="inset:auto;left:' + vp.x + 'px;top:' + vp.y + 'px;width:' + vp.w + 'px;height:' + vp.h + 'px;border:8px solid ' + INK + ';border-radius:28px;overflow:hidden;box-shadow:12px 14px 0 rgba(0,0,0,.18);background:#DDD2BC">' + svg + '</div>');
     const root = host.querySelector('.' + cfg.id + '-vp'), q = (c) => root.querySelector(c), qa = (c) => Array.from(root.querySelectorAll(c));
     const W = { root, vw, vh, sim, q, qa, cam: q('.cam'), pl: qa('.pl'), tk: qa('.tk'), fl: qa('.fl'), rp: qa('.rp'), dp: qa('.dp'), kit: qa('.kit'), hob4: q('.hob4'), hob4r: q('.hob4-r'),
-      tray: q('.tray'), held: q('.held'), ctub: q('.ctub'), sinkB: !!cfg.sinkB };
+      tray: q('.tray'), held: q('.held'), ctub: q('.ctub'), sinkB: !!cfg.sinkB, wshB: q('.wsh-back'), wshF: q('.wsh-front') };
     const P = (k) => new RIG.Person(root, k);
     W.sv = SERVERS.map(([k]) => P(k)); W.chef = P('p_chef'); W.lead = P('p_lead'); W.wsh = cfg.sinkB ? P('p_wsh') : null;
     W.din = DINERS.map(([k]) => P(k));
@@ -238,9 +240,19 @@
     });
     // ---- waiter_b at the sink (scenes 5 and 6): faces the sink and scrubs
     if (W.wsh) {
-      const w = W.wsh; w.place(SINK_X, FLOOR, { s: SC, flip: 1 }); w.walk(0, 0);
-      w.reach(1, ...w.toL(G.SINK - 48 + 10 * Math.sin(t * 7), 500 + 4 * Math.cos(t * 7)), 1); w.reach(0, ...w.toL(G.SINK - 66 + 8 * Math.sin(t * 7 + 1.5), 506), 1);
-      w.look(1, 0.6); w.face(o.washFace || 'flat', o.washBrow || 0.5, 0);
+      // o.washWalk = { t0, t1, from }: she leaves her serving spot and walks back to the sink first (scene 5), no plate in hand
+      const w = W.wsh, ww = o.washWalk, k = ww ? seg(t, ww.t0, ww.t1) : 1;
+      // while walking she is drawn in front of the stove and counters (whole body visible); at the sink she goes back behind the sink counter
+      const front = k < 1; if (W.wshF && front !== W.wshFront) { (front ? W.wshF : W.wshB).appendChild(w.root); W.wshFront = front; }
+      if (k < 1) {
+        const mv = k > 0 ? 1 : 0, x = lerp(ww.from, SINK_X, 0.8 * k + 0.2 * eio(k));
+        w.place(x, FLOOR - mv * 6 * Math.abs(Math.sin(t * 11 + 1)), { s: SC, flip: -1 }); w.walk(t * 11 + 1, mv ? 24 : 0);
+        w.rest(0, 2 * Math.sin(t * 2)); w.rest(1, 2 * Math.sin(t * 2 + 1)); w.look(1, 0.1); w.face('smile', 0, 0);
+      } else {
+        w.place(SINK_X, FLOOR, { s: SC, flip: 1 }); w.walk(0, 0);
+        w.reach(1, ...w.toL(G.SINK - 48 + 10 * Math.sin(t * 7), 500 + 4 * Math.cos(t * 7)), 1); w.reach(0, ...w.toL(G.SINK - 66 + 8 * Math.sin(t * 7 + 1.5), 506), 1);
+        w.look(1, 0.6); w.face(o.washFace || 'flat', o.washBrow || 0.5, 0);
+      }
     }
     // ---- lead: o.lead = { x, flip, walk, reach:[x,y], face, brow, look:[lx,ly] } (defaults: at the ticket rail, facing the stove)
     const ld = o.lead || {}, lx = ld.x === undefined ? G.TAKER : ld.x, lf = ld.flip || 1;
