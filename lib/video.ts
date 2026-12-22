@@ -48,6 +48,13 @@ export function mediaUrl(src: string): string {
   return /^https:\/\//.test(src) ? src : `${assetBase}/${src}`;
 }
 
+/**
+ * Inline script for app/layout.tsx, run before the page's JavaScript arrives. On a slow first visit the clip's
+ * poster shows seconds before its play button works, and a click in that gap used to do nothing. This remembers
+ * the click (and spins the button) so components/VideoPlayer.tsx starts the clip once the page is ready.
+ */
+export const EARLY_CLICK = `addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".vid-facade");if(b&&!b.hasAttribute("data-live")){window.__vidWant=b;b.classList.add("vid-facade-wait")}},true)`;
+
 /** True when the file comes from another site (cross-origin subtitles then need CORS there). */
 export const isExternal = (src: string) => /^https:\/\//.test(src);
 
