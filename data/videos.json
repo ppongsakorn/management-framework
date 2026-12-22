@@ -2,8 +2,8 @@
   "5-whys": {
     "lang": "th",
     "desktop": {
-      "title": "5 Whys: คดีอาหารช้าทุกวันเสาร์ ใครผิด?",
-      "durationSec": 58,
+      "title": "5 Whys: อาหารช้า เพราะคนหรือขั้นตอน?",
+      "durationSec": 75,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -12,8 +12,8 @@
       "poster": "videos/5-whys-case.webp"
     },
     "mobile": {
-      "title": "5 Whys: คดีอาหารช้าทุกวันเสาร์ ใครผิด?",
-      "durationSec": 58,
+      "title": "5 Whys: อาหารช้า เพราะคนหรือขั้นตอน?",
+      "durationSec": 75,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -23,16 +23,17 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "ai": true
     },
-    "briefHash": "9e89cd06c1bf"
+    "briefHash": "7946ff6a90a8",
+    "note": "ตามจากออร์เดอร์ที่รอไปถึงขั้นตอนเตรียมของ ใช้หลักฐานตรวจคำตอบ ก่อนทดลองวิธีแก้ในตอนถัดไป"
   },
   "fishbone-ishikawa": {
     "lang": "th",
     "desktop": {
-      "title": "Fishbone: แตกปัญหาเป็นก้างปลา ให้ครบทุกด้านก่อนแก้",
-      "durationSec": 72,
+      "title": "Fishbone: หลายข้อสงสัย เริ่มตรวจตรงไหน?",
+      "durationSec": 78,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -41,8 +42,8 @@
       "poster": "videos/fishbone.webp"
     },
     "mobile": {
-      "title": "Fishbone: แตกปัญหาเป็นก้างปลา ให้ครบทุกด้านก่อนแก้",
-      "durationSec": 72,
+      "title": "Fishbone: หลายข้อสงสัย เริ่มตรวจตรงไหน?",
+      "durationSec": 78,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -52,10 +53,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-25",
+      "date": "2026-12-22",
       "ai": true
     },
-    "briefHash": "aee81fe5a265"
+    "briefHash": "635ebd1bad69",
+    "note": "รวมข้อสงสัยในหกด้าน แยกความเห็นออกจากหลักฐาน แล้วเชื่อมไปจัดลำดับด้วย Pareto"
   },
   "swot": {
     "lang": "th",
@@ -527,8 +529,8 @@
   "pdca": {
     "lang": "th",
     "desktop": {
-      "title": "PDCA: ลดเวลารอจาก 40 เหลือ 32 นาที แล้วลองอะไรต่อ?",
-      "durationSec": 75,
+      "title": "PDCA: จากสี่สิบเหลือสามสิบสอง แล้วลองอะไรต่อ?",
+      "durationSec": 79,
       "aspect": "16:9",
       "source": {
         "kind": "file",
@@ -537,8 +539,8 @@
       "poster": "videos/pdca.webp"
     },
     "mobile": {
-      "title": "PDCA: ลดเวลารอจาก 40 เหลือ 32 นาที แล้วลองอะไรต่อ?",
-      "durationSec": 75,
+      "title": "PDCA: จากสี่สิบเหลือสามสิบสอง แล้วลองอะไรต่อ?",
+      "durationSec": 79,
       "aspect": "9:16",
       "source": {
         "kind": "file",
@@ -548,10 +550,11 @@
     },
     "madeWith": {
       "tool": "Claude Motion + ElevenLabs",
-      "date": "2026-11-29",
+      "date": "2026-12-22",
       "ai": true
     },
-    "briefHash": "aaceb83e4a91"
+    "briefHash": "8eeb67800e5b",
+    "note": "ทดลองเช็กยอดจองสองวันเสาร์ เทียบเวลารอด้วยวิธีเดิม แล้วใช้ผลที่ยังไม่ถึงเป้าวางรอบถัดไป"
   },
   "kanban": {
     "lang": "th",
