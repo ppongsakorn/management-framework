@@ -6,12 +6,14 @@
 import json, os, re, subprocess, sys
 d = sys.argv[1]; os.chdir(d); a = sys.argv[2:]
 take = a[a.index('--take') + 1] if '--take' in a else 'a'
+# per-scene choice kept in voice/takes.json ({"4": "b"}), so a re-run keeps the takes picked by ear or by the check
+per = json.load(open('voice/takes.json')) if os.path.exists('voice/takes.json') else {}
 check = a[a.index('--check') + 1] if '--check' in a else None
 clip = json.load(open('desktop/clip.json'))
 strip = lambda s: re.sub(r'\[[^\]]*\]', '', s)
 out = {}
 for i, s in enumerate(clip['scenes'], 1):
-    base = f'voice/raw/s{i}_{take}'; al = json.load(open(base + '.align.json'))
+    base = f'voice/raw/s{i}_{per.get(str(i), take)}'; al = json.load(open(base + '.align.json'))
     ch, st, en = al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds']
     words, depth = [], 0
     for c, s0, e0 in zip(ch, st, en):

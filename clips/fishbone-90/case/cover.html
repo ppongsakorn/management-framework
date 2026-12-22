@@ -1,0 +1,36 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url(fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2248, U+2460-2473; }
+:root { --accent:#FFC21A; --ink:#1D2430; --font: "IBM Plex Sans Thai", system-ui, sans-serif; }
+html, body { margin: 0; background: #F3EEE4; font-family: var(--font); } #cv { position: relative; overflow: hidden; } #cv p { margin: 0; }
+.title { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); font-weight: 700; border: 8px solid var(--ink); border-radius: 26px; box-shadow: 12px 14px 0 var(--ink); text-align: center; line-height: 1.12; white-space: nowrap; }
+.tag { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; font-weight: 700; padding: 4px 24px 10px; border-radius: 999px; white-space: nowrap; }
+</style></head><body><div id="cv"></div>
+<script src="cf.js"></script><script src="kit.js"></script><script src="rig.js"></script><script src="cast-central.js"></script><script src="scenes.js"></script>
+<script>
+// EP3 cover: the team pins doubts around the fishbone board; each note still carries a "?"
+const R = window.RIG, X = window.FB, CF = window.CF, V = innerHeight > innerWidth, W = innerWidth, H = innerHeight, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const body = X.stations() + X.boardSVG('fb') + X.person('ow') + X.person('hs') + X.person('ck') + X.person('wt') + X.noteSVG('hn4', 4) + X.noteSVG('hn5', 5) + X.padSVG('pd') + X.penSVG('pn');
+cv.innerHTML = X.svgOpen(W, H, body);
+const svg = cv.querySelector('svg.w'), q = (c) => svg.querySelector(c); const P = X.mkPeople(svg, ['ow', 'hs', 'ck', 'wt']);
+R.camSet(svg, V, W, H, V ? 2065 : 1975, V ? 590 : 615, V ? 1.4 : 1.17);
+const B = X.boardEls(svg, 'fb'); X.boardDone(B, 0, { upto: 'notes' }); [4, 5].forEach((i) => { B.n[i].style.opacity = 0; });
+B.q.forEach((e) => e.setAttribute('transform', 'translate(50 -24) scale(1.25)'));
+const put = (el, x, y, s, r) => CF.put(el, x, y, s, r, 99, 0);
+// people stand in a front row below the wall board so no head hides a note
+const ROW = 1010;
+const L = V ? { ow: 1790, ow_y: ROW, hs: 1965, ck: 2170, wt: 2365, wt_y: ROW } : { ow: 1590, ow_y: X.FLOOR, hs: 1975, ck: 2155, wt: 2500, wt_y: X.FLOOR };
+// owner writes a doubt on a pad
+X.stand(P.ow, L.ow, L.ow_y, 1, 0, 0); const oy = L.ow_y - X.FLOOR; const pd = X.hand(P.ow, 1, L.ow + 64, 644 + oy, 1), pn = X.hand(P.ow, 0, L.ow + 48, 636 + oy, 1); put(q('.pd'), pd[0] + 14, pd[1] - 18, 1, 0); put(q('.pn'), pn[0], pn[1], 1, 24); X.gaze(P.ow, L.ow + 80, 630 + oy); P.ow.face('flat', 1, 0);
+// lead points up at the notes already on the board: which one first?
+X.stand(P.hs, L.hs, ROW, 1, 0, 1); P.hs.rest(0, 0); X.hand(P.hs, 1, L.hs + 70, 655, 1); X.gaze(P.hs, L.hs + 60, 560); P.hs.face('worry', 2, 0);
+// chef lifts the "hot kitchen" note towards the board
+X.stand(P.ck, L.ck, ROW, -1, 0, 3); P.ck.rest(0, 0); const h4 = X.hand(P.ck, 1, L.ck - 80, 660, 1); put(q('.hn4'), h4[0], h4[1] - 30, 1.0, 3); X.gaze(P.ck, L.ck - 80, 560); P.ck.face('flat', 0, 0);
+// waiter brings the timing note
+X.stand(P.wt, L.wt, L.wt_y, -1, 0, 5); P.wt.rest(0, 0); const wy = L.wt_y - X.FLOOR; const h5 = X.hand(P.wt, 1, L.wt - 70, 690 + wy, 1); put(q('.hn5'), h5[0], h5[1] - 4, 0.95, -4); X.gaze(P.wt, L.wt - 150, 600); P.wt.face('worry', 1, 0);
+const div = (cls, html, st) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = st; d.innerHTML = html; cv.appendChild(d); return d; };
+const tr = (x, y, r) => 'transform:translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) rotate(' + r + 'deg);';
+div('tag', 'Fishbone', 'font-size:' + (V ? 44 : 40) + 'px;' + tr(V ? 330 : 230, V ? 300 : 56, -2));
+div('title', 'หลายข้อสงสัย<br>เริ่มตรวจตรงไหน?', 'font-size:' + (V ? 92 : 84) + 'px;padding:10px 36px 22px;' + tr(V ? W / 2 - 10 : 420, V ? 470 : 196, -2));
+window.__done = true;
+</script></body></html>
