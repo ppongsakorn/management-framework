@@ -111,3 +111,9 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - ส่งที่ output/EP11/review-character-v1-round4/ (README + SHA256SUMS + compare/ ก่อน-หลัง 360 px).
 - RC ใหม่: output/release-candidate-EP10r4-EP11r4-cc4-2026-12-22/ (ชุดเดิมไม่แก้). Preview branch +2 commit (095616a, 37e7d46): test 18/18, typecheck, video:check, static build, Playwright ผ่าน, เสิร์ฟไฟล์ตรง round4.
 - ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ push/merge/deploy/YouTube.
+
+## 2026-12-22 — EP10–11 ขึ้น production (ผู้ใช้อนุมัติผ่าน ContentWriter)
+- PR #135 release/ep10-11-round4 → main, merge commit c34f7cd (ฐาน 74d44a3). Pages run 51007636383 build/deploy success.
+- ไฟล์บน prd sha256 ตรง RC EP10r4-EP11r4 8/8. Playwright prd: หน้าเดสก์ท็อป/390/360 เล่น 81.9 วินาที, ปกใหม่, ชื่อใหม่, /clips /mobile/clips 27 ตอนเรียงถูก, /updates ผ่าน.
+- หลักฐาน: output/deploy-EP10-11-prd-2026-12-22/. ส่ง main commit ให้ CodeClip.3 ทำ EP24–26 ต่อ.
+- ไม่ขึ้น YouTube. ยังไม่มีการดูต่อเนื่อง/ฟังจริงโดยผม. dev ยังไม่รับ commit นี้.
