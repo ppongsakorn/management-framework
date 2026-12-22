@@ -95,3 +95,11 @@ Branch `feature/remake90-batchB-cc4` (from `feature/swot-motion-remake-cc1`). Se
 - QC เครื่องวัด: cut ตรงแผนทุกจุด (EP11 hook 1.10/2.93/4.37/5.67), ค้างเฉพาะการ์ดท้าย, ไม่มีจอดำ; จุดเสี่ยง EP10 16:9 46.53–47.30 แพนเร็ว, 9:16 65.43–65.83, 68.67 สมุดหาย 1 เฟรม (เหมือน v1); loudness -14.8/-14.7 LUFS, TP -1.2/-1.1
 - diff เว็บ 2 เพิ่ม madeWith.date 2026-12-18; README preview ระบุแล้ว; ยังไม่ apply/commit เว็บ
 - ยังไม่มีคนดูต่อเนื่องหรือฟังจริง; ไม่ merge/deploy/YouTube
+
+## 2026-12-22 — EP10 รอบ 4 + release candidate EP10–11 (ContentWriter สั่งต่อจากผู้ใช้ "ลุยต่อได้เลย")
+- EP10 16:9 แพนไปหาเชฟ (46.23–47.63): เร่ง/ผ่อนแบบ smootherstep + ถอยกล้องกลางแพน, เชฟจางเข้าเมื่อหัวอยู่ในกรอบ (commit 5df38b1, a8e60f4; r90.js รับกล้องเป็นฟังก์ชันได้). เวลา บท เสียงเดิม.
+- ตรวจทุกเฟรม 45.8–48.2: เชฟถูกตัด 9 → 0 เฟรม; 9:16 เฟรม 73/73 เหมือนเดิม จึงใช้ MP4 รอบ 3 (ไบต์ตรงกัน).
+- ส่งที่ output/EP10/review-character-v1-round4/ (81.90 วินาที ทั้งสองขนาด, PCM = v1, compare/ + README + SHA256SUMS).
+- EP11 ไม่แก้ (คง cut). ตรวจภาพนิ่ง 1.08/2.92/4.34/5.66, 9:16 46.61/68.31, บอร์ด, ปก 360 px; ปก 16:9 ชื่อเล็กกว่าตอนอื่น รอตัดสิน.
+- RC: output/release-candidate-EP10-11-round4-cc4-2026-12-22/ (webm×4, patch, bundle บน main 74d44a3, หลักฐาน). Preview worktree repo/web-ep10-11 branch preview/ep10-11-round4-cc4 (ไม่ push): test 18/18, typecheck, static build ผ่าน, Playwright เดสก์ท็อป/390/360 เล่นได้ 81.9 วินาที ไม่ล้น.
+- ยังไม่มีคนดูต่อเนื่องหรือฟังจริง. ไม่ merge/deploy/YouTube.
