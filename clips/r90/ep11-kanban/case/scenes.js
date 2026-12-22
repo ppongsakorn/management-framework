@@ -18,12 +18,16 @@
   const slotQ = (j) => [B.col[0] + (j % 2 ? 45 : -45), rowY(Math.floor(j / 2))];         // waiting, "ยังไม่เริ่ม"
   const slotR = (i) => [B.col[2], 484 + i * 46];                                         // "รอตรวจ"
   const slotD = (i) => [B.col[3], 484 + i * 46];                                         // "เสร็จ"
+  // the render, frame-dump and cover tools all open the page at the clip's own size, so orientation tells 16:9 from 9:16 for the static board props
+  if (!document.getElementById('ep11-lb')) { const st = document.createElement('style'); st.id = 'ep11-lb'; st.textContent = '@media (orientation: portrait){.lbD{display:none}} @media (orientation: landscape){.lbV{display:none}}'; document.head.appendChild(st); }
   const HERO = ['สต็อก', 'อบรม', 'ซ่อมเตา'], DOT = ['#2B7A4B', '#C7791A', '#245FA6', '#6B3FA0'];
   const cardG = (cls, k, ghost) => {
     const lab = k < 3 ? HERO[k] : '', fill = ghost ? 'rgba(255,244,227,.55)' : '#FFF4E3', sdash = ghost ? ' stroke-dasharray="9 6"' : '';
     return '<g class="' + cls + '"><rect x="-42" y="-18" width="84" height="36" rx="6" fill="' + fill + '" stroke="' + INK + '" stroke-width="3.5"' + sdash + '/>' +
-      '<circle cx="-30" cy="-6" r="7" fill="' + DOT[k % 4] + '" stroke="' + INK + '" stroke-width="2"/>' +
-      (lab ? '<text x="9" y="6" text-anchor="middle" font-size="' + (lab.length > 4 ? 17 : 19) + '" font-weight="700" fill="' + INK + '">' + lab + '</text>' : '<rect x="-17" y="-8" width="46" height="6" rx="3" fill="#B9AFA2"/><rect x="-17" y="4" width="30" height="6" rx="3" fill="#B9AFA2"/>') +
+      '<circle' + (lab ? ' class="lbD"' : '') + ' cx="-30" cy="-6" r="7" fill="' + DOT[k % 4] + '" stroke="' + INK + '" stroke-width="2"/>' +
+      (lab ? '<g class="lbD"><text x="9" y="6" text-anchor="middle" font-size="' + (lab.length > 4 ? 17 : 19) + '" font-weight="700" fill="' + INK + '">' + lab + '</text></g>' +
+        // round 4, 9:16 only: the job name fills the card (dot becomes a colour strip on the left edge), about 25% larger; same card size, so nothing new overlaps
+        '<g class="lbV"><rect x="-40" y="-16" width="7" height="32" rx="3" fill="' + DOT[k % 4] + '"/><text x="4" y="8" text-anchor="middle" font-size="' + (lab.length > 4 ? 21 : 24) + '" font-weight="700" fill="' + INK + '">' + lab + '</text></g>' : '<rect x="-17" y="-8" width="46" height="6" rx="3" fill="#B9AFA2"/><rect x="-17" y="4" width="30" height="6" rx="3" fill="#B9AFA2"/>') +
       (k === 3 && !ghost ? '<path d="M30 -14 l3 7 8 1 -6 5 2 8 -7 -4 -7 4 2 -8 -6 -5 8 -1z" fill="#E5402F" transform="translate(-3 -2) scale(.8)"/>' : '') + '</g>';
   };
   const boardG = () => {
@@ -212,8 +216,8 @@
       const aim = t < C.full - 0.3 ? slot12(1) : t < C.more ? [B.col[1], 520] : [B.col[0], 470];
       ow.hands(t, { l: null, r: [[C.three - 0.4, -1062, 500], [C.more - 0.3, -1062, 500], [C.more, -1075, 470], [C.more + 1.6, -1075, 470]] });
       ow.lookAt(B.col[1], 480); ow.face(t > C.more ? 'worry' : 'smile', t > C.more ? 1 : 0, 0);
-      S.put('wip', B.col[1], 330, 1, 0, C.three - 0.05);
-      S.put('full', B.col[1] + 118, 330, 1, 0, C.full - 0.05);
+      S.put('wip', B.col[1], 330, V ? 1.2 : 1, 0, C.three - 0.05);
+      S.put('full', B.col[1] + (V ? 136 : 118), 330, 1, 0, C.full - 0.05);
       const sl = seg(t, C.three, C.three + 0.4); S.e.slots3.style.opacity = sl.toFixed(2); S.put('slots3', B.cx, B.cy, 1, 0); S.e.slots3.style.opacity = sl.toFixed(2);
       sn.lookAt(t < C.pull ? -880 : -880, 520); sn.face('smile', 0, 0);
     },
@@ -232,7 +236,7 @@
       for (let j = 0; j < 8; j++) showCard(S, [4, 5, 6, 7, 8, 9, 10, 11][j], t, [[0, slotQ(j)[0], slotQ(j)[1], 0]]);
       showCard(S, 2, t, [[0, slotD(0)[0], slotD(0)[1], 0]]);
       S.e.slots3.style.opacity = 0; S.put('slots3', B.cx, B.cy, 1, 0); S.e.slots3.style.opacity = 1;
-      S.put('wip', B.col[1], 330, 1, 0); S.put('full', B.col[1] + 118, 330, 1, 0);
+      S.put('wip', B.col[1], 330, V ? 1.2 : 1, 0); S.put('full', B.col[1] + (V ? 136 : 118), 330, 1, 0);
       // the tag on the stock card: pops when the supplier data is named, comes off after the call
       const call0 = C.who + 0.3, call1 = C.pretty + 1.2, tagOn = t > C.supp - 0.1 && t < call1 + 0.5;
       if (tagOn) S.put('tagB', slot12(0)[0] - 36, slot12(0)[1] - 50, 1, -4, C.supp - 0.1);
@@ -270,7 +274,7 @@
       const { vt, sn, nw } = S.p; showBoard(S, t);
       showCard(S, 0, t, [[0, slot12(0)[0], slot12(0)[1], 0]]); showCard(S, 3, t, [[0, slot12(2)[0], slot12(2)[1], 0]]); showCard(S, 2, t, [[0, slotD(0)[0], slotD(0)[1], 0]]);
       for (let j = 0; j < 8; j++) showCard(S, [4, 5, 6, 7, 8, 9, 10, 11][j], t, [[0, slotQ(j)[0], slotQ(j)[1], 0]]);
-      S.put('slots3', B.cx, B.cy, 1, 0); S.put('wip', B.col[1], 330, 1, 0); S.put('full', B.col[1] + 118, 330, 1, 0);
+      S.put('slots3', B.cx, B.cy, 1, 0); S.put('wip', B.col[1], 330, V ? 1.2 : 1, 0); S.put('full', B.col[1] + (V ? 136 : 118), 330, 1, 0);
       // the veteran trains: moves the training card to the check column, later to "เสร็จ"
       const tm0 = C.end + 0.1, tm1 = C.end + 0.9, tc0 = C.close - 0.2, tc1 = C.close + 0.6;
       vt.move(t, [[0, -770], [tm1 + 0.2, -770], [tc0 - 0.9, -590], [99, -590]], F, [[0, 1]]);
@@ -303,7 +307,7 @@
     cam: (C, V) => V ? [[0, -670, 540, 1.2], [C.why + 0.25, -670, 540, 1.2], [C.why + 0.251, -380, 550, 1.5], [99, -380, 550, 1.5]] : [[0, -640, 565, 1.25], [C.open, -600, 565, 1.25], [C.why, -560, 565, 1.28]],
     frame(t, S, C, V) {
       const { vt, ch, sn, ow } = S.p, dx = V ? -90 : 0; showBoard(S, t);
-      S.put('slots3', B.cx, B.cy, 1, 0); S.put('wip', B.col[1], 330, 1, 0); S.put('full', B.col[1] + 118, 330, 1, 0);
+      S.put('slots3', B.cx, B.cy, 1, 0); S.put('wip', B.col[1], 330, V ? 1.2 : 1, 0); S.put('full', B.col[1] + (V ? 136 : 118), 330, 1, 0);
       const f0 = C.flow - 0.2, a0 = f0, a1 = f0 + 0.7, b0 = f0 + 0.9, b1 = f0 + 1.5, c0 = f0 + 1.7, c1 = f0 + 2.3;
       // training, stove and the stock card are done already; the two starred and queue cards move on during "งานเริ่มไหล"
       showCard(S, 2, t, [[0, slotD(0)[0], slotD(0)[1], 0]]); showCard(S, 1, t, [[0, slotD(1)[0], slotD(1)[1], 0]]);
