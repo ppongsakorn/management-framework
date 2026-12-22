@@ -69,3 +69,12 @@ Done: EP21, EP22, EP23 narration chosen by Whisper (voice/words.json); EP24 Whis
 - Lengths: video 81.567 / 84.300 / 84.233 s, audio 81.600 / 84.300 / 84.300 s; WebM 81.607 / 84.308 / 84.308 s, 6.9–10.7 MB. PCM MD5 unchanged (859f74b5 / d38cdb4d / 05bf80ee), decode 0 errors on all 12 files.
 - EP20 swap and return happen on one frame for bar and screen (frames 1426 and 1477, both sizes). Regression diff vs old review MP4s: only edited scenes differ.
 - Not checked: continuous playback, listening. No merge/deploy/YouTube; changelog draft (1:22 / 1:24 / 1:24) in the pack README only.
+
+## 2026-12-22 — EP19–21 ชุดใหม่ขึ้นเว็บ prd
+
+- คำสั่ง: ผู้ใช้อนุมัติ PR/merge/deploy เว็บสำหรับ EP19/20/21 (ผ่าน ContentWriter → CodeClip.2) ไม่รวม YouTube
+- PR #137 `release/ep19-21-remake90` (ฐาน main 5618490) merge commit 2861350, Pages run 51015084822 success
+- 12 ไฟล์ live (webm+webp สองขนาด) md5 ตรงกับแพ็ก release-candidate-2026-12-18 ทุกไฟล์, ความยาว 81.607 / 84.308 / 84.308 วิ, ป้าย 1:22 / 1:24 / 1:24
+- Playwright บน live: เล่นได้ seek ท้ายขึ้นการ์ด 19→20→21→22 ทั้ง desktop และ mobile, /clips /updates และหน้ามือถือมีรายการใหม่ ไม่ทับ EP อื่น, error 0
+- หลักฐาน: Shared/Remake-90s/review-character-v1/release-ep19-21-2026-12-22/
+- ยังไม่ได้: ฟังจริง / ดูต่อเนื่องโดยคน / มือถือจริง
