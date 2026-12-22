@@ -40,7 +40,8 @@
       const s = shell(host, api, 'hk', sim, extra, undefined, kp('hk-k1', 'เสิร์ฟ +2 คน', 0, '') + kp('hk-k2', 'ลูกค้ายังรอ?', 0, 'red'));
       Object.assign(this, s, { k1: q(host, '.hk-k1'), k2: q(host, '.hk-k2'), pn: q(host, '.p-new'), pw: q(host, '.p-why') });
       this.k1.style.fontSize = (s.L.V ? 80 : 84) + 'px'; this.k2.style.fontSize = (s.L.V ? 66 : 70) + 'px';
-      this.cam = keys([[0, 1520, 470, 1.1], [C.stove - 0.8, 1520, 470, 1.1], [C.stove + 0.2, 960, 430, 1.1]]);
+      // fix 2: the stove shot sits a little right and wider so the server taking a plate at the pass keeps the head in frame
+      this.cam = keys([[0, 1520, 470, 1.1], [C.stove - 0.8, 1520, 470, 1.1], [C.stove + 0.2, 1010, 430, 1.05]]);
     },
     render(t) {
       const L = this.L, C = this.C;
@@ -184,7 +185,7 @@
       const s = shell(host, api, 'mv', sim, extra, { sinkB: 1, ledge: 1 }, kp('mv-k1', 'เตา 72', 0, '') + kp('mv-k2', 'จานสะอาด 0', 0, ''));
       Object.assign(this, s, { k1: q(host, '.mv-k1'), k2: q(host, '.mv-k2'), p4: q(host, '.p-h4'), po: q(host, '.p-out'), ring: q(host, '.ring') });
       const V = s.L.V; this.k1.style.fontSize = (V ? 84 : 92) + 'px'; this.k2.style.fontSize = (V ? 66 : 70) + 'px';
-      this.cam = keys([[0, 935, 440, 1.15], [C.add - 0.5, 935, 440, 1.15], [C.add + 0.2, 1010, 430, 1.45], [C.n96 - 0.5, 960, 440, 1.1], [C.but - 0.1, 960, 440, 1.1], [C.but + 0.9, 400, 480, 1.25],
+      this.cam = keys([[0, 935, 440, 1.15], [C.add - 0.5, 935, 440, 1.15], [C.add + 0.2, 935, 430, 1.3], [C.n96 - 0.5, 960, 440, 1.1], [C.but - 0.1, 960, 440, 1.1], [C.but + 0.9, 400, 480, 1.25],
         [C.neck - 0.1, 400, 480, 1.25], [C.neck + 0.8, 190, 470, 1.2]]);
       this.sim = sim;
     },
@@ -257,7 +258,7 @@
       const tEnd = wp[wp.length - 1][0], lag = Math.max(wp[0][0], t - 0.12);
       let lx = wp[0][1]; for (let i = 0; i < wp.length - 1; i++) if (lag >= wp[i][0] && lag <= wp[i + 1][0]) lx = lerp(wp[i][1], wp[i + 1][1], eio(seg(lag, wp[i][0], wp[i + 1][0])));
       if (lag > tEnd) lx = wp[wp.length - 1][1];
-      const fol = { cx: Math.min(1500, Math.max(600, lx)), cy: 470, z: 0.8 }, wd = this.wide, ow = this.ownerCam, wk = eio(seg(t, tEnd + 0.1, tEnd + 1.0)), ok = eio(seg(t, C.owner - 0.2, C.owner + 0.8));
+      const fol = { cx: Math.min(1500, Math.max(470, lx)), cy: 470, z: 0.8 }, wd = this.wide, ow = this.ownerCam, wk = eio(seg(t, tEnd + 0.1, tEnd + 1.0)), ok = eio(seg(t, C.owner - 0.2, C.owner + 0.8));
       const c1 = { cx: lerp(fol.cx, wd.cx, wk), cy: lerp(fol.cy, wd.cy, wk), z: lerp(fol.z, wd.z, wk) };
       this.trail.style.opacity = (0.7 * (1 - 0.65 * wk)).toFixed(2);
       WD.update(this.W, t, { cam: { cx: lerp(c1.cx, ow.cx, ok), cy: lerp(c1.cy, ow.cy, ok), z: lerp(c1.z, ow.z, ok) }, tray: { x: 730, y: 516, n: 3 } });
@@ -278,7 +279,8 @@
       // hand over to the end card at "ตอนหน้า"
       const out = seg(t, C.next - 0.1, C.next + 0.35);
       this.vp.style.opacity = (1 - out).toFixed(2); this.W.root.parentNode.querySelector('.cl-tape').style.opacity = 1;
-      const P = V ? { pd: [80, 300], next: [520, 860], see: [80, 1130], name: [80, 1195], url: [80, 1360], org: [80, 1410], ai: [80, 1455] }
+      // fix 2 (9:16): the name plate is ~175 px tall with its shadow, so the URL now starts below it instead of under it
+      const P = V ? { pd: [80, 300], next: [520, 860], see: [80, 1110], name: [80, 1180], url: [80, 1392], org: [80, 1442], ai: [80, 1487] }
                   : { pd: [110, 150], next: [1370, 360], see: [110, 560], name: [110, 650], url: [110, 830], org: [110, 890], ai: [110, 970] };
       CF.slam(this.pd, t, C.next, at(P.pd[0], P.pd[1]), -4, 1.6);
       CF.pop(this.next, t, C.next, undefined, at(P.next[0], P.next[1]) + ' translate(-50%,-50%)', -2);
