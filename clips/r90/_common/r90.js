@@ -259,7 +259,7 @@
   /** R.scene(id, spec):
         people: { k: {shirt, ...} } drawn in this order     props: { name: '<g>…</g>' } drawn after the people (put them in `order` to interleave)
         order: optional array of 'p:k' / 'r:name' / 'front' to set drawing order      front: true draws the order desk and table tops over the people
-        cues(T, V) -> C (scene seconds)     cam(C, V) -> [[t, cx, cy, z], …]     frame(t, S, C, V)      overlay: html string (frame-pixel pieces)
+        cues(T, V) -> C (scene seconds)     cam(C, V) -> [[t, cx, cy, z], …] or a function t -> [cx, cy, z]     frame(t, S, C, V)      overlay: html string (frame-pixel pieces)
         end: { sub: 'English name', title: 'ภาวะผู้นำตามสถานการณ์', org: '…', next(C), name(C) }   → cream veil, "ตอนหน้า" card and the site block */
   R.scene = (id, spec) => {
     CF.scenes[id] = {
@@ -283,7 +283,7 @@
         this.cam = spec.cam(this.C, V);
       },
       render(t) {
-        const S = this, C = this.C, V = this.V, c = R.kf(t, this.cam); R.camSet(this.svg, this.W, this.H, c[0], c[1], c[2]);
+        const S = this, C = this.C, V = this.V, c = typeof this.cam === 'function' ? this.cam(t) : R.kf(t, this.cam); R.camSet(this.svg, this.W, this.H, c[0], c[1], c[2]);
         S.hide = () => Object.values(S.e).forEach((el) => { el.style.opacity = 0; });
         S.put = (k, x, y, s, r, t0) => R.put(S.e[k], x, y, s, r, t, t0); S.q = (sel) => S.host.querySelector(sel); S.t = t;
         // props default to hidden each frame, the frame function shows what it needs
