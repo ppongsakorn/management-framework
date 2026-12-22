@@ -24,18 +24,14 @@
   const A = (v, a, b) => seg(v, a, b);                                  // 0..1 progress of v between a and b
   const mix = (a, b, k) => a + (b - a) * k;
   const T = (txt, x, y, fs, fill, extra) => '<text x="' + x + '" y="' + y + '" font-size="' + fs + '" font-weight="700" fill="' + (fill || INK) + '" ' + (extra || '') + '>' + txt + '</text>';
-  // the series cast
-  const CAST = {
-    ow: { shirt: '#245FA6', glasses: true, hair: 'short', hairColor: '#2A2A33' },
-    hs: { shirt: '#F4EBDD', apron: '#2B7A4B', hair: 'bun', hairColor: '#3B2A22', skin: '#E9B98F' },
-    ck: { shirt: '#FFFFFF', apron: '#E8E1D3', hair: 'short', hairColor: '#3A2A22', skin: '#D9A073' },
-    by: { shirt: '#6B3FA0', tie: '#FFC21A', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
-    g1: { shirt: '#2B7A4B', hair: 'short', hairColor: '#4A3426', skin: '#D9A073' },
-    g2: { shirt: '#C7791A', hair: 'long', hairColor: '#2A2A33', skin: '#F3CFAE' },
-    g3: { shirt: '#6B3FA0', hair: 'short', hairColor: '#2A2A33', skin: '#E9B98F', glasses: true },
-  };
-  const people = (...ks) => ks.map((k) => R.personSVG(k, CAST[k])).join('');
-  const chefHat = (host) => { const hd = host.querySelector('.ck-hd'); if (hd) hd.insertAdjacentHTML('beforeend', '<path d="M-42 -360 Q-62 -400 -32 -420 Q-8 -444 18 -424 Q50 -436 58 -402 Q68 -376 42 -360 Z" fill="#fff" stroke="' + INK + '" stroke-width="4"/><rect x="-42" y="-366" width="84" height="14" rx="4" fill="#fff" stroke="' + INK + '" stroke-width="4"/>'); };
+  // central character reference v1 (Shared/Character-Reference-v1/cast-all.json via cast-central.js, rig-reference.js + rig-extensions.js).
+  // Local ids map to central ids; values are never edited here. g3 is the table-six guest (cust_t6) in scene 1 only;
+  // the three pick-up guests of scene 2 are customer_a/b/c (scene 2 passes its own map). The buyer is our own purchaser, not the stove seller.
+  const CC = window.CENTRAL_CAST;
+  const CAST = { ow: 'owner', hs: 'lead', ck: 'chef', by: 'buyer', g1: 'customer_a', g2: 'customer_b', g3: 'cust_t6' };
+  const people = (...ks) => ks.map((k) => R.personSVG(k, CC[CAST[k]])).join('');
+  const peopleAs = (map) => Object.keys(map).map((k) => R.personSVG(k, CC[map[k]])).join('');
+  const chefHat = () => {};   // the central chef carries his own hat (rig-reference.js, hat: 'chef')
   const reachW = (p, i, wx, wy, bend) => { const l = p.toL(wx, wy); return p.reach(i, l[0], l[1], bend === undefined ? 1 : bend); };
   // props (all drawn around their own origin, placed with put / setAttribute)
   const pen = (cls, col) => '<g class="' + cls + '"><path d="M0 0 L-10 -58" stroke="' + INK + '" stroke-width="9" stroke-linecap="round"/><path d="M0 0 L-2 -12" stroke="' + (col || '#E5402F') + '" stroke-width="9" stroke-linecap="round"/></g>';
@@ -113,7 +109,7 @@
       const sum = '<g class="sm"><rect x="-210" y="-82" width="420" height="164" rx="18" fill="#fff" stroke="' + INK + '" stroke-width="6"/>' + T('รวม 150 นาที', 0, -26, 42, INK, 'text-anchor="middle" class="s1"') + T('÷ 10 = 15 นาที', 0, 44, 52, '#E5402F', 'text-anchor="middle" class="s2"') + '</g>';
       const note = '<g class="nt"><rect x="-120" y="-70" width="240" height="140" rx="8" fill="#FFE680" stroke="' + INK + '" stroke-width="5"/>' + T('เฉลี่ย', 0, -14, 34, INK, 'text-anchor="middle"') + T('≤ 10 นาที', 0, 38, 46, '#2B7A4B', 'text-anchor="middle"') + '</g>';
       // exits are drawn first so a guest walking away passes behind the ones still waiting
-      const body = R.shopBG(0) + '<g transform="translate(1000 470)">' + rail + '</g>' + people('g1', 'g2', 'g3', 'ow', 'hs') + tks + sum + note + '<g transform="translate(1340 240)">' + wallClock('wc') + '</g>' + stopwatch('sw') + pen('pn', '#245FA6') + bag('b0') + bag('b1') + bag('b2');
+      const body = R.shopBG(0) + '<g transform="translate(1000 470)">' + rail + '</g>' + peopleAs({ g1: 'customer_a', g2: 'customer_b', g3: 'customer_c', ow: 'owner', hs: 'lead' }) + tks + sum + note + '<g transform="translate(1340 240)">' + wallClock('wc') + '</g>' + stopwatch('sw') + pen('pn', '#245FA6') + bag('b0') + bag('b1') + bag('b2');
       host.insertAdjacentHTML('beforeend', sec(this, W, H, body)); finish(host, this);
       this.ow = new R.Person(host, 'ow'); this.hs = new R.Person(host, 'hs'); this.g1 = new R.Person(host, 'g1'); this.g2 = new R.Person(host, 'g2'); this.g3 = new R.Person(host, 'g3');
       Object.assign(this, { host, sw: q(host, '.sw'), swh: q(host, '.sw-h'), pn: q(host, '.pn'), sm: q(host, '.sm'), nt: q(host, '.nt'), s1: q(host, '.s1'), s2: q(host, '.s2'), wch: q(host, '.wc-h'), bags: [q(host, '.b0'), q(host, '.b1'), q(host, '.b2')], ks: [...Array(10).keys()].map((i) => q(host, '.k' + i)) });
@@ -263,7 +259,7 @@
     },
     render(t) {
       const C = this.C, V = this.V, ow = this.ow, hs = this.hs, ck = this.ck;
-      camSet(this, t, [[0, 900, 540, 1.2], [C.back - 0.4, 900, 540, 1.2], [C.back + 0.3, 820, 500, 1.55]], [[0, 800, 600, 1.4], [C.mark - 0.5, 800, 600, 1.4], [C.mark + 0.3, 980, 600, 1.3], [C.back - 0.4, 980, 600, 1.3], [C.back + 0.3, 880, 570, 1.45]]);
+      camSet(this, t, [[0, 900, 540, 1.2], [C.back - 0.4, 900, 540, 1.2], [C.back + 0.3, 820, 500, 1.55]], [[0, 800, 600, 1.4], [C.mark - 0.5, 800, 600, 1.4], [C.mark + 0.3, 980, 600, 1.3], [C.back - 0.4, 980, 600, 1.3], [C.back + 0.3, 1000, 570, 1.45]]);   // 9:16 push-in ends on the notebook, the head of shop and the chef (x 1250) whole; was 880, which cut the chef in half
       setOp(this.xl, A(t, C.split - 0.1, C.split + 0.3)); setOp(this.xr, A(t, C.from - 0.1, C.from + 0.3));
       this.nbw.setAttribute('transform', 'translate(800 540)');
       q(this.host, '.cx').setAttribute('opacity', A(t, C.split + 0.2, C.split + 0.6).toFixed(2));

@@ -36,7 +36,7 @@
 
  body{margin:0} #cv{position:relative;overflow:hidden;background:var(--ground)} #cv p{margin:0}
 </style></head><body><div id="cv"></div>
-<script src="cf.js"></script><script src="rig.js"></script><script src="scenes.js"></script><script>
+<script src="cf.js"></script><script src="cast-central.js"></script><script src="rig.js"></script><script src="rig-extensions.js"></script><script src="scenes.js"></script><script>
 // scenes.js registered CF.scenes.hook with its init/render; use its drawing code at a chosen time, then add the headline
 const V = innerHeight > innerWidth, W = innerWidth, H = innerHeight, cv = document.getElementById('cv'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
 const sec = document.createElement('section'); sec.className = 'scene'; sec.style.cssText = 'position:absolute;inset:0'; cv.appendChild(sec);
