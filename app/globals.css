@@ -443,3 +443,15 @@ button, input, textarea { font: inherit; color: inherit; }
 .vid-tap-t { font-weight: 600; font-size: 15px; }
 @keyframes vid-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .vid-next, .vid-end { animation: none; } }
+
+/* Player status (components/VideoPlayer.tsx): loading, a click kept before the page was ready, errors */
+.vid-wait { position: absolute; left: 0; right: 0; top: 14px; z-index: 2; width: fit-content; margin: 0 auto; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 6px 14px; border-radius: 999px; background: rgb(17 20 26 / 0.78); color: #fff; font-size: 14px; font-weight: 600; pointer-events: none; opacity: 0; animation: vid-in 0.2s ease-out 0.35s forwards; }
+.vid-spin { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2.5px solid rgb(255 255 255 / 0.35); border-top-color: #fff; animation: vid-spin 0.8s linear infinite; }
+.vid-facade-wait .vid-play::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--c); animation: vid-spin 0.8s linear infinite; }
+.vid-err { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; background: rgb(17 20 26 / 0.85); color: #fff; text-align: center; }
+.vid-err p { margin: 0; max-width: 34em; font-size: 15px; line-height: 1.5; }
+.vid-err button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #FFC21A; color: #1D2430; font: inherit; font-weight: 700; cursor: pointer; }
+.vid-err button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.vid-tap-s { max-width: 26em; padding: 0 16px; font-size: 13px; opacity: 0.9; }
+@keyframes vid-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vid-spin, .vid-facade-wait .vid-play::after { animation-duration: 2.4s; } .vid-wait { animation: none; opacity: 1; } }
